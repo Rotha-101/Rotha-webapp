@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { Badge } from "@/components/primitives/badge";
 import { Text } from "@/components/primitives/text";
 import type { SectionId } from "@/content/types";
@@ -10,9 +12,9 @@ export const headingId = (id: SectionId): `${SectionId}-heading` =>
 
 export type BandHeaderProps = {
   id: SectionId;
-  eyebrow: string;
-  heading: string;
-  subhead?: string;
+  eyebrow: ReactNode;
+  heading: ReactNode;
+  subhead?: ReactNode;
   className?: string;
 };
 
@@ -37,7 +39,7 @@ export function BandHeader({
         {heading}
       </Text>
       {subhead ? (
-        <Text variant="body-md" className="mt-4 max-w-2xl text-pretty">
+        <Text variant="body-md" className="mt-4 max-w-3xl text-pretty">
           {subhead}
         </Text>
       ) : null}

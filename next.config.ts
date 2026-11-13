@@ -23,6 +23,20 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/opengraph-image": ["./src/assets/fonts/BricolageGrotesque-Bold.ttf"],
   },
+  // CMS images: production uploads live on Vercel Blob's public host, which
+  // next/image will only optimise once it is allow-listed. Local uploads are
+  // same-origin (/uploads/…) and need no entry.
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+    ],
+  },
+  experimental: {
+    // Admin image uploads go through a Server Action. Uploads are capped at
+    // 4 MB in src/lib/media/process.ts because Vercel rejects request bodies
+    // over 4.5 MB; the default 1 MB action limit would reject them first.
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   async headers() {
     return [
       {

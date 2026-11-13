@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 
 import { SITE } from "@/content/site";
+import { getSiteData } from "@/lib/cms/public";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { site } = await getSiteData();
   return {
-    name: SITE.name,
-    short_name: SITE.name,
-    description: SITE.description,
+    name: site.name,
+    short_name: site.name,
+    description: site.description,
     start_url: "/",
     display: "standalone",
     background_color: SITE.themeColor,

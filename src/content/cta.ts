@@ -1,36 +1,34 @@
 import type { CtaContent } from "./types";
 
-// Every contact row keeps a real href — in the old site these links were
-// commented out and the email was not clickable.
 export const CTA = {
   id: "contact",
   eyebrow: "Contact",
-  heading: "Got something you want built?",
+  heading: "Looking for a Data Scientist or ML Engineer?",
   subhead:
-    "Tell me what you're working on. I'll tell you honestly whether I'm the right person for it — and what it would take.",
+    "Tell me about your team, project, or data challenge. I'll reply promptly with my full CV, references, and technical case studies.",
   primary: {
-    label: "Start a project",
-    href: "mailto:reachsagarshah@gmail.com",
+    label: "Email me",
+    href: "mailto:chearotha.itc.edu@gmail.com",
   },
   secondary: {
     label: "Download CV",
-    href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
+    href: "/files/chea-rotha-cv.pdf",
   },
-  contactsLead: "You'll also find me here.",
+  contactsLead: "You can also reach me directly:",
   contacts: [
     {
       id: "email",
       label: "Email",
-      value: "reachsagarshah@gmail.com",
-      href: "mailto:reachsagarshah@gmail.com",
+      value: "chearotha.itc.edu@gmail.com",
+      href: "mailto:chearotha.itc.edu@gmail.com",
       copyLabel: "Copy email address",
       copiedLabel: "Copied!",
     },
     {
       id: "phone",
       label: "Phone",
-      value: "+91 8980500565",
-      href: "tel:+918980500565",
+      value: "+855 97 4865 856",
+      href: "tel:+855974865856",
       copyLabel: "Copy phone number",
       copiedLabel: "Copied!",
     },

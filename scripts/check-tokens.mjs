@@ -110,8 +110,9 @@ if (typoKeys !== respKeys) {
 }
 
 // check 2: composed files may not hand-write design utilities.
-// Scope: src/components/sections/**, src/components/data-display/** and
-// src/app/page.tsx. src/components/primitives/** is exempt BY DESIGN — a
+// Scope: src/components/sections/**, src/components/data-display/**,
+// src/app/(site)/page.tsx, and the CMS admin (src/components/admin/**,
+// src/app/admin/**) so the admin follows the same token contract. src/components/primitives/** is exempt BY DESIGN — a
 // primitive is the one place a token string is turned into a className.
 
 const BANNED_PREFIXES = [
@@ -177,8 +178,10 @@ const sectionFiles = [
   ...walk(join(ROOT, "src/components/data-display")).filter((p) =>
     p.endsWith(".tsx"),
   ),
-  ...(exists(join(ROOT, "src/app/page.tsx"))
-    ? [join(ROOT, "src/app/page.tsx")]
+  ...walk(join(ROOT, "src/components/admin")).filter((p) => p.endsWith(".tsx")),
+  ...walk(join(ROOT, "src/app/admin")).filter((p) => p.endsWith(".tsx")),
+  ...(exists(join(ROOT, "src/app/(site)/page.tsx"))
+    ? [join(ROOT, "src/app/(site)/page.tsx")]
     : []),
 ];
 

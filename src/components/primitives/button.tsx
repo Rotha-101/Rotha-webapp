@@ -4,7 +4,12 @@ import { Slot } from "@/components/primitives/slot";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "secondary" | "icon" | "text-link";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "danger"
+  | "icon"
+  | "text-link";
 
 type ButtonBase = Omit<
   ComponentProps<"button">,
@@ -20,7 +25,9 @@ export type ButtonProps =
   // size?: never keeps the destructure compiling while making `size` on a
   // non-icon button a type error.
   | (ButtonBase & {
-      variant: "primary" | "secondary" | "text-link";
+      // danger is admin-only (destructive confirmations); the public site
+      // never renders red.
+      variant: "primary" | "secondary" | "danger" | "text-link";
       size?: never;
     })
   | (ButtonBase & {
@@ -51,6 +58,12 @@ const VARIANT = {
   secondary: cn(
     tokens.components["button-secondary"],
     tokens.overrides["button-secondary-hover"],
+    tokens.overrides["button-disabled"],
+    tokens.overrides["focus-ring"],
+  ),
+  danger: cn(
+    tokens.overrides["button-danger"],
+    tokens.overrides["button-danger-hover"],
     tokens.overrides["button-disabled"],
     tokens.overrides["focus-ring"],
   ),

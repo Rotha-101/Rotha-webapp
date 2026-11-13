@@ -1,41 +1,27 @@
-import { ABOUT } from "@/content/about";
 import { CAPABILITIES } from "@/content/capabilities";
-import { EXPERIENCE } from "@/content/experience";
-import { FAQ } from "@/content/faq";
-import { SITE } from "@/content/site";
-import { TECH } from "@/content/tech";
-import { TESTIMONIALS } from "@/content/testimonials";
-import { WORK } from "@/content/work";
-import { formatRange } from "@/lib/duration";
-import { NOW } from "@/lib/now";
-
 import type { RichParagraph } from "@/content/types";
+import type { SiteData } from "@/lib/cms/mappers";
+import { formatRichText } from "@/lib/cms/rich-text";
+import { formatRange } from "@/lib/duration";
 
-const absolute = (path: string): string => new URL(path, SITE.url).toString();
+// Everything here derives from the same CMS snapshot the page renders (plus the
+// code-owned capabilities), so an admin edit updates /llms.txt on the same
+// revalidation with no second place to keep in sync.
+export function buildLlmsTxt(data: SiteData, now: Date): string {
+  const { site, work, experience, tech, about, testimonials, faq } = data;
+  const absolute = (path: string): string => new URL(path, site.url).toString();
+  const flattenRich = (paragraph: RichParagraph): string => formatRichText(paragraph);
 
-const flattenRich = (paragraph: RichParagraph): string =>
-  paragraph
-    .map((segment) =>
-      typeof segment === "string"
-        ? segment
-        : `[${segment.text}](${segment.href})`,
-    )
-    .join("");
-
-// Everything here derives from src/content/* — same single-source rule as
-// json-ld.ts and sitemap.ts — so a content edit updates /llms.txt on the next
-// build with no second place to keep in sync.
-export function buildLlmsTxt(): string {
   const lines: string[] = [
-    `# ${SITE.name} — ${SITE.jobTitle}`,
+    `# ${site.name} — ${site.jobTitle}`,
     "",
-    `> ${SITE.description}`,
+    `> ${site.description}`,
     "",
-    `- Website: ${SITE.url}`,
-    `- Email: ${SITE.email}`,
-    `- Phone: ${SITE.phoneLabel}`,
-    `- Location: ${SITE.locationLabel}`,
-    `- Availability: ${SITE.availability.label}`,
+    `- Website: ${site.url}`,
+    `- Email: ${site.email}`,
+    `- Phone: ${site.phoneLabel}`,
+    `- Location: ${site.locationLabel}`,
+    `- Availability: ${site.availability.label}`,
     "",
     "## Services",
     "",
@@ -45,17 +31,17 @@ export function buildLlmsTxt(): string {
     lines.push(`- **${item.title}** — ${item.body}`);
   }
 
-  lines.push("", "## Selected work", "", `${WORK.header.subhead}`, "");
-  for (const project of WORK.projects) {
+  lines.push("", "## Work", "", `${work.header.subhead ?? ""}`, "");
+  for (const project of work.projects) {
     lines.push(
       `- **${project.name}** (${project.href}): ${project.description} Role: ${project.role} Stack: ${project.stack.join(", ")}.`,
     );
   }
 
   lines.push("", "## Experience", "");
-  for (const role of EXPERIENCE.roles) {
+  for (const role of experience.roles) {
     lines.push(
-      `### ${role.company} — ${role.position} (${formatRange(role.startISO, role.endISO, NOW)})`,
+      `### ${role.company} — ${role.position} (${formatRange(role.startISO, role.endISO, now)})`,
       "",
     );
     for (const bullet of role.bullets) {
@@ -64,26 +50,26 @@ export function buildLlmsTxt(): string {
     lines.push("");
   }
 
-  lines.push("## Tech stack", "");
-  for (const group of TECH.groups) {
+  lines.push("## Tools", "");
+  for (const group of tech.groups) {
     lines.push(
       `- **${group.title}**: ${group.items.map((item) => item.name).join(", ")}`,
     );
   }
 
   lines.push("", "## About", "");
-  for (const paragraph of ABOUT.paragraphs) {
+  for (const paragraph of about.paragraphs) {
     lines.push(flattenRich(paragraph), "");
   }
-  lines.push(`${ABOUT.quickBitsLead} ${ABOUT.quickBits.join("; ")}.`);
+  lines.push(`${about.quickBitsLead} ${about.quickBits.join("; ")}.`);
 
-  lines.push("", "## Testimonials", "");
-  for (const item of TESTIMONIALS.items) {
+  lines.push("", "## Recognition", "");
+  for (const item of testimonials.items) {
     lines.push(`- "${item.quote}" — ${item.name}, ${item.title}`);
   }
 
   lines.push("", "## FAQ");
-  for (const item of FAQ.items) {
+  for (const item of faq.items) {
     lines.push("", `### ${item.question}`, "", item.answer);
   }
 
@@ -91,9 +77,8 @@ export function buildLlmsTxt(): string {
     "",
     "## Links",
     "",
-    `- [CV (PDF)](${absolute(SITE.cv.href)})`,
-    ...SITE.social.map((link) => `- [${link.label}](${link.href})`),
-    `- [Site source code](${SITE.repoUrl})`,
+    `- [CV (PDF)](${absolute(site.cv.href)})`,
+    ...site.social.map((link) => `- [${link.label}](${link.href})`),
     `- [Sitemap](${absolute("/sitemap.xml")})`,
     "",
   );

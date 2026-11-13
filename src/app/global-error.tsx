@@ -5,7 +5,9 @@ import { SITE } from "@/content/site";
 import { components, overrides, typographyResponsive } from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
-import { fontDisplay, fontMono, fontSans } from "./fonts";
+import { fontDisplay, fontMono, fontSans, fontKhmer } from "./fonts";
+import { Trans } from "@/components/primitives/trans";
+import { TRANSLATIONS } from "@/content/translations";
 
 export default function GlobalError({
   error,
@@ -14,13 +16,15 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const km = TRANSLATIONS.km.errorPage;
+
   return (
     // global-error replaces the root layout entirely, so it must render the
     // document itself: html/body, the stylesheet import above, and the font
     // variables — none are inherited here.
     <html
       lang="en"
-      className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} h-full antialiased`}
+      className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} ${fontKhmer.variable} h-full antialiased`}
     >
       <body
         className={cn(
@@ -40,7 +44,7 @@ export default function GlobalError({
               overrides["text-ink"],
             )}
           >
-            {SITE.errorPage.heading}
+            <Trans en={SITE.errorPage.heading} km={km.heading} />
           </h1>
           <p
             className={cn(
@@ -48,7 +52,7 @@ export default function GlobalError({
               "max-w-xl text-pretty",
             )}
           >
-            {SITE.errorPage.body}
+            <Trans en={SITE.errorPage.body} km={km.body} />
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
@@ -60,7 +64,7 @@ export default function GlobalError({
                 "inline-flex items-center justify-center",
               )}
             >
-              {SITE.errorPage.retryLabel}
+              <Trans en={SITE.errorPage.retryLabel} km={km.retryLabel} />
             </button>
             <a
               href={SITE.errorPage.link.href}
@@ -70,7 +74,7 @@ export default function GlobalError({
                 "inline-flex items-center justify-center",
               )}
             >
-              {SITE.errorPage.link.label}
+              <Trans en={SITE.errorPage.link.label} km={km.link} />
             </a>
           </div>
           {error.digest ? (

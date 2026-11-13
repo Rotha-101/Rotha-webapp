@@ -1,59 +1,55 @@
 import type { FaqContent } from "./types";
 
-// No pricing on purpose: a rate on the page prices the work before the
-// conversation that would justify it.
 export const FAQ = {
   header: {
     id: "faq",
     eyebrow: "FAQ",
-    heading: "Questions people ask before hiring me.",
-    subhead: "Short answers. Anything else, email me.",
+    heading: "Questions employers ask.",
+    subhead: "Direct answers based on my background and experience. Anything else, send an email.",
   },
-  // Every <details> shares this name, so the browser closes one answer when
-  // another opens — an accordion with zero JavaScript.
   groupName: "faq",
   items: [
     {
-      id: "how-we-work",
-      question: "How do we work together?",
+      id: "roles",
+      question: "What kind of role are you looking for?",
       answer:
-        "A short call to pin down the real problem, then a written plan with milestones before I write any code. After that you get working software every week — not a status update.",
+        "Data Scientist, Machine Learning Engineer, or Time-Series Data Analyst positions. I am especially interested in predictive modeling, renewable energy/BESS telemetry analysis, and econometric forecasting.",
     },
     {
-      id: "engagement-types",
-      question: "What kind of work do you take on?",
+      id: "academic-background",
+      question: "What is your academic foundation?",
       answer:
-        "Three kinds: a fixed project with a clear scope, a monthly retainer, or joining your team as an extra pair of hands. I'll build the whole thing or just the front end — your call.",
+        "I hold an Engineering Degree in Data Science from the Institute of Technology of Cambodia (ITC, 2020–2025), majoring in Applied Mathematics and Statistics. My engineering thesis centered on the analysis and forecasting of inflation in Cambodia.",
     },
     {
-      id: "ai",
-      question: "Can you build AI features?",
+      id: "bess-experience",
+      question: "What experience do you have with BESS and time-series data?",
       answer:
-        "Yes — chat that streams, agents that use your tools, answers pulled from your own data. Built on the Claude and OpenAI APIs, with spend limits and tests in place before launch, not after the first bill.",
+        "At SchniecTech Group, I analyze high-frequency telemetry (Active Power, Grid Frequency, SOC, Voltage) from EMS and SCADA platforms, detecting grid instability patterns, optimizing battery cycling, and building real-time operational dashboards.",
     },
     {
-      id: "design",
-      question: "I don't have a designer. Is that a problem?",
+      id: "ml-frameworks",
+      question: "Which machine learning frameworks and tools do you use?",
       answer:
-        "No. Send a Figma file and it comes back as pixel-perfect code. No Figma? I'll put a clickable wireframe in front of you within a day, then build the real thing from your existing components.",
+        "Python is my primary language, with Scikit-Learn, TensorFlow, XGBoost, and SVR for predictive modeling; ARIMA, SARIMA, Prophet, and LSTM for time-series forecasting; and Pandas, NumPy, Matplotlib, and Power BI for data analytics.",
     },
     {
-      id: "stack",
-      question: "What do you build with?",
+      id: "databases",
+      question: "Can you design databases and data pipelines?",
       answer:
-        "React, Next.js and TypeScript on the front. Node with Express or NestJS and PostgreSQL behind it. If your stack is something else, tell me — I'd rather say it's not a fit than learn on your budget.",
+        "Yes. I have solid experience designing normalized relational databases (MySQL, PostgreSQL, SQLite) with formal ERDs, as well as engineering end-to-end data cleaning, feature engineering, and stationarity testing pipelines.",
     },
     {
-      id: "timezone",
-      question: "Where are you based, and will our hours overlap?",
+      id: "languages",
+      question: "Which languages do you speak?",
       answer:
-        "Ahmedabad, India — IST (UTC+5:30). That's a full working day with Europe, mornings with Australia, and the start of the day with the US East Coast. Slack and email day to day, calls when a call is faster.",
+        "Khmer is my native language, English is fluent (studied at Aii Language Center, 2019–2022), and I have basic knowledge of French.",
     },
     {
-      id: "getting-started",
-      question: "Are you free, and how do we start?",
+      id: "contact-availability",
+      question: "Are you available, and how do we connect?",
       answer:
-        "Yes, I'm taking on new work right now. Email reachsagarshah@gmail.com with what you're building and when you need it — if it's a fit, you get a plan and a timeline back; if it isn't, I'll say so.",
+        "Yes, I am actively available for full-time opportunities. You can email me at chearotha.itc.edu@gmail.com or call +855 97 4865 856 to discuss roles or request full references.",
     },
   ],
 } as const satisfies FaqContent;

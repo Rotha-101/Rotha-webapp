@@ -1,173 +1,238 @@
 import type { StaticImageData } from "next/image";
 
-import claudeLogo from "@/assets/images/tech/claude.svg";
-import claudecodeLogo from "@/assets/images/tech/claudecode.svg";
-import cursorLogo from "@/assets/images/tech/cursor.svg";
-import expressLogo from "@/assets/images/tech/express.svg";
-import figmaLogo from "@/assets/images/tech/figma.svg";
-import gitLogo from "@/assets/images/tech/git.svg";
-import javascriptLogo from "@/assets/images/tech/javascript.svg";
-import mcpLogo from "@/assets/images/tech/mcp.svg";
-import mongodbLogo from "@/assets/images/tech/mongodb.svg";
-import nestjsLogo from "@/assets/images/tech/nestjs.svg";
-import nextjsLogo from "@/assets/images/tech/nextjs.svg";
-import nodejsLogo from "@/assets/images/tech/nodejs.svg";
-import openaiLogo from "@/assets/images/tech/openai.svg";
-import playwrightLogo from "@/assets/images/tech/playwright.svg";
-import postgresqlLogo from "@/assets/images/tech/postgresql.svg";
-import reactLogo from "@/assets/images/tech/react.svg";
-import storybookLogo from "@/assets/images/tech/storybook.svg";
-import tailwindcssLogo from "@/assets/images/tech/tailwindcss.svg";
-import typescriptLogo from "@/assets/images/tech/typescript.svg";
-import vercelLogo from "@/assets/images/tech/vercel.svg";
+import anacondaLogo from "@/assets/images/tech/anaconda.png";
+import antigravityLogo from "@/assets/images/tech/antigravity.png";
+import codexLogo from "@/assets/images/tech/codex.png";
+import cursorLogo from "@/assets/images/tech/cursor.png";
+import dbeaverLogo from "@/assets/images/tech/dbeaver.png";
+import djangoLogo from "@/assets/images/tech/django.png";
+import dockerLogo from "@/assets/images/tech/docker.png";
+import eclipseLogo from "@/assets/images/tech/eclipse.png";
+import gitLogo from "@/assets/images/tech/git.png";
+import jupyterLogo from "@/assets/images/tech/jupyter.svg";
+import kerasLogo from "@/assets/images/tech/keras.png";
+import matlabLogo from "@/assets/images/tech/matlab.png";
+import mongodbLogo from "@/assets/images/tech/mongodb.png";
+import mysqlLogo from "@/assets/images/tech/mysql.png";
+import numpyLogo from "@/assets/images/tech/numpy.png";
+import pandasLogo from "@/assets/images/tech/pandas.png";
+import postgresqlLogo from "@/assets/images/tech/postgresql.png";
+import powerbiLogo from "@/assets/images/tech/powerbi.png";
+import pycharmLogo from "@/assets/images/tech/pycharm.png";
+import pythonLogo from "@/assets/images/tech/python.png";
+import pytorchLogo from "@/assets/images/tech/pytorch.png";
+import rstudioLogo from "@/assets/images/tech/rstudio.png";
+import scikitlearnLogo from "@/assets/images/tech/scikit-learn.png";
+import sqliteLogo from "@/assets/images/tech/sqlite.png";
+import sqlserverLogo from "@/assets/images/tech/sqlserver.png";
+import spyderLogo from "@/assets/images/tech/spyder.png";
+import tensorflowLogo from "@/assets/images/tech/tensorflow.png";
+import vscodeLogo from "@/assets/images/tech/vscode.svg";
 
 import type { TechContent } from "./types";
 
-// Next.js types every "*.svg" import as `any`, and a project-level override
-// does not stick (tried). This record is the one place that gets fixed.
 const LOGOS: Readonly<Record<string, StaticImageData>> = {
-  claude: claudeLogo,
-  claudecode: claudecodeLogo,
+  anaconda: anacondaLogo,
+  antigravity: antigravityLogo,
+  codex: codexLogo,
   cursor: cursorLogo,
-  express: expressLogo,
-  figma: figmaLogo,
+  dbeaver: dbeaverLogo,
+  django: djangoLogo,
+  docker: dockerLogo,
+  eclipse: eclipseLogo,
   git: gitLogo,
-  javascript: javascriptLogo,
-  mcp: mcpLogo,
+  jupyter: jupyterLogo,
+  keras: kerasLogo,
+  matlab: matlabLogo,
   mongodb: mongodbLogo,
-  nestjs: nestjsLogo,
-  nextjs: nextjsLogo,
-  nodejs: nodejsLogo,
-  openai: openaiLogo,
-  playwright: playwrightLogo,
+  mysql: mysqlLogo,
+  numpy: numpyLogo,
+  pandas: pandasLogo,
   postgresql: postgresqlLogo,
-  react: reactLogo,
-  storybook: storybookLogo,
-  tailwindcss: tailwindcssLogo,
-  typescript: typescriptLogo,
-  vercel: vercelLogo,
+  powerbi: powerbiLogo,
+  pycharm: pycharmLogo,
+  python: pythonLogo,
+  pytorch: pytorchLogo,
+  rstudio: rstudioLogo,
+  scikitLearn: scikitlearnLogo,
+  sqlite: sqliteLogo,
+  sqlserver: sqlserverLogo,
+  spyder: spyderLogo,
+  tensorflow: tensorflowLogo,
+  vscode: vscodeLogo,
 };
 
-// Cypress was removed from this band on purpose — it still appears in work.ts
-// as a fact about a past project. This band is only what I reach for now.
 export const TECH = {
   header: {
     id: "stack",
-    eyebrow: "Stack",
-    heading: "The tools I reach for.",
+    eyebrow: "Technical Arsenal",
+    heading: "Curated skills, tools & engineering frameworks.",
     subhead:
-      "A decade of picking things up and putting a few down. These are the ones I'd be happy to be judged on.",
+      "A complete inventory of my day-to-day data science tooling, machine learning frameworks, development environments, and database engines.",
   },
   groups: [
     {
-      id: "ai",
-      title: "AI & Agents",
-      descriptor: "Building with models, not just around them.",
+      id: "ide-editors",
+      title: "IDE & Editors",
+      descriptor:
+        "Developer environments, AI-augmented editors, and computational notebooks.",
       items: [
         {
-          name: "Claude API",
-          href: "https://platform.claude.com/docs/en/api/overview",
-          logo: LOGOS.claude,
-        },
-        {
-          name: "Claude Code",
-          href: "https://claude.com/product/claude-code",
-          logo: LOGOS.claudecode,
+          name: "Antigravity",
+          href: "https://antigravity.google",
+          logo: LOGOS.antigravity,
         },
         {
           name: "Cursor",
-          href: "https://cursor.com/",
+          href: "https://www.cursor.com",
           logo: LOGOS.cursor,
         },
         {
-          name: "MCP",
-          href: "https://modelcontextprotocol.io/",
-          logo: LOGOS.mcp,
+          name: "VS Code",
+          href: "https://code.visualstudio.com",
+          logo: LOGOS.vscode,
         },
         {
-          name: "Vercel AI SDK",
-          href: "https://ai-sdk.dev/",
-          logo: LOGOS.vercel,
+          name: "Codex",
+          href: "https://openai.com",
+          logo: LOGOS.codex,
         },
         {
-          name: "OpenAI API",
-          href: "https://openai.com/api/",
-          logo: LOGOS.openai,
+          name: "Jupyter",
+          href: "https://jupyter.org",
+          logo: LOGOS.jupyter,
+        },
+        {
+          name: "R Studio",
+          href: "https://posit.co",
+          logo: LOGOS.rstudio,
+        },
+        {
+          name: "PyCharm",
+          href: "https://www.jetbrains.com/pycharm",
+          logo: LOGOS.pycharm,
+        },
+        {
+          name: "Spyder IDE",
+          href: "https://www.spyder-ide.org",
+          logo: LOGOS.spyder,
+        },
+        {
+          name: "Eclipse",
+          href: "https://www.eclipse.org",
+          logo: LOGOS.eclipse,
         },
       ],
     },
     {
-      id: "frontend",
-      title: "Frontend",
-      descriptor: "Where most of my time goes.",
+      id: "programming-ml",
+      title: "Programming & Machine Learning",
+      descriptor:
+        "Predictive algorithms, deep learning, statistical modeling, and analytical engines.",
       items: [
         {
-          name: "JavaScript",
-          href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-          logo: LOGOS.javascript,
+          name: "Python",
+          href: "https://www.python.org",
+          logo: LOGOS.python,
         },
         {
-          name: "TypeScript",
-          href: "https://www.typescriptlang.org/",
-          logo: LOGOS.typescript,
+          name: "NumPy",
+          href: "https://numpy.org",
+          logo: LOGOS.numpy,
         },
-        { name: "React", href: "https://react.dev/", logo: LOGOS.react },
-        { name: "Next.js", href: "https://nextjs.org/", logo: LOGOS.nextjs },
         {
-          name: "Tailwind CSS",
-          href: "https://tailwindcss.com/",
-          logo: LOGOS.tailwindcss,
+          name: "Pandas",
+          href: "https://pandas.pydata.org",
+          logo: LOGOS.pandas,
+        },
+        {
+          name: "Scikit-Learn",
+          href: "https://scikit-learn.org",
+          logo: LOGOS.scikitLearn,
+        },
+        {
+          name: "TensorFlow",
+          href: "https://www.tensorflow.org",
+          logo: LOGOS.tensorflow,
+        },
+        {
+          name: "PyTorch",
+          href: "https://pytorch.org",
+          logo: LOGOS.pytorch,
+        },
+        {
+          name: "Keras",
+          href: "https://keras.io",
+          logo: LOGOS.keras,
+        },
+        {
+          name: "MATLAB",
+          href: "https://www.mathworks.com/products/matlab.html",
+          logo: LOGOS.matlab,
+        },
+        {
+          name: "Power BI",
+          href: "https://powerbi.microsoft.com",
+          logo: LOGOS.powerbi,
+        },
+        {
+          name: "Docker",
+          href: "https://www.docker.com",
+          logo: LOGOS.docker,
+        },
+        {
+          name: "Git",
+          href: "https://git-scm.com",
+          logo: LOGOS.git,
+        },
+        {
+          name: "Anaconda",
+          href: "https://www.anaconda.com",
+          logo: LOGOS.anaconda,
+        },
+        {
+          name: "Django",
+          href: "https://www.djangoproject.com",
+          logo: LOGOS.django,
         },
       ],
     },
     {
-      id: "backend",
-      title: "Backend",
-      descriptor: "APIs, services, and the real-time bits.",
-      items: [
-        { name: "Node.js", href: "https://nodejs.org/en", logo: LOGOS.nodejs },
-        {
-          name: "Express",
-          href: "https://expressjs.com/",
-          logo: LOGOS.express,
-        },
-        { name: "NestJS", href: "https://nestjs.com/", logo: LOGOS.nestjs },
-      ],
-    },
-    {
-      id: "data",
-      title: "Data",
-      descriptor: "Relational when it should be, document when it shouldn't.",
+      id: "databases-storage",
+      title: "Databases & Storage",
+      descriptor:
+        "Relational database management, querying engines, and schema architectures.",
       items: [
         {
           name: "PostgreSQL",
-          href: "https://www.postgresql.org/",
+          href: "https://www.postgresql.org",
           logo: LOGOS.postgresql,
         },
         {
+          name: "MySQL",
+          href: "https://www.mysql.com",
+          logo: LOGOS.mysql,
+        },
+        {
+          name: "SQLite",
+          href: "https://www.sqlite.org",
+          logo: LOGOS.sqlite,
+        },
+        {
           name: "MongoDB",
-          href: "https://www.mongodb.com/",
+          href: "https://www.mongodb.com",
           logo: LOGOS.mongodb,
         },
-      ],
-    },
-    {
-      id: "design-tooling",
-      title: "Design & Tooling",
-      descriptor: "Build it, document it, test it, ship it.",
-      items: [
-        { name: "Figma", href: "https://www.figma.com/", logo: LOGOS.figma },
         {
-          name: "Storybook",
-          href: "https://storybook.js.org/",
-          logo: LOGOS.storybook,
+          name: "SQL Server",
+          href: "https://www.microsoft.com/sql-server",
+          logo: LOGOS.sqlserver,
         },
         {
-          name: "Playwright",
-          href: "https://playwright.dev/",
-          logo: LOGOS.playwright,
+          name: "DBeaver",
+          href: "https://dbeaver.io",
+          logo: LOGOS.dbeaver,
         },
-        { name: "Git", href: "https://git-scm.com/", logo: LOGOS.git },
       ],
     },
   ],

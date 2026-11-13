@@ -1,4 +1,4 @@
-import familyPhoto from "@/assets/images/sagar-family.jpg";
+import portrait from "@/assets/images/chea-rotha-portrait.png";
 
 import type { AboutContent } from "./types";
 
@@ -6,42 +6,35 @@ export const ABOUT = {
   header: {
     id: "about",
     eyebrow: "About",
-    heading: "A decade of building for the web. Still not bored.",
+    heading: "From Applied Mathematics to high-impact ML systems.",
   },
   photo: {
-    src: familyPhoto,
-    alt: "Sagar Shah, on the right, standing outdoors in the evening with his family in front of a floodlit stone wall, wearing a brown-striped shirt and white trousers.",
+    src: portrait,
+    alt: "Chea Rotha, Data Scientist and Machine Learning Engineer, graduate of the Institute of Technology of Cambodia.",
   },
   paragraphs: [
     [
-      "I'm a full stack AI engineer who takes the whole product — the architecture underneath and the pixels on top. I don't hand the interface to someone else and hope it comes back right. User experience, accessible markup, and code the next person can actually read all matter to me equally.",
+      "I am an innovative Data Scientist and Machine Learning Engineer with over two years of experience and a strong academic foundation in Applied Mathematics and Statistics. I graduated with an Engineering Degree in Data Science from the Institute of Technology of Cambodia (ITC) in 2025, where my thesis was dedicated to the analysis and forecasting of inflation in Cambodia.",
     ],
     [
-      "I shipped my first production code in December 2015 and haven't stopped since. A decade later the tools have changed — these days it's Next.js, TypeScript, NestJS and Tailwind CSS — but the part I like most hasn't: watching something go from a rough sketch to a URL that real people use.",
+      "Currently at SchniecTech Group, I work as a Battery Energy Storage System (BESS) Engineer in Data Analysis. I analyze high-frequency time-series telemetry (Active Power, Frequency, SOC, Voltage, Reactive Power) from EMS and SCADA platforms, building real-time monitoring dashboards, detecting grid instability patterns, and optimizing battery charge/discharge cycles.",
     ],
     [
-      "I've worked both sides of the table. Over four years leading teams at an agency — architecture, sprint planning, enterprise clients — and since 2021, independent, working directly with founders and product teams who need one person who can hold the whole picture.",
+      "Previously, as an Associate Data Scientist at the Ministry of Planning, I developed a hybrid macroeconomic forecasting model combining XGBoost, LSTM, and SARIMAX to advance the precision of national economic projections. Before that, at Sunrise Institute, I trained students in practical Python, machine learning algorithms, and interactive business intelligence dashboards.",
     ],
     [
-      "I like owning a product end to end: ideation, design, build, ship. Small teams suit me best — fewer handoffs, faster decisions, and no ambiguity about who is responsible for the thing working.",
-    ],
-    [
-      "When I'm not in developer mode, you'll find me on ",
-      { text: "X", href: "https://x.com/shahsagarm" },
-      " or Indie Hackers, watching early-stage founders build in public. I do a bit of that myself — I post what I'm learning and what I'm breaking, and most of it ends up on ",
-      { text: "GitHub", href: "https://github.com/shahsagarm" },
-      ".",
+      "I specialize in the end-to-end engineering of predictive systems: rigorous feature engineering, statistical hypothesis testing, hybrid model architectures, and actionable data storytelling for technical and leadership stakeholders.",
     ],
   ],
   quickBitsLead: "A few quick bits:",
   quickBits: [
-    "B.E. in Computer Engineering",
-    "Full-time freelancer since 2021",
-    "Based in Ahmedabad, India (IST)",
-    "Avid learner",
-    "Aspiring indie hacker",
-    "Ships UI without waiting on a designer",
+    "B.Eng. in Data Science (Applied Math & Stats), ITC (2025)",
+    "Thesis: Analysis and Forecasting of Inflation in Cambodia",
+    "BESS telemetry & EMS/SCADA analysis @ SchniecTech",
+    "Hybrid modeling: XGBoost + LSTM + SARIMAX",
+    "Languages: Khmer (native), English (fluent), French (basic)",
+    "Based in Toul Kork, Phnom Penh, Cambodia",
   ],
   closing:
-    "One last thing: I'm taking on freelance work right now. Say hello — I don't bite.",
+    "I'm open to Data Science and Machine Learning roles where I can deploy predictive models to solve complex real-world challenges. Say hello.",
 } as const satisfies AboutContent;

@@ -63,3 +63,42 @@ export function formatRange(
   const duration = formatDuration(monthsBetween(startISO, endISO, now));
   return `${formatMonth(startISO)} – ${end} · ${duration}`;
 }
+
+const KHMER_MONTH_NAMES = [
+  "មករា",
+  "កុម្ភៈ",
+  "មីនា",
+  "មេសា",
+  "ឧសភា",
+  "មិថុនា",
+  "កក្កដា",
+  "សីហា",
+  "កញ្ញា",
+  "តុលា",
+  "វិច្ឆិកា",
+  "ធ្នូ",
+] as const;
+
+export function formatDurationKm(months: number): string {
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  const yearPart = years > 0 ? `${years} ឆ្នាំ` : "";
+  const monthPart = rest > 0 ? `${rest} ខែ` : "";
+  return [yearPart, monthPart].filter(Boolean).join(" ") || "0 ខែ";
+}
+
+export function formatMonthKm(iso: IsoMonth): string {
+  const [year, month] = parse(iso);
+  return `${KHMER_MONTH_NAMES[month - 1]} ${year}`;
+}
+
+export function formatRangeKm(
+  startISO: IsoMonth,
+  endISO: IsoMonthOrPresent,
+  now: Date,
+): string {
+  const end = endISO === "present" ? "បច្ចុប្បន្ន" : formatMonthKm(endISO);
+  const duration = formatDurationKm(monthsBetween(startISO, endISO, now));
+  return `${formatMonthKm(startISO)} – ${end} · ${duration}`;
+}
+

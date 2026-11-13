@@ -1,8 +1,8 @@
 ---
 version: "1.0"
-name: sagarshah.dev
+name: chearotha.dev
 target: Tailwind CSS v4
-description: The as-built design system of sagarshah.dev — a single-page portfolio on a white canvas with near-black actions, Bricolage Grotesque display type, an emerald-only accent, and exactly two dark surfaces (hero terminal, footer). Every value is a stock Tailwind v4 class; the executable copy is src/design/tokens.ts, and the typography/components key sets below are machine-checked against it by scripts/check-tokens.mjs.
+description: The as-built design system of chearotha.dev — a single-page portfolio on a white canvas with near-black actions, Bricolage Grotesque display type, an emerald-only accent, and exactly two dark surfaces (hero terminal, footer). Every value is a stock Tailwind v4 class; the executable copy is src/design/tokens.ts, and the typography/components key sets below are machine-checked against it by scripts/check-tokens.mjs.
 
 colors:
   primary: neutral-900
@@ -31,28 +31,30 @@ colors:
   avatar-pink: pink-500
   avatar-violet: violet-600
   avatar-emerald: emerald-400
+  danger: red-700
+  danger-hover: red-800
 
 typography:
-  display-xl: "font-display text-6xl font-bold leading-none tracking-tight"
-  display-lg: "font-display text-5xl font-bold leading-none tracking-tight"
-  display-md: "font-display text-4xl font-bold leading-tight tracking-tight"
-  display-sm: "font-display text-3xl font-bold leading-tight tracking-normal"
-  title-lg: "text-2xl font-semibold leading-tight tracking-tight"
-  title-md: "text-lg font-semibold leading-snug"
-  title-sm: "text-base font-semibold leading-snug"
-  body-md: "text-base font-normal leading-normal"
+  display-xl: "font-sans text-5xl lg:text-6xl font-bold leading-none tracking-tight"
+  display-lg: "font-sans text-4xl lg:text-5xl font-bold leading-none tracking-tight"
+  display-md: "font-sans text-3xl lg:text-4xl font-semibold leading-tight tracking-tight"
+  display-sm: "font-sans text-2xl lg:text-3xl font-semibold leading-tight tracking-tight"
+  title-lg: "text-xl lg:text-2xl font-semibold leading-snug tracking-tight"
+  title-md: "text-lg font-semibold leading-snug tracking-tight"
+  title-sm: "text-base font-medium leading-snug"
+  body-md: "text-base font-normal leading-relaxed"
   body-sm: "text-sm font-normal leading-normal"
   caption: "text-xs font-medium leading-snug"
   code: "font-mono text-sm font-normal leading-normal"
-  button: "text-sm font-semibold leading-none"
-  nav-link: "text-sm font-medium leading-snug"
+  button: "text-sm font-medium leading-none"
+  nav-link: "text-sm font-medium leading-none"
 
 rounded:
   focus-inline: rounded-sm
   inline: rounded-md
-  control: rounded-lg
+  control: rounded-md
   card: rounded-xl
-  frame: rounded-2xl
+  frame: rounded-xl
   pill: rounded-full
   avatar: rounded-full
 
@@ -66,24 +68,24 @@ spacing:
   footer-gap: 10
 
 components:
-  button-primary: "bg-neutral-900 text-white text-sm font-semibold leading-none px-5 py-3 h-10 rounded-lg"
-  button-secondary: "bg-white text-neutral-900 border border-gray-200 text-sm font-semibold leading-none px-5 py-3 h-10 rounded-lg"
-  button-icon-circular: "bg-white text-neutral-900 border border-gray-200 size-9 rounded-full"
-  button-text-link: "bg-transparent text-neutral-900 text-sm font-semibold leading-none"
-  text-link: "bg-transparent text-neutral-900 text-base font-normal leading-normal"
-  top-nav: "bg-white text-neutral-900 text-sm font-medium leading-snug h-16"
-  nav-pill-group: "bg-gray-50 text-neutral-900 text-sm font-medium leading-snug p-1.5 rounded-full"
-  feature-card: "bg-neutral-100 text-neutral-900 rounded-xl p-8"
-  feature-icon-card: "bg-white text-neutral-900 border border-gray-200 rounded-xl p-6"
-  category-tab: "bg-transparent text-gray-500 text-sm font-medium leading-snug px-3.5 py-2 rounded-lg"
-  avatar-circle: "bg-neutral-100 text-neutral-900 size-9 rounded-full"
-  badge-pill: "bg-neutral-100 text-neutral-900 text-xs font-medium leading-snug px-3 py-1 rounded-full"
-  footer: "bg-neutral-950 text-zinc-400 text-sm font-normal leading-normal py-16"
+  button-primary: "bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 text-sm font-medium leading-none px-4 py-2.5 h-9 rounded-md transition-colors"
+  button-secondary: "bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 dark:bg-neutral-900 dark:text-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-800 text-sm font-medium leading-none px-4 py-2.5 h-9 rounded-md transition-colors"
+  button-icon-circular: "bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 dark:bg-neutral-900 dark:text-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-800 size-9 rounded-md transition-colors"
+  button-text-link: "bg-transparent text-neutral-900 hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-300 text-sm font-medium leading-none transition-colors"
+  text-link: "bg-transparent text-neutral-900 hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-300 text-sm font-normal leading-normal transition-colors"
+  top-nav: "bg-white/80 dark:bg-black/80 backdrop-blur-md text-neutral-900 dark:text-neutral-100 border-b border-neutral-200/80 dark:border-neutral-800/80 text-sm font-medium leading-snug h-14"
+  nav-pill-group: "bg-neutral-100 dark:bg-neutral-900/60 text-neutral-900 dark:text-neutral-100 text-sm font-medium leading-snug p-1 border border-neutral-200 dark:border-neutral-800 rounded-lg"
+  feature-card: "bg-neutral-50/50 dark:bg-neutral-900/40 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 transition-colors hover:border-neutral-300 dark:hover:border-neutral-700"
+  feature-icon-card: "bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 transition-colors hover:border-neutral-300 dark:hover:border-neutral-700"
+  category-tab: "bg-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 text-sm font-medium leading-snug px-3 py-1.5 rounded-md transition-colors"
+  avatar-circle: "bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-700 size-8 rounded-full font-medium"
+  badge-pill: "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-700/80 text-xs font-medium leading-snug px-2.5 py-0.5 rounded-md"
+  footer: "bg-white dark:bg-black text-neutral-500 dark:text-neutral-400 border-t border-neutral-200 dark:border-neutral-800 text-sm font-normal leading-normal py-16"
 ---
 
 ## Overview
 
-sagarshah.dev is one page: nine in-page bands composed in fixed order in `src/app/page.tsx`, a sticky white header above them, and a dark footer that closes the scroll. The system is near-monochrome — near-black actions and ink on a white canvas, grey support text, light-grey cards — with **emerald as the only accent** (availability signals and the terminal's status lines). Display type is **Bricolage Grotesque** at `font-bold`; everything else is **Geist**; the hero terminal and browser-frame chrome are **Geist Mono**.
+chearotha.dev is one page: nine in-page bands composed in fixed order in `src/app/(site)/page.tsx`, a sticky white header above them, and a dark footer that closes the scroll. The system is near-monochrome — near-black actions and ink on a white canvas, grey support text, light-grey cards — with **emerald as the only accent** (availability signals and the terminal's status lines). Display type is **Bricolage Grotesque** at `font-bold`; everything else is **Geist**; the hero terminal and browser-frame chrome are **Geist Mono**.
 
 The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. Exactly **two dark surfaces** exist — the footer and the hero terminal card — plus the transient mobile-menu backdrop. Both dark surfaces are deliberate, scarce signals; adding a third needs a reason as strong as theirs.
 
@@ -101,6 +103,7 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `
 - **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border and the browser-frame dots; `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
 - **Accent** — `emerald-500` on light (availability dot), `emerald-400` on dark (terminal status/glyphs). Nothing else is allowed to carry accent colour; the action layer stays monochrome.
 - **Avatar tones** — `orange-400`, `pink-500`, `violet-600`, `emerald-400` initial-chip fills, the only place pastels appear.
+- **Danger (admin only)** — `red-700` for error text, invalid-field borders and the destructive confirm button, `red-800` its hover. Measured on `white`: `red-700` text **6.5:1**, and `white` on `red-700` **6.5:1** — AA at any size. The public page never renders red. Errors are never colour alone: they come with text, `aria-invalid` and `aria-describedby`.
 
 ### Measured contrast rules (hard rules, not guidance)
 
@@ -331,9 +334,20 @@ Tailwind's default breakpoints, unmodified.
 | < `md` | Header collapses to the dialog sheet; hero stacks (content first, terminal below); all grids 1-up; footer single column |
 | ≥ `md` | Pill nav + CTA appear; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; hero still stacked; footer 2-col |
 | ≥ `lg` | Hero 7/5 split; 3-up grids complete; CV link appears; footer 4-col |
-| ≥ `xl` | Only outer margin grows — content is capped at `max-w-7xl` |
+| ≥ `xl` | Content scales to `max-w-7xl` (1280px), scaling smoothly up to `max-w-screen-2xl` (1536px) on `2xl` displays |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
+
+## Admin surfaces
+
+The CMS at `/admin` is the same system, not a second one — same faces, ladder, action colours, hairlines and radii, and the same token contract (`check-tokens` scans `src/components/admin/**` and `src/app/admin/**`).
+
+- **Canvas & panels** — the soft `gray-50` canvas (`admin-canvas`) with white, `gray-200`-bordered `rounded-xl` panels (`admin-panel`): the outlined-card rule. No grey card ever sits on the grey canvas.
+- **Shell** — a white sidebar (`admin-sidebar`) with the `wordmark` and grouped nav links (`admin-nav-link`; active = `neutral-100` fill, the category-tab idea at sidebar scale), a white top bar (`admin-topbar`). Below `lg` the nav collapses into a native `<details>` — no JavaScript, like the public FAQ.
+- **Forms** — 44px controls (`input`, `select`, `textarea`, `checkbox` tinted with `accent-neutral-900`) at `text-base` (stops iOS zoom), `label` in ink semibold, hints in `field-hint` (white surfaces only — the `gray-500` rule), errors in `field-error` under their field plus one focusable `error-summary` above the form. Live `n/max` counters (`char-count`) where a limit is visible on the site, e.g. the 32-cell terminal lines (`input-mono`).
+- **Dialogs & toasts** — native `<dialog>` (`dialog`, `rounded-2xl` + `shadow-md`, the elevation ceiling) over the existing `sheet-backdrop`; Cancel is focused first. Toasts (`toast`) are white bordered cards with `shadow-md`; the success icon is the only emerald in the admin (`toast-icon-success`), the error icon `red-700`.
+- **Buttons** — `button-primary` saves, `button-secondary` for everything reversible, `button-danger` only inside a confirmation dialog or a page's delete panel. Hovers stay colour-only.
+- **Images** — thumbnails sit in `thumb` (contain-fit on `gray-50`); the picker marks the chosen one with `thumb-selected` and draws the hidden radio's focus ring on the image (`thumb-focus`).
 
 ## Iteration guide
 
@@ -347,7 +361,7 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (70)
+### `overrides` (112)
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the 1280px page column.
 
@@ -362,6 +376,8 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 **Footer & availability** — `footer-divider` / `footer-heading` / `footer-link` footer internals · `availability-pill-dark` the footer pill · `availability-dot` / `availability-dot-muted` status dots.
 
 **Avatars & logos** — `avatar-tone-orange` / `-pink` / `-violet` / `-emerald` measured initial-chip fills · `tech-logo` / `tech-logo-wide` / `tech-logo-narrow` / `tech-logo-slot` the stack-logo calibration set · `client-logo` / `client-logo-sm` / `client-logo-lg` / `client-logo-slot` the trust-bar calibration set · `company-logo` experience wordmark box.
+
+**Admin** — `admin-canvas` / `admin-panel` / `admin-sidebar` / `admin-topbar` / `admin-nav-heading` / `admin-nav-link` / `admin-nav-link-active` / `admin-nav-link-hover` the CMS shell · `input` / `input-hover` / `input-invalid` / `input-disabled` / `input-mono` / `textarea` / `select` / `checkbox` form controls · `label` / `field-hint` / `field-error` / `char-count` / `char-count-over` / `error-summary` / `notice` field text and callouts · `table` / `table-head` / `table-row` / `table-cell` lists · `button-danger` / `button-danger-hover` destructive confirm · `dialog` / `dialog-wide` / `toast-region` / `toast` / `toast-icon-success` / `toast-icon-error` overlays · `thumb` / `thumb-selected` / `thumb-focus` / `dropzone` media · `skeleton` / `spinner` loading · `stat-value` dashboard numbers.
 
 **Terminal** — `terminal-frame` / `terminal-bar` / `terminal-dot` / `terminal-title` / `terminal-body` / `terminal-line-command` / `terminal-line-status` / `terminal-glyph` / `terminal-cursor` the hero terminal family.
 

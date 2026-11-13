@@ -1,160 +1,99 @@
-import fiskilShot from "@/assets/images/work/fiskil.png";
-import lanternShot from "@/assets/images/work/lantern.png";
-import mokobokoShot from "@/assets/images/work/mokoboko.png";
-import pepehousingShot from "@/assets/images/work/pepehousing.png";
-import wingieShot from "@/assets/images/work/wingie.png";
+import cropYieldCover from "@/assets/images/work/crop-yield.jpg";
+import hotelDbCover from "@/assets/images/work/hotel-db.jpg";
+import laptopPriceCover from "@/assets/images/work/laptop-price.jpg";
+import swgDispatchEmsCover from "@/assets/images/work/swg-dispatch-ems.png";
+import tourismForecastCover from "@/assets/images/work/tourism-forecast.webp";
 
 import type { WorkContent } from "./types";
 
-// Screenshot alt text never repeats the project name — the card's heading sits
-// right below the image, and a screen reader would say the name twice.
 export const WORK = {
   header: {
     id: "work",
     eyebrow: "Work",
-    heading: "Products I helped build.",
+    heading: "Selected projects & case studies.",
     subhead:
-      "All five are live, in production, with real users. Click through and poke around.",
+      "Intelligent Energy Management Systems, predictive machine learning pipelines, econometric forecasting, and relational database architectures.",
   },
-  // MokoBoko is first and featured: true, so the band renders it full-width
-  // without sorting. The rest are newest first.
   projects: [
     {
-      id: "mokoboko",
-      name: "MokoBoko",
-      domain: "mokoboko.xyz",
-      href: "https://mokoboko.xyz",
+      id: "swg-dispatch-ems",
+      name: "SWG Dispatch EMS",
+      domain: "swgdispatchems.vercel.app",
+      href: "https://swgdispatchems.vercel.app",
       featured: true,
       description:
-        "Class booking platform for a boutique fitness studio in Lisbon. Browse the live schedule, book classes, buy packs or subscriptions, and pay online.",
-      role: "Full stack — the whole platform: booking app, admin console, a shared component library, and an Express API with Stripe payments and automated emails.",
-      stack: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Radix UI",
-        "React Query",
-        "Express",
-        "Sequelize",
-        "PostgreSQL",
-        "Supabase",
-        "Stripe",
-      ],
+        "Intelligent Energy Management System module designed to monitor, control, and optimize power dispatch operations in real time across switchgear, BESS, and SCADA.",
+      role: "Full-Stack Data Engineer & System Architect — built real-time power dispatch monitoring, switchgear and BESS telemetry coordination, and operational dashboards.",
+      stack: ["TypeScript", "JavaScript", "React", "SCADA Analytics", "BESS Telemetry", "Tailwind CSS"],
       screenshot: {
-        src: mokobokoShot,
-        alt: "Class booking page with a week-strip date picker and timed class cards showing instructor, price and a Book class button.",
+        src: swgDispatchEmsCover,
+        alt: "Real-time energy management system interface showing dispatch monitoring, switchgear telemetry, and power coordination controls.",
       },
-      linkLabel: "Visit mokoboko.xyz",
+      linkLabel: "View live platform",
     },
     {
-      id: "fiskil",
-      name: "Fiskil",
-      domain: "fiskil.com",
-      href: "https://www.fiskil.com",
+      id: "laptop-price",
+      name: "Laptop Price Prediction",
+      domain: "github.com",
+      href: "https://github.com/Rotha-101/Data-Science-Project",
       featured: false,
       description:
-        "Consumer data sharing infrastructure for banks and energy providers. One API platform for secure, consumer-permissioned data access at scale.",
-      role: "Full stack — the customer console and auth flows, the Go services on Google Cloud behind them, and a docs platform with an AI assistant and MCP server.",
-      stack: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Radix UI",
-        "React Query",
-        "Vite",
-        "Go",
-        "PostgreSQL",
-        "Firebase",
-        "Google Cloud",
-        "MCP",
-        "Jest",
-        "Cypress",
-      ],
+        "End-to-end pricing model and regression pipeline for laptop market data: data cleaning, exploratory analysis, feature engineering, and model comparison.",
+      role: "Data Analyst & Model Developer — scraped and cleaned dataset, performed EDA, engineered features, and evaluated Linear Regression, Random Forest, and Support Vector Regressor (SVR).",
+      stack: ["Python", "Pandas", "Scikit-Learn", "SVR", "EDA", "Feature Engineering"],
       screenshot: {
-        src: fiskilShot,
-        alt: "Marketing hero headlined 'Enable Secure, Scalable Consumer Data Sharing' above a strip of partner logos.",
+        src: laptopPriceCover,
+        alt: "Predictive regression analytics interface showing multi-variable parameter valuation, operational benchmarks, and statistical distribution charts.",
       },
-      linkLabel: "Visit fiskil.com",
+      linkLabel: "View project repository",
     },
     {
-      id: "lantern",
-      name: "Lantern",
-      domain: "withlantern.com",
-      href: "https://withlantern.com",
+      id: "tourism-forecasting",
+      name: "Forecasting Tourism in Cambodia",
+      domain: "github.com",
+      href: "https://github.com/Rotha-101",
       featured: false,
       description:
-        "An AI marketing platform. It builds a model of your target customers, then specialized agents research, personalize, and launch campaigns across channels.",
-      role: "Full stack — product UI and the services behind it, from the React Flow workflow builder to Express and Fastify APIs and the Temporal jobs powering the AI agents.",
-      stack: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "React Flow",
-        "Express",
-        "Fastify",
-        "Temporal",
-        "Vercel AI SDK",
-        "OpenAI",
-        "PostgreSQL",
-        "Supabase",
-        "Redis",
-      ],
+        "Time-series forecasting on Cambodia tourism data using Python and statistical models to identify seasonality and post-COVID recovery trends for economic planning.",
+      role: "Data Analyst & Time Series Forecaster — collected and preprocessed longitudinal data, benchmarked ARIMA, SARIMA, Prophet, and LSTM architectures, and evaluated with MSE.",
+      stack: ["Time Series", "Forecasting", "Python", "Statsmodels", "MSE", "SARIMA"],
       screenshot: {
-        src: lanternShot,
-        alt: "Dark starfield hero reading 'Agentic Based Marketing' above a product panel pairing an AI chat with a company research table.",
+        src: tourismForecastCover,
+        alt: "Econometric time series forecasting console illustrating historical arrivals, trend components, and predictive confidence intervals.",
       },
-      linkLabel: "Visit withlantern.com",
+      linkLabel: "View case study",
     },
     {
-      id: "wingie",
-      name: "Wingie",
-      domain: "wingie.com",
-      href: "https://www.wingie.com",
+      id: "crop-yield",
+      name: "Crop Yield Prediction & Recommendation",
+      domain: "github.com",
+      href: "https://github.com/Rotha-101",
       featured: false,
       description:
-        "A flight comparison and booking marketplace. Search fares across airlines, compare what's actually worth flying, and check out in a few clicks.",
-      role: "Full stack — a React and TypeScript interface on an Express and PostgreSQL API, with Redux holding the search and booking state together.",
-      stack: [
-        "React",
-        "TypeScript",
-        "Redux",
-        "Styled Components",
-        "React Bootstrap",
-        "Express",
-        "PostgreSQL",
-        "Firebase",
-      ],
+        "Machine learning models for agricultural crop yield prediction using environmental, soil, and weather features, paired with a crop recommendation engine.",
+      role: "Data Analyst & ML Engineer — cleaned agricultural datasets, engineered soil and meteorological features, trained Random Forest and XGBoost models, and evaluated via R², MAE, and RMSE.",
+      stack: ["XGBoost", "Random Forest", "Feature Engineering", "Pandas", "Scikit-Learn", "RMSE"],
       screenshot: {
-        src: wingieShot,
-        alt: "Flight search homepage with a 'Find Cheap Flights' form over a beach photo, above a grid of popular route cards with fares.",
+        src: cropYieldCover,
+        alt: "Agricultural analytics interface highlighting predictive harvest models, feature weights, and crop ranking metrics.",
       },
-      linkLabel: "Visit wingie.com",
+      linkLabel: "View model pipeline",
     },
     {
-      id: "pepehousing",
-      name: "Pepehousing",
-      domain: "pepehousing.com",
-      href: "https://pepehousing.com",
+      id: "hotel-reservation-db",
+      name: "Hotel Reservation System Database",
+      domain: "github.com",
+      href: "https://github.com/Rotha-101",
       featured: false,
       description:
-        "Rent a flat or a room in Poland. Browse verified listings, message the landlord directly, and pay online — securely, start to finish.",
-      role: "Front end — a Next.js application with a typed data layer on Redux Toolkit, and every component documented in Storybook.",
-      stack: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Redux Toolkit",
-        "Storybook",
-      ],
+        "Relational database for hotel operations covering room booking, guest management, staff scheduling, and payment confirmation workflows with ERD and normalized schemas.",
+      role: "Database Designer & Developer — architected ER diagrams, established 3NF normalized relational schemas across core entities, enforced integrity constraints, and optimized SQL workflows.",
+      stack: ["MySQL", "SQL Queries", "ERD Design", "Relational Modeling", "Database Normalization"],
       screenshot: {
-        src: pepehousingShot,
-        alt: "Rental homepage hero headlined 'Accommodation for students and expats', with a search-by-city bar and stat cards for tenants and properties.",
+        src: hotelDbCover,
+        alt: "Relational database management console outlining entity-relationship structures, foreign keys, and table normalization.",
       },
-      linkLabel: "Visit pepehousing.com",
+      linkLabel: "View database schema",
     },
   ],
 } as const satisfies WorkContent;

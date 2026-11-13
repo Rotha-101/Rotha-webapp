@@ -1,4 +1,12 @@
-import { Bot, Layers, PenTool, type LucideIcon } from "lucide-react";
+import {
+  BatteryCharging,
+  Brain,
+  Database,
+  PenTool,
+  Sun,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
 
 import type { CapabilityIconName } from "@/content/types";
 
@@ -19,7 +27,10 @@ export function Icon({ icon: Glyph, size = "sm" }: IconProps) {
 // Content files store icon names as plain strings and never import component
 // code. This map is the one place a stored string becomes a component.
 export const CAPABILITY_ICONS = {
-  bot: Bot,
-  layers: Layers,
+  battery: BatteryCharging,
+  brain: Brain,
+  chart: TrendingUp,
+  database: Database,
+  sun: Sun,
   "pen-tool": PenTool,
 } as const satisfies Record<CapabilityIconName, LucideIcon>;

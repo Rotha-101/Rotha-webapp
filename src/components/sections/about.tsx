@@ -5,9 +5,9 @@ import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
 import { Section } from "@/components/primitives/section";
 import { Text } from "@/components/primitives/text";
-import { ABOUT } from "@/content/about";
 import type { RichParagraph as ParagraphSegments } from "@/content/types";
 import * as tokens from "@/design/tokens";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 const paragraphKey = (segments: ParagraphSegments) =>
@@ -34,15 +34,21 @@ function RichParagraph({ segments }: { readonly segments: ParagraphSegments }) {
   );
 }
 
-export function About() {
+import { Trans } from "@/components/primitives/trans";
+import { TRANSLATIONS } from "@/content/translations";
+
+export async function About() {
+  const { about } = await getSiteData();
+  const km = TRANSLATIONS.km.about;
+
   return (
     <Section id="about" surface="soft" labelledBy={headingId("about")}>
       <Container>
-        {/* ABOUT.header ships no subhead — reading one is a compile error. */}
+        {/* about.header ships no subhead — reading one is a compile error. */}
         <BandHeader
-          id={ABOUT.header.id}
-          eyebrow={ABOUT.header.eyebrow}
-          heading={ABOUT.header.heading}
+          id={about.header.id}
+          eyebrow={<Trans en={about.header.eyebrow} km={km.eyebrow} />}
+          heading={<Trans en={about.header.heading} km={km.heading} />}
         />
 
         <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
@@ -58,8 +64,8 @@ export function About() {
               )}
             >
               <Image
-                src={ABOUT.photo.src}
-                alt={ABOUT.photo.alt}
+                src={about.photo.src}
+                alt={about.photo.alt}
                 sizes="(min-width: 768px) 45vw, 100vw"
                 placeholder="blur"
                 className="h-full w-full object-cover"
@@ -68,32 +74,73 @@ export function About() {
           </div>
 
           <div className="flex flex-col gap-6 md:col-span-7">
-            {ABOUT.paragraphs.map((segments) => (
-              <RichParagraph key={paragraphKey(segments)} segments={segments} />
-            ))}
-
-            {/* as="p" matters: title-sm renders a heading by default, and a
-                lead-in must not join the page's heading outline. */}
-            <Text as="p" variant="title-sm">
-              {ABOUT.quickBitsLead}
-            </Text>
-
-            {/* list-inside: an outside marker would hang into the previous
-                grid column once the <ul> itself is a grid. */}
-            <ul
-              role="list"
-              className="grid list-inside list-disc grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-x-8"
-            >
-              {ABOUT.quickBits.map((bit) => (
-                <Text as="li" key={bit} variant="body-md">
-                  {bit}
-                </Text>
+            <div className="lang-en flex flex-col gap-6">
+              {about.paragraphs.map((segments) => (
+                <RichParagraph
+                  key={paragraphKey(segments)}
+                  segments={segments}
+                />
               ))}
-            </ul>
 
-            <Text variant="body-md" className="text-pretty">
-              {ABOUT.closing}
-            </Text>
+              {/* as="p" matters: title-sm renders a heading by default, and a
+                  lead-in must not join the page's heading outline. */}
+              <Text as="p" variant="title-sm">
+                {about.quickBitsLead}
+              </Text>
+
+              {/* list-inside: an outside marker would hang into the previous
+                  grid column once the <ul> itself is a grid. */}
+              <ul
+                role="list"
+                className="grid list-inside list-disc grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-x-8"
+              >
+                {about.quickBits.map((bit) => (
+                  <Text as="li" key={bit} variant="body-md">
+                    {bit}
+                  </Text>
+                ))}
+              </ul>
+
+              <Text variant="body-md" className="text-pretty">
+                {about.closing}
+              </Text>
+            </div>
+
+            <div className="lang-km flex flex-col gap-6">
+              <Text variant="body-md" className="text-pretty">
+                {km.paragraph1}
+              </Text>
+              <Text variant="body-md" className="text-pretty">
+                {km.paragraph2}
+              </Text>
+              <Text variant="body-md" className="text-pretty">
+                {km.paragraph3}
+              </Text>
+              {km.paragraph4 ? (
+                <Text variant="body-md" className="text-pretty">
+                  {km.paragraph4}
+                </Text>
+              ) : null}
+
+              <Text as="p" variant="title-sm">
+                {km.quickBitsLead}
+              </Text>
+
+              <ul
+                role="list"
+                className="grid list-inside list-disc grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-x-8"
+              >
+                {km.quickBits.map((bit) => (
+                  <Text as="li" key={bit} variant="body-md">
+                    {bit}
+                  </Text>
+                ))}
+              </ul>
+
+              <Text variant="body-md" className="text-pretty">
+                {km.closing}
+              </Text>
+            </div>
           </div>
         </div>
       </Container>

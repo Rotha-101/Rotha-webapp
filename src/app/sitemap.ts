@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next";
 
 import { SITE } from "@/content/site";
-import { NOW } from "@/lib/now";
+import { getSiteData } from "@/lib/cms/public";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// lastModified is the newest CMS edit, so crawlers see a real change date
+// instead of the build time.
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { lastModified } = await getSiteData();
   return [
     {
       url: SITE.url,
-      lastModified: NOW,
+      lastModified: new Date(lastModified),
       changeFrequency: "monthly",
       priority: 1,
     },

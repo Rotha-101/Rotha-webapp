@@ -1,71 +1,62 @@
 import type { SiteContent } from "./types";
 
 export const SITE = {
-  wordmark: "sagarshah.dev",
-  name: "Sagar Shah",
+  wordmark: "chearotha",
+  name: "Chea Rotha",
   // Rendered verbatim into the OG image and JSON-LD. Keep it short or the OG
   // line wraps.
-  jobTitle: "Full Stack AI Engineer",
-  url: "https://sagarshah.dev",
+  jobTitle: "Data Scientist & ML Engineer",
+  // Canonical URL, sitemap, OG image and llms.txt all derive from this one value.
+  url: "https://chearotha.dev",
   title:
-    "Sagar Shah — Full Stack AI Engineer (React & Node) in Ahmedabad, India",
-  titleTemplate: "%s | Sagar Shah",
+    "Chea Rotha — Data Scientist & Machine Learning Engineer in Phnom Penh, Cambodia",
+  titleTemplate: "%s | Chea Rotha",
   description:
-    "Freelance full stack AI engineer in Ahmedabad, India. A decade of fast, accessible React, Next.js and Node products, now with AI agents on top. Available for new projects.",
+    "Data Scientist and ML Engineer from the Institute of Technology of Cambodia (Applied Mathematics & Statistics). Specialized in BESS time-series data analysis, hybrid economic forecasting, and predictive ML systems.",
   keywords: [
-    "Sagar Shah",
-    "Full Stack AI Engineer",
-    "AI Engineer",
-    "LLM Application Developer",
-    "Full Stack Developer",
-    "Freelance Developer",
-    "React Developer",
-    "Next.js Developer",
-    "Node.js Developer",
-    "TypeScript Developer",
-    "Frontend Developer",
-    "Freelance Developer India",
-    "Web Developer Ahmedabad",
+    "Chea Rotha",
+    "Data Scientist",
+    "Machine Learning Engineer",
+    "Applied Mathematics and Statistics",
+    "Time Series Forecasting",
+    "BESS Data Analysis",
+    "SCADA Analytics",
+    "XGBoost",
+    "LSTM",
+    "Python",
+    "Institute of Technology of Cambodia",
+    "Phnom Penh",
+    "Cambodia",
   ],
-  ogTitle: "Sagar Shah — I build web products end to end.",
+  ogTitle: "Chea Rotha — Data Scientist & Machine Learning Engineer",
   ogDescription:
-    "Full stack AI engineer (React, Node & AI agents) in Ahmedabad, India. A decade of shipping production web apps for founders and product teams. Currently available for freelance work.",
-  ogImageAlt: "Sagar Shah, full stack AI engineer — sagarshah.dev",
-  twitterTitle: "Sagar Shah — I build web products end to end.",
+    "Data Scientist and ML Engineer (ITC Applied Mathematics & Statistics). BESS time-series data analysis, macroeconomic forecasting, and predictive systems in Phnom Penh.",
+  ogImageAlt: "Chea Rotha, Data Scientist and Machine Learning Engineer — chearotha.dev",
+  twitterTitle: "Chea Rotha — Data Scientist & Machine Learning Engineer",
   twitterDescription:
-    "Full stack AI engineer (React, Node & AI agents), Ahmedabad. A decade of shipping production web apps. Open for freelance work.",
-  twitterHandle: "@shahsagarm",
+    "Data Scientist and ML Engineer in Phnom Penh — BESS time-series analysis, hybrid forecasting models, and predictive ML systems.",
   locale: "en_US",
   themeColor: "white",
-  locationLabel: "Ahmedabad, India · IST (UTC+5:30)",
-  locality: "Ahmedabad",
-  region: "Gujarat",
-  countryCode: "IN",
-  timeZone: "Asia/Kolkata",
-  email: "reachsagarshah@gmail.com",
-  emailHref: "mailto:reachsagarshah@gmail.com",
-  phoneLabel: "+91 8980500565",
-  // Written by hand, not derived from phoneLabel — a string replace only swaps
-  // the first match and once left a space in the number.
-  phoneHref: "tel:+918980500565",
+  locationLabel: "Toul Kork, Phnom Penh, Cambodia · ICT (UTC+7)",
+  locality: "Phnom Penh",
+  region: "Phnom Penh",
+  countryCode: "KH",
+  timeZone: "Asia/Phnom_Penh",
+  // Spelled exactly as on the CV.
+  email: "chearotha.itc.edu@gmail.com",
+  emailHref: "mailto:chearotha.itc.edu@gmail.com",
+  phoneLabel: "+855 97 4865 856",
+  phoneHref: "tel:+855974865856",
   cv: {
     label: "Download CV",
-    href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
+    href: "/files/chea-rotha-cv.pdf",
   },
-  // One record read by both hero and footer, so they can never disagree. If
-  // this flips to false: label becomes "Booked until <Month>" and the green
-  // dot is not rendered at all. The wording is also hand-written in places
-  // this record does not drive — update them too: hero.ts terminal status
-  // line, faq.ts "getting-started" answer, about.ts closing, and the
-  // description/ogDescription/twitterDescription strings above.
-  availability: { available: true, label: "Available for new projects" },
+  // One record read by both hero and footer, so they can never disagree.
+  availability: { available: true, label: "Open to Data Science & ML roles" },
   social: [
-    { label: "GitHub", href: "https://github.com/shahsagarm", icon: "github" },
-    { label: "X", href: "https://x.com/shahsagarm", icon: "x" },
+    { label: "GitHub", href: "https://github.com/Rotha-101", icon: "github" },
+    { label: "X", href: "https://x.com/Rotha_TTT", icon: "x" },
   ],
-  repoUrl: "https://github.com/shahsagarm/sagarshah.dev",
-  figmaTemplateUrl:
-    "https://www.figma.com/community/file/1262992249991763120/Personal-Portfolio-Website-Template-%7C-Mobile-%26-Desktop",
   skipLinkLabel: "Skip to main content",
   mainLandmarkLabel: "Main content",
   notFound: {
@@ -77,7 +68,7 @@ export const SITE = {
   errorPage: {
     title: "Something went wrong",
     heading: "Something went wrong.",
-    body: "An unexpected error stopped this page from rendering. Trying again usually fixes it. If it keeps happening, email reachsagarshah@gmail.com and tell me what you were doing.",
+    body: "An unexpected error stopped this page from rendering. Trying again usually fixes it. If it keeps happening, email chearotha.itc.edu@gmail.com.",
     retryLabel: "Try again",
     link: { label: "Back to the homepage", href: "/" },
     digestLabel: "Error reference",

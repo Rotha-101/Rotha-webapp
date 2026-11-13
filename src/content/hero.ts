@@ -1,20 +1,20 @@
-import headshot from "@/assets/images/sagar-headshot.jpg";
+import headshot from "@/assets/images/chea-rotha-avatar.jpg";
 
 import type { HeroContent } from "./types";
 
 export const HERO = {
   id: "hero",
-  eyebrow: "Full Stack AI Engineer · 10+ years shipping",
-  headlineLead: "Hi, I'm Sagar",
+  eyebrow: "Data Scientist & ML Engineer · Applied Mathematics & Statistics",
+  headlineLead: "Hi, I'm Rotha",
   // Separate from headlineLead so it can sit in its own span — animated by
   // CSS, hidden from screen readers.
   wave: "👋",
-  headlineClaim: "I build web products end to end.",
+  headlineClaim: "I build predictive systems with data & ML.",
   subhead:
-    "Full Stack AI Engineer. React on top, Node underneath, and a decade of caring about both. One person with AI in the loop, moving at the speed of a team. Ahmedabad, India — working with teams worldwide.",
-  primary: { label: "Start a project", href: "#contact" },
+    "Data Scientist and ML Engineer with an engineering degree in Applied Mathematics and Statistics from the Institute of Technology of Cambodia. Specialized in BESS time-series analysis, hybrid forecasting, and scalable machine learning models. Based in Phnom Penh.",
+  primary: { label: "Get in touch", href: "#contact" },
   secondary: { label: "See my work", href: "#work" },
-  location: "Ahmedabad, India · IST (UTC+5:30)",
+  location: "Toul Kork, Phnom Penh, Cambodia · ICT (UTC+7)",
   // Empty alt on purpose: the photo sits right beside the name in the <h1>,
   // and describing it would make a screen reader say the name twice.
   portrait: { src: headshot, alt: "" },
@@ -23,16 +23,16 @@ export const HERO = {
   // clips at the card edge on a 375px phone. One code point per terminal
   // cell: no emoji or wide glyphs here.
   terminal: {
-    title: "sagar@dev",
+    title: "rotha@dev",
     lines: [
-      { kind: "prompt", text: "find a dev who ships end to end" },
-      { kind: "result", text: "Found 1 match: Sagar Shah" },
-      { kind: "branch", text: "10+ yrs · React · Node · TS" },
-      { kind: "branch", text: "Figma to pixel-perfect code" },
-      { kind: "branch", text: "mokoboko.xyz — bookings" },
-      { kind: "branch", text: "fiskil.com — open banking" },
-      { kind: "status", text: "Available for new projects" },
-      { kind: "prompt", text: "hire him", cursor: true },
+      { kind: "prompt", text: "whoami" },
+      { kind: "result", text: "Chea Rotha · Data Scientist" },
+      { kind: "branch", text: "B.Eng. Data Science @ ITC" },
+      { kind: "branch", text: "Applied Mathematics & Stats" },
+      { kind: "branch", text: "BESS & SCADA data analysis" },
+      { kind: "branch", text: "XGBoost · LSTM · Time Series" },
+      { kind: "status", text: "Available for Data & ML roles" },
+      { kind: "prompt", text: "contact --hire", cursor: true },
     ],
   },
 } as const satisfies HeroContent;

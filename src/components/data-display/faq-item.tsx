@@ -6,12 +6,32 @@ import type { FaqItem as FaqItemData } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
+import { Trans } from "@/components/primitives/trans";
+import { TRANSLATIONS } from "@/content/translations";
+
 export type FaqItemProps = {
   item: FaqItemData;
   groupName: string;
 };
 
 export function FaqItem({ item, groupName }: FaqItemProps) {
+  const q = item.question.toLowerCase();
+  const itemKm =
+    TRANSLATIONS.km.faq.items[item.id] ??
+    (q.includes("role")
+      ? TRANSLATIONS.km.faq.items.role
+      : q.includes("bess")
+        ? TRANSLATIONS.km.faq.items["bess-experience"]
+        : q.includes("tools") || q.includes("solar design")
+          ? TRANSLATIONS.km.faq.items["solar-design"]
+          : q.includes("drawings")
+            ? TRANSLATIONS.km.faq.items.drawings
+            : q.includes("languages") || q.includes("speak")
+              ? TRANSLATIONS.km.faq.items.languages
+              : q.includes("based") || q.includes("location")
+                ? TRANSLATIONS.km.faq.items.location
+                : TRANSLATIONS.km.faq.items["getting-started"]);
+
   return (
     // The shared name attribute IS the accordion: the browser itself closes
     // the open sibling. Browsers that do not know the attribute simply allow
@@ -35,7 +55,7 @@ export function FaqItem({ item, groupName }: FaqItemProps) {
             announce "heading" and "button" back to back and report the open
             state unreliably. */}
         <Text as="span" variant="title-sm">
-          {item.question}
+          <Trans en={item.question} km={itemKm?.question ?? item.question} />
         </Text>
         {/* Wrapper span carries the rotation because Icon exposes no className. */}
         <span className="inline-flex shrink-0 transition-transform duration-200 group-open:rotate-180">
@@ -46,7 +66,7 @@ export function FaqItem({ item, groupName }: FaqItemProps) {
           box, and a margin can escape that box and make the text jump when
           the slide finishes. */}
       <Text variant="body-md" className="px-1 pb-5">
-        {item.answer}
+        <Trans en={item.answer} km={itemKm?.answer ?? item.answer} />
       </Text>
     </details>
   );

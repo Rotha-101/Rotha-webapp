@@ -3,24 +3,22 @@ import type { FooterContent } from "./types";
 export const FOOTER = {
   landmarkLabel: "Site footer",
   brand: {
-    wordmark: "sagarshah.dev",
-    tagline: "Full Stack AI Engineer. React on top, Node underneath.",
-    location: "Ahmedabad, India · IST (UTC+5:30)",
+    wordmark: "chearotha",
+    tagline:
+      "Data Scientist & ML Engineer — predictive systems and time-series analytics.",
+    location: "Toul Kork, Phnom Penh, Cambodia · ICT (UTC+7)",
   },
   columns: [
     {
       id: "sections",
       heading: "Sections",
-      // This column holds the only links to #services and #stack anywhere on
-      // the site — remove a row and that section becomes unreachable
-      // (check-anchors fails).
       links: [
         { label: "Services", href: "#services" },
         { label: "Work", href: "#work" },
         { label: "About", href: "#about" },
-        { label: "Stack", href: "#stack" },
+        { label: "Tools", href: "#stack" },
         { label: "Experience", href: "#experience" },
-        { label: "Testimonials", href: "#testimonials" },
+        { label: "References", href: "#testimonials" },
         { label: "FAQ", href: "#faq" },
         { label: "Contact", href: "#contact" },
       ],
@@ -28,45 +26,32 @@ export const FOOTER = {
     {
       id: "connect",
       heading: "Connect",
-      // No LinkedIn on purpose — no known profile URL exists, and guessing one
-      // is out of bounds.
       links: [
-        { label: "Email", href: "mailto:reachsagarshah@gmail.com" },
-        { label: "Phone", href: "tel:+918980500565" },
-        { label: "GitHub", href: "https://github.com/shahsagarm" },
-        { label: "X", href: "https://x.com/shahsagarm" },
+        { label: "GitHub", href: "https://github.com/Rotha-101" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/chea-rotha-44268b2a5" },
+        { label: "X", href: "https://x.com/Rotha_TTT" },
+        { label: "Facebook", href: "https://www.facebook.com/share/1FgdPNCYxy" },
+        { label: "Instagram", href: "https://www.instagram.com/ja_rothea" },
+        { label: "Email", href: "mailto:chearotha.itc.edu@gmail.com" },
+        { label: "Phone", href: "tel:+855974865856" },
       ],
     },
     {
       id: "resources",
       heading: "Resources",
       links: [
-        {
-          label: "Download CV",
-          href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
-        },
-        {
-          label: "Source code",
-          href: "https://github.com/shahsagarm/sagarshah.dev",
-        },
+        { label: "Research", href: "/research" },
+        { label: "Download CV", href: "/files/chea-rotha-cv.pdf" },
         { label: "llms.txt", href: "/llms.txt" },
-        {
-          label: "Figma template (v1)",
-          href: "https://www.figma.com/community/file/1262992249991763120/Personal-Portfolio-Website-Template-%7C-Mobile-%26-Desktop",
-        },
       ],
     },
   ],
   copyright: {
     symbol: "©",
-    owner: "Sagar Shah",
+    owner: "Chea Rotha",
     separator: "·",
-    // Renders as "© {year} Sagar Shah · Designed and coded in Ahmedabad,
-    // India." The year comes from src/lib/now.ts, never stored here.
     segments: [
-      "Designed and ",
-      { text: "coded", href: "https://github.com/shahsagarm/sagarshah.dev" },
-      " in Ahmedabad, India.",
+      "Built with Next.js & PostgreSQL in Phnom Penh, Cambodia.",
     ],
   },
 } as const satisfies FooterContent;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48" fill="none">
+  <!-- Brand Emblem: BESS Energy Hexagon with Lightning -->
+  <rect x="2" y="6" width="36" height="36" rx="8" fill="#171717"/>
+  <path d="M20 12L13 25H21L18 36L27 23H19L20 12Z" fill="#10B981"/>
+  <!-- Typography -->
+  <text x="46" y="27" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#171717" letter-spacing="-0.02em">SchniecTech</text>
+  <text x="46" y="38" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, sans-serif" font-size="9" font-weight="600" fill="#737373" letter-spacing="0.05em">ENERGY STORAGE</text>
+</svg>

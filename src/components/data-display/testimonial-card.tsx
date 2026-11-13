@@ -1,6 +1,8 @@
 import { Avatar } from "@/components/primitives/avatar";
 import { Card } from "@/components/primitives/card";
 import { Text } from "@/components/primitives/text";
+import { Trans } from "@/components/primitives/trans";
+import { TRANSLATIONS } from "@/content/translations";
 import type { Testimonial } from "@/content/types";
 
 export type TestimonialCardProps = {
@@ -10,34 +12,35 @@ export type TestimonialCardProps = {
 export function TestimonialCard({ testimonial }: TestimonialCardProps) {
   const { name, title, quote, avatar } = testimonial;
 
+  const itemKm =
+    TRANSLATIONS.km.testimonials.items[testimonial.id] ??
+    (name.toLowerCase().includes("capred")
+      ? TRANSLATIONS.km.testimonials.items.capred
+      : TRANSLATIONS.km.testimonials.items["australian-embassy"]);
+
   return (
     // p-6 over the surface's p-8: DESIGN.md's testimonial card is the same
     // surface at smaller padding, and twMerge lets the later class win.
     <Card
       surface="muted"
       as="figure"
-      className="flex h-full flex-col gap-4 p-6"
+      className="group flex h-full flex-col justify-between gap-6 p-7 transition-all duration-300"
     >
-      {/* figcaption may legally be the first or last child; first puts the
-          name row on top. Sitting inside the <figure> is what ties the name
-          to the quote for screen readers, not just visually. */}
-      <figcaption className="flex items-center gap-3">
+      <Text as="blockquote" variant="body-md" className="text-pretty">
+        “<Trans en={quote} km={itemKm?.quote ?? quote} />”
+      </Text>
+
+      <figcaption className="flex items-center gap-3 pt-2">
         <Avatar source={avatar} />
         <span className="flex flex-col">
-          {/* span, not title-sm's default h4 — a person's name is not a heading. */}
           <Text as="span" variant="title-sm">
             {name}
           </Text>
-          {/* tone="body" (gray-700), never muted: muted's gray-500 measures
-              4.41:1 on this grey card — under the 4.5:1 minimum. */}
           <Text as="span" variant="body-sm" tone="body">
-            {title}
+            <Trans en={title} km={itemKm?.title ?? title} />
           </Text>
         </span>
       </figcaption>
-      <Text as="blockquote" variant="body-md">
-        {quote}
-      </Text>
     </Card>
   );
 }

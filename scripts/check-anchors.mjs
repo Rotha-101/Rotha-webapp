@@ -60,8 +60,8 @@ const sectionsExist = exists(SECTIONS_DIR);
 
 const renderedFiles = [
   ...walk(SECTIONS_DIR).filter((p) => p.endsWith(".tsx")),
-  ...(exists(join(ROOT, "src/app/page.tsx"))
-    ? [join(ROOT, "src/app/page.tsx")]
+  ...(exists(join(ROOT, "src/app/(site)/page.tsx"))
+    ? [join(ROOT, "src/app/(site)/page.tsx")]
     : []),
 ];
 

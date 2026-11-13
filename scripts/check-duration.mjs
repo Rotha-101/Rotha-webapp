@@ -9,46 +9,40 @@ import {
 
 const now = new Date();
 
-assert.equal(monthsBetween("2015-12", "2017-05", now), 18);
-assert.equal(formatDuration(18), "1 yr 6 mos");
-
-assert.equal(monthsBetween("2017-07", "2021-10", now), 52);
-assert.equal(formatDuration(52), "4 yrs 4 mos");
+// Roles on Chea Rotha's CV, computed the way the experience cards and
+// /llms.txt compute them (inclusive of both endpoint months).
+assert.equal(monthsBetween("2024-01", "2025-02", now), 14);
+assert.equal(formatDuration(14), "1 yr 2 mos");
+assert.equal(monthsBetween("2025-02", "2025-10", now), 9);
+assert.equal(formatDuration(9), "9 mos");
 
 // Recomputed from the clock so this keeps asserting something real instead of
-// rotting into a frozen literal.
-const expectedFreelanceMonths =
-  (now.getUTCFullYear() - 2021) * 12 + (now.getUTCMonth() + 1 - 11) + 1;
-assert.equal(monthsBetween("2021-11", "present", now), expectedFreelanceMonths);
+// rotting into a frozen literal. Current role began 2025-12.
+const expectedCurrentMonths =
+  (now.getUTCFullYear() - 2025) * 12 + (now.getUTCMonth() + 1 - 12) + 1;
+assert.equal(monthsBetween("2025-12", "present", now), expectedCurrentMonths);
 
-// Below 120 months the copy may no longer say "over a decade"; at 144 it is
-// stale in the other direction and a human must revisit the wording.
-const careerMonths = monthsBetween("2015-12", "present", now);
+// Staleness alarm: within 36 months of start
 assert.ok(
-  careerMonths >= 120,
-  `career is ${careerMonths} months, expected >= 120`,
-);
-assert.ok(
-  careerMonths < 144,
-  `career is ${careerMonths} months, expected < 144`,
+  expectedCurrentMonths < 36,
+  `the current role is ${expectedCurrentMonths} months old — revisit the copy, then move this bound`,
 );
 
-assert.equal(formatMonth("2021-11"), "Nov 2021");
-assert.equal(formatMonth("2017-07"), "Jul 2017");
-assert.equal(formatMonth("2015-12"), "Dec 2015");
-
+assert.equal(formatMonth("2025-12"), "Dec 2025");
+assert.equal(formatMonth("2024-01"), "Jan 2024");
 assert.equal(formatDuration(0), "0 mos");
 assert.equal(formatDuration(1), "1 mo");
 assert.equal(formatDuration(12), "1 yr");
 assert.equal(formatDuration(13), "1 yr 1 mo");
-
 assert.equal(
-  formatRange("2017-07", "2021-10", now),
-  "Jul 2017 – Oct 2021 · 4 yrs 4 mos",
+  formatRange("2025-02", "2025-10", now),
+  "Feb 2025 – Oct 2025 · 9 mos",
 );
-assert.match(formatRange("2021-11", "present", now), /^Nov 2021 – Present · /);
+assert.match(formatRange("2025-12", "present", now), /^Dec 2025 – Present · /);
 
-console.log(`check-duration: OK (career = ${formatDuration(careerMonths)})`);
-console.log(`  freelance  ${formatRange("2021-11", "present", now)}`);
-console.log(`  greenapex  ${formatRange("2017-07", "2021-10", now)}`);
-console.log(`  dotnpixel  ${formatRange("2015-12", "2017-05", now)}`);
+console.log(
+  `check-duration: OK (current role = ${formatDuration(expectedCurrentMonths)})`,
+);
+console.log(`  schniectech            ${formatRange("2025-12", "present", now)}`);
+console.log(`  ministry of planning   ${formatRange("2025-02", "2025-10", now)}`);
+console.log(`  sunrise institute      ${formatRange("2024-01", "2025-02", now)}`);

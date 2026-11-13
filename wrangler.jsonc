@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chearotha-dev",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chea_rotha_db",
+      "database_id": "186b8151-6260-4a33-be24-32d2900d4c12",
+      "migrations_dir": "drizzle/d1"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "chearotha-media-prod"
+    }
+  ],
+  "vars": {
+    "NODE_ENV": "production",
+    "R2_PUBLIC_URL": "https://media.chearotha.dev"
+  }
+}
+

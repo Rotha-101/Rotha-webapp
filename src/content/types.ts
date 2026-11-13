@@ -1,5 +1,3 @@
-import type { StaticImageData } from "next/image";
-
 import type { IsoMonth, IsoMonthOrPresent } from "@/lib/duration";
 
 export const SECTION_IDS = [
@@ -30,8 +28,18 @@ export interface LinkItem {
   readonly href: Href;
 }
 
+// An image the site renders with next/image. A static import (StaticImageData)
+// satisfies it, and so does a CMS media row mapped to { src: url, width,
+// height, blurDataURL } — next/image treats both as a sized source.
+export interface ImageAsset {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly blurDataURL?: string;
+}
+
 export interface Photo {
-  readonly src: StaticImageData;
+  readonly src: ImageAsset;
   readonly alt: string;
 }
 
@@ -94,7 +102,8 @@ export interface SiteContent {
   readonly ogImageAlt: string;
   readonly twitterTitle: string;
   readonly twitterDescription: string;
-  readonly twitterHandle: `@${string}`;
+  // Optional: without an X account the layout emits no twitter:site/creator.
+  readonly twitterHandle?: `@${string}`;
   readonly locale: string;
   // A CSS colour name, never a hex code: check-tokens fails the build on any
   // hex literal under src/.
@@ -111,8 +120,6 @@ export interface SiteContent {
   readonly cv: LinkItem;
   readonly availability: Availability;
   readonly social: readonly SocialLink[];
-  readonly repoUrl: `https://${string}`;
-  readonly figmaTemplateUrl: `https://${string}`;
   readonly skipLinkLabel: string;
   readonly mainLandmarkLabel: string;
   readonly notFound: NotFoundContent;
@@ -169,7 +176,7 @@ export type TrustMarkSize = "sm" | "md" | "lg";
 export interface TrustMark {
   readonly name: string;
   readonly href?: `https://${string}`;
-  readonly logo?: StaticImageData;
+  readonly logo?: ImageAsset;
   readonly size?: TrustMarkSize;
 }
 
@@ -178,7 +185,13 @@ export interface TrustBarContent {
   readonly marks: readonly TrustMark[];
 }
 
-export type CapabilityIconName = "bot" | "layers" | "pen-tool";
+export type CapabilityIconName =
+  | "battery"
+  | "brain"
+  | "chart"
+  | "database"
+  | "sun"
+  | "pen-tool";
 
 export interface Capability {
   readonly id: string;
@@ -229,7 +242,7 @@ export interface WorkContent {
 export interface TechItem {
   readonly name: string;
   readonly href: `https://${string}`;
-  readonly logo: StaticImageData;
+  readonly logo: ImageAsset;
 }
 
 export interface TechGroup {
@@ -248,7 +261,7 @@ export interface Role {
   readonly id: string;
   readonly company: string;
   readonly position: string;
-  readonly logo: StaticImageData;
+  readonly logo: ImageAsset;
   readonly startISO: IsoMonth;
   readonly endISO: IsoMonthOrPresent;
   readonly bullets: readonly string[];

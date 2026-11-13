@@ -41,3 +41,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# cms: local uploads (dev + e2e) and playwright output
+/.uploads*/
+/test-results/
+/playwright-report/
+/e2e/.auth/
+/temp_pdf_images/
+/.wrangler/

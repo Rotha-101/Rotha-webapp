@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Kantumruy_Pro } from "next/font/google";
 
 export const fontDisplay = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -33,4 +33,14 @@ export const fontMono = Geist_Mono({
   preload: false,
   adjustFontFallback: true,
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+});
+
+export const fontKhmer = Kantumruy_Pro({
+  variable: "--font-kantumruy",
+  subsets: ["khmer", "latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+  preload: false,
+  adjustFontFallback: true,
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });

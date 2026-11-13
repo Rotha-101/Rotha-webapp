@@ -1,0 +1,23 @@
+# Local Postgres for the CMS. Host port 5436, not 5432: on the maintainer's
+# machine 5432-5435 are already taken by native Postgres installs and other
+# containers. Production uses Neon via DATABASE_URL — this file is dev/e2e only.
+name: chearotha-dev
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio
+      POSTGRES_DB: chearotha.webapp
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d chearotha.webapp"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  db-data:

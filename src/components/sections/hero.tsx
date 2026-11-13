@@ -14,10 +14,13 @@ import { SocialList } from "@/components/primitives/social-list";
 import { TerminalFrame } from "@/components/primitives/terminal-frame";
 import { Text } from "@/components/primitives/text";
 import { TrustBar } from "@/components/sections/trust-bar";
-import { HERO } from "@/content/hero";
-import { SITE } from "@/content/site";
 import * as tokens from "@/design/tokens";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
+
+import { Trans } from "@/components/primitives/trans";
+import { TRANSLATIONS } from "@/content/translations";
+import type { TerminalLine } from "@/content/types";
 
 // Content stores each social icon as a plain string; this map is the only
 // place that string becomes a component, which keeps src/content/ free of
@@ -29,12 +32,26 @@ const GLYPHS = {
 } as const;
 
 // The one band that does not use BandHeader: it owns the page's single <h1>.
-export function Hero() {
-  const socials = SITE.social.map((social) => ({
+export async function Hero() {
+  const { hero, site } = await getSiteData();
+  const socials = site.social.map((social) => ({
     label: social.label,
     href: social.href,
     Glyph: GLYPHS[social.icon],
   }));
+
+  const kmTerminalLines: readonly TerminalLine[] = hero.terminal.lines.map((line) => {
+    if (line.text.includes("Electrical & Energy Engineer")) {
+      return { ...line, text: TRANSLATIONS.km.hero.terminal.statusValue };
+    }
+    if (line.text.includes("Phnom Penh")) {
+      return { ...line, text: TRANSLATIONS.km.hero.terminal.locationValue };
+    }
+    if (line.text.includes("open to select opportunities")) {
+      return { ...line, text: TRANSLATIONS.km.hero.terminal.opportunitiesValue };
+    }
+    return line;
+  });
 
   return (
     <Section id="hero" surface="canvas" labelledBy={headingId("hero")}>
@@ -47,8 +64,13 @@ export function Hero() {
             )}
           >
             <div className="flex items-center gap-3">
-              <Avatar source={HERO.portrait} loading="eager" sizes="36px" />
-              <Badge>{HERO.eyebrow}</Badge>
+              <Avatar source={hero.portrait} loading="eager" sizes="36px" />
+              <Badge>
+                <Trans
+                  en={hero.eyebrow}
+                  km={TRANSLATIONS.km.hero.eyebrow}
+                />
+              </Badge>
             </div>
 
             <Text
@@ -58,7 +80,10 @@ export function Hero() {
               className="text-balance"
             >
               <span className="block">
-                {HERO.headlineLead}{" "}
+                <Trans
+                  en={hero.headlineLead}
+                  km={TRANSLATIONS.km.hero.headlineLead}
+                />{" "}
                 <span
                   aria-hidden="true"
                   className="group inline-block wave-origin motion-safe:animate-wave"
@@ -70,11 +95,16 @@ export function Hero() {
                       element were its own trigger, the emoji would lean out
                       from under the cursor mid-wave and stutter. */}
                   <span className="inline-block wave-origin group-hover:motion-safe:animate-wave">
-                    {HERO.wave}
+                    {hero.wave}
                   </span>
                 </span>
               </span>
-              <span className="block">{HERO.headlineClaim}</span>
+              <span className="block">
+                <Trans
+                  en={hero.headlineClaim}
+                  km={TRANSLATIONS.km.hero.headlineClaim}
+                />
+              </span>
             </Text>
 
             <Text
@@ -84,18 +114,27 @@ export function Hero() {
                 "max-w-xl text-pretty",
               )}
             >
-              {HERO.subhead}
+              <Trans
+                en={hero.subhead}
+                km={TRANSLATIONS.km.hero.subhead}
+              />
             </Text>
 
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="primary" asChild>
-                <Link href={HERO.primary.href} variant="unstyled">
-                  {HERO.primary.label}
+                <Link href={hero.primary.href} variant="unstyled">
+                  <Trans
+                    en={hero.primary.label}
+                    km={TRANSLATIONS.km.hero.primary}
+                  />
                 </Link>
               </Button>
               <Button variant="secondary" asChild>
-                <Link href={HERO.secondary.href} variant="unstyled">
-                  {HERO.secondary.label}
+                <Link href={hero.secondary.href} variant="unstyled">
+                  <Trans
+                    en={hero.secondary.label}
+                    km={TRANSLATIONS.km.hero.secondary}
+                  />
                 </Link>
               </Button>
             </div>
@@ -104,12 +143,15 @@ export function Hero() {
               <p className="flex items-center gap-2">
                 <Icon icon={MapPin} />
                 <Text as="span" variant="body-sm">
-                  {HERO.location}
+                  <Trans
+                    en={hero.location}
+                    km={TRANSLATIONS.km.hero.location}
+                  />
                 </Text>
               </p>
               <p className="flex items-center gap-2 ml-1">
                 <span className="relative flex size-2 shrink-0">
-                  {SITE.availability.available ? (
+                  {site.availability.available ? (
                     <span
                       aria-hidden="true"
                       className={cn(
@@ -121,7 +163,7 @@ export function Hero() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      SITE.availability.available
+                      site.availability.available
                         ? tokens.overrides["availability-dot"]
                         : tokens.overrides["availability-dot-muted"],
                       "relative",
@@ -129,12 +171,16 @@ export function Hero() {
                   />
                 </span>
                 <Text as="span" variant="body-sm">
-                  {SITE.availability.label}
+                  <Trans
+                    en={site.availability.label}
+                    km={TRANSLATIONS.km.hero.availability}
+                  />
                 </Text>
               </p>
             </div>
 
-            <SocialList items={socials} />
+            {/* No social links in the profile → no empty icon row. */}
+            {socials.length > 0 ? <SocialList items={socials} /> : null}
           </div>
 
           <div
@@ -142,10 +188,18 @@ export function Hero() {
           >
             {/* Real text, not a screenshot: search engines and screen readers
                 get the pitch. */}
-            <TerminalFrame
-              title={HERO.terminal.title}
-              lines={HERO.terminal.lines}
-            />
+            <div className="lang-en">
+              <TerminalFrame
+                title={hero.terminal.title}
+                lines={hero.terminal.lines}
+              />
+            </div>
+            <div className="lang-km">
+              <TerminalFrame
+                title={TRANSLATIONS.km.hero.terminal.title}
+                lines={kmTerminalLines}
+              />
+            </div>
           </div>
         </div>
       </Container>

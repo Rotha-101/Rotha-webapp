@@ -4,7 +4,9 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { SITE } from "@/content/site";
+import { getSiteData } from "@/lib/cms/public";
 
+// A static export by file convention, so it stays code-owned.
 export const alt = SITE.ogImageAlt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -20,6 +22,7 @@ const HAIRLINE = "rgb(229, 231, 235)"; // gray-200
 const DOT = "rgb(0, 188, 125)"; // emerald-500
 
 export default async function OpengraphImage() {
+  const { site } = await getSiteData();
   const bricolageBold = await readFile(
     join(process.cwd(), "src/assets/fonts/BricolageGrotesque-Bold.ttf"),
   );
@@ -47,9 +50,9 @@ export default async function OpengraphImage() {
           color: BODY,
         }}
       >
-        <div style={{ display: "flex" }}>{SITE.wordmark}</div>
+        <div style={{ display: "flex" }}>{site.wordmark}</div>
         <div style={{ display: "flex", alignItems: "center" }}>
-          {SITE.availability.available ? (
+          {site.availability.available ? (
             <div
               style={{
                 display: "flex",
@@ -61,7 +64,7 @@ export default async function OpengraphImage() {
               }}
             />
           ) : null}
-          <div style={{ display: "flex" }}>{SITE.availability.label}</div>
+          <div style={{ display: "flex" }}>{site.availability.label}</div>
         </div>
       </div>
 
@@ -74,7 +77,7 @@ export default async function OpengraphImage() {
             letterSpacing: -2,
           }}
         >
-          {SITE.ogTitle}
+          {site.ogTitle}
         </div>
       </div>
 
@@ -86,11 +89,11 @@ export default async function OpengraphImage() {
           borderTop: `2px solid ${HAIRLINE}`,
         }}
       >
-        <div style={{ display: "flex", fontSize: 32 }}>{SITE.name}</div>
+        <div style={{ display: "flex", fontSize: 32 }}>{site.name}</div>
         <div
           style={{ display: "flex", marginTop: 8, fontSize: 26, color: BODY }}
         >
-          {`${SITE.jobTitle} · ${SITE.locationLabel}`}
+          {`${site.jobTitle} · ${site.locationLabel}`}
         </div>
       </div>
     </div>,

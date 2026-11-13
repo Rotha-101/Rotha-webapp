@@ -1,12 +1,54 @@
+import { HeaderNav } from "@/components/islands/header-nav";
+import { LanguageSwitcher } from "@/components/islands/language-switcher";
 import { MobileNav } from "@/components/islands/mobile-nav";
+import { ThemeToggle } from "@/components/islands/theme-toggle";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
+import { Trans } from "@/components/primitives/trans";
 import { NAV } from "@/content/nav";
+import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
+const NAV_LINKS_KM: Record<string, string> = {
+  "#services": TRANSLATIONS.km.nav.services,
+  "#work": TRANSLATIONS.km.nav.work,
+  "#about": TRANSLATIONS.km.nav.about,
+  "#experience": TRANSLATIONS.km.nav.experience,
+  "#testimonials": TRANSLATIONS.km.nav.testimonials,
+  "/#work": TRANSLATIONS.km.nav.work,
+  "/": "ទំព័រដើម",
+  "/#hero": "ទំព័រដើម",
+  "/articles": "អត្ថបទ",
+  "/tutorials": "មេរៀន",
+  "/courses": "វគ្គសិក្សា",
+  "/news": "ព័ត៌មាន",
+  "/resources": "ឯកសារ",
+  "/research": "ការស្រាវជ្រាវ",
+};
+
 export function SiteHeader() {
+  const bilingualLinks = NAV.links.map((link) => ({
+    href: link.href,
+    label: <Trans en={link.label} km={NAV_LINKS_KM[link.href] ?? link.label} />,
+  }));
+
+  const bilingualCv = {
+    href: NAV.cv.href,
+    label: <Trans en={NAV.cv.label} km={TRANSLATIONS.km.nav.cv} />,
+  };
+
+  const bilingualCta = {
+    href: NAV.cta.href,
+    label: <Trans en={NAV.cta.label} km={TRANSLATIONS.km.nav.cta} />,
+  };
+
+  const bilingualWordmark = {
+    href: NAV.wordmark.href,
+    label: <Trans en={NAV.wordmark.label} km={TRANSLATIONS.km.nav.wordmark} />,
+  };
+
   return (
     // The hairline is always on. Showing it only after scroll would cost a
     // client component with a scroll listener, and a page opened part-way
@@ -24,60 +66,34 @@ export function SiteHeader() {
           href={NAV.wordmark.href}
           variant="unstyled"
           className={cn(
-            tokens.overrides["wordmark"],
-            tokens.overrides["wordmark-hover"],
+            tokens.overrides["wordmark-pill"],
+            tokens.overrides["focus-ring"],
           )}
         >
-          {NAV.wordmark.label}
+          {bilingualWordmark.label}
         </Link>
 
-        <nav aria-label={NAV.landmarkLabel} className="hidden md:block">
-          <ul
-            className={cn(
-              tokens.components["nav-pill-group"],
-              "flex items-center gap-1",
-            )}
-          >
-            {NAV.links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  variant="unstyled"
-                  className={cn(
-                    tokens.components["category-tab"],
-                    tokens.overrides["category-tab-hover"],
-                    "inline-flex items-center",
-                  )}
-                >
-                  {/* The extra span is a styling hook: globals.css highlights
-                      the nav label of the section in view (:target in older
-                      browsers), and that one selector must match these links
-                      and the mobile-nav dialog links alike. It carries no
-                      colour classes so it inherits the tab's grey and the
-                      anchor's hover ink. */}
-                  <span className="nav-label">{link.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <HeaderNav links={bilingualLinks} landmarkLabel={NAV.landmarkLabel} />
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <ThemeToggle />
+
           {/* Raw <a download>, not Link: the CV must download, not navigate,
               and Link has no download prop. */}
-          <Button variant="text-link" asChild className="hidden lg:inline-flex">
+          <Button variant="secondary" asChild className="hidden lg:inline-flex">
             <a href={NAV.cv.href} download>
-              {NAV.cv.label}
+              {bilingualCv.label}
             </a>
           </Button>
           <Button variant="primary" asChild className="hidden md:inline-flex">
-            <a href={NAV.cta.href}>{NAV.cta.label}</a>
+            <a href={NAV.cta.href}>{bilingualCta.label}</a>
           </Button>
           <MobileNav
-            wordmark={NAV.wordmark}
-            links={NAV.links}
-            cv={NAV.cv}
-            cta={NAV.cta}
+            wordmark={bilingualWordmark}
+            links={bilingualLinks}
+            cv={bilingualCv}
+            cta={bilingualCta}
             openLabel={NAV.menuOpenLabel}
             closeLabel={NAV.menuCloseLabel}
             title={NAV.menuTitle}

@@ -1,20 +1,24 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
+import { LanguageSwitcher } from "@/components/islands/language-switcher";
+import { ThemeToggle } from "@/components/islands/theme-toggle";
 import { Icon } from "@/components/primitives/icon";
 import { Link } from "@/components/primitives/link";
 import { VisuallyHidden } from "@/components/primitives/visually-hidden";
-import type { LinkItem } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
+import type { Href } from "@/content/types";
+
 type MobileNavProps = {
-  wordmark: LinkItem;
-  links: readonly LinkItem[];
-  cv: LinkItem;
-  cta: LinkItem;
+  wordmark: { href: Href; label: ReactNode };
+  links: readonly { href: Href; label: ReactNode }[];
+  cv: { href: Href; label: ReactNode };
+  cta: { href: Href; label: ReactNode };
   openLabel: string;
   closeLabel: string;
   title: string;
@@ -33,6 +37,7 @@ export function MobileNav({
 }: MobileNavProps) {
   // No React open/closed state: the dialog's own `open` attribute is the
   // source of truth, and body:has(dialog[open]) reads it for the scroll lock.
+  const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const close = () => dialogRef.current?.close();
@@ -97,8 +102,8 @@ export function MobileNav({
               variant="unstyled"
               onClick={close}
               className={cn(
-                tokens.overrides["wordmark"],
-                tokens.overrides["wordmark-hover"],
+                tokens.overrides["wordmark-pill"],
+                tokens.overrides["focus-ring"],
               )}
             >
               {wordmark.label}
@@ -122,7 +127,13 @@ export function MobileNav({
           {/* overscroll-contain is the iOS fallback if page scroll leaks past
               body:has(dialog[open]). */}
           <ul className="flex flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-4">
-            {links.map((link) => (
+            {links.map((link) => {
+              const active =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname === link.href || (link.href !== "/#hero" && !link.href.startsWith("/#") && pathname.startsWith(link.href));
+
+              return (
               <li key={link.href}>
                 {/* Safe to close here: the handler runs before the browser
                     follows the link, and closing does not remove the target. */}
@@ -132,7 +143,10 @@ export function MobileNav({
                   className={cn(
                     tokens.components["category-tab"],
                     tokens.overrides["focus-ring"],
-                    "flex min-h-11 items-center",
+                    "flex min-h-11 items-center px-4",
+                    active
+                      ? tokens.overrides["category-tab-active"]
+                      : tokens.overrides["category-tab-inactive"],
                   )}
                 >
                   {/* Same .nav-label hook as the desktop nav: globals.css
@@ -143,7 +157,8 @@ export function MobileNav({
                   <span className="nav-label">{link.label}</span>
                 </a>
               </li>
-            ))}
+              );
+            })}
           </ul>
 
           <div
@@ -152,6 +167,20 @@ export function MobileNav({
               tokens.overrides["hairline-top"],
             )}
           >
+            <div className="flex items-center justify-between py-1">
+              <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                <span className="lang-en">Language</span>
+                <span className="lang-km font-khmer">ភាសា</span>
+              </span>
+              <LanguageSwitcher />
+            </div>
+            <div className="flex items-center justify-between py-1">
+              <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                <span className="lang-en">Theme</span>
+                <span className="lang-km font-khmer">ផ្ទៃពណ៌</span>
+              </span>
+              <ThemeToggle />
+            </div>
             <a
               href={cv.href}
               download

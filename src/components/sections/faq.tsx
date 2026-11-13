@@ -2,19 +2,28 @@ import { FaqItem } from "@/components/data-display/faq-item";
 import { BandHeader, headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
-import { FAQ } from "@/content/faq";
+import { Trans } from "@/components/primitives/trans";
+import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
-export function Faq() {
+export async function Faq() {
+  const { faq } = await getSiteData();
+  const km = TRANSLATIONS.km.faq;
+
   return (
     <Section id="faq" surface="soft" labelledBy={headingId("faq")}>
       <Container>
         <BandHeader
           id="faq"
-          eyebrow={FAQ.header.eyebrow}
-          heading={FAQ.header.heading}
-          subhead={FAQ.header.subhead}
+          eyebrow={<Trans en={faq.header.eyebrow} km={km.eyebrow} />}
+          heading={<Trans en={faq.header.heading} km={km.heading} />}
+          subhead={
+            faq.header.subhead ? (
+              <Trans en={faq.header.subhead} km={km.subhead} />
+            ) : undefined
+          }
         />
         {/* max-w-3xl: at full container width the chevron sits far from its
             question and answers run past a comfortable line length.
@@ -27,9 +36,9 @@ export function Faq() {
             tokens.overrides["hairline-top"],
           )}
         >
-          {FAQ.items.map((item) => (
+          {faq.items.map((item) => (
             <li key={item.id}>
-              <FaqItem item={item} groupName={FAQ.groupName} />
+              <FaqItem item={item} groupName={faq.groupName} />
             </li>
           ))}
         </ul>
