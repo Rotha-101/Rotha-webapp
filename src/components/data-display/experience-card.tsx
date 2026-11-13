@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Card } from "@/components/primitives/card";
 import { Text } from "@/components/primitives/text";
+import { SchneiTecDiagramToggle } from "@/components/islands/schneitec-diagram-toggle";
 import type { Role } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { Trans } from "@/components/primitives/trans";
@@ -216,6 +217,9 @@ export function ExperienceCard({ role }: ExperienceCardProps) {
           ))}
         </div>
       ) : null}
+
+      {/* SchneiTec ESS Platform Architecture Diagram Showcase */}
+      {lookupKey === "schniectech" ? <SchneiTecDiagramToggle /> : null}
     </Card>
   );
 }
