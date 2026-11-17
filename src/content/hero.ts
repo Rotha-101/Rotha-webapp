@@ -4,16 +4,16 @@ import type { HeroContent } from "./types";
 
 export const HERO = {
   id: "hero",
-  eyebrow: "Data Scientist & ML Engineer · Applied Mathematics & Statistics",
-  headlineLead: "Hi, I'm Rotha",
+  eyebrow: "Applied Mathematics · BESS Data Governance · Predictive ML",
+  headlineLead: "Chea Rotha",
   // Separate from headlineLead so it can sit in its own span — animated by
   // CSS, hidden from screen readers.
-  wave: "👋",
-  headlineClaim: "I build predictive systems with data & ML.",
+  wave: "",
+  headlineClaim: "Applied Mathematics & Energy Storage Intelligence",
   subhead:
-    "Data Scientist and ML Engineer with an engineering degree in Applied Mathematics and Statistics from the Institute of Technology of Cambodia. Specialized in BESS time-series analysis, hybrid forecasting, and scalable machine learning models. Based in Phnom Penh.",
-  primary: { label: "Get in touch", href: "#contact" },
-  secondary: { label: "See my work", href: "#work" },
+    "Applied Mathematics & Statistics graduate from the Institute of Technology of Cambodia (ITC). Directing SCADA telemetry, automated power dispatch (Delta = 0), and hybrid forecasting across 2,160+ MWh of national battery storage.",
+  primary: { label: "Explore Systems & Work", href: "#work" },
+  secondary: { label: "Direct Inquiries", href: "#contact" },
   location: "Toul Kork, Phnom Penh, Cambodia · ICT (UTC+7)",
   // Empty alt on purpose: the photo sits right beside the name in the <h1>,
   // and describing it would make a screen reader say the name twice.

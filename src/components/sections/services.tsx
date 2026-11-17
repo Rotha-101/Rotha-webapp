@@ -27,32 +27,57 @@ export function Services() {
           }
         />
 
-        {/* role="list" survives Tailwind's preflight: Safari/VoiceOver drop list
-            semantics from any list whose markers are removed. */}
+        {/* Asymmetric Bento Grid layout: 7/5 split on row 1, 5/7 split on row 2 */}
         <ul
           role="list"
-          className={cn(tokens.layout["feature-grid-3"], "mt-16")}
+          className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-12"
         >
-          {CAPABILITIES.items.map((item) => {
+          {CAPABILITIES.items.map((item, idx) => {
             const itemKm = km.items[item.id];
+            const spanClass =
+              idx === 0
+                ? "lg:col-span-7"
+                : idx === 1
+                  ? "lg:col-span-5"
+                  : idx === 2
+                    ? "lg:col-span-5"
+                    : "lg:col-span-7";
+
+            const tagLabel =
+              idx === 0
+                ? "2,160+ MWh Fleet Governance"
+                : idx === 1
+                  ? "SARIMAX + LSTM Modeling"
+                  : idx === 2
+                    ? "Thermal & Cell Longevity"
+                    : "4 Connected Offices";
+
             return (
               <Card
                 key={item.id}
                 as="li"
                 surface="muted"
-                className="group flex flex-col items-start gap-4 p-7"
+                className={cn(
+                  "group flex flex-col justify-between p-7 transition-all duration-300",
+                  spanClass,
+                )}
               >
-                {/* Look up by item.icon, never item.id — id names the
-                    capability, icon names the glyph. */}
-                <div className={tokens.overrides["service-icon-box"]}>
-                  <Icon icon={CAPABILITY_ICONS[item.icon]} size="md" />
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className={tokens.overrides["service-icon-box"]}>
+                      <Icon icon={CAPABILITY_ICONS[item.icon]} size="md" />
+                    </div>
+                    <span className={tokens.overrides["badge-code"]}>
+                      {tagLabel}
+                    </span>
+                  </div>
+                  <Text as="h3" variant="title-md">
+                    <Trans en={item.title} km={itemKm?.title ?? item.title} />
+                  </Text>
+                  <Text variant="body-md" className="mt-3 text-pretty">
+                    <Trans en={item.body} km={itemKm?.body ?? item.body} />
+                  </Text>
                 </div>
-                <Text as="h3" variant="title-md">
-                  <Trans en={item.title} km={itemKm?.title ?? item.title} />
-                </Text>
-                <Text variant="body-md" className="text-pretty">
-                  <Trans en={item.body} km={itemKm?.body ?? item.body} />
-                </Text>
               </Card>
             );
           })}

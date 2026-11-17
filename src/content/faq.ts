@@ -3,53 +3,54 @@ import type { FaqContent } from "./types";
 export const FAQ = {
   header: {
     id: "faq",
-    eyebrow: "FAQ",
-    heading: "Questions employers ask.",
-    subhead: "Direct answers based on my background and experience. Anything else, send an email.",
+    eyebrow: "Technical & Methodological Notes",
+    heading: "Engineering questions & domain rigor.",
+    subhead:
+      "Direct answers on real-time SCADA telemetry, automated Delta = 0 power balancing, and econometric state-space modeling.",
   },
   groupName: "faq",
   items: [
     {
       id: "roles",
-      question: "What kind of role are you looking for?",
+      question: "What engineering domains and roles are you looking for?",
       answer:
-        "Data Scientist, Machine Learning Engineer, or Time-Series Data Analyst positions. I am especially interested in predictive modeling, renewable energy/BESS telemetry analysis, and econometric forecasting.",
-    },
-    {
-      id: "academic-background",
-      question: "What is your academic foundation?",
-      answer:
-        "I hold an Engineering Degree in Data Science from the Institute of Technology of Cambodia (ITC, 2020–2025), majoring in Applied Mathematics and Statistics. My engineering thesis centered on the analysis and forecasting of inflation in Cambodia.",
+        "Data Scientist, Machine Learning Engineer, and Energy Storage Telemetry positions. I specialize in real-time SCADA analytics, automated power dispatch verification, battery State-of-Health modeling, and econometric time-series forecasting.",
     },
     {
       id: "bess-experience",
-      question: "What experience do you have with BESS and time-series data?",
+      question: "How is the Delta = 0 power dispatch validated in real-time?",
       answer:
-        "At SchniecTech Group, I analyze high-frequency telemetry (Active Power, Grid Frequency, SOC, Voltage) from EMS and SCADA platforms, detecting grid instability patterns, optimizing battery cycling, and building real-time operational dashboards.",
+        "At SchneiTec ESS, our dispatch engine compares commanded MW values from the national grid operator (EDC) against real-time telemetry from 6 high-voltage substations. The mathematical balancing constraint requires sum(Active_Power_Dispatched) - Command_EDC = 0 within strict second-by-second tolerances to prevent grid deviation penalties.",
     },
     {
-      id: "ml-frameworks",
-      question: "Which machine learning frameworks and tools do you use?",
+      id: "macro-forecasting",
+      question: "How does your hybrid SARIMAX-LSTM model handle macroeconomic shocks?",
       answer:
-        "Python is my primary language, with Scikit-Learn, TensorFlow, XGBoost, and SVR for predictive modeling; ARIMA, SARIMA, Prophet, and LSTM for time-series forecasting; and Pandas, NumPy, Matplotlib, and Power BI for data analytics.",
+        "At the Ministry of Planning, macroeconomic time-series exhibit both structural long-term seasonality and non-linear economic shocks. We deploy SARIMAX for linear econometric baseline decomposition, followed by a stacked LSTM neural network and XGBoost regression to capture non-linear volatility, minimizing MSE across walk-forward validation.",
+    },
+    {
+      id: "soh-modeling",
+      question: "What mathematical foundation estimates Battery State-of-Health (SOH)?",
+      answer:
+        "SOH degradation modeling combines Coulomb counting for immediate State-of-Charge (SOC) integration with recursive least-squares parameter estimation for internal cell resistance. Telemetry monitors voltage spreads, temperature rise during charging ramps, and capacity fade against factory curves, preventing thermal degradation.",
+    },
+    {
+      id: "academic-background",
+      question: "What is your academic foundation in Applied Mathematics & Statistics?",
+      answer:
+        "I hold a 5-year Engineering Degree in Data Science from the Institute of Technology of Cambodia (ITC, 2020–2025), majoring in Applied Mathematics and Statistics. My engineering thesis centered on time-series econometric modeling and inflation forecasting in Cambodia.",
     },
     {
       id: "databases",
-      question: "Can you design databases and data pipelines?",
+      question: "What database architectures and transactional guarantees do you design?",
       answer:
-        "Yes. I have solid experience designing normalized relational databases (MySQL, PostgreSQL, SQLite) with formal ERDs, as well as engineering end-to-end data cleaning, feature engineering, and stationarity testing pipelines.",
-    },
-    {
-      id: "languages",
-      question: "Which languages do you speak?",
-      answer:
-        "Khmer is my native language, English is fluent (studied at Aii Language Center, 2019–2022), and I have basic knowledge of French.",
+        "I architect relational databases with formal 3NF normalization, strict foreign key constraints, composite indexes for time-series queries, and ACID transactional guarantees across PostgreSQL and edge-distributed SQLite (Cloudflare D1), ensuring zero data loss across mission-critical dispatch records.",
     },
     {
       id: "contact-availability",
-      question: "Are you available, and how do we connect?",
+      question: "What is your availability for new engineering initiatives?",
       answer:
-        "Yes, I am actively available for full-time opportunities. You can email me at chearotha.itc.edu@gmail.com or call +855 97 4865 856 to discuss roles or request full references.",
+        "I am actively available for full-time Data Scientist, Machine Learning Engineer, and Energy Storage Telemetry roles. I welcome direct technical discussions and research inquiries via email at chearotha.itc.edu@gmail.com or phone at +855 97 4865 856.",
     },
   ],
 } as const satisfies FaqContent;

@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { MapPin, ShieldCheck, Zap } from "lucide-react";
 
 import { BrandGitHub } from "@/components/icons/brand/github";
 import { BrandX } from "@/components/icons/brand/x";
@@ -41,7 +41,8 @@ export async function Hero() {
   return (
     <Section id="hero" surface="canvas" labelledBy={headingId("hero")}>
       <Container>
-        <div className="flex max-w-3xl flex-col items-start gap-6">
+        <div className="flex max-w-4xl flex-col items-start gap-7">
+          {/* Eyebrow & Author identity */}
           <div className="flex items-center gap-3">
             <Avatar source={hero.portrait} loading="eager" sizes="36px" />
             <Badge>
@@ -52,6 +53,7 @@ export async function Hero() {
             </Badge>
           </div>
 
+          {/* Authoritative Editorial Display Headline */}
           <Text
             as="h1"
             id={headingId("hero")}
@@ -62,23 +64,9 @@ export async function Hero() {
               <Trans
                 en={hero.headlineLead}
                 km={TRANSLATIONS.km.hero.headlineLead}
-              />{" "}
-              <span
-                aria-hidden="true"
-                className="group inline-block wave-origin motion-safe:animate-wave"
-              >
-                {/* Two spans, not one: an element cannot replay an animation
-                    it has already run, so the page-load wave rides the outer
-                    span and the hover wave the inner one. The hover trigger
-                    is the outer box, which stays still — if the swinging
-                    element were its own trigger, the emoji would lean out
-                    from under the cursor mid-wave and stutter. */}
-                <span className="inline-block wave-origin group-hover:motion-safe:animate-wave">
-                  {hero.wave}
-                </span>
-              </span>
+              />
             </span>
-            <span className="block">
+            <span className="block mt-2 opacity-90">
               <Trans
                 en={hero.headlineClaim}
                 km={TRANSLATIONS.km.hero.headlineClaim}
@@ -86,11 +74,12 @@ export async function Hero() {
             </span>
           </Text>
 
+          {/* Precision Engineering Subhead */}
           <Text
             variant="body-md"
             className={cn(
               tokens.overrides["hero-subhead"],
-              "max-w-2xl text-pretty",
+              "max-w-3xl text-pretty",
             )}
           >
             <Trans
@@ -99,6 +88,7 @@ export async function Hero() {
             />
           </Text>
 
+          {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary" asChild>
               <Link href={hero.primary.href} variant="unstyled">
@@ -118,7 +108,8 @@ export async function Hero() {
             </Button>
           </div>
 
-          <div className="flex flex-col gap-2">
+          {/* Live Engineering Telemetry & Operational Status Bar */}
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <p className="flex items-center gap-2">
               <Icon icon={MapPin} />
               <Text as="span" variant="body-sm">
@@ -128,7 +119,8 @@ export async function Hero() {
                 />
               </Text>
             </p>
-            <p className="flex items-center gap-2 ml-1">
+
+            <p className="flex items-center gap-2">
               <span className="relative flex size-2 shrink-0">
                 {site.availability.available ? (
                   <span
@@ -156,9 +148,19 @@ export async function Hero() {
                 />
               </Text>
             </p>
+
+            <span className={tokens.overrides["badge-success"]}>
+              <Zap className="size-3 mr-1" />
+              2,160+ MWh Fleet Governance
+            </span>
+
+            <span className={tokens.overrides["badge-info"]}>
+              <ShieldCheck className="size-3 mr-1" />
+              EDC 99.8% SLA
+            </span>
           </div>
 
-          {/* No social links in the profile → no empty icon row. */}
+          {/* Social Links */}
           {socials.length > 0 ? <SocialList items={socials} /> : null}
         </div>
       </Container>

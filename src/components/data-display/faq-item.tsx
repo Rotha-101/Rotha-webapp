@@ -16,21 +16,22 @@ export type FaqItemProps = {
 
 export function FaqItem({ item, groupName }: FaqItemProps) {
   const q = item.question.toLowerCase();
+  const items = TRANSLATIONS.km.faq.items;
   const itemKm =
-    TRANSLATIONS.km.faq.items[item.id] ??
-    (q.includes("role")
-      ? TRANSLATIONS.km.faq.items.role
-      : q.includes("bess")
-        ? TRANSLATIONS.km.faq.items["bess-experience"]
-        : q.includes("tools") || q.includes("solar design")
-          ? TRANSLATIONS.km.faq.items["solar-design"]
-          : q.includes("drawings")
-            ? TRANSLATIONS.km.faq.items.drawings
-            : q.includes("languages") || q.includes("speak")
-              ? TRANSLATIONS.km.faq.items.languages
-              : q.includes("based") || q.includes("location")
-                ? TRANSLATIONS.km.faq.items.location
-                : TRANSLATIONS.km.faq.items["getting-started"]);
+    items[item.id] ??
+    (q.includes("delta") || q.includes("dispatch") || q.includes("bess")
+      ? items["bess-experience"]
+      : q.includes("sarimax") || q.includes("lstm") || q.includes("macro") || q.includes("shock")
+        ? items["macro-forecasting"]
+        : q.includes("soh") || q.includes("battery") || q.includes("health")
+          ? items["soh-modeling"]
+          : q.includes("academic") || q.includes("foundation") || q.includes("itc") || q.includes("degree")
+            ? items["academic-background"]
+            : q.includes("database") || q.includes("acid") || q.includes("sql")
+              ? items.databases
+              : q.includes("availab") || q.includes("role")
+                ? items.roles
+                : items["contact-availability"]);
 
   return (
     // The shared name attribute IS the accordion: the browser itself closes

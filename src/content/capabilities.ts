@@ -3,29 +3,35 @@ import type { CapabilitiesContent } from "./types";
 export const CAPABILITIES = {
   header: {
     id: "services",
-    eyebrow: "Services",
-    heading: "Core technical capabilities.",
+    eyebrow: "Core Engineering Focus",
+    heading: "Applied Systems & Predictive Domains",
     subhead:
-      "High-frequency time-series telemetry analysis, hybrid forecasting models, and end-to-end machine learning system engineering.",
+      "From sub-second SCADA power dispatch across 2,160+ MWh of national grid storage to macroeconomic state-space forecasting.",
   },
   items: [
     {
       id: "bess-analytics",
       icon: "battery",
-      title: "BESS & SCADA telemetry analytics",
-      body: "Analyzing high-frequency time-series telemetry (Active Power, Voltage, Frequency, SOC) from EMS and SCADA platforms. Correlating grid frequency with power dispatch, optimizing battery cycle health, and engineering automated anomaly detection for electrical fluctuations.",
+      title: "Utility-Scale BESS & SCADA Telemetry",
+      body: "Real-time ingestion and validation across 6 national high-voltage substations. Automated Delta = 0 active/reactive power dispatch verification, frequency ramp compliance, and cell-level thermal runaway monitoring preventing EDC grid penalties.",
     },
     {
       id: "ml-forecasting",
       icon: "chart",
-      title: "Hybrid time-series forecasting",
-      body: "Architecting hybrid forecasting pipelines combining XGBoost, LSTM, and SARIMAX models. Experienced in macroeconomic indicator forecasting, seasonal decomposition, stationarity testing, and econometric modeling for policy decision-making.",
+      title: "Hybrid Econometric & Time-Series Modeling",
+      body: "Architecting multi-stage forecasting engines for the Ministry of Planning, fusing SARIMAX state-space methods with LSTM and XGBoost residual learners. Engineered for structural break resilience and macroeconomic inflation projection.",
+    },
+    {
+      id: "soh-modeling",
+      icon: "database",
+      title: "Battery Degradation & State-of-Health (SOH)",
+      body: "Long-term capacity fade modeling across 2,160+ MWh lithium iron phosphate (LFP) installations. Combining drone infrared thermography scans, internal resistance estimators, and cycle-count tracking to ensure guaranteed 99.8% asset availability.",
     },
     {
       id: "predictive-ml",
       icon: "brain",
-      title: "Predictive ML & data pipelines",
-      body: "Developing complete machine learning pipelines from raw data cleaning and feature engineering to model deployment. Implementing regression, ensemble trees (Random Forest, XGBoost), SVR, and NLP solutions with rigorous statistical validation.",
+      title: "Production MLOps & Operational Synergy",
+      body: "Bridging Control Rooms (OPS), Maintenance (CMO), Logistics (GAO), and Executive Briefings (PAC). Sub-second streaming data pipelines, automated Telegram operational bots, and automated 7:00 AM CEO intelligence briefs.",
     },
   ],
 } as const satisfies CapabilitiesContent;

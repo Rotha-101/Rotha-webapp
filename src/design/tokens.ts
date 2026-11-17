@@ -8,10 +8,10 @@
  */
 
 export const typography = {
-  "display-xl": "font-sans text-5xl lg:text-6xl font-bold leading-none tracking-tight",
-  "display-lg": "font-sans text-4xl lg:text-5xl font-bold leading-none tracking-tight",
-  "display-md": "font-sans text-3xl lg:text-4xl font-semibold leading-tight tracking-tight",
-  "display-sm": "font-sans text-2xl lg:text-3xl font-semibold leading-tight tracking-tight",
+  "display-xl": "font-display text-5xl lg:text-6xl font-bold leading-none tracking-tight",
+  "display-lg": "font-display text-4xl lg:text-5xl font-bold leading-none tracking-tight",
+  "display-md": "font-display text-3xl lg:text-4xl font-semibold leading-tight tracking-tight",
+  "display-sm": "font-display text-2xl lg:text-3xl font-semibold leading-tight tracking-tight",
   "title-lg": "text-xl lg:text-2xl font-semibold leading-snug tracking-tight",
   "title-md": "text-lg font-semibold leading-snug tracking-tight",
   "title-sm": "text-base font-medium leading-snug",
@@ -26,13 +26,13 @@ export const typography = {
 /** The set components actually use. Same keys as `typography`, with responsive steps. */
 export const typographyResponsive = {
   "display-xl":
-    "font-sans text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight",
+    "font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight",
   "display-lg":
-    "font-sans text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight",
+    "font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight",
   "display-md":
-    "font-sans text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight tracking-tight",
+    "font-display text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight tracking-tight",
   "display-sm":
-    "font-sans text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug tracking-tight",
+    "font-display text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug tracking-tight",
   "title-lg": "text-xl lg:text-2xl font-semibold leading-snug tracking-tight",
   "title-md": "text-lg font-semibold leading-snug tracking-tight",
   "title-sm": "text-base font-medium leading-snug",
@@ -79,7 +79,7 @@ export const overrides = {
   wordmark:
     "font-sans text-base font-semibold tracking-tight text-neutral-900 dark:text-white",
   "wordmark-pill":
-    "bg-yellow-400 text-neutral-950 hover:bg-yellow-300 dark:bg-yellow-400 dark:text-neutral-950 dark:hover:bg-yellow-300 font-sans text-sm font-semibold tracking-tight px-4 h-9 rounded-md transition-colors cursor-pointer inline-flex items-center justify-center shadow-2xs select-none",
+    "bg-neutral-950 text-white hover:bg-neutral-900 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100 font-display text-sm font-bold tracking-tight px-3.5 h-9 rounded-lg border border-neutral-800 dark:border-neutral-200 transition-colors cursor-pointer inline-flex items-center justify-center shadow-xs select-none",
   "wordmark-dark":
     "font-sans text-xl font-semibold tracking-tight text-neutral-900 dark:text-white",
   "caption-muted": "text-xs font-normal leading-snug text-neutral-500 dark:text-neutral-400",
@@ -273,6 +273,13 @@ export const overrides = {
     "flex flex-col gap-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-6 shadow-sm",
   "tag-pill":
     "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300",
+  "project-metric-grid": "grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-3",
+  "project-metric-box":
+    "flex flex-col gap-0.5 p-2.5 rounded-lg border border-neutral-200/90 dark:border-neutral-800/90 bg-neutral-50/60 dark:bg-neutral-900/40",
+  "project-metric-value":
+    "font-mono text-sm sm:text-base font-bold text-neutral-900 dark:text-white",
+  "project-metric-label":
+    "text-xs font-normal text-neutral-500 dark:text-neutral-400",
 } as const;
 
 /** Only the six responsive collapses DESIGN.md itself names. */

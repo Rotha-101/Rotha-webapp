@@ -232,15 +232,15 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       menuTitle: "Navigation menu",
     },
     hero: {
-      eyebrow: "Data Scientist & ML Engineer · Applied Mathematics & Statistics",
-      headlineLead: "Hi, I'm Rotha",
-      headlineClaim: "I build predictive systems with data & ML.",
+      eyebrow: "Applied Mathematics · BESS Data Governance · Predictive ML",
+      headlineLead: "Chea Rotha",
+      headlineClaim: "Applied Mathematics & Energy Storage Intelligence",
       subhead:
-        "Data Scientist and ML Engineer with an engineering degree in Applied Mathematics and Statistics from the Institute of Technology of Cambodia. Specialized in BESS time-series analysis, hybrid forecasting, and scalable machine learning models. Based in Phnom Penh.",
-      primary: "Get in touch",
-      secondary: "See my work",
+        "Applied Mathematics & Statistics graduate from the Institute of Technology of Cambodia (ITC). Directing SCADA telemetry, automated power dispatch (Delta = 0), and hybrid forecasting across 2,160+ MWh of national battery storage.",
+      primary: "Explore Systems & Work",
+      secondary: "Direct Inquiries",
       location: "Toul Kork, Phnom Penh, Cambodia",
-      availability: "Open to Data Science & ML roles",
+      availability: "EDC 99.8% Availability SLA · 2,160+ MWh Fleet Active",
       portraitAlt: "Chea Rotha, Data Scientist and Machine Learning Engineer.",
       terminal: {
         title: "rotha@dev",
@@ -253,22 +253,26 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       intro: "Organizations & institutions I've worked and trained with",
     },
     capabilities: {
-      eyebrow: "Services",
-      heading: "Core technical capabilities.",
+      eyebrow: "Core Engineering Focus",
+      heading: "Applied Systems & Predictive Domains",
       subhead:
-        "High-frequency time-series telemetry analysis, hybrid forecasting models, and end-to-end machine learning system engineering.",
+        "From sub-second SCADA power dispatch across 2,160+ MWh of national grid storage to macroeconomic state-space forecasting.",
       items: {
         "bess-analytics": {
-          title: "BESS & SCADA telemetry analytics",
-          body: "Analyzing high-frequency time-series telemetry (Active Power, Voltage, Frequency, SOC) from EMS and SCADA platforms. Correlating grid frequency with power dispatch, optimizing battery cycle health, and engineering automated anomaly detection for electrical fluctuations.",
+          title: "Utility-Scale BESS & SCADA Telemetry",
+          body: "Real-time ingestion and validation across 6 national high-voltage substations. Automated Delta = 0 active/reactive power dispatch verification, frequency ramp compliance, and cell-level thermal runaway monitoring preventing EDC grid penalties.",
         },
         "ml-forecasting": {
-          title: "Hybrid time-series forecasting",
-          body: "Architecting hybrid forecasting pipelines combining XGBoost, LSTM, and SARIMAX models. Experienced in macroeconomic indicator forecasting, seasonal decomposition, stationarity testing, and econometric modeling for policy decision-making.",
+          title: "Hybrid Econometric & Time-Series Modeling",
+          body: "Architecting multi-stage forecasting engines for the Ministry of Planning, fusing SARIMAX state-space methods with LSTM and XGBoost residual learners. Engineered for structural break resilience and macroeconomic inflation projection.",
+        },
+        "soh-modeling": {
+          title: "Battery Degradation & State-of-Health (SOH)",
+          body: "Long-term capacity fade modeling across 2,160+ MWh lithium iron phosphate (LFP) installations. Combining drone infrared thermography scans, internal resistance estimators, and cycle-count tracking to ensure guaranteed 99.8% asset availability.",
         },
         "predictive-ml": {
-          title: "Predictive ML & data pipelines",
-          body: "Developing complete machine learning pipelines from raw data cleaning and feature engineering to model deployment. Implementing regression, ensemble trees (Random Forest, XGBoost), SVR, and NLP solutions with rigorous statistical validation.",
+          title: "Production MLOps & Operational Synergy",
+          body: "Bridging Control Rooms (OPS), Maintenance (CMO), Logistics (GAO), and Executive Briefings (PAC). Sub-second streaming data pipelines, automated Telegram operational bots, and automated 7:00 AM CEO intelligence briefs.",
         },
       },
     },
@@ -429,9 +433,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       },
     },
     faq: {
-      eyebrow: "FAQ",
-      heading: "Questions employers ask.",
-      subhead: "Direct answers based on my background and experience. Anything else, send an email.",
+      eyebrow: "Technical & Methodological Notes",
+      heading: "Engineering questions & domain rigor.",
+      subhead: "Direct answers on real-time SCADA telemetry, automated Delta = 0 power balancing, and econometric state-space modeling.",
       items: {
         roles: {
           question: "What kind of role are you looking for?",
@@ -565,15 +569,15 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       menuTitle: "បញ្ជីរុករក",
     },
     hero: {
-      eyebrow: "វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ & ML · គណិតវិទ្យាអនុវត្ត និងស្ថិតិ",
-      headlineLead: "សួស្តី ខ្ញុំបាទ ជា រដ្ឋា",
-      headlineClaim: "ខ្ញុំកសាងប្រព័ន្ធទស្សន៍ទាយតាមរយៈទិន្នន័យ និង ML។",
+      eyebrow: "គណិតវិទ្យាអនុវត្ត · ការគ្រប់គ្រងទិន្នន័យ BESS · គំរូទស្សន៍ទាយ ML",
+      headlineLead: "ជា រដ្ឋា",
+      headlineClaim: "គណិតវិទ្យាអនុវត្ត & ប្រព័ន្ធផ្ទុកថាមពលអគ្គិសនីឆ្លាតវៃ",
       subhead:
-        "វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning ទទួលបានសញ្ញាបត្រវិស្វករឯកទេសគណិតវិទ្យាអនុវត្ត និងស្ថិតិពីវិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា (ITC)។ ជំនាញវិភាគទិន្នន័យ BESS ការព្យាករណ៍ស៊េរីពេលវេលា និងការបង្កើតម៉ូដែល ML។",
-      primary: "ទាក់ទងមកខ្ញុំ",
-      secondary: "មើលគម្រោងការងារ",
+        "បញ្ចប់ការសិក្សាថ្នាក់វិស្វករផ្នែកគណិតវិទ្យាអនុវត្ត និងស្ថិតិពីវិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា (ITC)។ ដឹកនាំការវិភាគ SCADA telemetry, ការត្រួតពិនិត្យការបញ្ជូនថាមពល (Δ = 0) និងគំរូទស្សន៍ទាយសេដ្ឋកិច្ចកម្រិតជាតិលើប្រព័ន្ធ BESS ២,១៦០+ MWh។",
+      primary: "មើលប្រព័ន្ធវិស្វកម្ម & គម្រោង",
+      secondary: "ទំនាក់ទំនងផ្ទាល់",
       location: "ទួលគោក, រាជធានីភ្នំពេញ, កម្ពុជា",
-      availability: "បើកទទួលឱកាសការងារ Data Science & ML",
+      availability: "កិច្ចសន្យា EDC 99.8% Uptime · កងនាវា ២,១៦០+ MWh សកម្ម",
       portraitAlt: "ជា រដ្ឋា — វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning។",
       terminal: {
         title: "rotha@dev",
@@ -586,22 +590,26 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       intro: "ស្ថាប័ន និងអង្គភាពដែលខ្ញុំបានធ្វើការ និងទទួលការបណ្តុះបណ្តាល",
     },
     capabilities: {
-      eyebrow: "សេវាកម្ម និងជំនាញ",
-      heading: "សមត្ថភាពបច្ចេកទេសស្នូល។",
+      eyebrow: "ផ្នែកវិស្វកម្មស្នូល",
+      heading: "ប្រព័ន្ធវិស្វកម្មអនុវត្ត & ដែនទស្សន៍ទាយ",
       subhead:
-        "ការវិភាគទិន្នន័យ Telemetry ប្រេកង់ខ្ពស់ BESS ម៉ូដែលព្យាករណ៍ស៊េរីពេលវេលា និងការបង្កើតប្រព័ន្ធ Machine Learning ពេញលេញ។",
+        "ចាប់ពីការបញ្ជូនថាមពល SCADA កម្រិតជាតិ ២,១៦០+ MWh រហូតដល់គំរូទស្សន៍ទាយសេដ្ឋកិច្ចម៉ាក្រូកម្រិតខ្ពស់។",
       items: {
         "bess-analytics": {
-          title: "ការវិភាគទិន្នន័យ BESS & SCADA",
-          body: "វិភាគទិន្នន័យ Telemetry ប្រេកង់ខ្ពស់ (Active Power, Voltage, Frequency, SOC) ពីប្រព័ន្ធ EMS និង SCADA។ តាមដានស្ថិរភាពប្រេកង់បណ្តាញ បង្កើនប្រសិទ្ធភាពវដ្តថ្ម និងបង្កើតកូដស្វ័យប្រវត្តិកំណត់ភាពមិនប្រក្រតី។",
+          title: "ប្រព័ន្ធ BESS & SCADA Telemetry កម្រិតជាតិ",
+          body: "ការគ្រប់គ្រង និងត្រួតពិនិត្យទិន្នន័យ Telemetry ភ្លាមៗលើអនុស្ថានីយ៍តង់ស្យុងខ្ពស់ចំនួន ៦។ កូដស្វ័យប្រវត្តផ្ទៀងផ្ទាត់ការបញ្ជូនថាមពល Delta = 0 ការធានាអនុលោមភាពប្រេកង់ និងការតាមដានសីតុណ្ហភាពការពារការពិន័យពី EDC។",
         },
         "ml-forecasting": {
-          title: "ការព្យាករណ៍ស៊េរីពេលវេលាបែបកូនកាត់",
-          body: "រចនាប្រព័ន្ធព្យាករណ៍កូនកាត់រួមបញ្ចូលគ្នារវាង XGBoost, LSTM និង SARIMAX។ មានបទពិសោធន៍ព្យាករណ៍សូចនាករសេដ្ឋកិច្ចម៉ាក្រូ ការវិភាគលំនាំរដូវកាល និងការធ្វើតេស្តស្ថិតិសម្រាប់ការសម្រេចចិត្តគោលនយោបាយ។",
+          title: "គំរូព្យាករណ៍សេដ្ឋកិច្ចម៉ាក្រូ & ស៊េរីពេលវេលា",
+          body: "រចនាប្រព័ន្ធព្យាករណ៍កូនកាត់ពហុដំណាក់កាលជូនក្រសួងផែនការ ដោយរួមបញ្ចូលគ្នារវាង SARIMAX ជាមួយ LSTM និង XGBoost។ បង្កើតឡើងដើម្បីធន់នឹងបម្រែបម្រួលសេដ្ឋកិច្ច និងព្យាករណ៍អតិផរណាជាតិ។",
+        },
+        "soh-modeling": {
+          title: "ការវិភាគការធ្លាក់ចុះគុណភាពថ្ម & State-of-Health",
+          body: "ការបង្កើតគំរូវាយតម្លៃការថយចុះសមត្ថភាពថ្មលើកងនាវា LFP ២,១៦០+ MWh។ រួមបញ្ចូលការស្កេនកម្ដៅដោយដ្រូន ការគណនាភាពធន់ខាងក្នុង និងការតាមដានវដ្តសាកដើម្បីធានា Uptime ៩៩.៨%។",
         },
         "predictive-ml": {
-          title: "ប្រព័ន្ធ Machine Learning & Data Pipelines",
-          body: "បង្កើត Data Pipelines ពេញលេញ ចាប់ពីការសម្អាតទិន្នន័យ Feature Engineering រហូតដល់ការដាក់ដំណើរការម៉ូដែល។ អនុវត្តម៉ូដែល Regression, Random Forest, XGBoost, SVR និងដំណោះស្រាយ NLP ប្រកបដោយភាពច្បាស់លាស់។",
+          title: "Production MLOps & សហការប្រតិបត្តិការ ៤ ការិយាល័យ",
+          body: "តភ្ជាប់ការិយាល័យបញ្ជា (OPS), ជួសជុល (CMO), ភស្តុភារ (GAO), និងសេចក្តីរាយការណ៍ថ្នាក់ដឹកនាំ (PAC) ជាមួយប្រព័ន្ធទិន្នន័យ Streaming, Telegram Bots និងរបាយការណ៍សង្ខេបម៉ោង ៧:០០ ព្រឹក។",
         },
       },
     },
@@ -760,44 +768,44 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       },
     },
     faq: {
-      eyebrow: "សំណួរញឹកញាប់",
-      heading: "សំណួរដែលនិយោជកតែងតែសួរ។",
-      subhead: "ចម្លើយដោយផ្ទាល់ផ្អែកលើប្រវត្តិ និងបទពិសោធន៍របស់ខ្ញុំ។",
+      eyebrow: "កំណត់សម្គាល់បច្ចេកទេស & វិធីសាស្ត្រ",
+      heading: "សំណួរបច្ចេកទេសវិស្វកម្ម & ភាពត្រឹមត្រូវគណិតវិទ្យា។",
+      subhead: "ចម្លើយលម្អិតអំពីប្រព័ន្ធ SCADA telemetry, ការផ្ទៀងផ្ទាត់ការបញ្ជូនថាមពល Delta = 0 និងគំរូទស្សន៍ទាយសេដ្ឋកិច្ចកម្រិតជាតិ។",
       items: {
         roles: {
-          question: "តើលោកអ្នកកំពុងស្វែងរកតួនាទីប្រភេទណា?",
+          question: "តើលោកអ្នកកំពុងស្វែងរកដែនបច្ចេកវិទ្យា និងតួនាទីប្រភេទណា?",
           answer:
-            "តួនាទីជា Data Scientist, Machine Learning Engineer ឬ Time-Series Data Analyst។ ខ្ញុំចាប់អារម្មណ៍ជាពិសេសលើការកសាងម៉ូដែលទស្សន៍ទាយ ការវិភាគទិន្នន័យប្រព័ន្ធថាមពល/BESS និងការព្យាករណ៍សេដ្ឋកិច្ច។",
-        },
-        "academic-background": {
-          question: "តើមូលដ្ឋានគ្រឹះការសិក្សារបស់លោកអ្នកយ៉ាងណាដែរ?",
-          answer:
-            "ខ្ញុំទទួលបានសញ្ញាបត្រវិស្វករផ្នែកវិទ្យាសាស្ត្រទិន្នន័យពីវិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា (ITC, ២០២០–២០២៥) ឯកទេសគណិតវិទ្យាអនុវត្ត និងស្ថិតិ។ សារណាវិស្វកម្មរបស់ខ្ញុំផ្តោតលើការវិភាគ និងការព្យាករណ៍អតិផរណានៅកម្ពុជា។",
+            "តួនាទីជា Data Scientist, Machine Learning Engineer និងវិស្វករវិភាគទិន្នន័យ Telemetry ប្រព័ន្ធស្តុកថាមពល។ ខ្ញុំមានជំនាញឯកទេសលើការវិភាគ SCADA ជាក់ស្តែង ការផ្ទៀងផ្ទាត់ការបញ្ជូនថាមពលស្វ័យប្រវត្ត ការកសាងគំរូគុណភាពថ្ម SOH និងការព្យាករណ៍ស៊េរីពេលវេលាសេដ្ឋកិច្ច។",
         },
         "bess-experience": {
-          question: "តើលោកអ្នកមានបទពិសោធន៍អ្វីខ្លះជាមួយទិន្នន័យ BESS?",
+          question: "តើការផ្ទៀងផ្ទាត់ការបញ្ជូនថាមពល Delta = 0 ដំណើរការយ៉ាងដូចម្តេចក្នុងពេលវេលាជាក់ស្តែង?",
           answer:
-            "នៅ SchniecTech Group ខ្ញុំវិភាគទិន្នន័យ Telemetry ប្រេកង់ខ្ពស់ (Active Power, Grid Frequency, SOC, Voltage) ពីប្រព័ន្ធ EMS និង SCADA តាមដានលំនាំស្ថិរភាពបណ្តាញ និងបង្កើនប្រសិទ្ធភាពវដ្តថ្ម។",
+            "នៅ SchneiTec ESS ម៉ាស៊ីនគណនាការបញ្ជូនថាមពលប្រៀបធៀបតម្លៃ MW ដែលបញ្ជាដោយអគ្គិសនីកម្ពុជា (EDC) ជាមួយទិន្នន័យ Telemetry ជាក់ស្តែងពីអនុស្ថានីយតង់ស្យុងខ្ពស់ទាំង ៦។ លក្ខខណ្ឌសមភាពគណិតវិទ្យាទាមទារឱ្យផលបូកថាមពលបញ្ជូនដកការបញ្ជា EDC ស្មើនឹងសូន្យ (Delta = 0) ដោយគ្មានគម្លាត ដើម្បីបញ្ចៀសការពិន័យកិច្ចសន្យា។",
         },
-        "ml-frameworks": {
-          question: "តើលោកអ្នកប្រើប្រាស់ Frameworks និងឧបករណ៍ ML អ្វីខ្លះ?",
+        "macro-forecasting": {
+          question: "តើគំរូកូនកាត់ SARIMAX-LSTM ដោះស្រាយបញ្ហាប្រែប្រួលសេដ្ឋកិច្ចម៉ាក្រូយ៉ាងដូចម្តេច?",
           answer:
-            "Python ជាភាសាចម្បង អមដោយ Scikit-Learn, TensorFlow, XGBoost និង SVR សម្រាប់ម៉ូដែលទស្សន៍ទាយ; ARIMA, SARIMA, Prophet និង LSTM សម្រាប់ Time Series; និង Pandas, NumPy, Matplotlib, Power BI សម្រាប់ការវិភាគទិន្នន័យ។",
+            "នៅក្រសួងផែនការ ទិន្នន័យស៊េរីពេលវេលាសេដ្ឋកិច្ចម៉ាក្រូមានទាំងនិន្នាការតាមរដូវកាល និងការប្រែប្រួលភ្លាមៗ។ យើងប្រើប្រាស់ SARIMAX សម្រាប់វិភាគបន្ទាត់សេដ្ឋកិច្ចលីនេអ៊ែរ ហើយបញ្ជូនកំហុសសំណល់ (Residuals) ទៅកាន់បណ្តាញប្រសាទ LSTM និង XGBoost Regression ដើម្បីកាត់បន្ថយកម្រិតលម្អៀង MSE ក្នុងការធ្វើតេស្ត Walk-Forward។",
+        },
+        "soh-modeling": {
+          question: "តើទ្រឹស្តីគណិតវិទ្យាអ្វីខ្លះដែលត្រូវបានប្រើសម្រាប់ប៉ាន់ប្រមាណគុណភាពថ្ម (SOH)?",
+          answer:
+            "ការតាមដានការថយចុះគុណភាពថ្ម SOH រួមបញ្ចូលគ្នារវាង Coulomb Counting សម្រាប់វាស់ស្ទង់ SOC ភ្លាមៗ និង Recursive Least-Squares សម្រាប់ប៉ាន់ប្រមាណរេស៊ីស្តង់ខាងក្នុងរបស់កោសិកាថ្ម។ ប្រព័ន្ធត្រួតពិនិត្យគម្លាតវ៉ុលកោសិកា កម្តៅពេលបញ្ចូលថាមពល និងកម្រិតបាត់បង់សមត្ថភាព ដើម្បីទប់ស្កាត់ការខូចខាតកោសិកាជាមុន។",
+        },
+        "academic-background": {
+          question: "តើមូលដ្ឋានគ្រឹះការសិក្សារបស់លោកអ្នកលើគណិតវិទ្យាអនុវត្ត & ស្ថិតិយ៉ាងណាដែរ?",
+          answer:
+            "ខ្ញុំទទួលបានសញ្ញាបត្រវិស្វកររយៈពេល ៥ ឆ្នាំផ្នែកវិទ្យាសាស្ត្រទិន្នន័យពីវិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា (ITC, ២០២០–២០២៥) ឯកទេសគណិតវិទ្យាអនុវត្ត និងស្ថិតិ។ សារណាវិស្វកម្មរបស់ខ្ញុំផ្តោតលើការកសាងម៉ូដែលសេដ្ឋកិច្ចវិមាត្រ Time-Series និងការព្យាករណ៍អតិផរណានៅកម្ពុជា។",
         },
         databases: {
-          question: "តើលោកអ្នកអាចរចនាមូលដ្ឋានទិន្នន័យ និង Data Pipelines បានទេ?",
+          question: "តើលោកអ្នករចនាស្ថាបត្យកម្មមូលដ្ឋានទិន្នន័យ និងការធានាប្រតិបត្តិការ ACID យ៉ាងដូចម្តេច?",
           answer:
-            "បាទ/ចាស បាន។ ខ្ញុំមានបទពិសោធន៍ច្បាស់លាស់ក្នុងការរចនាមូលដ្ឋានទិន្នន័យ Normalized Relational Databases (MySQL, PostgreSQL, SQLite) ជាមួយ ERD និងការបង្កើត Data Pipelines សម្អាតទិន្នន័យ និងធ្វើតេស្តស្ថិតិ។",
-        },
-        languages: {
-          question: "តើលោកអ្នកអាចប្រើប្រាស់ភាសាអ្វីខ្លះ?",
-          answer:
-            "ភាសាខ្មែរជាភាសាកំណើត ភាសាអង់គ្លេសកម្រិតស្ទាត់ជំនាញ (បញ្ចប់ការសិក្សានៅ Aii Language Center, ២០១៩–២០២២) និងមានចំណេះដឹងភាសាបារាំងកម្រិតមូលដ្ឋាន។",
+            "ខ្ញុំរចនាមូលដ្ឋានទិន្នន័យ Relational Database ដោយផ្អែកលើទម្រង់ 3NF Normalization មាន Foreign Key ច្បាស់លាស់ Composite Indexes សម្រាប់សំណួរទិន្នន័យ Time-Series និងការធានាប្រតិបត្តិការ ACID លើ PostgreSQL និង Cloudflare D1 ដើម្បីការពារទិន្នន័យបញ្ជូនថាមពលមិនឱ្យបាត់បង់។",
         },
         "contact-availability": {
-          question: "តើលោកអ្នកត្រៀមខ្លួនរួចរាល់ហើយឬនៅ ហើយអាចទាក់ទងដោយរបៀបណា?",
+          question: "តើលោកអ្នកត្រៀមខ្លួនសម្រាប់គម្រោងវិស្វកម្មថ្មីៗដោយរបៀបណា?",
           answer:
-            "បាទ ខ្ញុំរួចរាល់សម្រាប់ការងារពេញម៉ោង។ លោកអ្នកអាចផ្ញើអ៊ីមែលមកកាន់ chearotha.itc.edu@gmail.com ឬទូរស័ព្ទមកលេខ +855 97 4865 856 ដើម្បីពិភាក្សាការងារ។",
+            "ខ្ញុំត្រៀមខ្លួនជាស្រេចសម្រាប់ឱកាសការងារពេញម៉ោងជា Data Scientist, Machine Learning Engineer និងវិស្វករវិភាគទិន្នន័យប្រព័ន្ធស្តុកថាមពល។ សូមទាក់ទងមកកាន់ chearotha.itc.edu@gmail.com ឬទូរស័ព្ទ +855 97 4865 856។",
         },
       },
     },
