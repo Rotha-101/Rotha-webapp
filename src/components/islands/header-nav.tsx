@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import NextLink from "next/link";
 
 import * as tokens from "@/design/tokens";
@@ -18,12 +18,26 @@ export interface HeaderNavProps {
   readonly landmarkLabel: string;
 }
 
+interface PillGeometry {
+  readonly left: number;
+  readonly width: number;
+  readonly opacity: number;
+}
+
 export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
   const pathname = usePathname();
   // Initialize to empty string to ensure SSR and initial client hydration match perfectly
   const [currentHash, setCurrentHash] = useState<string>("");
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [prevPathname, setPrevPathname] = useState(pathname);
+
+  // Geometry state for the smooth sliding active capsule
+  const [pillStyle, setPillStyle] = useState<PillGeometry | null>(null);
+
+  const navGroupRef = useRef<HTMLUListElement>(null);
+  const tabRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Sync optimistic selection during render when pathname changes
   if (prevPathname !== pathname) {
@@ -35,9 +49,7 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
     if (typeof window === "undefined") return;
 
     if (window.location.hash) {
-      queueMicrotask(() => {
-        setCurrentHash(window.location.hash);
-      });
+      setCurrentHash(window.location.hash);
     }
 
     const onHashChange = () => {
@@ -54,6 +66,9 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
       if (workEl && "IntersectionObserver" in window) {
         observer = new IntersectionObserver(
           (entries) => {
+            // Suppress scroll-spy updates while programmatic smooth scrolling is active
+            if (isProgrammaticScrollRef.current) return;
+
             for (const entry of entries) {
               if (entry.isIntersecting) {
                 setCurrentHash("#work");
@@ -71,6 +86,9 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
     return () => {
       window.removeEventListener("hashchange", onHashChange);
       observer?.disconnect();
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
     };
   }, [pathname]);
 
@@ -101,6 +119,47 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
     return false;
   };
 
+  const activeHref = links.find((link) => checkIsActive(link.href))?.href;
+
+  // Measure and update the sliding pill geometry smoothly
+  useEffect(() => {
+    if (!activeHref) {
+      setPillStyle(null);
+      return;
+    }
+
+    const updatePill = () => {
+      const navEl = navGroupRef.current;
+      const targetEl = tabRefs.current.get(activeHref);
+
+      if (!navEl || !targetEl) {
+        setPillStyle(null);
+        return;
+      }
+
+      const navRect = navEl.getBoundingClientRect();
+      const targetRect = targetEl.getBoundingClientRect();
+
+      setPillStyle({
+        left: targetRect.left - navRect.left,
+        width: targetRect.width,
+        opacity: 1,
+      });
+    };
+
+    updatePill();
+
+    // Re-measure on resize or when fonts finish loading
+    window.addEventListener("resize", updatePill);
+    if (typeof document !== "undefined" && "fonts" in document) {
+      document.fonts.ready.then(updatePill);
+    }
+
+    return () => {
+      window.removeEventListener("resize", updatePill);
+    };
+  }, [activeHref, links]);
+
   const handleClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     setPendingHref(href);
 
@@ -108,15 +167,28 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
     if (pathname === "/") {
       if (href === "/" || href === "/#hero") {
         e.preventDefault();
+        isProgrammaticScrollRef.current = true;
+        if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+        scrollTimeoutRef.current = setTimeout(() => {
+          isProgrammaticScrollRef.current = false;
+        }, 750);
+
         window.scrollTo({ top: 0, behavior: "smooth" });
         setCurrentHash("");
         window.history.pushState(null, "", "/");
         return;
       }
+
       if (href === "/#work" || href === "#work") {
         e.preventDefault();
         const workEl = document.getElementById("work");
         if (workEl) {
+          isProgrammaticScrollRef.current = true;
+          if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+          scrollTimeoutRef.current = setTimeout(() => {
+            isProgrammaticScrollRef.current = false;
+          }, 750);
+
           workEl.scrollIntoView({ behavior: "smooth" });
           setCurrentHash("#work");
           window.history.pushState(null, "", "/#work");
@@ -129,17 +201,38 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
   return (
     <nav aria-label={landmarkLabel} className="hidden md:block">
       <ul
+        ref={navGroupRef}
         className={cn(
           tokens.components["nav-pill-group"],
-          "flex items-center gap-1",
+          "relative flex items-center gap-1",
         )}
       >
+        {/* Hardware-accelerated sliding active pill */}
+        {pillStyle && (
+          <span
+            aria-hidden="true"
+            className={tokens.overrides["category-tab-pill"]}
+            style={{
+              left: `${pillStyle.left}px`,
+              width: `${pillStyle.width}px`,
+              opacity: pillStyle.opacity,
+            }}
+          />
+        )}
+
         {links.map((link) => {
           const active = checkIsActive(link.href);
 
           return (
-            <li key={link.href}>
+            <li key={link.href} className="relative z-10">
               <NextLink
+                ref={(el) => {
+                  if (el) {
+                    tabRefs.current.set(link.href, el);
+                  } else {
+                    tabRefs.current.delete(link.href);
+                  }
+                }}
                 href={link.href}
                 prefetch={true}
                 className={cn(

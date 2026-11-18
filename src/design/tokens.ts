@@ -114,9 +114,11 @@ export const overrides = {
   "link-hover": "transition-colors hover:text-neutral-900 dark:hover:text-white",
   "category-tab-hover": "transition-colors hover:text-neutral-900 dark:hover:text-white",
   "category-tab-active":
-    "bg-white/90 text-neutral-950 border border-neutral-200/90 shadow-xs backdrop-blur-md dark:bg-white/15 dark:text-white dark:border-white/20 font-medium rounded-md transition-all duration-200 ease-out",
+    "text-neutral-950 dark:text-white font-medium transition-colors duration-200",
   "category-tab-inactive":
-    "bg-transparent text-neutral-500 border border-transparent hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-200/40 dark:hover:bg-white/5 rounded-md transition-all duration-200 ease-out",
+    "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors duration-200",
+  "category-tab-pill":
+    "absolute top-1 bottom-1 rounded-md bg-white/90 shadow-xs backdrop-blur-md border border-neutral-200/90 dark:bg-white/15 dark:border-white/20 pointer-events-none transition-all duration-300 ease-out motion-reduce:transition-none",
   "footer-link-hover": "transition-colors hover:text-neutral-900 dark:hover:text-white",
   "wordmark-hover": "transition-opacity hover:opacity-80",
   "button-disabled":
