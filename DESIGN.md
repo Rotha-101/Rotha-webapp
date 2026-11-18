@@ -68,19 +68,19 @@ spacing:
   footer-gap: 10
 
 components:
-  button-primary: "bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 text-sm font-medium leading-none px-4 py-2.5 h-9 rounded-md transition-colors"
-  button-secondary: "bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 dark:bg-neutral-900 dark:text-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-800 text-sm font-medium leading-none px-4 py-2.5 h-9 rounded-md transition-colors"
-  button-icon-circular: "bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 dark:bg-neutral-900 dark:text-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-800 size-9 rounded-md transition-colors"
-  button-text-link: "bg-transparent text-neutral-900 hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-300 text-sm font-medium leading-none transition-colors"
-  text-link: "bg-transparent text-neutral-900 hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-300 text-sm font-normal leading-normal transition-colors"
-  top-nav: "bg-white/80 dark:bg-black/80 backdrop-blur-md text-neutral-900 dark:text-neutral-100 border-b border-neutral-200/80 dark:border-neutral-800/80 text-sm font-medium leading-snug h-14"
-  nav-pill-group: "bg-neutral-100 dark:bg-neutral-900/60 text-neutral-900 dark:text-neutral-100 text-sm font-medium leading-snug p-1 border border-neutral-200 dark:border-neutral-800 rounded-lg"
-  feature-card: "bg-neutral-50/50 dark:bg-neutral-900/40 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 transition-colors hover:border-neutral-300 dark:hover:border-neutral-700"
-  feature-icon-card: "bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 transition-colors hover:border-neutral-300 dark:hover:border-neutral-700"
-  category-tab: "bg-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 text-sm font-medium leading-snug px-3 py-1.5 rounded-md transition-colors"
-  avatar-circle: "bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-700 size-8 rounded-full font-medium"
-  badge-pill: "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-700/80 text-xs font-medium leading-snug px-2.5 py-0.5 rounded-md"
-  footer: "bg-white dark:bg-black text-neutral-500 dark:text-neutral-400 border-t border-neutral-200 dark:border-neutral-800 text-sm font-normal leading-normal py-16"
+  button-primary: "bg-coral-500 text-white hover:bg-coral-600 text-sm font-semibold leading-none px-5 py-2.5 rounded-full transition-colors cursor-pointer shadow-xs"
+  button-secondary: "bg-white/5 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 hover:border-coral-500 hover:text-coral-500 text-sm font-medium leading-none px-5 py-2.5 rounded-full transition-all cursor-pointer"
+  button-icon-circular: "bg-white/5 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 hover:border-coral-500 hover:text-coral-500 size-9 rounded-full transition-colors flex items-center justify-center"
+  button-text-link: "bg-transparent text-zinc-900 hover:text-coral-500 dark:text-zinc-100 dark:hover:text-coral-400 text-sm font-medium leading-none transition-colors"
+  text-link: "bg-transparent text-zinc-900 hover:text-coral-500 dark:text-zinc-100 dark:hover:text-coral-400 text-sm font-normal leading-normal transition-colors"
+  top-nav: "bg-white/80 dark:bg-obsidian-900/80 backdrop-blur-2xl text-zinc-900 dark:text-white border-b border-zinc-200/50 dark:border-white/10 text-sm font-medium leading-snug h-16"
+  nav-pill-group: "bg-zinc-100/80 dark:bg-white/5 text-zinc-900 dark:text-white text-xs font-mono font-bold uppercase tracking-wider p-1 border border-zinc-200/80 dark:border-white/10 rounded-full"
+  feature-card: "bg-zinc-100/60 dark:bg-white/[0.03] text-zinc-900 dark:text-white border border-zinc-200/60 dark:border-white/10 rounded-2xl p-6 transition-all hover:border-coral-500/50"
+  feature-icon-card: "bg-zinc-100/80 dark:bg-white/[0.04] text-zinc-900 dark:text-white border border-zinc-200/80 dark:border-white/10 rounded-2xl p-6 transition-all hover:border-coral-500/50"
+  category-tab: "bg-transparent text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white text-xs font-mono font-bold uppercase tracking-wider px-4 py-2 rounded-full transition-colors"
+  avatar-circle: "bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 size-9 rounded-full font-medium flex items-center justify-center"
+  badge-pill: "bg-coral-500/10 text-coral-500 border border-coral-500/30 rounded-full px-3 py-1 text-xs font-mono font-bold uppercase tracking-widest"
+  footer: "bg-zinc-950 dark:bg-obsidian-950 text-zinc-400 border-t border-zinc-200/60 dark:border-white/10 text-sm font-normal leading-normal py-16"
 ---
 
 ## Overview

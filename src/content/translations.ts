@@ -218,7 +218,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       switchToKm: "ប្តូរទៅជាភាសាខ្មែរ",
     },
     nav: {
-      wordmark: "chearotha",
+      wordmark: "CR",
       landmarkLabel: "Main",
       services: "Services",
       work: "Work",
@@ -551,7 +551,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       switchToKm: "ប្តូរទៅជាភាសាខ្មែរ",
     },
     nav: {
-      wordmark: "chearotha",
+      wordmark: "CR",
       landmarkLabel: "មាតិកាចម្បង",
       services: "សេវាកម្ម",
       work: "គម្រោង",

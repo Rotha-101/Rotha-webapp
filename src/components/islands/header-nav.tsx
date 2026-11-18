@@ -48,9 +48,11 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    if (window.location.hash) {
-      setCurrentHash(window.location.hash);
-    }
+    const frameId = requestAnimationFrame(() => {
+      if (window.location.hash) {
+        setCurrentHash(window.location.hash);
+      }
+    });
 
     const onHashChange = () => {
       setCurrentHash(window.location.hash);
@@ -84,6 +86,7 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
     }
 
     return () => {
+      cancelAnimationFrame(frameId);
       window.removeEventListener("hashchange", onHashChange);
       observer?.disconnect();
       if (scrollTimeoutRef.current) {
@@ -123,12 +126,15 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
 
   // Measure and update the sliding pill geometry smoothly
   useEffect(() => {
-    if (!activeHref) {
-      setPillStyle(null);
-      return;
-    }
+    let cancel = false;
 
     const updatePill = () => {
+      if (cancel) return;
+      if (!activeHref) {
+        setPillStyle(null);
+        return;
+      }
+
       const navEl = navGroupRef.current;
       const targetEl = tabRefs.current.get(activeHref);
 
@@ -147,7 +153,7 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
       });
     };
 
-    updatePill();
+    const frameId = requestAnimationFrame(updatePill);
 
     // Re-measure on resize or when fonts finish loading
     window.addEventListener("resize", updatePill);
@@ -156,6 +162,8 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
     }
 
     return () => {
+      cancel = true;
+      cancelAnimationFrame(frameId);
       window.removeEventListener("resize", updatePill);
     };
   }, [activeHref, links]);

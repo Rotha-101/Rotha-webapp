@@ -3,13 +3,25 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-display: var(--font-geist);
+  --font-display: var(--font-bricolage, var(--font-geist));
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
   --font-khmer: var(--font-kantumruy);
 }
 
 @theme {
+  --color-obsidian-950: #03050a;
+  --color-obsidian-900: #050810;
+  --color-obsidian-850: #080d1a;
+  --color-obsidian-800: #0d1326;
+  --color-obsidian-750: #121a33;
+  --color-obsidian-700: #1a2340;
+
+  --color-coral-600: #e63939;
+  --color-coral-500: #ff4d4d;
+  --color-coral-400: #ff6b6b;
+  --color-coral-300: #ff8585;
+
   --animate-wave: wave 2s linear 3;
   --animate-sheet-in: sheet-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
   --animate-sheet-out: sheet-out 200ms ease-in;
@@ -51,6 +63,59 @@
   to {
     translate: 0 0;
   }
+}
+
+@keyframes morph-blob-1 {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 40% 60% 50% 50% / 50% 45% 55% 50%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 70%; }
+  75% { border-radius: 55% 45% 40% 60% / 45% 50% 50% 55%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+@keyframes morph-blob-2 {
+  0% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%; }
+  25% { border-radius: 60% 40% 50% 50% / 60% 50% 50% 40%; }
+  50% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  75% { border-radius: 45% 55% 50% 50% / 55% 45% 45% 55%; }
+  100% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%; }
+}
+
+@keyframes morph-blob-3 {
+  0% { border-radius: 40% 60% 50% 50% / 50% 45% 55% 50%; }
+  33% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  66% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%; }
+  100% { border-radius: 40% 60% 50% 50% / 50% 45% 55% 50%; }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(6px) rotate(-2deg); }
+}
+
+.blob-layer-1 {
+  will-change: border-radius, transform;
+  animation: 12s linear infinite morph-blob-1, 8s ease-in-out infinite float-gentle;
+}
+
+.blob-layer-2 {
+  will-change: border-radius, transform;
+  animation: 15s linear infinite morph-blob-2, 9s ease-in-out infinite float-reverse;
+}
+
+.blob-layer-3 {
+  will-change: border-radius, transform;
+  animation: 18s linear infinite morph-blob-3, 10s ease-in-out infinite float-gentle;
+}
+
+.outline-text {
+  -webkit-text-stroke: 1.5px currentColor;
+  color: transparent !important;
 }
 
 @keyframes sheet-out {
