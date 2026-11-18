@@ -182,26 +182,26 @@ export function SntPresentationDeck() {
       className={cn(
         "w-full transition-all duration-300 font-sans",
         isFullscreen
-          ? "fixed inset-0 z-50 bg-slate-950 p-2 sm:p-6 flex flex-col justify-center items-center overflow-y-auto"
-          : "relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-950"
+          ? "fixed inset-0 z-50 bg-forest-950 p-2 sm:p-6 flex flex-col justify-center items-center overflow-y-auto"
+          : "relative rounded-3xl overflow-hidden shadow-2xl border border-forest-500/50 bg-forest-950"
       )}
     >
       {/* Branding Header Bar */}
-      <div className="w-full bg-slate-950 px-5 py-3 border-b border-slate-800/80 flex items-center justify-between text-xs">
+      <div className="w-full bg-forest-950 px-5 py-3 border-b border-forest-500/40 flex items-center justify-between text-xs">
         <div className="flex items-center gap-3">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-xs">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-forest-700 text-sage-100 border border-forest-500/60 font-bold text-xs">
             SNT
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-100 tracking-wide">
+              <span className="font-bold text-sage-100 tracking-wide font-display">
                 Helvetica Neue · SNT ESS
               </span>
-              <span className="rounded bg-blue-900/60 text-blue-300 px-1.5 py-0.5 text-xs font-semibold border border-blue-700/50">
+              <span className="rounded-full bg-forest-800 text-sage-300 px-2 py-0.5 text-xs font-mono font-medium border border-forest-500/50">
                 v2.0 Executive Edition
               </span>
             </div>
-            <p className="text-slate-400 text-xs hidden sm:block">
+            <p className="text-sage-400 text-xs hidden sm:block">
               Clear, simple executive briefing for leadership & operations
             </p>
           </div>

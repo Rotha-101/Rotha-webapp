@@ -10,6 +10,24 @@
 }
 
 @theme {
+  /* Evergreen Forest & Sage Palette (from EVER GREEN ARCHITECT reference) */
+  --color-forest-950: #0d1912;
+  --color-forest-900: #17251c;
+  --color-forest-850: #1f3025;
+  --color-forest-800: #26382c;
+  --color-forest-750: #2d4032;
+  --color-forest-700: #344638;
+  --color-forest-650: #3d5042;
+  --color-forest-500: #506052;
+  --color-forest-400: #677869;
+
+  --color-sage-50: #fafaf5;
+  --color-sage-100: #f5f5ef;
+  --color-sage-200: #e2e5dc;
+  --color-sage-300: #c7d0b8;
+  --color-sage-400: #b8c2b8;
+  --color-sage-500: #879487;
+
   --animate-wave: wave 2s linear 3;
   --animate-sheet-in: sheet-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
   --animate-sheet-out: sheet-out 200ms ease-in;
@@ -220,11 +238,15 @@ html {
   scroll-padding-top: 5rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  background-color: var(--color-forest-900);
+  color: var(--color-sage-100);
 }
 
 body {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  background-color: var(--color-forest-900);
+  color: var(--color-sage-100);
 }
 
 /* Hide scrollbars and scroll arrow buttons across the frontend UI */
@@ -274,11 +296,11 @@ html[lang="km"] h4 {
 }
 
 :root {
-  --nav-active-color: var(--color-neutral-900);
+  --nav-active-color: var(--color-sage-100);
 }
 
 .dark {
-  --nav-active-color: var(--color-white);
+  --nav-active-color: var(--color-sage-100);
 }
 
 html[lang="km"] p,

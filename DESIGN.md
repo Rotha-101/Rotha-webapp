@@ -35,10 +35,10 @@ colors:
   danger-hover: red-800
 
 typography:
-  display-xl: "font-sans text-5xl lg:text-6xl font-bold leading-none tracking-tight"
-  display-lg: "font-sans text-4xl lg:text-5xl font-bold leading-none tracking-tight"
-  display-md: "font-sans text-3xl lg:text-4xl font-semibold leading-tight tracking-tight"
-  display-sm: "font-sans text-2xl lg:text-3xl font-semibold leading-tight tracking-tight"
+  display-xl: "font-display text-5xl lg:text-6xl font-bold uppercase leading-none tracking-tight"
+  display-lg: "font-display text-4xl lg:text-5xl font-bold uppercase leading-none tracking-tight"
+  display-md: "font-display text-3xl lg:text-4xl font-semibold uppercase leading-tight tracking-tight"
+  display-sm: "font-display text-2xl lg:text-3xl font-semibold uppercase leading-tight tracking-tight"
   title-lg: "text-xl lg:text-2xl font-semibold leading-snug tracking-tight"
   title-md: "text-lg font-semibold leading-snug tracking-tight"
   title-sm: "text-base font-medium leading-snug"
@@ -68,19 +68,19 @@ spacing:
   footer-gap: 10
 
 components:
-  button-primary: "bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 text-sm font-medium leading-none px-4 py-2.5 h-9 rounded-md transition-colors"
-  button-secondary: "bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 dark:bg-neutral-900 dark:text-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-800 text-sm font-medium leading-none px-4 py-2.5 h-9 rounded-md transition-colors"
-  button-icon-circular: "bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 dark:bg-neutral-900 dark:text-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-800 size-9 rounded-md transition-colors"
-  button-text-link: "bg-transparent text-neutral-900 hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-300 text-sm font-medium leading-none transition-colors"
-  text-link: "bg-transparent text-neutral-900 hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-300 text-sm font-normal leading-normal transition-colors"
-  top-nav: "bg-white/80 dark:bg-black/80 backdrop-blur-md text-neutral-900 dark:text-neutral-100 border-b border-neutral-200/80 dark:border-neutral-800/80 text-sm font-medium leading-snug h-14"
-  nav-pill-group: "bg-neutral-100 dark:bg-neutral-900/60 text-neutral-900 dark:text-neutral-100 text-sm font-medium leading-snug p-1 border border-neutral-200 dark:border-neutral-800 rounded-lg"
-  feature-card: "bg-neutral-50/50 dark:bg-neutral-900/40 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 transition-colors hover:border-neutral-300 dark:hover:border-neutral-700"
-  feature-icon-card: "bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 transition-colors hover:border-neutral-300 dark:hover:border-neutral-700"
-  category-tab: "bg-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 text-sm font-medium leading-snug px-3 py-1.5 rounded-md transition-colors"
-  avatar-circle: "bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-700 size-8 rounded-full font-medium"
-  badge-pill: "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-700/80 text-xs font-medium leading-snug px-2.5 py-0.5 rounded-md"
-  footer: "bg-white dark:bg-black text-neutral-500 dark:text-neutral-400 border-t border-neutral-200 dark:border-neutral-800 text-sm font-normal leading-normal py-16"
+  button-primary: "bg-sage-100 text-forest-950 hover:bg-white text-sm font-semibold leading-none px-5 py-2.5 h-10 rounded-full transition-colors cursor-pointer"
+  button-secondary: "bg-forest-800/90 text-sage-100 border border-forest-500/80 hover:bg-forest-750 text-sm font-medium leading-none px-5 py-2.5 h-10 rounded-full transition-colors cursor-pointer"
+  button-icon-circular: "bg-forest-800 text-sage-100 border border-forest-500/80 hover:bg-forest-750 size-10 rounded-full transition-colors flex items-center justify-center"
+  button-text-link: "bg-transparent text-sage-300 hover:text-sage-100 text-sm font-medium leading-none transition-colors"
+  text-link: "bg-transparent text-sage-300 hover:text-sage-100 text-sm font-normal leading-normal transition-colors"
+  top-nav: "bg-forest-900/85 backdrop-blur-md text-sage-100 border-b border-forest-500/40 text-sm font-medium leading-snug h-16"
+  nav-pill-group: "bg-forest-800/80 text-sage-100 text-sm font-medium leading-snug p-1 border border-forest-500/50 rounded-full"
+  feature-card: "bg-forest-700/75 text-sage-100 border border-forest-500/50 rounded-2xl p-6 transition-colors hover:border-forest-400/80"
+  feature-icon-card: "bg-forest-650/85 text-sage-100 border border-forest-500/60 rounded-2xl p-6 transition-colors hover:border-forest-400/80"
+  category-tab: "bg-transparent text-sage-400 hover:text-sage-100 text-sm font-medium leading-snug px-3 py-1.5 rounded-full transition-colors"
+  avatar-circle: "bg-forest-800 text-sage-100 border border-forest-500/60 size-9 rounded-full font-medium flex items-center justify-center"
+  badge-pill: "bg-forest-800 text-sage-300 border border-forest-500/60 text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full"
+  footer: "bg-forest-950 text-sage-400 border-t border-forest-500/50 text-sm font-normal leading-normal py-16"
 ---
 
 ## Overview
