@@ -49,9 +49,9 @@ export const components = {
   "button-primary":
     "bg-coral-500 text-white hover:bg-coral-600 text-sm font-semibold leading-none px-5 py-2.5 rounded-full transition-colors cursor-pointer shadow-xs",
   "button-secondary":
-    "bg-white/5 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 hover:border-coral-500 hover:text-coral-500 text-sm font-medium leading-none px-5 py-2.5 rounded-full transition-all cursor-pointer",
+    "bg-zinc-100 dark:bg-white/5 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 hover:border-coral-500 hover:text-coral-500 text-sm font-medium leading-none px-5 py-2.5 rounded-full transition-all cursor-pointer",
   "button-icon-circular":
-    "bg-white/5 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 hover:border-coral-500 hover:text-coral-500 size-9 rounded-full transition-colors flex items-center justify-center",
+    "bg-zinc-100 dark:bg-white/5 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 hover:border-coral-500 hover:text-coral-500 size-9 rounded-full transition-colors flex items-center justify-center",
   "button-text-link":
     "bg-transparent text-zinc-900 hover:text-coral-500 dark:text-zinc-100 dark:hover:text-coral-400 text-sm font-medium leading-none transition-colors",
   "text-link":
@@ -71,7 +71,7 @@ export const components = {
   "badge-pill":
     "bg-coral-500/10 text-coral-500 border border-coral-500/30 rounded-full px-3 py-1 text-xs font-mono font-bold uppercase tracking-widest",
   footer:
-    "bg-zinc-950 dark:bg-obsidian-950 text-zinc-400 border-t border-zinc-200/60 dark:border-white/10 text-sm font-normal leading-normal py-16",
+    "bg-zinc-100 dark:bg-obsidian-950 text-zinc-600 dark:text-zinc-400 border-t border-zinc-200 dark:border-white/10 text-sm font-normal leading-normal py-16",
 } as const;
 
 /** Extended token mappings for overrides and theme states. */
@@ -101,7 +101,7 @@ export const overrides = {
   "hero-subhead": "text-base sm:text-lg font-normal leading-relaxed text-zinc-600 dark:text-zinc-400",
   "hero-blob-wrap": "relative w-72 h-80 sm:w-96 sm:h-104 flex items-center justify-center select-none mx-auto",
   "hero-blob-glow": "absolute -inset-6 bg-gradient-to-tr from-coral-500/20 to-transparent blur-3xl opacity-60 transition-opacity duration-700",
-  "hero-blob-1": "absolute w-full h-full -top-3 -left-3 blob-layer-1 opacity-90 bg-zinc-800 dark:bg-zinc-900 border border-zinc-700/50 dark:border-white/5 shadow-2xl transition-colors duration-500",
+  "hero-blob-1": "absolute w-full h-full -top-3 -left-3 blob-layer-1 opacity-90 bg-zinc-200/90 dark:bg-zinc-900 border border-zinc-300 dark:border-white/5 shadow-2xl transition-colors duration-500",
   "hero-blob-2": "absolute w-full h-full top-3 left-3 blob-layer-2 opacity-80 bg-coral-500/10 border border-coral-500/20 shadow-xl transition-colors duration-500",
   "hero-blob-3": "absolute w-full h-full blob-layer-3 overflow-hidden border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-white/5 backdrop-blur-md shadow-2xl transition-transform duration-500 hover:scale-105",
   "hero-blob-image": "object-cover scale-105 hover:scale-100 transition-transform duration-700",

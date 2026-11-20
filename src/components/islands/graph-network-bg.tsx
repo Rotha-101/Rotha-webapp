@@ -72,13 +72,19 @@ export function GraphNetworkBg() {
       const w = window.innerWidth;
       const h = window.innerHeight;
 
-      // Dark obsidian background fill (rgb 5, 8, 16)
-      ctx.fillStyle = "rgb(5, 8, 16)";
+      const isDark =
+        typeof document !== "undefined" &&
+        document.documentElement.classList.contains("dark");
+
+      // Adaptive background: deep obsidian in dark mode, clean soft canvas in light mode
+      ctx.fillStyle = isDark ? "rgb(5, 8, 16)" : "rgb(250, 250, 252)";
       ctx.fillRect(0, 0, w, h);
 
-      // Draw coral nodes
+      // Adaptive nodes: coral glow in dark mode, refined coral in light mode
       ctx.beginPath();
-      ctx.fillStyle = "rgba(255, 77, 77, 0.65)";
+      ctx.fillStyle = isDark
+        ? "rgba(255, 77, 77, 0.65)"
+        : "rgba(220, 60, 60, 0.55)";
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.update(w, h);
@@ -86,7 +92,7 @@ export function GraphNetworkBg() {
       }
       ctx.fill();
 
-      // Draw connecting graph network edges
+      // Adaptive graph network connecting edges
       ctx.lineWidth = 0.5;
       for (let i = 0; i < particles.length; i++) {
         const p1 = particles[i];
@@ -101,7 +107,9 @@ export function GraphNetworkBg() {
           if (distSq < maxDistanceSq) {
             const alpha = 1 - Math.sqrt(distSq) / maxDistance;
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(255, 77, 77, ${0.25 * alpha})`;
+            ctx.strokeStyle = isDark
+              ? `rgba(255, 77, 77, ${0.25 * alpha})`
+              : `rgba(220, 60, 60, ${0.16 * alpha})`;
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.stroke();

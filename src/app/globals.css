@@ -115,9 +115,13 @@
 
 .outline-text {
   -webkit-text-stroke-width: 1.5px;
-  -webkit-text-stroke-color: rgba(255, 255, 255, 0.45);
+  -webkit-text-stroke-color: rgba(24, 24, 27, 0.35);
   -webkit-text-fill-color: transparent;
   color: transparent;
+}
+
+:where(.dark, .dark *) .outline-text {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.45);
 }
 
 @keyframes sheet-out {
