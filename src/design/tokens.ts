@@ -83,9 +83,10 @@ export const overrides = {
   "wordmark-dark":
     "font-display text-xl font-black tracking-tight text-zinc-900 dark:text-white",
   "caption-muted": "text-xs font-normal leading-snug text-zinc-500 dark:text-zinc-400",
-  "band-canvas": "bg-white dark:bg-obsidian-900 text-zinc-950 dark:text-white",
-  "band-soft": "bg-zinc-50 dark:bg-obsidian-850 text-zinc-950 dark:text-white border-y border-zinc-200/50 dark:border-white/5",
-  "band-dark": "bg-zinc-900 dark:bg-obsidian-950 text-white border-y border-zinc-800 dark:border-white/10",
+  "band-canvas": "bg-transparent text-zinc-950 dark:text-white",
+  "band-soft": "bg-zinc-50/40 dark:bg-obsidian-850/40 backdrop-blur-xs text-zinc-950 dark:text-white border-y border-zinc-200/50 dark:border-white/5",
+  "band-dark": "bg-zinc-900/60 dark:bg-obsidian-950/60 backdrop-blur-xs text-white border-y border-zinc-800 dark:border-white/10",
+  "graph-network-canvas": "fixed inset-0 -z-10 pointer-events-none transform-gpu will-change-transform",
   "trust-wordmark":
     "font-sans text-sm font-medium tracking-tight text-zinc-500 dark:text-zinc-400",
   "trust-caption":
@@ -94,7 +95,7 @@ export const overrides = {
   "hero-eyebrow-line": "w-10 h-px bg-coral-500/40",
   "hero-headline": "text-5xl sm:text-7xl lg:text-9xl font-display font-black tracking-tighter leading-none uppercase",
   "hero-name-solid": "block font-black text-zinc-950 dark:text-white",
-  "hero-name-outline": "block font-black text-zinc-900 dark:text-white/80 outline-text mt-1",
+  "hero-name-outline": "block font-black outline-text mt-1",
   "hero-title-badge": "mt-4 flex items-center gap-2.5 text-base sm:text-lg font-mono font-bold text-coral-500 tracking-wider uppercase",
   "hero-title-dot": "size-2 rounded-full bg-coral-500 animate-pulse",
   "hero-subhead": "text-base sm:text-lg font-normal leading-relaxed text-zinc-600 dark:text-zinc-400",

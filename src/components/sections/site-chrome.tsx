@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { GraphNetworkBg } from "@/components/islands/graph-network-bg";
 import { SkipLink } from "@/components/primitives/skip-link";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
@@ -10,6 +11,7 @@ import { SiteHeader } from "@/components/sections/site-header";
 export function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <>
+      <GraphNetworkBg />
       <SkipLink />
       <SiteHeader />
       {/* tabIndex={-1}: without it the skip link moves the scroll position but

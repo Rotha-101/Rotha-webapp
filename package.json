@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3002",
+    "dev": "next dev --port 3000",
     "build": "next build",
-    "start": "next start --port 3002",
+    "start": "next start --port 3000",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "verify": "tsc --noEmit && eslint . && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-tokens.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-anchors.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-duration.mjs && npm run test:unit && next build",
@@ -26,8 +26,8 @@
     "test:e2e": "playwright test",
     "vercel-build": "drizzle-kit migrate && next build",
     "lh:dir": "node -e \"require('node:fs').mkdirSync('.next/lighthouse',{recursive:true})\"",
-    "lh:desktop": "npm run lh:dir && lighthouse http://localhost:3002 --preset=desktop --output=html --output=json --output-path=./.next/lighthouse/desktop --chrome-flags=\"--headless=new\" --quiet",
-    "lh:mobile": "npm run lh:dir && lighthouse http://localhost:3002 --output=html --output=json --output-path=./.next/lighthouse/mobile --chrome-flags=\"--headless=new\" --quiet"
+    "lh:desktop": "npm run lh:dir && lighthouse http://localhost:3000 --preset=desktop --output=html --output=json --output-path=./.next/lighthouse/desktop --chrome-flags=\"--headless=new\" --quiet",
+    "lh:mobile": "npm run lh:dir && lighthouse http://localhost:3000 --output=html --output=json --output-path=./.next/lighthouse/mobile --chrome-flags=\"--headless=new\" --quiet"
   },
   "engines": {
     "node": ">=22.18"
