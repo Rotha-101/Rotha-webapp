@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: __dirname,
+  },
   // images.qualities stays at the v16 default [75]. Every image on this site is a
   // flat UI screenshot; 75 is ample, and a `quality` prop outside the allow-list
   // coerces silently rather than erroring, so widening it only hides mistakes.
