@@ -135,6 +135,12 @@ export const overrides = {
     "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-mono font-bold transition-colors duration-200",
   "category-tab-pill":
     "absolute top-1 bottom-1 rounded-full bg-zinc-100 dark:bg-white/10 border border-zinc-200 dark:border-white/15 shadow-sm pointer-events-none transition-all duration-300 ease-out motion-reduce:transition-none",
+  "lang-switcher-group":
+    "inline-flex h-9 items-center p-0.5 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-white/5",
+  "lang-switcher-active":
+    "inline-flex h-full items-center justify-center rounded-full px-3 text-xs font-mono font-bold uppercase bg-white dark:bg-white/15 text-zinc-950 dark:text-white shadow-xs transition-all",
+  "lang-switcher-inactive":
+    "inline-flex h-full items-center justify-center rounded-full px-3 text-xs font-mono font-bold uppercase text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors",
   "footer-link-hover": "transition-colors hover:text-coral-500",
   "wordmark-hover": "transition-opacity hover:opacity-80",
   "button-disabled":
