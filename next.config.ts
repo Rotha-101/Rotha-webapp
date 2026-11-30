@@ -1,8 +1,9 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   turbopack: {
-    root: __dirname,
+    root: path.resolve(__dirname),
   },
   // images.qualities stays at the v16 default [75]. Every image on this site is a
   // flat UI screenshot; 75 is ample, and a `quality` prop outside the allow-list
