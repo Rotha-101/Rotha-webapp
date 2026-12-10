@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { Card } from "@/components/primitives/card";
 import { Text } from "@/components/primitives/text";
-import { SchneiTecDiagramToggle } from "@/components/islands/schneitec-diagram-toggle";
 import type { Role } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { Trans } from "@/components/primitives/trans";
@@ -110,11 +109,11 @@ export function ExperienceCard({ role }: ExperienceCardProps) {
     <Card
       as="li"
       surface="outlined"
-      className="group flex flex-col gap-6 p-6 sm:p-8 transition-all"
+      className="group flex h-full flex-col gap-5 p-6 transition-all"
     >
-      {/* Top Header Row: Emblem + Role Info + Date Range Badge */}
-      <div className={cn("flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between pb-5", tokens.overrides["hairline-bottom"])}>
-        <div className="flex items-start gap-4 sm:gap-5">
+      {/* Top Header Block: Emblem + Date Range Badge, then Role Title + Meta */}
+      <div className={cn("flex flex-col gap-4 pb-4", tokens.overrides["hairline-bottom"])}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className={tokens.overrides["company-logo-slot"]}>
             <Image
               src={role.logo}
@@ -124,74 +123,74 @@ export function ExperienceCard({ role }: ExperienceCardProps) {
             />
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Text as="h3" variant="title-md">
-                <Trans
-                  en={role.position}
-                  km={roleKm?.position ?? role.position}
-                />
-              </Text>
-              {isCurrent ? (
-                <span className={tokens.overrides["badge-success"]}>
-                  <span className={tokens.overrides["availability-dot"]} />
-                  <span className="lang-en">Active Role</span>
-                  <span className="lang-km">កំពុងបម្រើការងារ</span>
-                </span>
-              ) : null}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className={tokens.overrides["count-strong"]}>
-                {role.company}
+          {/* Date / Duration Badge */}
+          <div className="shrink-0">
+            <span className={tokens.overrides["timeline-badge"]}>
+              <span className="lang-en">
+                <time dateTime={role.startISO}>{formatMonth(role.startISO)}</time>
+                {EN_DASH}
+                {role.endISO === "present" ? (
+                  "Present"
+                ) : (
+                  <time dateTime={role.endISO}>{formatMonth(role.endISO)}</time>
+                )}
+                {MIDDLE_DOT}
+                {duration}
               </span>
-              <span className={tokens.overrides["card-meta"]}>·</span>
-              <span className={tokens.overrides["card-meta"]}>
-                <span className="lang-en">{meta.typeEn}</span>
-                <span className="lang-km">{meta.typeKm}</span>
+              <span className="lang-km">
+                <time dateTime={role.startISO}>{formatMonthKm(role.startISO)}</time>
+                {EN_DASH}
+                {role.endISO === "present" ? (
+                  "បច្ចុប្បន្ន"
+                ) : (
+                  <time dateTime={role.endISO}>{formatMonthKm(role.endISO)}</time>
+                )}
+                {MIDDLE_DOT}
+                {durationKm}
               </span>
-              <span className={tokens.overrides["card-meta"]}>·</span>
-              <span className={tokens.overrides["card-meta"]}>
-                <span className="lang-en">{meta.locEn}</span>
-                <span className="lang-km">{meta.locKm}</span>
-              </span>
-            </div>
+            </span>
           </div>
         </div>
 
-        {/* Date / Duration Badge */}
-        <div className="shrink-0 self-start sm:self-auto">
-          <span className={tokens.overrides["timeline-badge"]}>
-            <span className="lang-en">
-              <time dateTime={role.startISO}>{formatMonth(role.startISO)}</time>
-              {EN_DASH}
-              {role.endISO === "present" ? (
-                "Present"
-              ) : (
-                <time dateTime={role.endISO}>{formatMonth(role.endISO)}</time>
-              )}
-              {MIDDLE_DOT}
-              {duration}
+        <div className="flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Text as="h3" variant="title-md">
+              <Trans
+                en={role.position}
+                km={roleKm?.position ?? role.position}
+              />
+            </Text>
+            {isCurrent ? (
+              <span className={tokens.overrides["badge-success"]}>
+                <span className={tokens.overrides["availability-dot"]} />
+                <span className="lang-en">Active Role</span>
+                <span className="lang-km">កំពុងបម្រើការងារ</span>
+              </span>
+            ) : null}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={tokens.overrides["count-strong"]}>
+              {role.company}
             </span>
-            <span className="lang-km">
-              <time dateTime={role.startISO}>{formatMonthKm(role.startISO)}</time>
-              {EN_DASH}
-              {role.endISO === "present" ? (
-                "បច្ចុប្បន្ន"
-              ) : (
-                <time dateTime={role.endISO}>{formatMonthKm(role.endISO)}</time>
-              )}
-              {MIDDLE_DOT}
-              {durationKm}
+            <span className={tokens.overrides["card-meta"]}>·</span>
+            <span className={tokens.overrides["card-meta"]}>
+              <span className="lang-en">{meta.typeEn}</span>
+              <span className="lang-km">{meta.typeKm}</span>
             </span>
-          </span>
+            <span className={tokens.overrides["card-meta"]}>·</span>
+            <span className={tokens.overrides["card-meta"]}>
+              <span className="lang-en">{meta.locEn}</span>
+              <span className="lang-km">{meta.locKm}</span>
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Responsibilities & Engineering Accomplishments */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-1 flex-col gap-3">
         <span className={tokens.overrides["card-meta"]}>Key Contributions & Systems Built:</span>
-        <ul role="list" className="flex flex-col gap-3">
+        <ul role="list" className="flex flex-col gap-2.5">
           {role.bullets.map((bullet, idx) => (
             <li key={bullet} className="flex items-start gap-3">
               <span className={tokens.overrides["bullet-dot"]} />
@@ -208,7 +207,7 @@ export function ExperienceCard({ role }: ExperienceCardProps) {
 
       {/* Tech Stack & Core Competencies */}
       {skills.length ? (
-        <div className={cn("flex flex-wrap items-center gap-2 pt-4", tokens.overrides["hairline-top"])}>
+        <div className={cn("mt-auto flex flex-wrap items-center gap-2 pt-4", tokens.overrides["hairline-top"])}>
           <span className={tokens.overrides["card-meta"]}>Tech & Core Domains:</span>
           {skills.map((skill) => (
             <span key={skill} className={tokens.overrides["badge-code"]}>
@@ -217,9 +216,6 @@ export function ExperienceCard({ role }: ExperienceCardProps) {
           ))}
         </div>
       ) : null}
-
-      {/* SchneiTec ESS Platform Architecture Diagram Showcase */}
-      {lookupKey === "schniectech" ? <SchneiTecDiagramToggle /> : null}
     </Card>
   );
 }

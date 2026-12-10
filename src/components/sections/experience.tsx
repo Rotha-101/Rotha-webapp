@@ -4,6 +4,8 @@ import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
 import { Trans } from "@/components/primitives/trans";
 import { TRANSLATIONS } from "@/content/translations";
+import * as tokens from "@/design/tokens";
+import { cn } from "@/lib/cn";
 import { getSiteData } from "@/lib/cms/public";
 
 export async function Experience() {
@@ -28,10 +30,10 @@ export async function Experience() {
           }
         />
 
-        {/* max-w-4xl inside the wider container: at full width bullet lines
-            run near 150 characters. 896px minus the card padding lands them
-            at a readable 65-80 characters per line. */}
-        <ul role="list" className="mt-10 sm:mt-12 flex w-full flex-col gap-6 sm:gap-8">
+        <ul
+          role="list"
+          className={cn(tokens.layout["feature-grid-2"], "mt-10 sm:mt-12")}
+        >
           {experience.roles.map((role) => (
             <ExperienceCard key={role.id} role={role} />
           ))}
