@@ -5,7 +5,7 @@ import { SITE } from "@/content/site";
 import { components, overrides, typographyResponsive } from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
-import { fontDisplay, fontMono, fontSans, fontKhmer } from "./fonts";
+import { fontKhmer } from "./fonts";
 import { Trans } from "@/components/primitives/trans";
 import { TRANSLATIONS } from "@/content/translations";
 
@@ -24,7 +24,7 @@ export default function GlobalError({
     // variables — none are inherited here.
     <html
       lang="en"
-      className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} ${fontKhmer.variable} h-full antialiased`}
+      className={`${fontKhmer.variable} h-full antialiased`}
     >
       <body
         className={cn(

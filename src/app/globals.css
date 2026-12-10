@@ -4,9 +4,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-display: var(--font-bricolage, var(--font-geist));
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display: var(--font-sans);
   --font-khmer: var(--font-kantumruy);
 
   --color-canvas: var(--bg-canvas);
@@ -381,29 +381,29 @@ html[lang="km"] .lang-en {
 
 /* Khmer Typography & Unicode rendering */
 html[lang="km"] {
-  font-family: var(--font-kantumruy), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-kantumruy), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Khmer", sans-serif;
   word-break: break-word;
   overflow-wrap: break-word;
 }
 
 html[lang="km"] body {
-  font-family: var(--font-kantumruy), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-kantumruy), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Khmer", sans-serif;
 }
 
 html[lang="km"] h1,
 html[lang="km"] h2,
 html[lang="km"] h3,
 html[lang="km"] h4 {
-  font-family: var(--font-kantumruy), var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-kantumruy), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Khmer", sans-serif;
   line-height: 1.35;
 }
 
 :root {
-  --nav-active-color: var(--color-neutral-900);
+  --nav-active-color: var(--fg-default);
 }
 
 .dark {
-  --nav-active-color: var(--color-white);
+  --nav-active-color: var(--fg-default);
 }
 
 html[lang="km"] p,
