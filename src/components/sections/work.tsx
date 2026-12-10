@@ -8,7 +8,6 @@ import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
-const FLAGSHIP_SIZES = "(min-width: 1280px) 1232px, 100vw";
 const TWO_UP_SIZES = "(min-width: 768px) 50vw, 100vw";
 
 export async function Work() {
@@ -16,12 +15,10 @@ export async function Work() {
   const km = TRANSLATIONS.km.work;
 
   const flagship = work.projects.find((project) => project.featured);
-  // The flagship is chosen by data, not array position — a missing featured
-  // flag must fail the build loudly, not quietly promote the first project.
+  // Keep the CMS invariant: exactly one project must still be marked featured.
   if (!flagship) {
     throw new Error("work: work.projects has no entry with featured: true");
   }
-  const rest = work.projects.filter((project) => project !== flagship);
 
   return (
     <Section id="work" surface="canvas" labelledBy={headingId("work")}>
@@ -41,10 +38,7 @@ export async function Work() {
           role="list"
           className={cn(tokens.layout["feature-grid-2"], "mt-10 sm:mt-12")}
         >
-          <li className="md:col-span-2">
-            <ProjectCard project={flagship} sizes={FLAGSHIP_SIZES} featured />
-          </li>
-          {rest.map((project) => (
+          {work.projects.map((project) => (
             <li key={project.id}>
               <ProjectCard project={project} sizes={TWO_UP_SIZES} />
             </li>
