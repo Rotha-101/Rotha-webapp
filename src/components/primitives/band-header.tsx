@@ -33,7 +33,7 @@ export function BandHeader({
       <Text
         as="h2"
         id={headingId(id)}
-        variant="display-lg"
+        variant="display-md"
         className="mt-4 text-balance"
       >
         {heading}

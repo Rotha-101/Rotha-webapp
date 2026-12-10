@@ -182,8 +182,8 @@ export function SntPresentationDeck() {
       className={cn(
         "w-full transition-all duration-300 font-sans",
         isFullscreen
-          ? "fixed inset-0 z-50 bg-slate-950 p-2 sm:p-6 flex flex-col justify-center items-center overflow-y-auto"
-          : "relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-950"
+          ? "fixed inset-0 z-50 bg-canvas-inset p-2 sm:p-6 flex flex-col justify-center items-center overflow-y-auto"
+          : "relative rounded-lg overflow-hidden shadow-sm border border-line bg-canvas-inset"
       )}
     >
       {/* Branding Header Bar */}
