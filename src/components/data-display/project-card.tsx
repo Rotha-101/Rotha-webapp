@@ -3,10 +3,11 @@ import { ArrowUpRightIcon } from "@primer/octicons-react";
 
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
-import { Card } from "@/components/primitives/card";
 import { Icon } from "@/components/primitives/icon";
 import { Link } from "@/components/primitives/link";
 import { Text } from "@/components/primitives/text";
+import { Trans } from "@/components/primitives/trans";
+import { TRANSLATIONS } from "@/content/translations";
 import type { Project } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
@@ -17,9 +18,6 @@ type ProjectCardProps = {
   featured?: boolean;
   className?: string;
 };
-
-import { Trans } from "@/components/primitives/trans";
-import { TRANSLATIONS } from "@/content/translations";
 
 export function ProjectCard({
   project,
@@ -38,17 +36,19 @@ export function ProjectCard({
         : TRANSLATIONS.km.work.projects["pv-thesis"]);
 
   return (
-    <Card
-      surface="outlined"
+    <article
       className={cn(
-        "group flex h-full flex-col gap-6",
-        featured && "lg:grid lg:grid-cols-12 lg:gap-8 lg:items-center",
+        tokens.overrides["project-card-shell"],
+        "flex h-full flex-col",
+        featured && "lg:grid lg:grid-cols-12 lg:items-stretch",
         className,
       )}
     >
       <div
         className={cn(
-          tokens.overrides["project-media-frame"],
+          featured
+            ? tokens.overrides["project-media-flush-featured"]
+            : tokens.overrides["project-media-flush"],
           featured && "lg:col-span-7",
         )}
       >
@@ -63,36 +63,38 @@ export function ProjectCard({
 
       <div
         className={cn(
-          "flex flex-col gap-4",
-          featured && "lg:col-span-5 lg:flex lg:h-full lg:flex-col lg:justify-between lg:py-2",
+          tokens.overrides["project-card-body"],
+          featured && "lg:col-span-5",
         )}
       >
         <div className="flex flex-col gap-3">
-          {featured && (
-            <div className="flex items-center gap-2">
+          {featured ? (
+            <div className="flex items-center">
               <span className={tokens.overrides["project-featured-badge"]}>
                 <span className={tokens.overrides["availability-dot"]} />
                 <Trans en="Featured Project" km="គម្រោងលេចធ្លោ" />
               </span>
             </div>
-          )}
+          ) : null}
 
           <Text as="h3" variant="title-lg">
             <Trans en={project.name} km={projectKm?.name ?? project.name} />
           </Text>
-          <Text variant="body-md" className="text-pretty">
+
+          <Text variant="body-md" tone="muted" className="text-pretty">
             <Trans
               en={project.description}
               km={projectKm?.description ?? project.description}
             />
           </Text>
-          <p className={tokens.overrides["card-meta"]}>
+
+          <p className={tokens.overrides["project-role-row"]}>
             <Trans en={project.role} km={projectKm?.role ?? project.role} />
           </p>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <ul role="list" className="flex flex-wrap gap-2">
+        <div className="mt-auto flex flex-col gap-4">
+          <ul role="list" className="flex flex-wrap gap-1.5">
             {project.stack.map((item) => (
               <li key={item}>
                 <Badge>{item}</Badge>
@@ -103,9 +105,9 @@ export function ProjectCard({
           <Button
             variant="secondary"
             asChild
-            className="mt-auto self-start"
+            className="self-start"
           >
-            <Link href={project.href} variant="unstyled" className="inline-flex items-center gap-2">
+            <Link href={project.href} variant="unstyled" className="inline-flex items-center gap-1.5">
               <Trans
                 en={project.linkLabel}
                 km={TRANSLATIONS.km.work.viewProject}
@@ -115,6 +117,6 @@ export function ProjectCard({
           </Button>
         </div>
       </div>
-    </Card>
+    </article>
   );
 }

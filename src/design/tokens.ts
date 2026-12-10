@@ -13,9 +13,9 @@ export const typography = {
   "display-md": "font-sans text-title-lg font-semibold",
   "display-sm": "font-sans text-title-md font-semibold",
   "title-lg": "text-title-md font-semibold",
-  "title-md": "text-title-sm font-semibold",
-  "title-sm": "text-sm font-semibold",
-  "body-md": "text-base leading-6",
+  "title-md": "text-title-card font-semibold",
+  "title-sm": "text-title-sm font-semibold",
+  "body-md": "text-body",
   "body-sm": "text-body",
   caption: "text-caption font-medium",
   code: "font-mono text-xs leading-5",
@@ -30,9 +30,9 @@ export const typographyResponsive = {
   "display-md": "font-sans text-title-lg font-semibold",
   "display-sm": "font-sans text-title-md font-semibold",
   "title-lg": "text-title-md font-semibold",
-  "title-md": "text-title-sm font-semibold",
-  "title-sm": "text-sm font-semibold",
-  "body-md": "text-base leading-6",
+  "title-md": "text-title-card font-semibold",
+  "title-sm": "text-title-sm font-semibold",
+  "body-md": "text-body",
   "body-sm": "text-body",
   caption: "text-caption font-medium",
   code: "font-mono text-xs leading-5",
@@ -87,7 +87,10 @@ export const overrides = {
   "hero-title-badge":
     "mt-3 inline-flex items-center gap-2 rounded-full border border-success-muted bg-success-subtle px-2.5 py-0.5 text-caption font-medium text-success",
   "hero-title-dot": "size-2 rounded-full bg-success",
-  "hero-subhead": "text-base leading-6 text-fg-muted",
+  "hero-subhead": "text-base leading-7 text-fg-muted",
+  "prose-lead": "text-base sm:text-title-card leading-relaxed text-fg",
+  "prose-body": "text-base leading-7 text-fg-muted",
+  "article-body": "text-base leading-7 text-fg",
   "hero-blob-wrap":
     "relative w-72 h-80 sm:w-80 sm:h-80 flex items-center justify-center select-none mx-auto",
   "hero-blob-glow": "hidden",
@@ -160,6 +163,12 @@ export const overrides = {
   "availability-dot": "size-2 rounded-full bg-success",
   "availability-dot-muted": "size-2 rounded-full bg-fg-subtle",
   "photo-frame": "overflow-hidden rounded-lg border border-line bg-canvas",
+  "photo-frame-card": "overflow-hidden rounded-md border border-line bg-canvas",
+  "photo-frame-caption":
+    "border-t border-line bg-canvas-subtle px-4 py-3 flex items-center justify-between gap-2 text-caption text-fg-muted",
+  "about-quickbits-box":
+    "rounded-md border border-line bg-canvas p-5 flex flex-col gap-3",
+  "about-bullet-dot": "mt-2 size-1.5 shrink-0 rounded-full bg-accent-emphasis",
   "tech-logo": "h-8 w-auto",
   "tech-logo-wide": "h-6 w-auto",
   "tech-logo-narrow": "h-10 w-auto",
@@ -178,9 +187,18 @@ export const overrides = {
     "bg-transparent text-accent text-sm font-medium underline underline-offset-4 hover:text-accent transition-colors",
   "availability-pill-dark":
     "inline-flex items-center gap-2 rounded-full border border-success-muted bg-success-subtle px-2.5 py-0.5 text-caption font-medium text-success",
+  "project-card-shell":
+    "group overflow-hidden rounded-md border border-line bg-canvas text-fg hover:shadow-sm transition-shadow",
+  "project-media-flush":
+    "relative aspect-video w-full overflow-hidden bg-canvas-subtle border-b border-line",
+  "project-media-flush-featured":
+    "relative aspect-video lg:aspect-auto lg:min-h-80 lg:h-full w-full overflow-hidden bg-canvas-subtle border-b lg:border-b-0 lg:border-r border-line",
+  "project-card-body": "flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6",
+  "project-role-row": "border-t border-line-muted pt-3 text-body text-fg-muted",
   "project-media-frame":
     "relative aspect-video w-full overflow-hidden rounded-md border border-line bg-canvas-subtle",
-  "project-media-image": "h-full w-full object-cover",
+  "project-media-image":
+    "h-full w-full object-cover transition-transform duration-300 group-hover:scale-102 motion-reduce:transition-none motion-reduce:group-hover:scale-100",
   "project-featured-badge":
     "inline-flex items-center gap-1.5 rounded-full border border-success-muted bg-success-subtle px-2.5 py-0.5 text-caption font-medium text-success",
   "service-icon-box":

@@ -32,7 +32,7 @@ export async function Faq() {
         <ul
           role="list"
           className={cn(
-            "mx-auto mt-12 max-w-3xl",
+            "mt-10 sm:mt-12 max-w-3xl",
             tokens.overrides["hairline-top"],
           )}
         >

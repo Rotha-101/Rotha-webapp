@@ -15,6 +15,7 @@ export type BandHeaderProps = {
   eyebrow: ReactNode;
   heading: ReactNode;
   subhead?: ReactNode;
+  align?: "left" | "center";
   className?: string;
 };
 
@@ -23,23 +24,35 @@ export function BandHeader({
   eyebrow,
   heading,
   subhead,
+  align = "left",
   className,
 }: BandHeaderProps) {
   return (
-    // Centred on purpose: the pill's own padding starts its text ~12px inside
-    // its edge, so a left-aligned pill looks misaligned with the heading below.
-    <div className={cn("flex flex-col items-center text-center", className)}>
+    <div
+      className={cn(
+        "flex flex-col",
+        align === "center" ? "items-center text-center" : "items-start text-left",
+        className,
+      )}
+    >
       <Badge>{eyebrow}</Badge>
       <Text
         as="h2"
         id={headingId(id)}
         variant="display-md"
-        className="mt-4 text-balance"
+        className="mt-3 text-balance"
       >
         {heading}
       </Text>
       {subhead ? (
-        <Text variant="body-md" className="mt-4 max-w-3xl text-pretty">
+        <Text
+          variant="body-md"
+          tone="muted"
+          className={cn(
+            "mt-2.5 max-w-2xl text-pretty leading-relaxed",
+            align === "center" && "mx-auto",
+          )}
+        >
           {subhead}
         </Text>
       ) : null}

@@ -3,6 +3,7 @@ import { LocationIcon } from "@primer/octicons-react";
 
 import { BrandGitHub } from "@/components/icons/brand/github";
 import { BrandX } from "@/components/icons/brand/x";
+import { Badge } from "@/components/primitives/badge";
 import { headingId } from "@/components/primitives/band-header";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
@@ -34,47 +35,21 @@ export async function Hero() {
   return (
     <Section id="hero" surface="canvas" labelledBy={headingId("hero")}>
       <Container>
-        <div className={tokens.layout["hero-grid"]}>
-          {/* Column 1: Framed Portrait */}
-          <div
-            className={cn(
-              tokens.layout["hero-col-mockup"],
-              "order-2 lg:order-1 flex justify-center lg:justify-start items-center",
-            )}
-          >
-            <div className={cn("relative aspect-square w-72 sm:w-80 mx-auto", tokens.overrides["photo-frame"])}>
-              <Image
-                src={hero.portrait.src}
-                alt={hero.portrait.alt || "Chea Rotha"}
-                fill
-                priority
-                sizes="(max-width: 640px) 288px, 320px"
-                className={tokens.overrides["hero-blob-image"]}
-              />
-            </div>
-          </div>
-
-          {/* Column 2: Editorial Typography & Content */}
+        <div className={cn(tokens.layout["hero-grid"], "items-center")}>
+          {/* Column 1: Editorial Typography & Intro */}
           <div
             className={cn(
               tokens.layout["hero-col-content"],
-              "order-1 lg:order-2 flex flex-col items-start",
+              "flex flex-col items-start",
             )}
           >
-            <div className={tokens.overrides["hero-eyebrow"]}>
-              <span
-                aria-hidden="true"
-                className={tokens.overrides["hero-eyebrow-line"]}
-              />
-              <Trans
-                en="CORE_IDENTIFIER"
-                km={TRANSLATIONS.km.hero.eyebrow}
-              />
-            </div>
+            <Badge variant="default">
+              <Trans en={hero.eyebrow} km={TRANSLATIONS.km.hero.eyebrow} />
+            </Badge>
 
             <h1
               id={headingId("hero")}
-              className={cn("mt-3", tokens.overrides["hero-headline"])}
+              className={cn("mt-4", tokens.overrides["hero-headline"])}
             >
               Chea Rotha
             </h1>
@@ -96,7 +71,7 @@ export async function Hero() {
               variant="body-md"
               className={cn(
                 tokens.overrides["hero-subhead"],
-                "mt-4 max-w-2xl text-pretty",
+                "mt-5 max-w-xl text-pretty",
               )}
             >
               <Trans
@@ -105,36 +80,36 @@ export async function Hero() {
               />
             </Text>
 
-            <div className="flex flex-wrap items-center gap-3 mt-6">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button variant="primary" size="large" asChild>
-                <Link href={hero.secondary.href} variant="unstyled">
+                <Link href={hero.primary.href} variant="unstyled">
                   <Trans
-                    en="Initialize Projects"
-                    km={TRANSLATIONS.km.hero.secondary}
+                    en={hero.primary.label}
+                    km={TRANSLATIONS.km.hero.primary}
                   />
                 </Link>
               </Button>
               <Button variant="secondary" size="large" asChild>
-                <Link href={hero.primary.href} variant="unstyled">
+                <Link href={hero.secondary.href} variant="unstyled">
                   <Trans
-                    en="Establish Uplink"
-                    km={TRANSLATIONS.km.hero.primary}
+                    en={hero.secondary.label}
+                    km={TRANSLATIONS.km.hero.secondary}
                   />
                 </Link>
               </Button>
             </div>
 
-            <div className="flex flex-col gap-2 mt-6">
+            <div className="mt-7 flex flex-col gap-2">
               <p className="flex items-center gap-2">
                 <Icon icon={LocationIcon} />
-                <Text as="span" variant="body-sm">
+                <Text as="span" variant="body-sm" tone="muted">
                   <Trans
                     en={hero.location}
                     km={TRANSLATIONS.km.hero.location}
                   />
                 </Text>
               </p>
-              <p className="flex items-center gap-2 ml-1">
+              <p className="ml-0.5 flex items-center gap-2">
                 <span className="relative flex size-2 shrink-0">
                   {site.availability.available ? (
                     <span
@@ -155,7 +130,7 @@ export async function Hero() {
                     )}
                   />
                 </span>
-                <Text as="span" variant="body-sm">
+                <Text as="span" variant="body-sm" tone="muted">
                   <Trans
                     en={site.availability.label}
                     km={TRANSLATIONS.km.hero.availability}
@@ -169,6 +144,41 @@ export async function Hero() {
                 <SocialList items={socials} />
               </div>
             ) : null}
+          </div>
+
+          {/* Column 2: Framed Portrait Box */}
+          <div
+            className={cn(
+              tokens.layout["hero-col-mockup"],
+              "flex items-center justify-center lg:justify-end",
+            )}
+          >
+            <figure
+              className={cn(
+                "w-full max-w-sm",
+                tokens.overrides["photo-frame-card"],
+              )}
+            >
+              <div className="relative aspect-4/5 w-full overflow-hidden">
+                <Image
+                  src={hero.portrait.src}
+                  alt={hero.portrait.alt || "Chea Rotha"}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 100vw, 384px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className={tokens.overrides["photo-frame-caption"]}>
+                <span>
+                  <Trans
+                    en="Applied Math & Statistics · ITC"
+                    km="គណិតវិទ្យាអនុវត្ត និងស្ថិតិ · ITC"
+                  />
+                </span>
+                <Badge variant="success">2025</Badge>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </Container>

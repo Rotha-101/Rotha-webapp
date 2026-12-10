@@ -83,7 +83,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
               );
             }
             return (
-              <p key={lIdx} className={cn(tokens.typography["body-md"], "leading-relaxed text-fg")}>
+              <p key={lIdx} className={tokens.overrides["article-body"]}>
                 {trimmed}
               </p>
             );
@@ -115,7 +115,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             <span className={tokens.overrides["badge-code"]}>
               {article.categoryName || "Engineering"}
             </span>
-            <span className="flex items-center gap-1 text-xs text-neutral-500">
+            <span className={cn("flex items-center gap-1", tokens.overrides["card-meta"])}>
               <Icon icon={ClockIcon} />
               {article.readingTimeMinutes} min read
             </span>

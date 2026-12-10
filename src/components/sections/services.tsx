@@ -31,7 +31,7 @@ export function Services() {
             semantics from any list whose markers are removed. */}
         <ul
           role="list"
-          className={cn(tokens.layout["feature-grid-3"], "mt-16")}
+          className={cn(tokens.layout["feature-grid-3"], "mt-10 sm:mt-12")}
         >
           {CAPABILITIES.items.map((item) => {
             const itemKm = km.items[item.id];
@@ -40,7 +40,7 @@ export function Services() {
                 key={item.id}
                 as="li"
                 surface="muted"
-                className="group flex flex-col items-start gap-4 p-7"
+                className="group flex flex-col items-start gap-3 p-6"
               >
                 {/* Look up by item.icon, never item.id — id names the
                     capability, icon names the glyph. */}
@@ -50,7 +50,7 @@ export function Services() {
                 <Text as="h3" variant="title-md">
                   <Trans en={item.title} km={itemKm?.title ?? item.title} />
                 </Text>
-                <Text variant="body-md" className="text-pretty">
+                <Text variant="body-md" tone="muted" className="text-pretty">
                   <Trans en={item.body} km={itemKm?.body ?? item.body} />
                 </Text>
               </Card>

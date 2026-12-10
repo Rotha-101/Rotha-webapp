@@ -31,7 +31,7 @@ export async function Experience() {
         {/* max-w-4xl inside the wider container: at full width bullet lines
             run near 150 characters. 896px minus the card padding lands them
             at a readable 65-80 characters per line. */}
-        <ul role="list" className="mt-12 sm:mt-16 flex w-full flex-col gap-6 sm:gap-8">
+        <ul role="list" className="mt-10 sm:mt-12 flex w-full flex-col gap-6 sm:gap-8">
           {experience.roles.map((role) => (
             <ExperienceCard key={role.id} role={role} />
           ))}

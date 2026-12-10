@@ -39,7 +39,7 @@ export async function Work() {
 
         <ul
           role="list"
-          className={cn(tokens.layout["feature-grid-2"], "mt-16")}
+          className={cn(tokens.layout["feature-grid-2"], "mt-10 sm:mt-12")}
         >
           <li className="md:col-span-2">
             <ProjectCard project={flagship} sizes={FLAGSHIP_SIZES} featured />

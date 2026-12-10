@@ -35,7 +35,7 @@ export async function TechStack() {
 
         <ul
           role="list"
-          className={cn(tokens.layout["feature-grid-2"], "mt-16")}
+          className={cn(tokens.layout["feature-grid-2"], "mt-10 sm:mt-12")}
         >
           {tech.groups.map((group, index) => {
             const t = group.title.toLowerCase();
