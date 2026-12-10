@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../design/primer.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -7,6 +8,59 @@
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
   --font-khmer: var(--font-kantumruy);
+
+  --color-canvas: var(--bg-canvas);
+  --color-canvas-subtle: var(--bg-canvas-subtle);
+  --color-canvas-inset: var(--bg-canvas-inset);
+  --color-overlay: var(--bg-overlay);
+  --color-fg: var(--fg-default);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-on-emphasis: var(--fg-on-emphasis);
+  --color-line: var(--border-default);
+  --color-line-muted: var(--border-muted);
+  --color-line-strong: var(--border-emphasis);
+  --color-accent: var(--accent-fg);
+  --color-accent-emphasis: var(--accent-emphasis);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-muted: var(--accent-muted);
+  --color-success: var(--success-fg);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-muted: var(--success-muted);
+  --color-attention: var(--attention-fg);
+  --color-attention-subtle: var(--attention-subtle);
+  --color-attention-muted: var(--attention-muted);
+  --color-danger: var(--danger-fg);
+  --color-danger-emphasis: var(--danger-emphasis);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-muted: var(--danger-muted);
+  --color-done: var(--done-fg);
+  --color-done-subtle: var(--done-subtle);
+  --color-hover: var(--bg-hover);
+  --color-neutral-muted: var(--neutral-muted);
+  --color-btn: var(--btn-bg);
+  --color-btn-hover: var(--btn-bg-hover);
+  --color-btn-active: var(--btn-bg-active);
+  --color-btn-border: var(--btn-border);
+  --color-btn-primary: var(--btn-primary-bg);
+  --color-btn-primary-hover: var(--btn-primary-bg-hover);
+  --color-btn-primary-active: var(--btn-primary-bg-active);
+  --color-btn-primary-border: var(--btn-primary-border);
+  --color-btn-danger: var(--btn-danger-fg);
+  --color-btn-danger-hover: var(--btn-danger-bg-hover);
+  --color-header: var(--header-bg);
+  --color-control: var(--control-bg);
+  --color-control-disabled: var(--control-bg-disabled);
+  --color-focus: var(--focus-outline);
+  --color-backdrop: var(--bg-backdrop);
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  /* shadow-xs/sm/md/lg: Tailwind's shadow utilities read var(--shadow-*) from
+     @layer theme, and primer.css (unlayered) redefines those same names per
+     theme, so it wins. */
+  --shadow-xl: var(--shadow-overlay);
+  --inset-shadow-xs: var(--shadow-inset);
 }
 
 @theme {

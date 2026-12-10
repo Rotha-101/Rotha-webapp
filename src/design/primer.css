@@ -1,0 +1,149 @@
+/* Rotha Primer — CSS variables generated from design-system/rotha-primer/tokens.json */
+:root,
+[data-theme="light"] {
+  --bg-canvas: #ffffff;
+  --bg-canvas-subtle: #f6f8fa;
+  --bg-canvas-inset: #f6f8fa;
+  --bg-overlay: #ffffff;
+  --bg-backdrop: #1f232866;
+  --bg-hover: #818b981a;
+  --fg-default: #1f2328;
+  --fg-muted: #59636e;
+  --fg-subtle: #818b98;
+  --fg-on-emphasis: #ffffff;
+  --border-default: #d1d9e0;
+  --border-muted: #d1d9e0b3;
+  --border-emphasis: #818b98;
+  --accent-fg: #0969da;
+  --accent-emphasis: #0969da;
+  --accent-muted: #54aeff66;
+  --accent-subtle: #ddf4ff;
+  --success-fg: #1a7f37;
+  --success-emphasis: #1f883d;
+  --success-muted: #4ac26b66;
+  --success-subtle: #dafbe1;
+  --attention-fg: #9a6700;
+  --attention-emphasis: #9a6700;
+  --attention-muted: #d4a72c66;
+  --attention-subtle: #fff8c5;
+  --danger-fg: #d1242f;
+  --danger-emphasis: #cf222e;
+  --danger-muted: #ff818266;
+  --danger-subtle: #ffebe9;
+  --done-fg: #8250df;
+  --done-emphasis: #8250df;
+  --done-subtle: #fbefff;
+  --neutral-emphasis: #59636e;
+  --neutral-muted: #818b981f;
+  --btn-bg: #f6f8fa;
+  --btn-bg-hover: #eff2f5;
+  --btn-bg-active: #e6eaef;
+  --btn-border: #d1d9e0;
+  --btn-primary-bg: #1f883d;
+  --btn-primary-bg-hover: #1c8139;
+  --btn-primary-bg-active: #197935;
+  --btn-primary-border: #1f232826;
+  --btn-danger-fg: #d1242f;
+  --btn-danger-bg-hover: #a40e26;
+  --header-bg: #f6f8fa;
+  --control-bg: #ffffff;
+  --control-bg-disabled: #eff2f5;
+  --focus-outline: #0969da;
+  --shadow-inset: inset 0 1px 0 0 #1f23280a;
+  --shadow-xs: 0 1px 0 0 #1f23280d;
+  --shadow-sm: 0 1px 1px 0 #1f23280f, 0 1px 3px 0 #1f23280f;
+  --shadow-md: 0 0 0 1px #d1d9e080, 0 6px 12px -3px #25292e0a, 0 6px 18px 0 #25292e1f;
+  --shadow-lg:
+    0 0 0 1px #d1d9e0,
+    0 8px 16px -4px #25292e14,
+    0 4px 32px -4px #25292e14,
+    0 24px 48px -12px #25292e14,
+    0 48px 96px -24px #25292e14;
+  --shadow-overlay: 0 0 0 1px #d1d9e0, 0 40px 80px 0 #25292e3d;
+}
+
+.dark,
+[data-theme="dark"] {
+  --bg-canvas: #0d1117;
+  --bg-canvas-subtle: #151b23;
+  --bg-canvas-inset: #010409;
+  --bg-overlay: #151b23;
+  --bg-backdrop: #01040999;
+  --bg-hover: #656c7633;
+  --fg-default: #f0f6fc;
+  --fg-muted: #9198a1;
+  --fg-subtle: #656c76;
+  --fg-on-emphasis: #ffffff;
+  --border-default: #3d444d;
+  --border-muted: #3d444db3;
+  --border-emphasis: #656c76;
+  --accent-fg: #4493f8;
+  --accent-emphasis: #1f6feb;
+  --accent-muted: #4493f866;
+  --accent-subtle: #388bfd1a;
+  --success-fg: #3fb950;
+  --success-emphasis: #238636;
+  --success-muted: #2ea04366;
+  --success-subtle: #2ea04326;
+  --attention-fg: #d29922;
+  --attention-emphasis: #9e6a03;
+  --attention-muted: #bb800966;
+  --attention-subtle: #bb800926;
+  --danger-fg: #f85149;
+  --danger-emphasis: #da3633;
+  --danger-muted: #f8514966;
+  --danger-subtle: #f851491a;
+  --done-fg: #ab7df8;
+  --done-emphasis: #8957e5;
+  --done-subtle: #ab7df826;
+  --neutral-emphasis: #656c76;
+  --neutral-muted: #656c7633;
+  --btn-bg: #212830;
+  --btn-bg-hover: #262c36;
+  --btn-bg-active: #2a313c;
+  --btn-border: #3d444d;
+  --btn-primary-bg: #238636;
+  --btn-primary-bg-hover: #29903b;
+  --btn-primary-bg-active: #2e9a40;
+  --btn-primary-border: #f0f6fc1a;
+  --btn-danger-fg: #fa5e55;
+  --btn-danger-bg-hover: #b62324;
+  --header-bg: #010409;
+  --control-bg: #0d1117;
+  --control-bg-disabled: #212830;
+  --focus-outline: #1f6feb;
+  --shadow-inset: inset 0 1px 0 0 #0104093d;
+  --shadow-xs: 0 1px 0 0 #0104091a;
+  --shadow-sm: 0 1px 1px 0 #01040999, 0 1px 3px 0 #01040999;
+  --shadow-md: 0 0 0 1px #3d444d, 0 6px 12px -3px #01040966, 0 6px 18px 0 #01040966;
+  --shadow-lg:
+    0 0 0 1px #3d444d,
+    0 8px 16px -4px #01040966,
+    0 4px 32px -4px #01040966,
+    0 24px 48px -12px #01040966,
+    0 48px 96px -24px #01040966;
+  --shadow-overlay: 0 0 0 1px #3d444d, 0 40px 80px 0 #010409cc;
+}
+
+:root {
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 40px;
+  --header-height: 64px;
+  --container-max: 1280px;
+}
