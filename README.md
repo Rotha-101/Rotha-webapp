@@ -76,15 +76,15 @@ To change what the site says, sign in at `/admin`. To change how it looks, edit
 Requires **Node 22.18 or newer** and **Docker** (for the local database).
 
 ```bash
-git clone https://github.com/chearotha/chearotha.dev.git
-cd chearotha.dev
+git clone https://github.com/Rotha-101/Rotha-webapp.git
+cd Rotha-webapp
 npm install
 cp .env.example .env.local        # then set ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME
 npm run db:up                     # Postgres 17 in Docker on localhost:5436
 npm run db:migrate                # create the tables
 npm run db:seed                   # load the current site content and images
 npm run db:create-admin           # your first administrator
-npm run dev                       # http://localhost:3002 — CMS at /admin
+npm run dev                       # http://localhost:3000 — CMS at /admin
 ```
 
 The page is prerendered **from the database**, so `build` and `verify` need it running.
@@ -92,7 +92,7 @@ Locally, uploaded images are stored in `.uploads/`; leave `BLOB_READ_WRITE_TOKEN
 
 | Script | What it does |
 |---|---|
-| `npm run dev` | Development server on port 3002 |
+| `npm run dev` | Development server on port 3000 |
 | `npm run build` | Production build |
 | `npm run verify` | Types, lint, design-token/anchor/duration checks, unit tests and the build — the single gate before shipping |
 | `npm run test:unit` | Fast unit tests (no database) |
@@ -143,4 +143,4 @@ agents on the house rules.
 ## License
 
 Code is [MIT](LICENSE) (template © Sagar Shah). The content is personal — the copy, photo,
-CV and work history describe Eh Sonthorng; please replace them with your own.
+CV and work history belong to Chea Rotha; please replace them with your own.
