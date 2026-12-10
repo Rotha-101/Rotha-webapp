@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, PlusIcon, TrashIcon } from "@primer/octicons-react";
 import { useRef, useState } from "react";
 
 import { useFieldId, useFieldError, useFormState } from "@/components/admin/action-form";
@@ -53,13 +53,13 @@ function RowControls({
   return (
     <span className="inline-flex shrink-0 items-center gap-1">
       <Button variant="icon" aria-label={`Move ${label} up`} disabled={index === 0} onClick={() => onMove(-1)}>
-        <Icon icon={ArrowUp} />
+        <Icon icon={ArrowUpIcon} />
       </Button>
       <Button variant="icon" aria-label={`Move ${label} down`} disabled={index === count - 1} onClick={() => onMove(1)}>
-        <Icon icon={ArrowDown} />
+        <Icon icon={ArrowDownIcon} />
       </Button>
       <Button variant="icon" aria-label={`Remove ${label}`} disabled={!canRemove} onClick={onRemove}>
-        <Icon icon={Trash2} />
+        <Icon icon={TrashIcon} />
       </Button>
     </span>
   );
@@ -157,7 +157,7 @@ export function StringListEditor({
       {listError ? <p className={tokens.overrides["field-error"]}>{listError}</p> : null}
       <div>
         <Button variant="secondary" onClick={() => add("")}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           {addLabel}
         </Button>
       </div>
@@ -268,7 +268,7 @@ export function TerminalLinesEditor({ name, defaultLines }: { name: string; defa
       {listError ? <p className={tokens.overrides["field-error"]}>{listError}</p> : null}
       <div>
         <Button variant="secondary" onClick={() => add({ kind: "branch", text: "" })} disabled={rows.length >= 12}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           Add line
         </Button>
       </div>
@@ -351,7 +351,7 @@ export function SocialLinksEditor({ name, defaultLinks }: { name: string; defaul
           onClick={() => add({ label: "", href: "https://", icon: rows.some((r) => r.value.icon === "github") ? "x" : "github" })}
           disabled={rows.length >= 2}
         >
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           Add social link
         </Button>
       </div>

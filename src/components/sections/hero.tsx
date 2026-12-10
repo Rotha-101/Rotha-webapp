@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { LocationIcon } from "@primer/octicons-react";
 
 import { BrandGitHub } from "@/components/icons/brand/github";
 import { BrandX } from "@/components/icons/brand/x";
@@ -35,43 +35,21 @@ export async function Hero() {
     <Section id="hero" surface="canvas" labelledBy={headingId("hero")}>
       <Container>
         <div className={tokens.layout["hero-grid"]}>
-          {/* Column 1: Organic Morphing Photo Blob */}
+          {/* Column 1: Framed Portrait */}
           <div
             className={cn(
               tokens.layout["hero-col-mockup"],
               "order-2 lg:order-1 flex justify-center lg:justify-start items-center",
             )}
           >
-            <div className={tokens.overrides["hero-blob-wrap"]}>
-              <div
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-glow"]}
-              />
-              <div
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-1"]}
-              />
-              <div
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-2"]}
-              />
-              <div className={tokens.overrides["hero-blob-3"]}>
-                <Image
-                  src={hero.portrait.src}
-                  alt={hero.portrait.alt || "Chea Rotha"}
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 288px, 384px"
-                  className={tokens.overrides["hero-blob-image"]}
-                />
-              </div>
-              <span
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-dot"]}
-              />
-              <span
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-dot-float"]}
+            <div className={cn("relative aspect-square w-72 sm:w-80 mx-auto", tokens.overrides["photo-frame"])}>
+              <Image
+                src={hero.portrait.src}
+                alt={hero.portrait.alt || "Chea Rotha"}
+                fill
+                priority
+                sizes="(max-width: 640px) 288px, 320px"
+                className={tokens.overrides["hero-blob-image"]}
               />
             </div>
           </div>
@@ -96,14 +74,9 @@ export async function Hero() {
 
             <h1
               id={headingId("hero")}
-              className={tokens.overrides["hero-headline"]}
+              className={cn("mt-3", tokens.overrides["hero-headline"])}
             >
-              <span className={tokens.overrides["hero-name-solid"]}>
-                CHEA
-              </span>
-              <span className={tokens.overrides["hero-name-outline"]}>
-                ROTHA
-              </span>
+              Chea Rotha
             </h1>
 
             <div className={tokens.overrides["hero-title-badge"]}>
@@ -132,8 +105,8 @@ export async function Hero() {
               />
             </Text>
 
-            <div className="flex flex-wrap items-center gap-4 mt-8">
-              <Button variant="primary" asChild>
+            <div className="flex flex-wrap items-center gap-3 mt-6">
+              <Button variant="primary" size="large" asChild>
                 <Link href={hero.secondary.href} variant="unstyled">
                   <Trans
                     en="Initialize Projects"
@@ -141,7 +114,7 @@ export async function Hero() {
                   />
                 </Link>
               </Button>
-              <Button variant="secondary" asChild>
+              <Button variant="secondary" size="large" asChild>
                 <Link href={hero.primary.href} variant="unstyled">
                   <Trans
                     en="Establish Uplink"
@@ -153,7 +126,7 @@ export async function Hero() {
 
             <div className="flex flex-col gap-2 mt-6">
               <p className="flex items-center gap-2">
-                <Icon icon={MapPin} />
+                <Icon icon={LocationIcon} />
                 <Text as="span" variant="body-sm">
                   <Trans
                     en={hero.location}

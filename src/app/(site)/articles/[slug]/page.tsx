@@ -1,4 +1,4 @@
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeftIcon, ClockIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NextLink from "next/link";
@@ -105,7 +105,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             tokens.overrides["link-hover"],
           )}
         >
-          <Icon icon={ArrowLeft} />
+          <Icon icon={ArrowLeftIcon} />
           Back to Knowledge Hub
         </NextLink>
 
@@ -116,7 +116,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
               {article.categoryName || "Engineering"}
             </span>
             <span className="flex items-center gap-1 text-xs text-neutral-500">
-              <Icon icon={Clock} />
+              <Icon icon={ClockIcon} />
               {article.readingTimeMinutes} min read
             </span>
           </div>

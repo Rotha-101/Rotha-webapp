@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRightIcon } from "@primer/octicons-react";
 
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
@@ -110,7 +110,7 @@ export function ProjectCard({
                 en={project.linkLabel}
                 km={TRANSLATIONS.km.work.viewProject}
               />
-              <Icon icon={ArrowUpRight} />
+              <Icon icon={ArrowUpRightIcon} />
             </Link>
           </Button>
         </div>

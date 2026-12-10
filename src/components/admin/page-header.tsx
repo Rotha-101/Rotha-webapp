@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeftIcon } from "@primer/octicons-react";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 
@@ -30,7 +30,7 @@ export function PageHeader({
             tokens.overrides["focus-ring-inline"],
           )}
         >
-          <Icon icon={ArrowLeft} />
+          <Icon icon={ArrowLeftIcon} />
           {back.label}
         </NextLink>
       ) : null}

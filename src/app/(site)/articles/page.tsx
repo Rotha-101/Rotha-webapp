@@ -1,4 +1,4 @@
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRightIcon, ClockIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
@@ -123,7 +123,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
               <Button variant="text-link" asChild>
                 <NextLink href={`/articles/${featured.slug}`}>
                   Read full article
-                  <Icon icon={ArrowRight} />
+                  <Icon icon={ArrowRightIcon} />
                 </NextLink>
               </Button>
             </div>
@@ -142,7 +142,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
                   <div className="flex items-center justify-between text-xs text-neutral-500">
                     <span className={tokens.overrides["badge-code"]}>{art.categoryName || "AI/ML"}</span>
                     <span className="flex items-center gap-1">
-                      <Icon icon={Clock} />
+                      <Icon icon={ClockIcon} />
                       {art.readingTimeMinutes}m read
                     </span>
                   </div>
@@ -171,7 +171,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
                     <Button variant="text-link" asChild>
                       <NextLink href={`/articles/${art.slug}`}>
                         Read
-                        <Icon icon={ArrowRight} />
+                        <Icon icon={ArrowRightIcon} />
                       </NextLink>
                     </Button>
                   </div>

@@ -2,29 +2,29 @@
 
 import { useEffect, useState } from "react";
 import {
-  Activity,
-  AlertTriangle,
-  Award,
-  BookOpen,
-  Calculator,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Download,
-  FileText,
-  LayoutGrid,
-  Maximize2,
-  MessageSquare,
-  Minimize2,
-  Moon,
-  Network,
-  Package,
-  ShieldCheck,
-  Sparkles,
-  Sun,
-  Wrench,
-  Zap,
-} from "lucide-react";
+  AlertIcon,
+  AppsIcon,
+  BookIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  CommentIcon,
+  DownloadIcon,
+  FileIcon,
+  MoonIcon,
+  NumberIcon,
+  PackageIcon,
+  PulseIcon,
+  ScreenFullIcon,
+  ScreenNormalIcon,
+  ShieldCheckIcon,
+  SparkleFillIcon,
+  SunIcon,
+  ToolsIcon,
+  TrophyIcon,
+  WorkflowIcon,
+  ZapIcon,
+} from "@primer/octicons-react";
 
 import { cn } from "@/lib/cn";
 
@@ -221,7 +221,7 @@ export function SntPresentationDeck() {
             className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
             title={isFullscreen ? "Exit Fullscreen" : "Fullscreen Slide Deck"}
           >
-            {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+            {isFullscreen ? <ScreenNormalIcon className="h-4 w-4" /> : <ScreenFullIcon className="h-4 w-4" />}
           </button>
         </div>
       </div>
@@ -257,16 +257,16 @@ export function SntPresentationDeck() {
                     )}
                   >
                     <span className="flex items-center gap-2 truncate">
-                      {topic.id === 1 && <LayoutGrid className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 2 && <FileText className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 3 && <ShieldCheck className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 4 && <Network className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 5 && <Activity className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 6 && <Wrench className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 7 && <Package className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 8 && <Award className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 9 && <Zap className="h-3.5 w-3.5 shrink-0" />}
-                      {topic.id === 10 && <Sparkles className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 1 && <AppsIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 2 && <FileIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 3 && <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 4 && <WorkflowIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 5 && <PulseIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 6 && <ToolsIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 7 && <PackageIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 8 && <TrophyIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 9 && <ZapIcon className="h-3.5 w-3.5 shrink-0" />}
+                      {topic.id === 10 && <SparkleFillIcon className="h-3.5 w-3.5 shrink-0" />}
                       <span className="truncate">{topic.navLabel}</span>
                     </span>
                     <span
@@ -292,7 +292,7 @@ export function SntPresentationDeck() {
               onClick={handleExportPdf}
               className="w-full flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-3 text-xs transition-colors shadow-sm"
             >
-              <Download className="h-3.5 w-3.5" />
+              <DownloadIcon className="h-3.5 w-3.5" />
               <span>Export PDF Slide</span>
             </button>
 
@@ -301,7 +301,7 @@ export function SntPresentationDeck() {
               onClick={() => setIsDarkMode(!isDarkMode)}
               className="w-full flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white font-medium py-2 px-3 text-xs transition-colors border border-slate-800"
             >
-              {isDarkMode ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-blue-400" />}
+              {isDarkMode ? <SunIcon className="h-3.5 w-3.5 text-amber-400" /> : <MoonIcon className="h-3.5 w-3.5 text-blue-400" />}
               <span>{isDarkMode ? "Light Mode" : "Dark Theme"}</span>
             </button>
           </div>
@@ -334,7 +334,7 @@ export function SntPresentationDeck() {
                   className="h-8 w-8 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                   title="Previous Slide"
                 >
-                  <ChevronLeft className="h-4 w-4" />
+                  <ChevronLeftIcon className="h-4 w-4" />
                 </button>
 
                 <div className="px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-mono font-bold tracking-wider">
@@ -347,7 +347,7 @@ export function SntPresentationDeck() {
                   className="h-8 w-8 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                   title="Next Slide"
                 >
-                  <ChevronRight className="h-4 w-4" />
+                  <ChevronRightIcon className="h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -368,7 +368,7 @@ export function SntPresentationDeck() {
                     <div className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/20 p-4.5 transition-all">
                       <div className="flex items-center gap-2.5 font-bold text-sm text-rose-950 dark:text-rose-200 mb-1.5">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-200/80 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">
-                          <Calculator className="h-4 w-4" />
+                          <NumberIcon className="h-4 w-4" />
                         </span>
                         <span>Manual Math on Calculators</span>
                       </div>
@@ -381,7 +381,7 @@ export function SntPresentationDeck() {
                     <div className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/20 p-4.5 transition-all">
                       <div className="flex items-center gap-2.5 font-bold text-sm text-rose-950 dark:text-rose-200 mb-1.5">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-200/80 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">
-                          <MessageSquare className="h-4 w-4" />
+                          <CommentIcon className="h-4 w-4" />
                         </span>
                         <span>Chat Group Chaos (Telegram)</span>
                       </div>
@@ -394,7 +394,7 @@ export function SntPresentationDeck() {
                     <div className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/20 p-4.5 transition-all">
                       <div className="flex items-center gap-2.5 font-bold text-sm text-rose-950 dark:text-rose-200 mb-1.5">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-200/80 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">
-                          <BookOpen className="h-4 w-4" />
+                          <BookIcon className="h-4 w-4" />
                         </span>
                         <span>Paper Shift Handover Books</span>
                       </div>
@@ -407,7 +407,7 @@ export function SntPresentationDeck() {
                     <div className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/20 p-4.5 transition-all">
                       <div className="flex items-center gap-2.5 font-bold text-sm text-rose-950 dark:text-rose-200 mb-1.5">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-200/80 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">
-                          <Clock className="h-4 w-4" />
+                          <ClockIcon className="h-4 w-4" />
                         </span>
                         <span>Delayed Morning Reports</span>
                       </div>
@@ -660,7 +660,7 @@ export function SntPresentationDeck() {
                   {/* Digital Synergy Loop Banner */}
                   <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950 p-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
                     <span className="font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
-                      <Zap className="h-4 w-4" />
+                      <ZapIcon className="h-4 w-4" />
                       Digital Synergy Loop:
                     </span>
                     <span className="text-slate-600 dark:text-slate-300 font-medium">
@@ -723,7 +723,7 @@ export function SntPresentationDeck() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-slate-950 p-5">
                       <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold mb-2 text-sm">
-                        <AlertTriangle className="h-5 w-5" />
+                        <AlertIcon className="h-5 w-5" />
                         <span>Avoid EDC Grid Frequency Fines</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -733,7 +733,7 @@ export function SntPresentationDeck() {
 
                     <div className="rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-white dark:bg-slate-950 p-5">
                       <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold mb-2 text-sm">
-                        <ShieldCheck className="h-5 w-5" />
+                        <ShieldCheckIcon className="h-5 w-5" />
                         <span>Thermal Runaway Safeguards</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -743,7 +743,7 @@ export function SntPresentationDeck() {
 
                     <div className="rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-white dark:bg-slate-950 p-5">
                       <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold mb-2 text-sm">
-                        <Clock className="h-5 w-5" />
+                        <ClockIcon className="h-5 w-5" />
                         <span>24/7 Operational Continuity</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -753,7 +753,7 @@ export function SntPresentationDeck() {
 
                     <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-white dark:bg-slate-950 p-5">
                       <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold mb-2 text-sm">
-                        <Award className="h-5 w-5" />
+                        <TrophyIcon className="h-5 w-5" />
                         <span>99.8% Grid Availability Commitment</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -882,7 +882,7 @@ export function SntPresentationDeck() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="rounded-2xl border border-blue-300 dark:border-blue-800 bg-white dark:bg-slate-950 p-4.5">
                       <div className="flex items-center gap-2 font-bold text-sm text-blue-600 dark:text-blue-400 mb-2">
-                        <Sparkles className="h-4 w-4" />
+                        <SparkleFillIcon className="h-4 w-4" />
                         <span>AI Cell Degradation Forecast</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -892,7 +892,7 @@ export function SntPresentationDeck() {
 
                     <div className="rounded-2xl border border-purple-300 dark:border-purple-800 bg-white dark:bg-slate-950 p-4.5">
                       <div className="flex items-center gap-2 font-bold text-sm text-purple-600 dark:text-purple-400 mb-2">
-                        <Activity className="h-4 w-4" />
+                        <PulseIcon className="h-4 w-4" />
                         <span>Substation Mobile Field Companion</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -902,7 +902,7 @@ export function SntPresentationDeck() {
 
                     <div className="rounded-2xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-slate-950 p-4.5">
                       <div className="flex items-center gap-2 font-bold text-sm text-amber-600 dark:text-amber-400 mb-2">
-                        <Network className="h-4 w-4" />
+                        <WorkflowIcon className="h-4 w-4" />
                         <span>Automated Drone Thermal Mapping</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -912,7 +912,7 @@ export function SntPresentationDeck() {
 
                     <div className="rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-950 p-4.5">
                       <div className="flex items-center gap-2 font-bold text-sm text-emerald-600 dark:text-emerald-400 mb-2">
-                        <Zap className="h-4 w-4" />
+                        <ZapIcon className="h-4 w-4" />
                         <span>Autonomous Frequency Arbitrage</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -962,7 +962,7 @@ export function SntPresentationDeck() {
                 className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
               >
                 <span>Next Slide</span>
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRightIcon className="h-4 w-4" />
               </button>
             </div>
           </div>

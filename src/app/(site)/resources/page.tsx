@@ -1,4 +1,10 @@
-import { ArrowUpRight, BookOpen, Database, FileCode, Layers } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  BookIcon,
+  DatabaseIcon,
+  FileCodeIcon,
+  StackIcon,
+} from "@primer/octicons-react";
 import type { Metadata } from "next";
 
 import { Container } from "@/components/primitives/container";
@@ -21,13 +27,13 @@ export default async function LearningResourcesPage() {
   const getIcon = (cat: string) => {
     switch (cat) {
       case "cheatsheet":
-        return FileCode;
+        return FileCodeIcon;
       case "dataset":
-        return Database;
+        return DatabaseIcon;
       case "book":
-        return BookOpen;
+        return BookIcon;
       default:
-        return Layers;
+        return StackIcon;
     }
   };
 
@@ -85,7 +91,7 @@ export default async function LearningResourcesPage() {
                 <Button variant="secondary" asChild className="w-full justify-between">
                   <a href={item.url} target="_blank" rel="noopener noreferrer">
                     Access resource
-                    <Icon icon={ArrowUpRight} />
+                    <Icon icon={ArrowUpRightIcon} />
                   </a>
                 </Button>
               </div>

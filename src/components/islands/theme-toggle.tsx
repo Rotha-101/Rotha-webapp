@@ -1,12 +1,12 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { MoonIcon, SunIcon } from "@primer/octicons-react";
 
 import { Icon } from "@/components/primitives/icon";
-import { useLanguage } from "@/lib/i18n";
-import { useTheme } from "@/lib/theme";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
+import { useLanguage } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 
 type ThemeToggleProps = {
   className?: string;
@@ -33,17 +33,12 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       title={ariaLabel}
       onClick={toggleTheme}
       className={cn(
-        tokens.components["button-icon-circular"],
+        "inline-flex size-8 items-center justify-center rounded-md border border-transparent bg-transparent text-fg-muted hover:bg-hover hover:text-fg transition-colors cursor-pointer",
         tokens.overrides["focus-ring"],
-        "cursor-pointer",
         className,
       )}
     >
-      {isDark ? (
-        <Icon icon={Sun} size="sm" />
-      ) : (
-        <Icon icon={Moon} size="sm" />
-      )}
+      {isDark ? <Icon icon={SunIcon} size="sm" /> : <Icon icon={MoonIcon} size="sm" />}
     </button>
   );
 }

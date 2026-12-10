@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle, Clock } from "lucide-react";
+import { ArrowRightIcon, CheckCircleIcon, ClockIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
@@ -50,7 +50,7 @@ export default async function CoursesHubPage() {
                 <div className="flex items-center justify-between">
                   <span className={tokens.overrides["badge-code"]}>{c.category}</span>
                   <div className="flex items-center gap-1.5 text-xs text-neutral-500">
-                    <Icon icon={Clock} />
+                    <Icon icon={ClockIcon} />
                     <span>{c.estimatedDuration}</span>
                   </div>
                 </div>
@@ -74,7 +74,7 @@ export default async function CoursesHubPage() {
                       {c.objectives.slice(0, 3).map((obj) => (
                         <li key={obj} className="flex items-start gap-2 text-xs text-neutral-600 dark:text-neutral-400">
                           <span className="shrink-0 text-emerald-500 mt-0.5">
-                            <Icon icon={CheckCircle} />
+                            <Icon icon={CheckCircleIcon} />
                           </span>
                           <span>{obj}</span>
                         </li>
@@ -93,7 +93,7 @@ export default async function CoursesHubPage() {
                 <Button variant="primary" asChild className="w-full justify-center">
                   <NextLink href={`/courses/${c.slug}`}>
                     Explore course & syllabus
-                    <Icon icon={ArrowRight} />
+                    <Icon icon={ArrowRightIcon} />
                   </NextLink>
                 </Button>
               </div>

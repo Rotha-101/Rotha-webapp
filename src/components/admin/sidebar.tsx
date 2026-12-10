@@ -1,25 +1,25 @@
 import {
-  BadgeCheck,
-  BookOpen,
-  BookmarkCheck,
-  BriefcaseBusiness,
-  CircleHelp,
-  Code2,
-  FileText,
-  Globe,
-  GraduationCap,
-  History,
-  Images,
-  KeyRound,
-  Layers,
-  LayoutDashboard,
-  MessageSquareQuote,
-  Newspaper,
-  ShieldCheck,
-  UserRound,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+  BookIcon,
+  BookmarkIcon,
+  BriefcaseIcon,
+  CodeIcon,
+  FileIcon,
+  GlobeIcon,
+  HistoryIcon,
+  HomeIcon,
+  ImageIcon,
+  KeyIcon,
+  MortarBoardIcon,
+  NoteIcon,
+  PeopleIcon,
+  PersonIcon,
+  QuestionIcon,
+  QuoteIcon,
+  ShieldCheckIcon,
+  StackIcon,
+  VerifiedIcon,
+  type Icon as PrimerIcon,
+} from "@primer/octicons-react";
 
 import { AdminNavLink } from "@/components/admin/admin-nav-link";
 import { Icon } from "@/components/primitives/icon";
@@ -30,46 +30,46 @@ import * as tokens from "@/design/tokens";
 interface NavItem {
   readonly href: string;
   readonly label: string;
-  readonly icon: LucideIcon;
+  readonly icon: PrimerIcon;
   readonly permission?: Permission;
 }
 
 const GROUPS: readonly { readonly heading: string; readonly items: readonly NavItem[] }[] = [
   {
     heading: "Overview",
-    items: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }],
+    items: [{ href: "/admin", label: "Dashboard", icon: HomeIcon }],
   },
   {
     heading: "Knowledge & Learning",
     items: [
-      { href: "/admin/research", label: "Research papers", icon: FileText, permission: "content:write" },
-      { href: "/admin/articles", label: "Articles", icon: BookOpen, permission: "content:write" },
-      { href: "/admin/tutorials", label: "Tutorials", icon: Code2, permission: "content:write" },
-      { href: "/admin/courses", label: "Short courses", icon: GraduationCap, permission: "content:write" },
-      { href: "/admin/news", label: "Tech news", icon: Newspaper, permission: "content:write" },
-      { href: "/admin/resources", label: "Resources", icon: BookmarkCheck, permission: "content:write" },
+      { href: "/admin/research", label: "Research papers", icon: FileIcon, permission: "content:write" },
+      { href: "/admin/articles", label: "Articles", icon: BookIcon, permission: "content:write" },
+      { href: "/admin/tutorials", label: "Tutorials", icon: CodeIcon, permission: "content:write" },
+      { href: "/admin/courses", label: "Short courses", icon: MortarBoardIcon, permission: "content:write" },
+      { href: "/admin/news", label: "Tech news", icon: NoteIcon, permission: "content:write" },
+      { href: "/admin/resources", label: "Resources", icon: BookmarkIcon, permission: "content:write" },
     ],
   },
   {
     heading: "Portfolio & Bio",
     items: [
-      { href: "/admin/profile", label: "Profile & page copy", icon: UserRound },
-      { href: "/admin/projects", label: "Projects", icon: BriefcaseBusiness },
-      { href: "/admin/experience", label: "Experience", icon: History },
-      { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
-      { href: "/admin/faq", label: "FAQ", icon: CircleHelp },
-      { href: "/admin/tech", label: "Tech stack", icon: Layers },
-      { href: "/admin/trust", label: "Client logos", icon: BadgeCheck },
-      { href: "/admin/media", label: "Media library", icon: Images },
+      { href: "/admin/profile", label: "Profile & page copy", icon: PersonIcon },
+      { href: "/admin/projects", label: "Projects", icon: BriefcaseIcon },
+      { href: "/admin/experience", label: "Experience", icon: HistoryIcon },
+      { href: "/admin/testimonials", label: "Testimonials", icon: QuoteIcon },
+      { href: "/admin/faq", label: "FAQ", icon: QuestionIcon },
+      { href: "/admin/tech", label: "Tech stack", icon: StackIcon },
+      { href: "/admin/trust", label: "Client logos", icon: VerifiedIcon },
+      { href: "/admin/media", label: "Media library", icon: ImageIcon },
     ],
   },
   {
     heading: "Administration",
     items: [
-      { href: "/admin/audit", label: "Activity logs", icon: ShieldCheck, permission: "users:manage" },
-      { href: "/admin/settings", label: "SEO settings", icon: Globe, permission: "settings:write" },
-      { href: "/admin/users", label: "Users", icon: Users, permission: "users:manage" },
-      { href: "/admin/account", label: "My account", icon: KeyRound },
+      { href: "/admin/audit", label: "Activity logs", icon: ShieldCheckIcon, permission: "users:manage" },
+      { href: "/admin/settings", label: "SEO settings", icon: GlobeIcon, permission: "settings:write" },
+      { href: "/admin/users", label: "Users", icon: PeopleIcon, permission: "users:manage" },
+      { href: "/admin/account", label: "My account", icon: KeyIcon },
     ],
   },
 ];

@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, FileText } from "lucide-react";
+import { ArrowLeftIcon, DownloadIcon, FileIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NextLink from "next/link";
@@ -152,7 +152,7 @@ export default async function ResearchDetailPage({ params }: PageProps) {
             tokens.overrides["link-hover"],
           )}
         >
-          <Icon icon={ArrowLeft} />
+          <Icon icon={ArrowLeftIcon} />
           Back to Research Publications
         </NextLink>
 
@@ -214,7 +214,7 @@ export default async function ResearchDetailPage({ params }: PageProps) {
             {paper.pdfUrl ? (
               <Button variant="primary" asChild>
                 <a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer">
-                  <Icon icon={Download} />
+                  <Icon icon={DownloadIcon} />
                   Download Full PDF
                 </a>
               </Button>
@@ -233,7 +233,7 @@ export default async function ResearchDetailPage({ params }: PageProps) {
         {/* Abstract Box (Academic Paper Standard) */}
         <section aria-label="Abstract" className={cn(tokens.overrides["admin-panel"], "p-6 sm:p-8 flex flex-col gap-3 border-2")}>
           <div className="flex items-center gap-2">
-            <Icon icon={FileText} />
+            <Icon icon={FileIcon} />
             <h2 className={cn(tokens.typography["title-md"], tokens.overrides["count-strong"])}>
               ABSTRACT
             </h2>

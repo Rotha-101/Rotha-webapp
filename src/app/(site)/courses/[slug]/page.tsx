@@ -1,4 +1,10 @@
-import { ArrowLeft, ArrowRight, CheckCircle, FileText, Video } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CheckCircleIcon,
+  FileIcon,
+  VideoIcon,
+} from "@primer/octicons-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NextLink from "next/link";
@@ -53,7 +59,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
             tokens.overrides["link-hover"],
           )}
         >
-          <Icon icon={ArrowLeft} />
+          <Icon icon={ArrowLeftIcon} />
           Back to Courses
         </NextLink>
 
@@ -100,7 +106,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
             <div className="pt-6 border-t border-neutral-200 dark:border-neutral-800">
               <Button variant="secondary" asChild>
                 <NextLink href={`/courses/${course.slug}`}>
-                  <Icon icon={ArrowLeft} />
+                  <Icon icon={ArrowLeftIcon} />
                   Return to Course Syllabus
                 </NextLink>
               </Button>
@@ -152,7 +158,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
                   {course.objectives.map((obj) => (
                     <li key={obj} className="flex items-start gap-2.5 text-sm text-neutral-700 dark:text-neutral-300">
                       <span className="shrink-0 text-emerald-500 mt-1">
-                        <Icon icon={CheckCircle} />
+                        <Icon icon={CheckCircleIcon} />
                       </span>
                       <span>{obj}</span>
                     </li>
@@ -211,7 +217,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
                           >
                             <div className="flex items-center gap-3">
                               <span className="text-neutral-500">
-                                <Icon icon={lesson.videoUrl ? Video : FileText} />
+                                <Icon icon={lesson.videoUrl ? VideoIcon : FileIcon} />
                               </span>
                               <span className={cn(tokens.typography["body-md"], tokens.overrides["count-strong"])}>
                                 {lesson.title}
@@ -222,7 +228,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
                                 {lesson.durationMinutes} min
                               </span>
                               <span className="text-neutral-400">
-                                <Icon icon={ArrowRight} />
+                                <Icon icon={ArrowRightIcon} />
                               </span>
                             </div>
                           </NextLink>

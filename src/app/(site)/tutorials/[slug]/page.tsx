@@ -1,4 +1,9 @@
-import { ArrowLeft, ArrowRight, CheckCircle, ChevronRight } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CheckCircleIcon,
+  ChevronRightIcon,
+} from "@primer/octicons-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NextLink from "next/link";
@@ -62,7 +67,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
               tokens.overrides["link-hover"],
             )}
           >
-            <Icon icon={ArrowLeft} />
+            <Icon icon={ArrowLeftIcon} />
             Back to Tutorials
           </NextLink>
 
@@ -106,7 +111,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                             )}
                           >
                             <span className="truncate">{lesson.title}</span>
-                            {isActive ? <Icon icon={ChevronRight} size="sm" /> : null}
+                            {isActive ? <Icon icon={ChevronRightIcon} size="sm" /> : null}
                           </NextLink>
                         </li>
                       );
@@ -166,7 +171,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                   {prevLesson ? (
                     <Button variant="secondary" asChild>
                       <NextLink href={`/tutorials/${tutorial.slug}?lesson=${prevLesson.slug}`}>
-                        <Icon icon={ArrowLeft} />
+                        <Icon icon={ArrowLeftIcon} />
                         Previous: {prevLesson.title}
                       </NextLink>
                     </Button>
@@ -176,13 +181,13 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                     <Button variant="primary" asChild>
                       <NextLink href={`/tutorials/${tutorial.slug}?lesson=${nextLesson.slug}`}>
                         Next: {nextLesson.title}
-                        <Icon icon={ArrowRight} />
+                        <Icon icon={ArrowRightIcon} />
                       </NextLink>
                     </Button>
                   ) : (
                     <Button variant="primary" asChild>
                       <NextLink href="/tutorials">
-                        <Icon icon={CheckCircle} />
+                        <Icon icon={CheckCircleIcon} />
                         Complete Tutorial!
                       </NextLink>
                     </Button>

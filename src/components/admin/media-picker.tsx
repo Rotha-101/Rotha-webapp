@@ -1,6 +1,6 @@
 "use client";
 
-import { ImagePlus, Upload } from "lucide-react";
+import { ImageIcon, UploadIcon } from "@primer/octicons-react";
 import Image from "next/image";
 import { startTransition, useId, useRef, useState, useTransition } from "react";
 
@@ -107,7 +107,7 @@ export function MediaPicker({
             />
           ) : (
             <div className={cn(tokens.overrides["thumb"], "flex aspect-square w-full items-center justify-center")}>
-              <Icon icon={ImagePlus} size="md" />
+              <Icon icon={ImageIcon} size="md" />
             </div>
           )}
         </div>
@@ -165,7 +165,7 @@ export function MediaPicker({
                 className={cn(tokens.overrides["focus-ring"], "min-h-11 flex-1")}
               />
               <Button variant="primary" onClick={upload} disabled={uploading}>
-                {uploading ? <Spinner /> : <Icon icon={Upload} />}
+                {uploading ? <Spinner /> : <Icon icon={UploadIcon} />}
                 {uploading ? "Uploading…" : "Upload and use"}
               </Button>
             </div>

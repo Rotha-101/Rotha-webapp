@@ -1,4 +1,4 @@
-import { ExternalLink, LogOut, Menu } from "lucide-react";
+import { LinkExternalIcon, SignOutIcon, ThreeBarsIcon } from "@primer/octicons-react";
 import NextLink from "next/link";
 
 import { AdminNav } from "@/components/admin/sidebar";
@@ -57,13 +57,13 @@ export default async function PanelLayout({ children }: { children: React.ReactN
               <Button variant="text-link" asChild className="hidden px-2 py-3 sm:inline-flex">
                 <a href="/" target="_blank" rel="noopener noreferrer">
                   View site
-                  <Icon icon={ExternalLink} />
+                  <Icon icon={LinkExternalIcon} />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </Button>
               <form action={logout}>
                 <Button variant="secondary" type="submit">
-                  <Icon icon={LogOut} />
+                  <Icon icon={SignOutIcon} />
                   Sign out
                 </Button>
               </form>
@@ -79,7 +79,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
                 "cursor-pointer list-none px-4 sm:px-6",
               )}
             >
-              <Icon icon={Menu} />
+              <Icon icon={ThreeBarsIcon} />
               Menu
             </summary>
             <div className="max-h-96 overflow-y-auto px-4 pb-4 sm:px-6">

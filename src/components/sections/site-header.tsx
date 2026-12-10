@@ -86,7 +86,7 @@ export function SiteHeader() {
               {bilingualCv.label}
             </a>
           </Button>
-          <Button variant="primary" asChild className="hidden md:inline-flex">
+          <Button variant="primary" size="small" asChild className="hidden md:inline-flex">
             <a href={NAV.cta.href}>{bilingualCta.label}</a>
           </Button>
           <MobileNav

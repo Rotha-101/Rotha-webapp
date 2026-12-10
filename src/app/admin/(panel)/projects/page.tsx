@@ -1,4 +1,4 @@
-import { Plus, Search, Star } from "lucide-react";
+import { PlusIcon, SearchIcon, StarIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -60,7 +60,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
         actions={
           <Button variant="primary" asChild>
             <NextLink href="/admin/projects/new">
-              <Icon icon={Plus} />
+              <Icon icon={PlusIcon} />
               New project
             </NextLink>
           </Button>
@@ -72,7 +72,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
         <form method="GET" className="flex flex-wrap items-center gap-4">
           <div className="relative flex-1 min-w-64">
             <span className={cn("pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3", tokens.overrides["card-meta"])}>
-              <Icon icon={Search} />
+              <Icon icon={SearchIcon} />
             </span>
             <input
               type="search"
@@ -131,7 +131,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
                         pendingLabel="Featuring…"
                         aria-label={`Make ${p.name} the featured project`}
                       >
-                        <Icon icon={Star} />
+                        <Icon icon={StarIcon} />
                         Make featured
                       </ActionButton>
                     ) : null}

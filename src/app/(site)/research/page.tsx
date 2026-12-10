@@ -1,4 +1,4 @@
-import { ArrowRight, Download, Search } from "lucide-react";
+import { ArrowRightIcon, DownloadIcon, SearchIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
@@ -90,7 +90,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
           <form method="GET" className="flex items-center gap-2 max-w-xs w-full">
             <div className="relative flex-1">
               <span className={cn("pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5", tokens.overrides["card-meta"])}>
-                <Icon icon={Search} />
+                <Icon icon={SearchIcon} />
               </span>
               <input
                 type="search"
@@ -150,7 +150,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                 {featured.pdfUrl ? (
                   <Button variant="secondary" asChild>
                     <a href={featured.pdfUrl} target="_blank" rel="noopener noreferrer">
-                      <Icon icon={Download} />
+                      <Icon icon={DownloadIcon} />
                       PDF Paper
                     </a>
                   </Button>
@@ -159,7 +159,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                 <Button variant="primary" asChild>
                   <NextLink href={`/research/${featured.slug}`}>
                     Read Study
-                    <Icon icon={ArrowRight} />
+                    <Icon icon={ArrowRightIcon} />
                   </NextLink>
                 </Button>
               </div>
@@ -216,7 +216,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                       <Button variant="text-link" asChild>
                         <NextLink href={`/research/${paper.slug}`}>
                           Read Paper
-                          <Icon icon={ArrowRight} />
+                          <Icon icon={ArrowRightIcon} />
                         </NextLink>
                       </Button>
                     </div>

@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { PlusIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -31,7 +31,7 @@ export default async function UsersPage() {
         actions={
           <Button variant="primary" asChild>
             <NextLink href="/admin/users/new">
-              <Icon icon={Plus} />
+              <Icon icon={PlusIcon} />
               New user
             </NextLink>
           </Button>

@@ -1,4 +1,4 @@
-import { ArrowRight, Code2, LineChart } from "lucide-react";
+import { ArrowRightIcon, CodeIcon, GraphIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
@@ -49,7 +49,7 @@ export default async function TutorialsHubPage() {
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
                   <div className="size-12 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-bold">
-                    <Icon icon={tut.icon === "LineChart" ? LineChart : Code2} />
+                    <Icon icon={tut.icon === "LineChart" ? GraphIcon : CodeIcon} />
                   </div>
                   <span className={tokens.overrides["badge-code"]}>
                     {tut.category}
@@ -74,7 +74,7 @@ export default async function TutorialsHubPage() {
                 <Button variant="primary" asChild className="w-full justify-center">
                   <NextLink href={`/tutorials/${tut.slug}`}>
                     Start tutorial
-                    <Icon icon={ArrowRight} />
+                    <Icon icon={ArrowRightIcon} />
                   </NextLink>
                 </Button>
               </div>

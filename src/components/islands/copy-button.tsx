@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { CheckIcon, CopyIcon } from "@primer/octicons-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/primitives/button";
@@ -67,7 +67,7 @@ export function CopyButton({
             copied ? "inline-flex motion-safe:animate-icon-pop" : "inline-flex"
           }
         >
-          <Icon icon={copied ? Check : Copy} />
+          <Icon icon={copied ? CheckIcon : CopyIcon} />
         </span>
       </Button>
       {/* In the DOM, empty, from the first paint: a live region inserted at

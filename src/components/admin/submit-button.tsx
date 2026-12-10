@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { SyncIcon } from "@primer/octicons-react";
 import type { ReactNode } from "react";
 
 import { useFormState } from "@/components/admin/action-form";
@@ -11,7 +11,7 @@ import * as tokens from "@/design/tokens";
 export function Spinner() {
   return (
     <span aria-hidden="true" className={`inline-flex ${tokens.overrides["spinner"]}`}>
-      <Icon icon={LoaderCircle} />
+      <Icon icon={SyncIcon} />
     </span>
   );
 }

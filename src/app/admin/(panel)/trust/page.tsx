@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { PlusIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -41,7 +41,7 @@ export default async function TrustPage() {
         actions={
           <Button variant="primary" asChild>
             <NextLink href="/admin/trust/new">
-              <Icon icon={Plus} />
+              <Icon icon={PlusIcon} />
               New client logo
             </NextLink>
           </Button>

@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { DeviceMobileIcon, MailIcon } from "@primer/octicons-react";
 
 import { CopyButton } from "@/components/islands/copy-button";
 import { headingId } from "@/components/primitives/band-header";
@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 import { Trans } from "@/components/primitives/trans";
 import { TRANSLATIONS } from "@/content/translations";
 
-const ROW_ICONS = { email: Mail, phone: Phone } as const;
+const ROW_ICONS = { email: MailIcon, phone: DeviceMobileIcon } as const;
 
 // Section id is `contact`, not `cta`: the hero, nav and footer all link to
 // #contact. mailto:/tel: render as raw <a> elements, never Link, which would

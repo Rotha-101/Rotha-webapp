@@ -1,4 +1,3 @@
-import type { ComponentType } from "react";
 import {
   CpuIcon,
   DatabaseIcon,
@@ -11,10 +10,8 @@ import {
 
 import type { CapabilityIconName } from "@/content/types";
 
-export type IconGlyph = PrimerIcon | ComponentType<{ className?: string }>;
-
 export type IconProps = {
-  icon: IconGlyph;
+  icon: PrimerIcon;
   // sm is the 16px inline/button size, md the 24px card-header size. No className
   // prop on purpose: if callers could pass classes the page would grow another
   // icon size. Colour still follows the text via currentColor.

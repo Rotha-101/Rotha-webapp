@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { LinkExternalIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
@@ -111,7 +111,7 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
                   <Button variant="secondary" asChild className="shrink-0">
                     <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
                       Original source
-                      <Icon icon={ExternalLink} />
+                      <Icon icon={LinkExternalIcon} />
                     </a>
                   </Button>
                 ) : null}

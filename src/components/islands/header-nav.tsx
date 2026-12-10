@@ -215,14 +215,14 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
           "relative flex items-center gap-1",
         )}
       >
-        {/* Hardware-accelerated sliding active pill */}
+        {/* Hardware-accelerated 2px accent-emphasis active indicator bar */}
         {pillStyle && (
           <span
             aria-hidden="true"
-            className={tokens.overrides["category-tab-pill"]}
+            className="pointer-events-none absolute -bottom-4 h-0.5 rounded-full bg-accent-emphasis transition-all duration-200 ease-out motion-reduce:transition-none"
             style={{
-              left: `${pillStyle.left}px`,
-              width: `${pillStyle.width}px`,
+              left: `${pillStyle.left + 8}px`,
+              width: `${Math.max(pillStyle.width - 16, 16)}px`,
               opacity: pillStyle.opacity,
             }}
           />
