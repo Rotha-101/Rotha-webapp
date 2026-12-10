@@ -58,7 +58,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
     <div className={tokens.overrides["band-canvas"]}>
       <Container className="py-8 flex flex-col gap-8">
         {/* Top Breadcrumb & Title */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
           <NextLink
             href="/tutorials"
             className={cn(
@@ -82,8 +82,8 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
         {/* W3Schools Split View: Sidebar + Lesson Pane */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Chapters & Lessons Sidebar (4 cols) */}
-          <aside className="lg:col-span-4 sticky top-24 flex flex-col gap-4 rounded-xl border border-neutral-200 dark:border-neutral-800 p-5 bg-neutral-50/50 dark:bg-neutral-900/30">
-            <div className="flex flex-col gap-1 pb-3 border-b border-neutral-200 dark:border-neutral-800">
+          <aside className="lg:col-span-4 sticky top-24 flex flex-col gap-4 rounded-xl border border-line p-5 bg-canvas-subtle">
+            <div className="flex flex-col gap-1 pb-3 border-b border-line">
               <span className={tokens.overrides["badge-code"]}>TUTORIAL CURRICULUM</span>
               <h2 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
                 {tutorial.title}
@@ -96,7 +96,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                   <span className={cn(tokens.overrides["card-meta"], tokens.overrides["count-strong"])}>
                     {ch.title}
                   </span>
-                  <ul role="list" className="flex flex-col gap-1 pl-2 border-l-2 border-neutral-200 dark:border-neutral-800">
+                  <ul role="list" className="flex flex-col gap-1 pl-2 border-l-2 border-line">
                     {ch.lessons.map((lesson) => {
                       const isActive = lesson.id === activeLesson?.id;
                       return (
@@ -106,7 +106,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                             className={cn(
                               "flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors",
                               isActive
-                                ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+                                ? "bg-accent-subtle text-accent border border-accent-muted font-semibold"
                                 : tokens.overrides["button-secondary-hover"],
                             )}
                           >
@@ -127,7 +127,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
             {activeLesson ? (
               <div className="flex flex-col gap-6">
                 {/* Lesson Header */}
-                <div className="flex flex-col gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-4">
+                <div className="flex flex-col gap-2 border-b border-line pb-4">
                   <div className="flex items-center gap-2">
                     <span className={tokens.overrides["badge-code"]}>
                       LESSON {currentIndex + 1} OF {allLessons.length}
@@ -140,7 +140,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                 </div>
 
                 {/* Lesson Content Explanation */}
-                <div className="flex flex-col gap-4 text-neutral-800 dark:text-neutral-200 leading-relaxed text-base sm:text-lg">
+                <div className="flex flex-col gap-4 text-fg leading-relaxed text-base sm:text-lg">
                   <p className="whitespace-pre-wrap">{activeLesson.content}</p>
                 </div>
 
@@ -167,7 +167,7 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                 ) : null}
 
                 {/* Bottom Pagination Controls: Previous & Next Lesson */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-neutral-200 dark:border-neutral-800 mt-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-line mt-6">
                   {prevLesson ? (
                     <Button variant="secondary" asChild>
                       <NextLink href={`/tutorials/${tutorial.slug}?lesson=${prevLesson.slug}`}>

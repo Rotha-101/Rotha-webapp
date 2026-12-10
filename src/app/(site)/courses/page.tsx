@@ -43,7 +43,7 @@ export default async function CoursesHubPage() {
               key={c.id}
               className={cn(
                 tokens.overrides["admin-panel"],
-                "flex flex-col justify-between gap-8 p-8 border-2 hover:border-neutral-900 dark:hover:border-white transition-all",
+                "flex flex-col justify-between gap-8 p-8 border-2 hover:border-line-strong hover:shadow-sm transition-all",
               )}
             >
               <div className="flex flex-col gap-5">
@@ -72,7 +72,7 @@ export default async function CoursesHubPage() {
                     </span>
                     <ul role="list" className="flex flex-col gap-1.5">
                       {c.objectives.slice(0, 3).map((obj) => (
-                        <li key={obj} className="flex items-start gap-2 text-xs text-neutral-600 dark:text-neutral-400">
+                        <li key={obj} className="flex items-start gap-2 text-xs text-fg-muted">
                           <span className="shrink-0 text-emerald-500 mt-0.5">
                             <Icon icon={CheckCircleIcon} />
                           </span>
@@ -84,7 +84,7 @@ export default async function CoursesHubPage() {
                 ) : null}
               </div>
 
-              <div className="flex flex-col gap-4 pt-6 border-t border-neutral-200 dark:border-neutral-800">
+              <div className="flex flex-col gap-4 pt-6 border-t border-line">
                 <div className="flex items-center justify-between text-xs text-neutral-500">
                   <span>Instructor: <strong>{c.instructorName}</strong></span>
                   <span className="capitalize">Difficulty: {c.difficulty}</span>

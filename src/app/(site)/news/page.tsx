@@ -55,7 +55,7 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
         </div>
 
         {/* Categories Bar */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-4">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line pb-4">
           {CATEGORIES.map((cat) => (
             <NextLink
               key={cat.slug}
@@ -75,7 +75,7 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
           {news.map((item) => (
             <article
               key={item.id}
-              className={cn(tokens.overrides["admin-panel"], "flex flex-col gap-4 p-8 border hover:border-neutral-900 dark:hover:border-white transition-all")}
+              className={cn(tokens.overrides["admin-panel"], "flex flex-col gap-4 p-8 border hover:border-line-strong hover:shadow-sm transition-all")}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className={tokens.overrides["badge-code"]}>{item.category}</span>
@@ -93,11 +93,11 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
                 </p>
               </div>
 
-              <div className="pt-2 text-sm sm:text-base leading-relaxed text-neutral-800 dark:text-neutral-200">
+              <div className="pt-2 text-sm sm:text-base leading-relaxed text-fg">
                 <p className="whitespace-pre-wrap">{item.content}</p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
                 <div className="flex items-center gap-2 text-xs text-neutral-500">
                   {item.isCuratedSummary ? (
                     <span className={tokens.overrides["badge-info"]}>Research Summary</span>

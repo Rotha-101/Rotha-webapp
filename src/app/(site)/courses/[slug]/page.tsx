@@ -66,7 +66,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
         {/* If viewing a lesson, render the lesson workspace */}
         {activeLesson ? (
           <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-4">
+            <div className="flex flex-col gap-2 border-b border-line pb-4">
               <span className={tokens.overrides["badge-code"]}>LESSON WORKSPACE</span>
               <Text as="h1" variant="display-sm">
                 {activeLesson.title}
@@ -76,7 +76,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
               </span>
             </div>
 
-            <div className="flex flex-col gap-4 text-base sm:text-lg leading-relaxed text-neutral-800 dark:text-neutral-200">
+            <div className="flex flex-col gap-4 text-base sm:text-lg leading-relaxed text-fg">
               <p className="whitespace-pre-wrap">{activeLesson.content}</p>
             </div>
 
@@ -103,7 +103,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
               <QuizIsland questions={activeLesson.quiz as QuizQuestion[]} />
             ) : null}
 
-            <div className="pt-6 border-t border-neutral-200 dark:border-neutral-800">
+            <div className="pt-6 border-t border-line">
               <Button variant="secondary" asChild>
                 <NextLink href={`/courses/${course.slug}`}>
                   <Icon icon={ArrowLeftIcon} />
@@ -134,7 +134,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
               </p>
 
               <div className="flex items-center gap-3 pt-2">
-                <div className="size-10 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm">
+                <div className="size-10 rounded-full bg-canvas-subtle text-fg border border-line flex items-center justify-center font-bold text-sm">
                   CR
                 </div>
                 <div className="flex flex-col">
@@ -156,7 +156,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
                 </h3>
                 <ul role="list" className="flex flex-col gap-2">
                   {course.objectives.map((obj) => (
-                    <li key={obj} className="flex items-start gap-2.5 text-sm text-neutral-700 dark:text-neutral-300">
+                    <li key={obj} className="flex items-start gap-2.5 text-sm text-fg-muted">
                       <span className="shrink-0 text-emerald-500 mt-1">
                         <Icon icon={CheckCircleIcon} />
                       </span>
@@ -172,7 +172,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
                 </h3>
                 <ul role="list" className="flex flex-col gap-2">
                   {course.prerequisites.map((req) => (
-                    <li key={req} className="flex items-start gap-2.5 text-sm text-neutral-700 dark:text-neutral-300">
+                    <li key={req} className="flex items-start gap-2.5 text-sm text-fg-muted">
                       <span className={tokens.overrides["badge-code"]}>•</span>
                       <span>{req}</span>
                     </li>
@@ -195,7 +195,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
               <div className="flex flex-col gap-6">
                 {chapters.map((ch, idx) => (
                   <div key={ch.id} className={cn(tokens.overrides["admin-panel"], "p-6 flex flex-col gap-4")}>
-                    <div className="flex flex-col gap-1 pb-3 border-b border-neutral-200 dark:border-neutral-800">
+                    <div className="flex flex-col gap-1 pb-3 border-b border-line">
                       <span className={tokens.overrides["badge-code"]}>MODULE {idx + 1}</span>
                       <h3 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
                         {ch.title}
@@ -211,7 +211,7 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
                           <NextLink
                             href={`/courses/${course.slug}?lesson=${lesson.slug}`}
                             className={cn(
-                              "flex items-center justify-between p-3.5 rounded-lg border border-neutral-200 dark:border-neutral-800",
+                              "flex items-center justify-between p-3.5 rounded-lg border border-line",
                               tokens.overrides["button-secondary-hover"],
                             )}
                           >

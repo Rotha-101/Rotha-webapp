@@ -89,14 +89,12 @@ export const overrides = {
   "hero-title-dot": "size-2 rounded-full bg-success",
   "hero-subhead": "text-base leading-6 text-fg-muted",
   "hero-blob-wrap":
-    "relative w-72 h-80 sm:w-96 sm:h-104 flex items-center justify-center select-none mx-auto",
+    "relative w-72 h-80 sm:w-80 sm:h-80 flex items-center justify-center select-none mx-auto",
   "hero-blob-glow": "hidden",
-  "hero-blob-1":
-    "absolute w-full h-full -top-3 -left-3 blob-layer-1 bg-canvas-subtle border border-line transition-colors",
-  "hero-blob-2":
-    "absolute w-full h-full top-3 left-3 blob-layer-2 bg-canvas border border-line-muted transition-colors",
+  "hero-blob-1": "hidden",
+  "hero-blob-2": "hidden",
   "hero-blob-3":
-    "absolute w-full h-full blob-layer-3 overflow-hidden border border-line bg-canvas shadow-sm",
+    "relative w-full h-full overflow-hidden rounded-lg border border-line bg-canvas",
   "hero-blob-image": "object-cover",
   "hero-blob-dot": "hidden",
   "hero-blob-dot-float": "hidden",

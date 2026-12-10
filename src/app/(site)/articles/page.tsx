@@ -65,7 +65,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
         </div>
 
         {/* Categories & Filter Bar */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-4">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line pb-4">
           <NextLink
             href="/articles"
             className={cn(
@@ -110,7 +110,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
               <div className="flex items-center gap-3">
                 <span className={cn(tokens.overrides["card-meta"], tokens.overrides["count-strong"])}>
                   By {featured.authorName}
@@ -158,7 +158,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+                <div className="flex flex-col gap-4 pt-4 border-t border-line">
                   <div className="flex flex-wrap gap-1.5">
                     {art.tags.slice(0, 3).map((tag) => (
                       <span key={tag} className={tokens.overrides["badge-code"]}>

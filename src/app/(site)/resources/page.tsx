@@ -61,12 +61,12 @@ export default async function LearningResourcesPage() {
               key={item.id}
               className={cn(
                 tokens.overrides["admin-panel"],
-                "flex flex-col justify-between gap-6 p-6 border hover:border-neutral-900 dark:hover:border-white transition-all",
+                "flex flex-col justify-between gap-6 p-6 border hover:border-line-strong hover:shadow-sm transition-all",
               )}
             >
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
-                  <div className="size-10 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-800 dark:text-neutral-200">
+                  <div className="size-10 rounded-lg bg-canvas-subtle border border-line flex items-center justify-center text-fg">
                     <Icon icon={getIcon(item.category)} />
                   </div>
                   <span className={tokens.overrides["badge-code"]}>
@@ -87,7 +87,7 @@ export default async function LearningResourcesPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800">
+              <div className="pt-4 border-t border-line">
                 <Button variant="secondary" asChild className="w-full justify-between">
                   <a href={item.url} target="_blank" rel="noopener noreferrer">
                     Access resource

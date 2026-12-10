@@ -129,7 +129,7 @@ export default async function ResearchDetailPage({ params }: PageProps) {
             return (
               <p
                 key={lIdx}
-                className={cn(tokens.typography["body-md"], "leading-relaxed text-neutral-800 dark:text-neutral-200")}
+                className={cn(tokens.typography["body-md"], "leading-relaxed text-fg")}
               >
                 {trimmed}
               </p>
@@ -238,11 +238,11 @@ export default async function ResearchDetailPage({ params }: PageProps) {
               ABSTRACT
             </h2>
           </div>
-          <p className={cn(tokens.typography["body-md"], "leading-relaxed text-neutral-800 dark:text-neutral-200")}>
+          <p className={cn(tokens.typography["body-md"], "leading-relaxed text-fg")}>
             {paper.abstract}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+          <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-line">
             <span className={tokens.overrides["card-meta"]}>Keywords:</span>
             {paper.keywords.map((kw) => (
               <span key={kw} className={tokens.overrides["tag-pill"]}>
@@ -276,7 +276,7 @@ export default async function ResearchDetailPage({ params }: PageProps) {
 
         {/* Lead Researcher Bio */}
         <div className={cn(tokens.overrides["admin-panel"], "p-6 sm:p-8 flex items-start gap-4")}>
-          <div className="size-12 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+          <div className="size-12 rounded-xl bg-canvas-subtle text-fg border border-line flex items-center justify-center font-bold text-sm shrink-0">
             CR
           </div>
           <div className="flex flex-col gap-1">

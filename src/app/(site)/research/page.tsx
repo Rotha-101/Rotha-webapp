@@ -126,7 +126,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                 </h2>
               </NextLink>
               {featured.subtitle ? (
-                <p className={cn(tokens.typography["body-md"], tokens.overrides["count-strong"], "text-neutral-700 dark:text-neutral-300")}>
+                <p className={cn(tokens.typography["body-md"], tokens.overrides["count-strong"], "text-fg")}>
                   {featured.subtitle}
                 </p>
               ) : null}
@@ -136,7 +136,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
             </div>
 
             {/* Author Affiliations & DOI */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
               <div className="flex flex-col gap-1 text-xs text-neutral-500">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={tokens.overrides["count-strong"]}>Authors: {featured.authors.join(", ")}</span>
@@ -177,7 +177,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
               {rest.map((paper) => (
                 <article
                   key={paper.id}
-                  className={cn(tokens.overrides["admin-panel"], "flex flex-col justify-between gap-6 p-7 border hover:border-neutral-900 dark:hover:border-white transition-all")}
+                  className={cn(tokens.overrides["admin-panel"], "flex flex-col justify-between gap-6 p-7 border hover:border-line-strong hover:shadow-sm transition-all")}
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between text-xs text-neutral-500">
@@ -192,7 +192,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                     </NextLink>
 
                     {paper.subtitle ? (
-                      <p className={cn(tokens.typography["body-sm"], tokens.overrides["count-strong"], "text-neutral-700 dark:text-neutral-300")}>
+                      <p className={cn(tokens.typography["body-sm"], tokens.overrides["count-strong"], "text-fg")}>
                         {paper.subtitle}
                       </p>
                     ) : null}
@@ -202,7 +202,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+                  <div className="flex flex-col gap-4 pt-4 border-t border-line">
                     <div className="flex flex-wrap gap-1.5">
                       {paper.keywords.slice(0, 4).map((kw) => (
                         <span key={kw} className={tokens.overrides["badge-code"]}>

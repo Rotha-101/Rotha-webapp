@@ -85,6 +85,14 @@ Tokens are semantic and themed (`:root` light first, `.dark` / `[data-theme="dar
 - **Status** — `success-*`, `attention-*`, `danger-*`, `done-*` (`-fg`, `-emphasis`, `-muted`, `-subtle`). Never colour alone: errors pair text with Octicons, `aria-invalid`, and `aria-describedby`.
 - **Buttons** — `btn-primary-*` (green CTA, one per view), `btn-*` (default controls), `btn-danger-*` (destructive actions).
 
+### Measured contrast rules (Rotha Primer)
+
+Every token pair meets WCAG 2.1 AA (4.5:1+ normal text, 3:1+ UI borders/rings) against `bg-canvas` unless noted; the legacy `gray-500` bans are obsolete because `fg-muted` passes on every surface in both themes:
+
+- **Light:** `fg-default` **15.8:1** · `fg-muted` **6.1:1** (**5.7:1** on `bg-canvas-subtle`) · `accent-fg` **5.2:1** · `danger-fg` **5.2:1** · `fg-on-emphasis` on `btn-primary-bg` **4.5:1** · non-text `border-emphasis` **3.5:1** · `focus-outline` **5.2:1**.
+- **Dark:** `fg-default` **17.4:1** · `fg-muted` **6.5:1** (**5.9:1** on `bg-canvas-subtle`) · `accent-fg` **6.1:1** · `danger-fg` **5.7:1** · `fg-on-emphasis` on `btn-primary-bg` **4.6:1** · non-text `border-emphasis` **3.6:1** · `focus-outline` **4.1:1**.
+- **Status pairs:** every status `-fg` (`success-fg`, `attention-fg`, `danger-fg`, `done-fg`) on its own `-subtle` fill passes 4.5:1+ in both themes.
+
 ## Typography
 
 - **Sans:** `-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"`.

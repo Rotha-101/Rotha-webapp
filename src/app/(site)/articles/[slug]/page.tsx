@@ -70,7 +70,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             }
             if (trimmed.startsWith("## ")) {
               return (
-                <Text key={lIdx} as="h2" variant="title-lg" className="mt-6 mb-2 border-b border-neutral-200 dark:border-neutral-800 pb-2">
+                <Text key={lIdx} as="h2" variant="title-lg" className="mt-6 mb-2 border-b border-line pb-2">
                   {trimmed.replace("## ", "")}
                 </Text>
               );
@@ -83,7 +83,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
               );
             }
             return (
-              <p key={lIdx} className={cn(tokens.typography["body-md"], "leading-relaxed text-neutral-800 dark:text-neutral-200")}>
+              <p key={lIdx} className={cn(tokens.typography["body-md"], "leading-relaxed text-fg")}>
                 {trimmed}
               </p>
             );
@@ -110,7 +110,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         </NextLink>
 
         {/* Article Header */}
-        <header className="flex flex-col gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-8">
+        <header className="flex flex-col gap-4 border-b border-line pb-8">
           <div className="flex flex-wrap items-center gap-2">
             <span className={tokens.overrides["badge-code"]}>
               {article.categoryName || "Engineering"}
@@ -131,7 +131,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
             <div className="flex items-center gap-3">
-              <div className="size-10 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center font-bold text-sm">
+              <div className="size-10 rounded-full bg-canvas-subtle border border-line flex items-center justify-center font-bold text-sm">
                 CR
               </div>
               <div className="flex flex-col">
@@ -158,7 +158,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         </article>
 
         {/* Tags */}
-        <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-neutral-200 dark:border-neutral-800">
+        <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-line">
           <span className={tokens.overrides["card-meta"]}>Tags:</span>
           {article.tags.map((t) => (
             <span key={t} className={tokens.overrides["tag-pill"]}>
@@ -169,7 +169,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
         {/* Related Articles */}
         {related.length ? (
-          <div className="flex flex-col gap-4 mt-8 pt-8 border-t border-neutral-200 dark:border-neutral-800">
+          <div className="flex flex-col gap-4 mt-8 pt-8 border-t border-line">
             <Text as="h3" variant="title-md">
               Related Technical Reads
             </Text>

@@ -43,12 +43,12 @@ export default async function TutorialsHubPage() {
               key={tut.id}
               className={cn(
                 tokens.overrides["admin-panel"],
-                "flex flex-col justify-between gap-6 p-8 border-2 hover:border-neutral-900 dark:hover:border-white transition-all",
+                "flex flex-col justify-between gap-6 p-8 border-2 hover:border-line-strong hover:shadow-sm transition-all",
               )}
             >
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
-                  <div className="size-12 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-bold">
+                  <div className="size-12 rounded-xl bg-canvas-subtle text-fg border border-line flex items-center justify-center font-bold">
                     <Icon icon={tut.icon === "LineChart" ? GraphIcon : CodeIcon} />
                   </div>
                   <span className={tokens.overrides["badge-code"]}>
@@ -65,7 +65,7 @@ export default async function TutorialsHubPage() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+              <div className="flex flex-col gap-4 pt-4 border-t border-line">
                 <div className="flex items-center justify-between text-xs text-neutral-500">
                   <span className="capitalize">Level: {tut.difficulty}</span>
                   <span className={tokens.overrides["badge-success"]}>Interactive</span>
