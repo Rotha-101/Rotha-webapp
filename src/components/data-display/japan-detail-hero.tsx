@@ -41,7 +41,6 @@ export function JapanDetailHero({
       />
 
       <div aria-hidden="true" className={tokens.overrides["japan-stage-scrim"]} />
-      <div aria-hidden="true" className={tokens.overrides["japan-sun-disc-sm"]} />
 
       <Container className="relative z-20 flex flex-1 flex-col justify-between py-8 sm:py-12">
         <div className="flex items-center justify-between gap-4">
@@ -58,7 +57,7 @@ export function JapanDetailHero({
           <span className={tokens.overrides["japan-top-link"]}>{eyebrow}</span>
         </div>
 
-        <div className="my-auto py-6 pl-8 sm:pl-14 max-w-3xl flex flex-col gap-4">
+        <div className="my-auto py-6 pl-2 sm:pl-4 max-w-3xl flex flex-col gap-4">
           <h1 className={tokens.overrides["japan-title"]}>{title}</h1>
 
           <div className="flex items-start gap-4 pt-1">

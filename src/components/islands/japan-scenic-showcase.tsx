@@ -5,6 +5,7 @@ import Image from "next/image";
 import NextLink from "next/link";
 
 import { Container } from "@/components/primitives/container";
+import { JapanVerticalQuote } from "@/components/primitives/japan-vertical-quote";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
@@ -32,6 +33,8 @@ type JapanScenicShowcaseProps = {
   ariaLabel: string;
   topLinks: readonly JapanStageTopLink[];
   slides: readonly JapanShowcaseSlide[];
+  quoteLines?: readonly [string, string];
+  quoteTranslation?: string;
 };
 
 export function JapanScenicShowcase({
@@ -39,6 +42,8 @@ export function JapanScenicShowcase({
   ariaLabel,
   topLinks,
   slides,
+  quoteLines,
+  quoteTranslation,
 }: JapanScenicShowcaseProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -80,7 +85,7 @@ export function JapanScenicShowcase({
       />
 
       <div aria-hidden="true" className={tokens.overrides["japan-stage-scrim"]} />
-      <div aria-hidden="true" className={tokens.overrides["japan-sun-disc"]} />
+      <JapanVerticalQuote lines={quoteLines} translation={quoteTranslation} />
 
       {slides.length > 1 ? (
         <button
@@ -118,7 +123,7 @@ export function JapanScenicShowcase({
         </div>
 
         {/* Left Editorial Stack Over Open Sky */}
-        <div className="my-auto py-8 pl-8 sm:pl-16 lg:pl-20 max-w-2xl flex flex-col gap-5">
+        <div className="my-auto py-8 pl-2 sm:pl-4 lg:pl-6 max-w-2xl flex flex-col gap-5">
           <h1 className={tokens.overrides["japan-title"]}>{active.title}</h1>
 
           <p className={tokens.overrides["japan-body"]}>{active.summary}</p>

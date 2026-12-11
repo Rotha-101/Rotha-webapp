@@ -662,8 +662,8 @@ body:has(dialog[open]) {
       95deg,
       rgba(8, 22, 30, 0.62) 0%,
       rgba(10, 26, 34, 0.36) 44%,
-      rgba(10, 26, 34, 0.08) 78%,
-      transparent 100%
+      rgba(10, 26, 34, 0.08) 74%,
+      rgba(8, 20, 28, 0.36) 100%
     ),
     linear-gradient(
       180deg,
@@ -702,45 +702,52 @@ body:has(dialog[open]) {
   }
 }
 
-.japan-sun-disc,
-.japan-sun-disc-sm {
+/* Vertical Japanese (tategaki) developer craft quote along the right rail. */
+.japan-vertical-quote {
   position: absolute;
-  left: 0;
+  right: clamp(3.75rem, 6vw, 7rem);
   top: 52%;
-  border-radius: 9999px;
-  background-color: var(--japan-crimson);
-  transform: translate(-52%, -50%);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+  transform: translateY(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 1.35rem;
   pointer-events: none;
-  z-index: 10;
+  user-select: none;
+  font-family:
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    "Yu Gothic",
+    "Meiryo",
+    "Noto Serif JP",
+    serif;
 }
 
-.japan-sun-disc {
-  width: 7.25rem;
-  height: 7.25rem;
+.japan-vertical-quote-col,
+.japan-vertical-quote-col-secondary {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: clamp(0.875rem, 1.05vw, 1.0625rem);
+  line-height: 1.9;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 14px rgba(4, 10, 15, 0.85);
 }
 
-.japan-sun-disc-sm {
-  width: 5.5rem;
-  height: 5.5rem;
+.japan-vertical-quote-col {
+  font-weight: 400;
+}
+
+.japan-vertical-quote-col-secondary {
+  padding-top: 3.25rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.84);
 }
 
 @media (max-width: 1023px) {
-  .japan-sun-disc {
-    width: 5.25rem;
-    height: 5.25rem;
-  }
-  .japan-sun-disc-sm {
-    width: 4.25rem;
-    height: 4.25rem;
-  }
-}
-
-@media (max-width: 639px) {
-  .japan-sun-disc,
-  .japan-sun-disc-sm {
-    width: 3.5rem;
-    height: 3.5rem;
+  .japan-vertical-quote {
+    display: none;
   }
 }
 

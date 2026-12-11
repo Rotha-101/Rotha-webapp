@@ -4,6 +4,7 @@ import { BrandGitHub } from "@/components/icons/brand/github";
 import { BrandX } from "@/components/icons/brand/x";
 import { headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
+import { JapanVerticalQuote } from "@/components/primitives/japan-vertical-quote";
 import { Link } from "@/components/primitives/link";
 import { Trans } from "@/components/primitives/trans";
 import { TrustBar } from "@/components/sections/trust-bar";
@@ -59,7 +60,7 @@ export async function Hero() {
         />
 
         <div aria-hidden="true" className={tokens.overrides["japan-stage-scrim"]} />
-        <div aria-hidden="true" className={tokens.overrides["japan-sun-disc"]} />
+        <JapanVerticalQuote />
 
         <Link
           href="#work"
@@ -99,7 +100,7 @@ export async function Hero() {
           </div>
 
           {/* Left Editorial Stack Over Open Sky */}
-          <div className="my-auto py-8 pl-8 sm:pl-16 lg:pl-20 max-w-2xl flex flex-col gap-5">
+          <div className="my-auto py-8 pl-2 sm:pl-4 lg:pl-6 max-w-2xl flex flex-col gap-5">
             <div className="flex items-center gap-4">
               <div className={tokens.overrides["japan-avatar-frame"]}>
                 <Image
