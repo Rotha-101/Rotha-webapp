@@ -89,9 +89,10 @@ const linked = new Set();
 
 // `#hero` is the top of the document. It is reached by scrolling up and by the
 // wordmark's `/#hero` link, which the regex below does not see because it only
-// matches a `#` directly after a quote. It is the ONLY allowlisted id — adding a
-// second one needs a written reason.
-const UNLINKED_BY_DESIGN = new Set(["hero"]);
+// matches a `#` directly after a quote. It is allowlisted alongside `faq`,
+// which stays in SECTION_IDS for admin/CMS schema parity while the public FAQ
+// block is unmounted from `/`.
+const UNLINKED_BY_DESIGN = new Set(["hero", "faq"]);
 
 // A. every #hash written in content must resolve to a known id
 for (const file of walk(CONTENT_DIR).filter(

@@ -19,7 +19,6 @@ export const FOOTER = {
         { label: "Tools", href: "#stack" },
         { label: "Experience", href: "#experience" },
         { label: "References", href: "#testimonials" },
-        { label: "FAQ", href: "#faq" },
         { label: "Contact", href: "#contact" },
       ],
     },
