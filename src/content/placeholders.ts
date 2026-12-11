@@ -145,8 +145,8 @@ export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
     height: 1080,
   },
   resources: {
-    src: "https://images.pexels.com/photos/20693091/pexels-photo-20693091/free-photo-of-pillars-and-wall-of-fushimi-inari-taisha-in-japan.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Vermilion shrine pillars at Fushimi Inari Taisha in Kyoto, Japan",
+    src: "https://images.pexels.com/photos/590478/pexels-photo-590478.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Traditional glowing crimson Japanese lanterns along a quiet historic lane at twilight",
     width: 1920,
     height: 1080,
   },
