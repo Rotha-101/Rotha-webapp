@@ -1,14 +1,12 @@
-import { ArrowRightIcon, ClockIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
-import NextLink from "next/link";
 
-import { Button } from "@/components/primitives/button";
+import { ArticleCard } from "@/components/data-display/article-card";
+import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
+import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
 import { Container } from "@/components/primitives/container";
-import { Icon } from "@/components/primitives/icon";
-import { Text } from "@/components/primitives/text";
+import { HubHeader } from "@/components/sections/hub-header";
 import * as tokens from "@/design/tokens";
 import { listArticleCategories, listArticles } from "@/lib/cms/admin-queries";
-import { formatAuditTimestamp } from "@/lib/cms/format";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -44,142 +42,81 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
     );
   }
 
-  const featured = articles.find((a) => a.featured) || articles[0];
-  const rest = articles.filter((a) => a.id !== featured?.id);
+  const showLeadSplit = !activeCategory && !search && articles.length > 1;
+  const featured = showLeadSplit
+    ? articles.find((a) => a.featured) || articles[0]
+    : undefined;
+  const gridArticles = featured
+    ? articles.filter((a) => a.id !== featured.id)
+    : articles;
+
+  const filterTabs = [
+    { label: "All Topics", slug: "", count: allArticles.length },
+    ...categories.map((cat) => ({
+      label: cat.name,
+      slug: cat.slug,
+      count: allArticles.filter((a) => a.categorySlug === cat.slug).length,
+    })),
+  ];
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-12 sm:py-16 flex flex-col gap-12">
-        {/* Hub Header */}
-        <div className="flex flex-col gap-4 max-w-4xl">
-          <div className="flex items-center gap-2">
-            <span className={tokens.overrides["badge-code"]}>KNOWLEDGE HUB</span>
-            <span className={tokens.overrides["card-meta"]}>Medium-Inspired Technical Publishing</span>
-          </div>
-          <Text as="h1" variant="display-sm">
-            Technical Articles, Research & Engineering Whitepapers
-          </Text>
-          <Text variant="body-md" className={tokens.overrides["text-muted"]}>
-            Deep dives into battery energy storage telemetry, econometric time-series forecasting, and scalable machine learning pipelines from industry experience.
-          </Text>
-        </div>
+      <Container className="py-12 sm:py-16 flex flex-col gap-10">
+        <HubHeader
+          eyebrow="Knowledge Hub"
+          eyebrowNote="Applied Data Science & Systems Engineering"
+          title="Technical Articles & Engineering Whitepapers"
+          description="Deep dives into utility-scale battery energy storage telemetry, econometric time-series forecasting, and production machine learning pipelines."
+          stats={[
+            { label: "Published articles", value: allArticles.length },
+            { label: "Topics covered", value: categories.length },
+          ]}
+        />
 
-        {/* Categories & Filter Bar */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-line pb-4">
-          <NextLink
-            href="/articles"
-            className={cn(
-              tokens.overrides["tag-pill"],
-              !activeCategory ? tokens.overrides["thumb-selected"] : tokens.overrides["button-secondary-hover"],
-            )}
-          >
-            All Topics ({allArticles.length})
-          </NextLink>
-          {categories.map((cat) => (
-            <NextLink
-              key={cat.id}
-              href={`/articles?category=${cat.slug}`}
-              className={cn(
-                tokens.overrides["tag-pill"],
-                activeCategory === cat.slug ? tokens.overrides["thumb-selected"] : tokens.overrides["button-secondary-hover"],
-              )}
-            >
-              {cat.name}
-            </NextLink>
-          ))}
-        </div>
+        <HubFilterBar
+          baseHref="/articles"
+          activeCategory={activeCategory}
+          categories={filterTabs}
+          searchQuery={resolved.search ?? ""}
+          searchPlaceholder="Search articles or tags..."
+        />
 
-        {/* Featured Article Hero */}
-        {featured ? (
-          <article className={cn(tokens.overrides["admin-panel"], "flex flex-col gap-6 p-8 border-2")}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className={tokens.overrides["badge-success"]}>FEATURED ARTICLE</span>
-              <span className={tokens.overrides["card-meta"]}>
-                {featured.categoryName} · {featured.readingTimeMinutes} min read
-              </span>
-            </div>
+        {articles.length === 0 ? (
+          <EmptyStatePanel
+            title="No articles match your filter"
+            description="Try clearing the topic filter or searching for another keyword such as BESS, forecasting, or Postgres."
+            resetHref="/articles"
+            resetLabel="View all articles"
+          />
+        ) : (
+          <div className="flex flex-col gap-8">
+            {featured ? (
+              <ArticleCard
+                article={featured}
+                featured
+                sizes="(min-width: 1024px) 60vw, 100vw"
+              />
+            ) : null}
 
-            <div className="flex flex-col gap-3">
-              <NextLink href={`/articles/${featured.slug}`}>
-                <h2 className={cn(tokens.typography["title-lg"], tokens.overrides["link-hover"])}>
-                  {featured.title}
-                </h2>
-              </NextLink>
-              <p className={cn(tokens.typography["body-md"], tokens.overrides["text-muted"])}>
-                {featured.summary}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
-              <div className="flex items-center gap-3">
-                <span className={cn(tokens.overrides["card-meta"], tokens.overrides["count-strong"])}>
-                  By {featured.authorName}
-                </span>
-                <span className={tokens.overrides["card-meta"]}>·</span>
-                <span className={tokens.overrides["card-meta"]}>
-                  Published {formatAuditTimestamp(featured.publishedAt || featured.createdAt)}
-                </span>
-              </div>
-              <Button variant="text-link" asChild>
-                <NextLink href={`/articles/${featured.slug}`}>
-                  Read full article
-                  <Icon icon={ArrowRightIcon} />
-                </NextLink>
-              </Button>
-            </div>
-          </article>
-        ) : null}
-
-        {/* Grid of Remaining Articles */}
-        {rest.length ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {rest.map((art) => (
-              <article
-                key={art.id}
-                className={cn(tokens.overrides["admin-panel"], "flex flex-col justify-between gap-6 p-6")}
+            {gridArticles.length > 0 ? (
+              <div
+                className={cn(
+                  gridArticles.length === 3
+                    ? tokens.layout["feature-grid-3"]
+                    : tokens.layout["feature-grid-2"],
+                )}
               >
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between text-xs text-neutral-500">
-                    <span className={tokens.overrides["badge-code"]}>{art.categoryName || "AI/ML"}</span>
-                    <span className="flex items-center gap-1">
-                      <Icon icon={ClockIcon} />
-                      {art.readingTimeMinutes}m read
-                    </span>
-                  </div>
-
-                  <NextLink href={`/articles/${art.slug}`}>
-                    <h3 className={cn(tokens.typography["title-md"], tokens.overrides["link-hover"])}>
-                      {art.title}
-                    </h3>
-                  </NextLink>
-
-                  <p className={cn(tokens.typography["body-sm"], tokens.overrides["text-muted"], "line-clamp-3")}>
-                    {art.summary}
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-4 pt-4 border-t border-line">
-                  <div className="flex flex-wrap gap-1.5">
-                    {art.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className={tokens.overrides["badge-code"]}>
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className={tokens.overrides["card-meta"]}>By {art.authorName}</span>
-                    <Button variant="text-link" asChild>
-                      <NextLink href={`/articles/${art.slug}`}>
-                        Read
-                        <Icon icon={ArrowRightIcon} />
-                      </NextLink>
-                    </Button>
-                  </div>
-                </div>
-              </article>
-            ))}
+                {gridArticles.map((art) => (
+                  <ArticleCard
+                    key={art.id}
+                    article={art}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  />
+                ))}
+              </div>
+            ) : null}
           </div>
-        ) : null}
+        )}
       </Container>
     </div>
   );

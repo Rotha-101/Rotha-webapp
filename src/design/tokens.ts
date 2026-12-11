@@ -318,6 +318,21 @@ export const overrides = {
     "flex flex-col gap-3 rounded-md border border-line bg-canvas p-4",
   "tag-pill":
     "inline-flex items-center px-2 h-5 rounded-full text-caption font-medium border border-line text-fg-muted",
+  "hub-filter-pill":
+    "inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-canvas px-3 text-body font-medium text-fg-muted hover:bg-hover hover:text-fg transition-colors",
+  "hub-filter-pill-active":
+    "inline-flex h-8 items-center gap-1.5 rounded-md border border-accent-emphasis bg-accent-subtle px-3 text-body font-semibold text-accent transition-colors",
+  "article-lead-card":
+    "group overflow-hidden rounded-md border border-line bg-canvas text-fg hover:shadow-sm transition-shadow lg:grid lg:grid-cols-12 lg:items-stretch",
+  "article-quote":
+    "border-l-2 border-accent-emphasis bg-canvas-subtle px-4 py-3 rounded-r-md text-base italic leading-7 text-fg-muted",
+  "article-author-chip":
+    "size-9 shrink-0 rounded-full border border-line bg-canvas-subtle flex items-center justify-center text-caption font-semibold text-fg",
+  "article-inline-code":
+    "rounded-sm border border-line-muted bg-canvas-subtle px-1.5 py-0.5 font-mono text-xs text-fg",
+  "article-strong": "font-semibold text-fg",
+  "empty-state-box":
+    "rounded-md border border-dashed border-line-strong bg-canvas-subtle p-10 text-center flex flex-col items-center gap-3",
 } as const;
 
 /** Only the six responsive collapses DESIGN.md itself names. */

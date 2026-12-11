@@ -1,15 +1,19 @@
 import { ArrowLeftIcon, ClockIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import NextLink from "next/link";
+import { notFound } from "next/navigation";
 
-import { CodeBlock } from "@/components/primitives/code-block";
+import { ArticleCard } from "@/components/data-display/article-card";
+import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
+import { RichMarkdown } from "@/components/data-display/rich-markdown";
+import { Badge } from "@/components/primitives/badge";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
+import { resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getArticleBySlug, listArticles } from "@/lib/cms/admin-queries";
-import { formatAuditTimestamp } from "@/lib/cms/format";
+import { formatEditorialDate } from "@/lib/cms/format";
 import { cn } from "@/lib/cn";
 
 interface PageProps {
@@ -28,7 +32,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: article.title,
       description: article.summary,
       type: "article",
-      publishedTime: article.publishedAt ? new Date(article.publishedAt).toISOString() : undefined,
+      publishedTime: article.publishedAt
+        ? new Date(article.publishedAt).toISOString()
+        : undefined,
       authors: [article.authorName],
       tags: article.tags,
     },
@@ -40,63 +46,25 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
-  const allArticles = await listArticles({ status: "published", limit: 3 });
+  const allArticles = await listArticles({ status: "published", limit: 4 });
   const related = allArticles.filter((a) => a.id !== article.id).slice(0, 2);
-
-  // Parse markdown code blocks and paragraphs
-  const renderContent = (content: string) => {
-    const parts = content.split(/(```[a-z]*\n[\s\S]*?\n```)/g);
-    return parts.map((part, index) => {
-      const codeMatch = part.match(/```([a-z]*)\n([\s\S]*?)\n```/);
-      if (codeMatch) {
-        const lang = codeMatch[1] || "python";
-        const code = codeMatch[2];
-        return <CodeBlock key={index} code={code} language={lang} />;
-      }
-
-      // Render regular markdown text
-      const lines = part.split("\n\n");
-      return (
-        <div key={index} className="flex flex-col gap-4">
-          {lines.map((line, lIdx) => {
-            const trimmed = line.trim();
-            if (!trimmed) return null;
-            if (trimmed.startsWith("# ")) {
-              return (
-                <Text key={lIdx} as="h1" variant="display-sm" className="mt-6 mb-2">
-                  {trimmed.replace("# ", "")}
-                </Text>
-              );
-            }
-            if (trimmed.startsWith("## ")) {
-              return (
-                <Text key={lIdx} as="h2" variant="title-lg" className="mt-6 mb-2 border-b border-line pb-2">
-                  {trimmed.replace("## ", "")}
-                </Text>
-              );
-            }
-            if (trimmed.startsWith("### ")) {
-              return (
-                <Text key={lIdx} as="h3" variant="title-md" className="mt-4 mb-1">
-                  {trimmed.replace("### ", "")}
-                </Text>
-              );
-            }
-            return (
-              <p key={lIdx} className={tokens.overrides["article-body"]}>
-                {trimmed}
-              </p>
-            );
-          })}
-        </div>
-      );
-    });
-  };
+  const media = resolveMediaAsset(article.coverUrl, "articles", [
+    article.slug,
+    article.categorySlug,
+  ]);
+  const publishedDate = formatEditorialDate(
+    article.publishedAt ?? article.createdAt,
+  );
+  const initials = article.authorName
+    .split(/\s+/)
+    .map((part) => part[0] ?? "")
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-12 sm:py-16 max-w-5xl 2xl:max-w-6xl flex flex-col gap-8">
-        {/* Navigation Breadcrumb */}
+      <Container className="py-10 sm:py-14 max-w-4xl flex flex-col gap-8">
         <NextLink
           href="/articles"
           className={cn(
@@ -109,88 +77,103 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           Back to Knowledge Hub
         </NextLink>
 
-        {/* Article Header */}
-        <header className="flex flex-col gap-4 border-b border-line pb-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={tokens.overrides["badge-code"]}>
-              {article.categoryName || "Engineering"}
-            </span>
-            <span className={cn("flex items-center gap-1", tokens.overrides["card-meta"])}>
+        <header
+          className={cn(
+            "flex flex-col gap-4 pb-6",
+            tokens.overrides["hairline-bottom"],
+          )}
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Badge>{article.categoryName || "Engineering"}</Badge>
+            <span
+              className={cn(
+                "inline-flex items-center gap-1",
+                tokens.overrides["card-meta"],
+              )}
+            >
               <Icon icon={ClockIcon} />
               {article.readingTimeMinutes} min read
             </span>
           </div>
 
-          <Text as="h1" variant="display-sm">
+          <Text as="h1" variant="display-md" className="text-balance">
             {article.title}
           </Text>
 
-          <p className={cn(tokens.typography["body-md"], tokens.overrides["text-muted"])}>
-            {article.summary}
-          </p>
+          <p className={tokens.overrides["prose-lead"]}>{article.summary}</p>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
             <div className="flex items-center gap-3">
-              <div className="size-10 rounded-full bg-canvas-subtle border border-line flex items-center justify-center font-bold text-sm">
-                CR
+              <div className={tokens.overrides["article-author-chip"]}>
+                {initials || "CR"}
               </div>
               <div className="flex flex-col">
-                <span className={cn(tokens.typography["body-sm"], tokens.overrides["count-strong"])}>
+                <span className={tokens.typography["body-sm"]}>
                   {article.authorName}
                 </span>
                 <span className={tokens.overrides["card-meta"]}>
-                  Published {formatAuditTimestamp(article.publishedAt || article.createdAt)}
+                  Published {publishedDate}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className={tokens.overrides["badge-code"]}>
-                {article.viewCount} views
-              </span>
-            </div>
+            <span className={tokens.overrides["badge-code"]}>
+              {article.viewCount} views
+            </span>
           </div>
         </header>
 
-        {/* Article Body */}
-        <article className="flex flex-col gap-6 py-4">
-          {renderContent(article.content)}
+        <EditorialMediaFrame
+          src={media.src}
+          alt={media.alt}
+          sizes="(min-width: 1024px) 896px, 100vw"
+          variant="hero"
+          priority
+          unoptimized={media.isPlaceholder}
+          caption={`${article.categoryName || "Engineering"} · ${publishedDate}`}
+        />
+
+        <article className="py-2">
+          <RichMarkdown content={article.content} />
         </article>
 
-        {/* Tags */}
-        <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-line">
-          <span className={tokens.overrides["card-meta"]}>Tags:</span>
-          {article.tags.map((t) => (
-            <span key={t} className={tokens.overrides["tag-pill"]}>
-              #{t}
-            </span>
-          ))}
-        </div>
+        {article.tags.length > 0 ? (
+          <div
+            className={cn(
+              "flex flex-wrap items-center gap-2 pt-6",
+              tokens.overrides["hairline-top"],
+            )}
+          >
+            <span className={tokens.overrides["card-meta"]}>Tags:</span>
+            {article.tags.map((tag) => (
+              <span key={tag} className={tokens.overrides["tag-pill"]}>
+                #{tag}
+              </span>
+            ))}
+          </div>
+        ) : null}
 
-        {/* Related Articles */}
-        {related.length ? (
-          <div className="flex flex-col gap-4 mt-8 pt-8 border-t border-line">
-            <Text as="h3" variant="title-md">
+        {related.length > 0 ? (
+          <section
+            aria-label="Related Technical Reads"
+            className={cn(
+              "flex flex-col gap-5 mt-4 pt-8",
+              tokens.overrides["hairline-top"],
+            )}
+          >
+            <Text as="h2" variant="title-lg">
               Related Technical Reads
             </Text>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className={tokens.layout["feature-grid-2"]}>
               {related.map((rel) => (
-                <NextLink
+                <ArticleCard
                   key={rel.id}
-                  href={`/articles/${rel.slug}`}
-                  className={cn(tokens.overrides["admin-panel"], tokens.overrides["button-secondary-hover"], "p-5 flex flex-col gap-2")}
-                >
-                  <span className={tokens.overrides["badge-code"]}>{rel.categoryName}</span>
-                  <h4 className={cn(tokens.typography["body-md"], tokens.overrides["count-strong"])}>
-                    {rel.title}
-                  </h4>
-                  <p className={cn(tokens.typography["body-sm"], tokens.overrides["text-muted"], "line-clamp-2")}>
-                    {rel.summary}
-                  </p>
-                </NextLink>
+                  article={rel}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                />
               ))}
             </div>
-          </div>
+          </section>
         ) : null}
       </Container>
     </div>
