@@ -157,10 +157,10 @@ export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
     height: 1280,
   },
   research: {
-    src: "https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Crimson Kyoto pagoda perched above misty Japanese mountain ridges",
+    src: "https://upload.wikimedia.org/wikipedia/commons/2/22/Kinkakuji.jpg",
+    alt: "Kinkaku-ji Golden Pavilion mirrored in Kyoko-chi pond surrounded by Kyoto pines",
     width: 1920,
-    height: 1080,
+    height: 1280,
   },
 } as const;
 
