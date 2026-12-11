@@ -145,8 +145,8 @@ export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
     height: 1080,
   },
   resources: {
-    src: "https://images.pexels.com/photos/590478/pexels-photo-590478.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Traditional glowing crimson Japanese lanterns along a quiet historic lane at twilight",
+    src: "https://images.pexels.com/photos/35405502/pexels-photo-35405502/free-photo-of-byodo-in-temple-reflection-in-uji-kyoto.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Byodo-in Temple and Phoenix Hall reflected in a quiet pond in Uji, Kyoto",
     width: 1920,
     height: 1080,
   },
@@ -168,12 +168,7 @@ export const JAPAN_BACKDROPS: readonly PlaceholderSpec[] = [
   JAPAN_TAB_BACKDROPS.home,
   JAPAN_TAB_BACKDROPS.articles,
   JAPAN_TAB_BACKDROPS.projects,
-  {
-    src: "https://images.pexels.com/photos/590478/pexels-photo-590478.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Traditional glowing crimson Japanese lanterns at twilight",
-    width: 1920,
-    height: 1080,
-  },
+  JAPAN_TAB_BACKDROPS.resources,
 ] as const;
 
 export const PLACEHOLDER_IMAGES: Record<
