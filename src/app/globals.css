@@ -608,3 +608,280 @@ body:has(dialog[open]) {
     display: none;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Japan-style full-bleed scenic showcase & editorial atmospheric hero         */
+/* -------------------------------------------------------------------------- */
+:root {
+  --japan-crimson: #d91920;
+  --japan-crimson-bright: #ef233c;
+  --japan-ink: #ffffff;
+  --japan-ink-soft: rgba(255, 255, 255, 0.88);
+  --japan-ink-muted: rgba(255, 255, 255, 0.72);
+}
+
+.japan-stage {
+  position: relative;
+  min-height: calc(100vh - 4rem);
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #0b1b22;
+  color: var(--japan-ink);
+}
+
+.japan-detail-hero {
+  position: relative;
+  min-height: 24rem;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #0b1b22;
+  color: var(--japan-ink);
+}
+
+.japan-stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.japan-stage-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(8, 22, 30, 0.62) 0%,
+      rgba(10, 26, 34, 0.36) 44%,
+      rgba(10, 26, 34, 0.08) 78%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 16, 22, 0.38) 0%,
+      transparent 22%,
+      transparent 72%,
+      rgba(6, 12, 16, 0.72) 100%
+    );
+}
+
+.japan-detail-hero .japan-stage-scrim {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(8, 20, 28, 0.78) 0%,
+      rgba(10, 24, 32, 0.54) 55%,
+      rgba(10, 24, 32, 0.25) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 14, 20, 0.45) 0%,
+      transparent 35%,
+      rgba(6, 12, 16, 0.65) 100%
+    );
+}
+
+@media (max-width: 767px) {
+  .japan-stage-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 22, 30, 0.72) 0%,
+        rgba(10, 26, 34, 0.54) 58%,
+        rgba(6, 12, 16, 0.82) 100%
+      );
+  }
+}
+
+.japan-sun-disc,
+.japan-sun-disc-sm {
+  position: absolute;
+  left: 0;
+  top: 52%;
+  border-radius: 9999px;
+  background-color: var(--japan-crimson);
+  transform: translate(-52%, -50%);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.japan-sun-disc {
+  width: 7.25rem;
+  height: 7.25rem;
+}
+
+.japan-sun-disc-sm {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+@media (max-width: 1023px) {
+  .japan-sun-disc {
+    width: 5.25rem;
+    height: 5.25rem;
+  }
+  .japan-sun-disc-sm {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .japan-sun-disc,
+  .japan-sun-disc-sm {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}
+
+.japan-accent-rule {
+  display: inline-block;
+  width: 1.75rem;
+  height: 2px;
+  background-color: var(--japan-crimson-bright);
+  flex-shrink: 0;
+}
+
+.japan-wordmark {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--japan-ink);
+}
+
+.japan-top-link {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--japan-ink-soft);
+  transition: color 150ms ease;
+}
+
+.japan-top-link:hover {
+  color: var(--japan-ink);
+}
+
+.japan-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--japan-ink);
+}
+
+.japan-subhead {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--japan-ink);
+}
+
+.japan-body {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--japan-ink-soft);
+}
+
+.japan-body-muted {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--japan-ink-muted);
+}
+
+.japan-cta-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--japan-ink);
+  transition: opacity 150ms ease;
+}
+
+.japan-cta-link:hover {
+  opacity: 0.85;
+}
+
+.japan-cta-underline {
+  display: inline-block;
+  border-bottom: 1.5px solid var(--japan-ink);
+  padding-bottom: 0.2rem;
+}
+
+.japan-nav-link,
+.japan-nav-active {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0.125rem;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.japan-nav-link {
+  font-weight: 500;
+  color: var(--japan-ink-soft);
+}
+
+.japan-nav-link:hover {
+  color: var(--japan-ink);
+}
+
+.japan-nav-active {
+  font-weight: 600;
+  color: var(--japan-crimson-bright);
+}
+
+.japan-nav-sep {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--japan-ink-muted);
+  user-select: none;
+}
+
+@media (max-width: 639px) {
+  .japan-nav-sep {
+    display: none;
+  }
+}
+
+.japan-chevron-btn {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--japan-ink-soft);
+  background: transparent;
+  border: 0;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.japan-chevron-btn:hover {
+  color: var(--japan-ink);
+}
+
+.japan-edge-next {
+  position: absolute;
+  right: 1.5rem;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 20;
+}
+
+.japan-stage :is(a, button):focus-visible,
+.japan-detail-hero :is(a, button):focus-visible {
+  outline: 2px solid var(--japan-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}

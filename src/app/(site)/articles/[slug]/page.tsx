@@ -1,16 +1,13 @@
-import { ArrowLeftIcon, ClockIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
-import NextLink from "next/link";
 import { notFound } from "next/navigation";
 
 import { ArticleCard } from "@/components/data-display/article-card";
 import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
+import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
-import { Badge } from "@/components/primitives/badge";
 import { Container } from "@/components/primitives/container";
-import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { resolveMediaAsset } from "@/content/placeholders";
+import { JAPAN_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getArticleBySlug, listArticles } from "@/lib/cms/admin-queries";
 import { formatEditorialDate } from "@/lib/cms/format";
@@ -47,7 +44,15 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   if (!article) notFound();
 
   const allArticles = await listArticles({ status: "published", limit: 4 });
-  const related = allArticles.filter((a) => a.id !== article.id).slice(0, 2);
+  const ordered = [...allArticles].sort(
+    (a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
+  );
+  const related = ordered.filter((a) => a.id !== article.id).slice(0, 2);
+  const articleIdx = Math.max(
+    0,
+    ordered.findIndex((a) => a.id === article.id),
+  );
+  const backdrop = JAPAN_BACKDROPS[articleIdx % JAPAN_BACKDROPS.length];
   const media = resolveMediaAsset(article.coverUrl, "articles", [
     article.slug,
     article.categorySlug,
@@ -55,74 +60,21 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   const publishedDate = formatEditorialDate(
     article.publishedAt ?? article.createdAt,
   );
-  const initials = article.authorName
-    .split(/\s+/)
-    .map((part) => part[0] ?? "")
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
+      <JapanDetailHero
+        backHref="/articles"
+        backLabel="Back to Articles"
+        eyebrow={`${article.categoryName || "Engineering"} · ${article.readingTimeMinutes} min read`}
+        title={article.title}
+        summary={article.summary}
+        metaLine={`${article.authorName} · Published ${publishedDate} · ${article.viewCount} views`}
+        backdropSrc={article.coverUrl || backdrop.src}
+        backdropAlt={backdrop.alt}
+      />
+
       <Container className="py-10 sm:py-14 max-w-4xl flex flex-col gap-8">
-        <NextLink
-          href="/articles"
-          className={cn(
-            "inline-flex items-center gap-2 self-start",
-            tokens.overrides["card-meta"],
-            tokens.overrides["link-hover"],
-          )}
-        >
-          <Icon icon={ArrowLeftIcon} />
-          Back to Knowledge Hub
-        </NextLink>
-
-        <header
-          className={cn(
-            "flex flex-col gap-4 pb-6",
-            tokens.overrides["hairline-bottom"],
-          )}
-        >
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Badge>{article.categoryName || "Engineering"}</Badge>
-            <span
-              className={cn(
-                "inline-flex items-center gap-1",
-                tokens.overrides["card-meta"],
-              )}
-            >
-              <Icon icon={ClockIcon} />
-              {article.readingTimeMinutes} min read
-            </span>
-          </div>
-
-          <Text as="h1" variant="display-md" className="text-balance">
-            {article.title}
-          </Text>
-
-          <p className={tokens.overrides["prose-lead"]}>{article.summary}</p>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div className="flex items-center gap-3">
-              <div className={tokens.overrides["article-author-chip"]}>
-                {initials || "CR"}
-              </div>
-              <div className="flex flex-col">
-                <span className={tokens.typography["body-sm"]}>
-                  {article.authorName}
-                </span>
-                <span className={tokens.overrides["card-meta"]}>
-                  Published {publishedDate}
-                </span>
-              </div>
-            </div>
-
-            <span className={tokens.overrides["badge-code"]}>
-              {article.viewCount} views
-            </span>
-          </div>
-        </header>
-
         <EditorialMediaFrame
           src={media.src}
           alt={media.alt}

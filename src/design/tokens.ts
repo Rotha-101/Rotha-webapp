@@ -333,6 +333,26 @@ export const overrides = {
   "article-strong": "font-semibold text-fg",
   "empty-state-box":
     "rounded-md border border-dashed border-line-strong bg-canvas-subtle p-10 text-center flex flex-col items-center gap-3",
+  "japan-stage": "japan-stage",
+  "japan-detail-hero": "japan-detail-hero",
+  "japan-stage-bg": "japan-stage-bg",
+  "japan-stage-scrim": "japan-stage-scrim",
+  "japan-sun-disc": "japan-sun-disc",
+  "japan-sun-disc-sm": "japan-sun-disc-sm",
+  "japan-accent-rule": "japan-accent-rule",
+  "japan-wordmark": "japan-wordmark",
+  "japan-top-link": "japan-top-link",
+  "japan-title": "japan-title",
+  "japan-subhead": "japan-subhead",
+  "japan-body": "japan-body",
+  "japan-body-muted": "japan-body-muted",
+  "japan-cta-link": "japan-cta-link",
+  "japan-cta-underline": "japan-cta-underline",
+  "japan-nav-link": "japan-nav-link",
+  "japan-nav-active": "japan-nav-active",
+  "japan-nav-sep": "japan-nav-sep",
+  "japan-chevron-btn": "japan-chevron-btn",
+  "japan-edge-next": "japan-edge-next",
 } as const;
 
 /** Only the six responsive collapses DESIGN.md itself names. */

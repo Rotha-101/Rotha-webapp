@@ -29,12 +29,15 @@ export function HubFilterBar({
   searchPlaceholder = "Search...",
   showSearch = true,
 }: HubFilterBarProps) {
+  const [pathname, hashPart] = baseHref.split("#");
+  const suffix = hashPart ? `#${hashPart}` : "";
+
   const buildHref = (slug: string) => {
     const params = new URLSearchParams();
     if (slug) params.set("category", slug);
     if (searchQuery) params.set("search", searchQuery);
     const qs = params.toString();
-    return qs ? `${baseHref}?${qs}` : baseHref;
+    return qs ? `${pathname}?${qs}${suffix}` : baseHref;
   };
 
   return (
@@ -70,7 +73,7 @@ export function HubFilterBar({
 
       {showSearch ? (
         <form
-          action={baseHref}
+          action={pathname}
           method="GET"
           className="flex w-full max-w-xs items-center gap-2"
         >

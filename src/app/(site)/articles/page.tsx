@@ -3,10 +3,16 @@ import type { Metadata } from "next";
 import { ArticleCard } from "@/components/data-display/article-card";
 import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
 import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
+import {
+  JapanScenicShowcase,
+  type JapanShowcaseSlide,
+} from "@/components/islands/japan-scenic-showcase";
 import { Container } from "@/components/primitives/container";
 import { HubHeader } from "@/components/sections/hub-header";
+import { JAPAN_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listArticleCategories, listArticles } from "@/lib/cms/admin-queries";
+import { formatEditorialDate } from "@/lib/cms/format";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -17,6 +23,37 @@ export const metadata: Metadata = {
 
 interface PageProps {
   searchParams?: Promise<{ category?: string; search?: string }>;
+}
+
+const SHORT_LABELS: Record<string, string> = {
+  "longitudinal-bess-scada-telemetry-analytics": "BESS Telemetry",
+  "hybrid-xgboost-lstm-sarimax-inflation-forecasting": "Econometrics",
+  "production-feature-engineering-hydro-wind-forecasting": "ML Pipelines",
+  "designing-high-throughput-postgres-timeseries-schemas": "Data Systems",
+};
+
+function extractInsightExcerpt(content: string): {
+  heading: string;
+  paragraph: string;
+} {
+  const withoutCode = content.replace(/```[\s\S]*?```/g, "").replace(/\$\$[\s\S]*?\$\$/g, "");
+  const h2Match = withoutCode.match(/^##\s+(.+)$/m);
+  const heading = h2Match ? h2Match[1].trim() : "Key Focus & Architecture";
+
+  const blocks = withoutCode
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(
+      (b) =>
+        b.length > 40 &&
+        !b.startsWith("#") &&
+        !b.startsWith(">") &&
+        !b.startsWith("-") &&
+        !b.startsWith("1."),
+    );
+
+  const secondary = blocks[1] || blocks[0] || "Engineering field notes, reproducible benchmarks, and production code.";
+  return { heading, paragraph: secondary.replace(/\*\*/g, "") };
 }
 
 export default async function ArticlesHubPage({ searchParams }: PageProps) {
@@ -42,13 +79,36 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
     );
   }
 
-  const showLeadSplit = !activeCategory && !search && articles.length > 1;
-  const featured = showLeadSplit
-    ? articles.find((a) => a.featured) || articles[0]
-    : undefined;
-  const gridArticles = featured
-    ? articles.filter((a) => a.id !== featured.id)
-    : articles;
+  const orderedForShowcase = [...allArticles].sort(
+    (a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
+  );
+
+  const showcaseSlides: JapanShowcaseSlide[] = orderedForShowcase
+    .slice(0, 4)
+    .map((art, idx) => {
+      const backdrop = JAPAN_BACKDROPS[idx % JAPAN_BACKDROPS.length];
+      const insight = extractInsightExcerpt(art.content);
+      const published = formatEditorialDate(art.publishedAt ?? art.createdAt);
+      const shortLabel =
+        SHORT_LABELS[art.slug] ||
+        art.tags[0] ||
+        art.categoryName?.split(" ")[0] ||
+        `Article ${idx + 1}`;
+
+      return {
+        id: art.id,
+        shortLabel,
+        title: art.title,
+        summary: art.summary,
+        sectionHeading: insight.heading,
+        sectionBody: insight.paragraph,
+        footerLead: `${art.categoryName || "Engineering"} · ${published} — `,
+        footerHighlight: `Read full article (${art.readingTimeMinutes} min)`,
+        ctaHref: `/articles/${art.slug}`,
+        backdropSrc: art.coverUrl || backdrop.src,
+        backdropAlt: backdrop.alt,
+      };
+    });
 
   const filterTabs = [
     { label: "All Topics", slug: "", count: allArticles.length },
@@ -61,63 +121,66 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-12 sm:py-16 flex flex-col gap-10">
-        <HubHeader
-          eyebrow="Knowledge Hub"
-          eyebrowNote="Applied Data Science & Systems Engineering"
-          title="Technical Articles & Engineering Whitepapers"
-          description="Deep dives into utility-scale battery energy storage telemetry, econometric time-series forecasting, and production machine learning pipelines."
-          stats={[
-            { label: "Published articles", value: allArticles.length },
-            { label: "Topics covered", value: categories.length },
+      {showcaseSlides.length > 0 ? (
+        <JapanScenicShowcase
+          brandMark="articles."
+          ariaLabel="Featured technical articles showcase"
+          topLinks={[
+            { label: "Archive", href: "#directory" },
+            { label: "Tutorials", href: "/tutorials" },
+            { label: "Research", href: "/research" },
           ]}
+          slides={showcaseSlides}
         />
+      ) : null}
 
-        <HubFilterBar
-          baseHref="/articles"
-          activeCategory={activeCategory}
-          categories={filterTabs}
-          searchQuery={resolved.search ?? ""}
-          searchPlaceholder="Search articles or tags..."
-        />
-
-        {articles.length === 0 ? (
-          <EmptyStatePanel
-            title="No articles match your filter"
-            description="Try clearing the topic filter or searching for another keyword such as BESS, forecasting, or Postgres."
-            resetHref="/articles"
-            resetLabel="View all articles"
+      <section id="directory" className="scroll-mt-16">
+        <Container className="py-12 sm:py-16 flex flex-col gap-10">
+          <HubHeader
+            eyebrow="Knowledge Hub"
+            eyebrowNote="Applied Data Science & Systems Engineering"
+            title="All Published Articles"
+            description="Browse and filter field notes across utility battery telemetry, econometric forecasting, machine learning, and data architecture."
+            stats={[
+              { label: "Published articles", value: allArticles.length },
+              { label: "Topics covered", value: categories.length },
+            ]}
           />
-        ) : (
-          <div className="flex flex-col gap-8">
-            {featured ? (
-              <ArticleCard
-                article={featured}
-                featured
-                sizes="(min-width: 1024px) 60vw, 100vw"
-              />
-            ) : null}
 
-            {gridArticles.length > 0 ? (
-              <div
-                className={cn(
-                  gridArticles.length === 3
-                    ? tokens.layout["feature-grid-3"]
-                    : tokens.layout["feature-grid-2"],
-                )}
-              >
-                {gridArticles.map((art) => (
-                  <ArticleCard
-                    key={art.id}
-                    article={art}
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  />
-                ))}
-              </div>
-            ) : null}
-          </div>
-        )}
-      </Container>
+          <HubFilterBar
+            baseHref="/articles#directory"
+            activeCategory={activeCategory}
+            categories={filterTabs}
+            searchQuery={resolved.search ?? ""}
+            searchPlaceholder="Search articles or tags..."
+          />
+
+          {articles.length === 0 ? (
+            <EmptyStatePanel
+              title="No articles match your filter"
+              description="Try clearing the topic filter or searching for another keyword such as BESS, forecasting, or Postgres."
+              resetHref="/articles#directory"
+              resetLabel="View all articles"
+            />
+          ) : (
+            <div
+              className={cn(
+                articles.length % 3 === 0
+                  ? tokens.layout["feature-grid-3"]
+                  : tokens.layout["feature-grid-2"],
+              )}
+            >
+              {articles.map((art) => (
+                <ArticleCard
+                  key={art.id}
+                  article={art}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                />
+              ))}
+            </div>
+          )}
+        </Container>
+      </section>
     </div>
   );
 }

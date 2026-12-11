@@ -111,6 +111,33 @@ const PHOTO = {
   },
 } as const satisfies Record<string, PlaceholderSpec>;
 
+export const JAPAN_BACKDROPS: readonly PlaceholderSpec[] = [
+  {
+    src: "https://images.pexels.com/photos/3408354/pexels-photo-3408354.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Chureito Pagoda overlooking misty mountains in Japan",
+    width: 1920,
+    height: 1080,
+  },
+  {
+    src: "https://images.pexels.com/photos/1440476/pexels-photo-1440476.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Japanese crimson architecture and atmospheric mountain vista",
+    width: 1920,
+    height: 1080,
+  },
+  {
+    src: "https://images.pexels.com/photos/35333669/pexels-photo-35333669/free-photo-of-chureito-pagoda-with-mount-fuji-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Chureito Pagoda silhouetted with Mount Fuji at twilight in Japan",
+    width: 1920,
+    height: 1080,
+  },
+  {
+    src: "https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Traditional Japanese temple surrounded by seasonal cherry blossoms",
+    width: 1920,
+    height: 1080,
+  },
+] as const;
+
 export const PLACEHOLDER_IMAGES: Record<
   HubModuleKey,
   {
