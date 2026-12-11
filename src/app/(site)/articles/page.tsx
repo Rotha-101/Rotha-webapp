@@ -9,7 +9,7 @@ import {
 } from "@/components/islands/japan-scenic-showcase";
 import { Container } from "@/components/primitives/container";
 import { HubHeader } from "@/components/sections/hub-header";
-import { JAPAN_BACKDROPS } from "@/content/placeholders";
+import { JAPAN_TAB_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listArticleCategories, listArticles } from "@/lib/cms/admin-queries";
 import { formatEditorialDate } from "@/lib/cms/format";
@@ -86,7 +86,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
   const showcaseSlides: JapanShowcaseSlide[] = orderedForShowcase
     .slice(0, 4)
     .map((art, idx) => {
-      const backdrop = JAPAN_BACKDROPS[idx % JAPAN_BACKDROPS.length];
+      const backdrop = JAPAN_TAB_BACKDROPS.articles;
       const insight = extractInsightExcerpt(art.content);
       const published = formatEditorialDate(art.publishedAt ?? art.createdAt);
       const shortLabel =

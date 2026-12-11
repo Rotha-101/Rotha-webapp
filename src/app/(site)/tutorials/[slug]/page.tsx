@@ -5,15 +5,19 @@ import {
   ChevronRightIcon,
 } from "@primer/octicons-react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import NextLink from "next/link";
+import { notFound } from "next/navigation";
 
+import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
+import { RichMarkdown } from "@/components/data-display/rich-markdown";
+import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
+import { Button } from "@/components/primitives/button";
+import { Card } from "@/components/primitives/card";
 import { CodeBlock } from "@/components/primitives/code-block";
 import { Container } from "@/components/primitives/container";
-import { Button } from "@/components/primitives/button";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
+import { JAPAN_TAB_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getTutorialWithCurriculum } from "@/lib/cms/admin-queries";
 import { cn } from "@/lib/cn";
@@ -34,7 +38,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function TutorialReaderPage({ params, searchParams }: PageProps) {
+export default async function TutorialReaderPage({
+  params,
+  searchParams,
+}: PageProps) {
   const { slug } = await params;
   const resolvedParams = searchParams ? await searchParams : {};
   const activeLessonSlug = resolvedParams.lesson || "";
@@ -43,8 +50,6 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
   if (!data) notFound();
 
   const { tutorial, chapters } = data;
-
-  // Flatten lessons for navigation
   const allLessons = chapters.flatMap((c) => c.lessons);
   const activeLesson =
     allLessons.find((l) => l.slug === activeLessonSlug) || allLessons[0];
@@ -53,50 +58,53 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
   const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : null;
   const nextLesson =
     currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null;
+  const backdrop = JAPAN_TAB_BACKDROPS.tutorials;
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-8 flex flex-col gap-8">
-        {/* Top Breadcrumb & Title */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
-          <NextLink
-            href="/tutorials"
-            className={cn(
-              "inline-flex items-center gap-2",
-              tokens.overrides["card-meta"],
-              tokens.overrides["link-hover"],
-            )}
-          >
-            <Icon icon={ArrowLeftIcon} />
-            Back to Tutorials
-          </NextLink>
+      <JapanDetailHero
+        backHref="/tutorials"
+        backLabel="Back to Tutorials"
+        eyebrow={`${tutorial.category} · ${tutorial.difficulty.toUpperCase()}`}
+        title={tutorial.title}
+        summary={tutorial.description}
+        metaLine={`${chapters.length} Chapters · ${allLessons.length} Interactive Lessons`}
+        backdropSrc={backdrop.src}
+        backdropAlt={backdrop.alt}
+      />
 
-          <div className="flex items-center gap-2">
-            <span className={tokens.overrides["badge-code"]}>{tutorial.category}</span>
-            <span className="capitalize text-xs text-neutral-500">
-              Level: {tutorial.difficulty}
-            </span>
-          </div>
-        </div>
-
-        {/* W3Schools Split View: Sidebar + Lesson Pane */}
+      <Container className="py-10 sm:py-14 flex flex-col gap-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Chapters & Lessons Sidebar (4 cols) */}
-          <aside className="lg:col-span-4 sticky top-24 flex flex-col gap-4 rounded-xl border border-line p-5 bg-canvas-subtle">
-            <div className="flex flex-col gap-1 pb-3 border-b border-line">
-              <span className={tokens.overrides["badge-code"]}>TUTORIAL CURRICULUM</span>
-              <h2 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
+          {/* Curriculum Tree Sidebar */}
+          <Card
+            surface="muted"
+            as="div"
+            className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-4 p-5"
+          >
+            <div
+              className={cn(
+                "flex flex-col gap-1 pb-3",
+                tokens.overrides["hairline-bottom"],
+              )}
+            >
+              <span className={tokens.overrides["badge-code"]}>
+                TUTORIAL CURRICULUM
+              </span>
+              <Text as="h2" variant="title-md">
                 {tutorial.title}
-              </h2>
+              </Text>
             </div>
 
-            <nav aria-label="Lessons navigation" className="flex flex-col gap-5 max-h-96 overflow-y-auto pr-1">
+            <nav aria-label="Lessons navigation" className="flex flex-col gap-5">
               {chapters.map((ch) => (
                 <div key={ch.id} className="flex flex-col gap-2">
-                  <span className={cn(tokens.overrides["card-meta"], tokens.overrides["count-strong"])}>
+                  <span className={tokens.overrides["card-meta"]}>
                     {ch.title}
                   </span>
-                  <ul role="list" className="flex flex-col gap-1 pl-2 border-l-2 border-line">
+                  <ul
+                    role="list"
+                    className="flex flex-col gap-1 border-l-2 border-line pl-2"
+                  >
                     {ch.lessons.map((lesson) => {
                       const isActive = lesson.id === activeLesson?.id;
                       return (
@@ -104,9 +112,9 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                           <NextLink
                             href={`/tutorials/${tutorial.slug}?lesson=${lesson.slug}`}
                             className={cn(
-                              "flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors",
+                              "flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-colors",
                               isActive
-                                ? "bg-accent-subtle text-accent border border-accent-muted font-semibold"
+                                ? tokens.overrides["hub-filter-pill-active"]
                                 : tokens.overrides["button-secondary-hover"],
                             )}
                           >
@@ -120,38 +128,38 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                 </div>
               ))}
             </nav>
-          </aside>
+          </Card>
 
-          {/* Right Column: Active Lesson Workspace (8 cols) */}
-          <main className="lg:col-span-8 flex flex-col gap-6">
+          {/* Active Lesson Workspace */}
+          <div className="lg:col-span-8 flex flex-col gap-6">
             {activeLesson ? (
               <div className="flex flex-col gap-6">
-                {/* Lesson Header */}
-                <div className="flex flex-col gap-2 border-b border-line pb-4">
+                <div
+                  className={cn(
+                    "flex flex-col gap-2 pb-4",
+                    tokens.overrides["hairline-bottom"],
+                  )}
+                >
                   <div className="flex items-center gap-2">
                     <span className={tokens.overrides["badge-code"]}>
                       LESSON {currentIndex + 1} OF {allLessons.length}
                     </span>
-                    <span className={tokens.overrides["badge-success"]}>Interactive</span>
+                    <span className={tokens.overrides["badge-success"]}>
+                      Interactive
+                    </span>
                   </div>
-                  <Text as="h1" variant="display-sm">
+                  <Text as="h2" variant="display-sm">
                     {activeLesson.title}
                   </Text>
                 </div>
 
-                {/* Lesson Content Explanation */}
-                <div className="flex flex-col gap-4 text-fg leading-relaxed text-base sm:text-lg">
-                  <p className="whitespace-pre-wrap">{activeLesson.content}</p>
-                </div>
+                <RichMarkdown content={activeLesson.content} />
 
-                {/* Live Code Snippet & Output */}
                 {activeLesson.codeSnippet ? (
                   <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between">
-                      <span className={cn(tokens.typography["title-sm"], tokens.overrides["text-ink"])}>
-                        Example Code ({activeLesson.language}):
-                      </span>
-                    </div>
+                    <Text as="span" variant="title-sm">
+                      Example Code ({activeLesson.language})
+                    </Text>
                     <CodeBlock
                       code={activeLesson.codeSnippet}
                       language={activeLesson.language}
@@ -161,25 +169,36 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                   </div>
                 ) : null}
 
-                {/* Interactive Quiz / Knowledge Check */}
-                {activeLesson.quiz && Array.isArray(activeLesson.quiz) && activeLesson.quiz.length ? (
+                {activeLesson.quiz &&
+                Array.isArray(activeLesson.quiz) &&
+                activeLesson.quiz.length ? (
                   <QuizIsland questions={activeLesson.quiz as QuizQuestion[]} />
                 ) : null}
 
-                {/* Bottom Pagination Controls: Previous & Next Lesson */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-line mt-6">
+                <div
+                  className={cn(
+                    "flex flex-wrap items-center justify-between gap-4 pt-6 mt-4",
+                    tokens.overrides["hairline-top"],
+                  )}
+                >
                   {prevLesson ? (
                     <Button variant="secondary" asChild>
-                      <NextLink href={`/tutorials/${tutorial.slug}?lesson=${prevLesson.slug}`}>
+                      <NextLink
+                        href={`/tutorials/${tutorial.slug}?lesson=${prevLesson.slug}`}
+                      >
                         <Icon icon={ArrowLeftIcon} />
                         Previous: {prevLesson.title}
                       </NextLink>
                     </Button>
-                  ) : <div />}
+                  ) : (
+                    <div />
+                  )}
 
                   {nextLesson ? (
                     <Button variant="primary" asChild>
-                      <NextLink href={`/tutorials/${tutorial.slug}?lesson=${nextLesson.slug}`}>
+                      <NextLink
+                        href={`/tutorials/${tutorial.slug}?lesson=${nextLesson.slug}`}
+                      >
                         Next: {nextLesson.title}
                         <Icon icon={ArrowRightIcon} />
                       </NextLink>
@@ -188,16 +207,18 @@ export default async function TutorialReaderPage({ params, searchParams }: PageP
                     <Button variant="primary" asChild>
                       <NextLink href="/tutorials">
                         <Icon icon={CheckCircleIcon} />
-                        Complete Tutorial!
+                        Complete Tutorial
                       </NextLink>
                     </Button>
                   )}
                 </div>
               </div>
             ) : (
-              <p className={tokens.overrides["card-meta"]}>No lessons found in this tutorial.</p>
+              <p className={tokens.overrides["card-meta"]}>
+                No lessons found in this tutorial yet.
+              </p>
             )}
-          </main>
+          </div>
         </div>
       </Container>
     </div>

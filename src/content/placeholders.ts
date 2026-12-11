@@ -15,6 +15,8 @@ export type HubModuleKey =
   | "research"
   | "projects";
 
+export type JapanTabKey = "home" | HubModuleKey;
+
 export interface PlaceholderSpec {
   readonly src: string;
   readonly alt: string;
@@ -111,25 +113,61 @@ const PHOTO = {
   },
 } as const satisfies Record<string, PlaceholderSpec>;
 
-export const JAPAN_BACKDROPS: readonly PlaceholderSpec[] = [
-  {
+export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
+  home: {
     src: "https://images.pexels.com/photos/3408354/pexels-photo-3408354.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Chureito Pagoda overlooking misty mountains in Japan",
+    alt: "Chureito Pagoda overlooking snow-capped Mount Fuji at dawn in Japan",
     width: 1920,
     height: 1080,
   },
-  {
-    src: "https://images.pexels.com/photos/1440476/pexels-photo-1440476.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Japanese crimson architecture and atmospheric mountain vista",
+  articles: {
+    src: "https://images.pexels.com/photos/33297792/pexels-photo-33297792/free-photo-of-majestic-senso-ji-temple-gate-in-tokyo.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Senso-ji Temple gate and traditional crimson lantern in Asakusa, Tokyo",
     width: 1920,
     height: 1080,
   },
-  {
+  tutorials: {
+    src: "https://images.pexels.com/photos/18008216/pexels-photo-18008216/free-photo-of-people-on-footpath-in-bamboo-forest.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Serene pathway winding through Arashiyama Bamboo Forest in Kyoto, Japan",
+    width: 1920,
+    height: 1080,
+  },
+  courses: {
+    src: "https://images.pexels.com/photos/37746985/pexels-photo-37746985/free-photo-of-osaka-castle-in-spring-with-cityscape-background.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Historic Osaka Castle framing the surrounding spring cityscape in Japan",
+    width: 1920,
+    height: 1080,
+  },
+  news: {
+    src: "https://images.pexels.com/photos/35324791/pexels-photo-35324791/free-photo-of-stunning-view-of-tokyo-skytree-against-blue-sky.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Tokyo Skytree rising above the modern Tokyo metropolitan skyline in Japan",
+    width: 1920,
+    height: 1080,
+  },
+  resources: {
+    src: "https://images.pexels.com/photos/20693091/pexels-photo-20693091/free-photo-of-pillars-and-wall-of-fushimi-inari-taisha-in-japan.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Vermilion shrine pillars at Fushimi Inari Taisha in Kyoto, Japan",
+    width: 1920,
+    height: 1080,
+  },
+  projects: {
     src: "https://images.pexels.com/photos/35333669/pexels-photo-35333669/free-photo-of-chureito-pagoda-with-mount-fuji-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Chureito Pagoda silhouetted with Mount Fuji at twilight in Japan",
+    alt: "Chureito Pagoda silhouette with Mount Fuji at sunset twilight in Japan",
     width: 1920,
     height: 1080,
   },
+  research: {
+    src: "https://images.pexels.com/photos/40884563/pexels-photo-40884563/free-photo-of-torii-gates-at-fushimi-inari-shrine-in-kyoto.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Vermilion Torii gates leading up forested slopes at Fushimi Inari Shrine, Kyoto",
+    width: 1920,
+    height: 1080,
+  },
+} as const;
+
+export const JAPAN_BACKDROPS: readonly PlaceholderSpec[] = [
+  JAPAN_TAB_BACKDROPS.home,
+  JAPAN_TAB_BACKDROPS.articles,
+  JAPAN_TAB_BACKDROPS.projects,
   {
     src: "https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=1920",
     alt: "Traditional Japanese temple surrounded by seasonal cherry blossoms",

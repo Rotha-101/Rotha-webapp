@@ -6,15 +6,20 @@ import {
   VideoIcon,
 } from "@primer/octicons-react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import NextLink from "next/link";
+import { notFound } from "next/navigation";
 
+import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
+import { RichMarkdown } from "@/components/data-display/rich-markdown";
+import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
+import { Badge } from "@/components/primitives/badge";
+import { Button } from "@/components/primitives/button";
+import { Card } from "@/components/primitives/card";
 import { CodeBlock } from "@/components/primitives/code-block";
 import { Container } from "@/components/primitives/container";
-import { Button } from "@/components/primitives/button";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
+import { JAPAN_TAB_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getCourseWithCurriculum } from "@/lib/cms/admin-queries";
 import { cn } from "@/lib/cn";
@@ -30,12 +35,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!data) return { title: "Course Not Found" };
 
   return {
-    title: `${data.course.title} — Course Syllabus & Learning | Chea Rotha`,
+    title: `${data.course.title} — Course Syllabus | Chea Rotha`,
     description: data.course.description,
   };
 }
 
-export default async function CourseDetailPage({ params, searchParams }: PageProps) {
+export default async function CourseDetailPage({
+  params,
+  searchParams,
+}: PageProps) {
   const { slug } = await params;
   const resolved = searchParams ? await searchParams : {};
   const activeLessonSlug = resolved.lesson || "";
@@ -46,39 +54,29 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
   const { course, chapters } = data;
   const allLessons = chapters.flatMap((c) => c.lessons);
   const activeLesson = allLessons.find((l) => l.slug === activeLessonSlug);
+  const backdrop = JAPAN_TAB_BACKDROPS.courses;
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-12 sm:py-16 max-w-6xl 2xl:max-w-7xl flex flex-col gap-10">
-        {/* Navigation Breadcrumb */}
-        <NextLink
-          href="/courses"
-          className={cn(
-            "inline-flex items-center gap-2 self-start",
-            tokens.overrides["card-meta"],
-            tokens.overrides["link-hover"],
-          )}
-        >
-          <Icon icon={ArrowLeftIcon} />
-          Back to Courses
-        </NextLink>
+      <JapanDetailHero
+        backHref={activeLesson ? `/courses/${course.slug}` : "/courses"}
+        backLabel={activeLesson ? "Back to Syllabus" : "Back to Courses"}
+        eyebrow={`${course.category} · ${course.difficulty.toUpperCase()}`}
+        title={activeLesson ? activeLesson.title : course.title}
+        summary={
+          activeLesson
+            ? `Course module lesson · Estimated study time: ${activeLesson.durationMinutes} minutes`
+            : course.description
+        }
+        metaLine={`Instructor: ${course.instructorName} · ${course.estimatedDuration} · ${allLessons.length} Lessons`}
+        backdropSrc={backdrop.src}
+        backdropAlt={backdrop.alt}
+      />
 
-        {/* If viewing a lesson, render the lesson workspace */}
+      <Container className="py-10 sm:py-14 max-w-5xl flex flex-col gap-10">
         {activeLesson ? (
           <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-2 border-b border-line pb-4">
-              <span className={tokens.overrides["badge-code"]}>LESSON WORKSPACE</span>
-              <Text as="h1" variant="display-sm">
-                {activeLesson.title}
-              </Text>
-              <span className={tokens.overrides["card-meta"]}>
-                Estimated study time: {activeLesson.durationMinutes} minutes
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-4 text-base sm:text-lg leading-relaxed text-fg">
-              <p className="whitespace-pre-wrap">{activeLesson.content}</p>
-            </div>
+            <RichMarkdown content={activeLesson.content} />
 
             {activeLesson.codeSnippet ? (
               <CodeBlock
@@ -90,20 +88,27 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
 
             {activeLesson.exercisePrompt ? (
               <div className={tokens.overrides["attention-card"]}>
-                <div className="flex flex-col gap-1">
-                  <span className={tokens.overrides["badge-info"]}>PRACTICAL EXERCISE</span>
-                  <p className={cn(tokens.typography["body-md"], tokens.overrides["count-strong"])}>
-                    {activeLesson.exercisePrompt}
-                  </p>
+                <div className="flex flex-col gap-1.5">
+                  <span className={tokens.overrides["badge-info"]}>
+                    PRACTICAL EXERCISE
+                  </span>
+                  <Text variant="body-md">{activeLesson.exercisePrompt}</Text>
                 </div>
               </div>
             ) : null}
 
-            {activeLesson.quiz && Array.isArray(activeLesson.quiz) && activeLesson.quiz.length ? (
+            {activeLesson.quiz &&
+            Array.isArray(activeLesson.quiz) &&
+            activeLesson.quiz.length ? (
               <QuizIsland questions={activeLesson.quiz as QuizQuestion[]} />
             ) : null}
 
-            <div className="pt-6 border-t border-line">
+            <div
+              className={cn(
+                "flex flex-wrap items-center justify-between gap-4 pt-6",
+                tokens.overrides["hairline-top"],
+              )}
+            >
               <Button variant="secondary" asChild>
                 <NextLink href={`/courses/${course.slug}`}>
                   <Icon icon={ArrowLeftIcon} />
@@ -113,80 +118,50 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
             </div>
           </div>
         ) : (
-          /* Main Course Overview & Curriculum View */
           <div className="flex flex-col gap-10">
-            {/* Header info */}
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={tokens.overrides["badge-code"]}>{course.category}</span>
-                <span className="capitalize text-xs text-neutral-500">
-                  Level: {course.difficulty}
-                </span>
-                <span className="text-xs text-neutral-500">· {course.estimatedDuration}</span>
-              </div>
-
-              <Text as="h1" variant="display-sm">
-                {course.title}
-              </Text>
-
-              <p className={cn(tokens.typography["body-md"], tokens.overrides["text-muted"])}>
-                {course.description}
-              </p>
-
-              <div className="flex items-center gap-3 pt-2">
-                <div className="size-10 rounded-full bg-canvas-subtle text-fg border border-line flex items-center justify-center font-bold text-sm">
-                  CR
-                </div>
-                <div className="flex flex-col">
-                  <span className={cn(tokens.typography["body-sm"], tokens.overrides["count-strong"])}>
-                    Instructor: {course.instructorName}
-                  </span>
-                  <span className={tokens.overrides["card-meta"]}>
-                    {course.instructorTitle}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Objectives & Prerequisites Panels */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className={cn(tokens.overrides["admin-panel"], "p-6 flex flex-col gap-4")}>
-                <h3 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
+              <Card surface="muted" className="p-6 flex flex-col gap-4">
+                <Text as="h2" variant="title-md">
                   Learning Objectives
-                </h3>
-                <ul role="list" className="flex flex-col gap-2">
+                </Text>
+                <ul role="list" className="flex flex-col gap-2.5">
                   {course.objectives.map((obj) => (
-                    <li key={obj} className="flex items-start gap-2.5 text-sm text-fg-muted">
-                      <span className="shrink-0 text-emerald-500 mt-1">
+                    <li
+                      key={obj}
+                      className="flex items-start gap-2.5 text-sm text-fg-muted"
+                    >
+                      <span className="shrink-0 mt-0.5 text-success">
                         <Icon icon={CheckCircleIcon} />
                       </span>
                       <span>{obj}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Card>
 
-              <div className={cn(tokens.overrides["admin-panel"], "p-6 flex flex-col gap-4")}>
-                <h3 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
-                  Prerequisites
-                </h3>
-                <ul role="list" className="flex flex-col gap-2">
+              <Card surface="muted" className="p-6 flex flex-col gap-4">
+                <Text as="h2" variant="title-md">
+                  Prerequisites & Target Stack
+                </Text>
+                <ul role="list" className="flex flex-col gap-2.5">
                   {course.prerequisites.map((req) => (
-                    <li key={req} className="flex items-start gap-2.5 text-sm text-fg-muted">
-                      <span className={tokens.overrides["badge-code"]}>•</span>
+                    <li
+                      key={req}
+                      className="flex items-start gap-2.5 text-sm text-fg-muted"
+                    >
+                      <span className={tokens.overrides["bullet-dot"]} />
                       <span>{req}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Card>
             </div>
 
-            {/* Curriculum Breakdown */}
             <div className="flex flex-col gap-6">
-              <div className="flex items-center justify-between">
-                <h2 className={cn(tokens.typography["title-lg"], tokens.overrides["text-ink"])}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Text as="h2" variant="title-lg">
                   Course Curriculum & Modules
-                </h2>
+                </Text>
                 <span className={tokens.overrides["card-meta"]}>
                   {chapters.length} Modules · {allLessons.length} Lessons
                 </span>
@@ -194,14 +169,27 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
 
               <div className="flex flex-col gap-6">
                 {chapters.map((ch, idx) => (
-                  <div key={ch.id} className={cn(tokens.overrides["admin-panel"], "p-6 flex flex-col gap-4")}>
-                    <div className="flex flex-col gap-1 pb-3 border-b border-line">
-                      <span className={tokens.overrides["badge-code"]}>MODULE {idx + 1}</span>
-                      <h3 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
+                  <Card
+                    key={ch.id}
+                    surface="outlined"
+                    className="p-6 flex flex-col gap-4"
+                  >
+                    <div
+                      className={cn(
+                        "flex flex-col gap-1.5 pb-3",
+                        tokens.overrides["hairline-bottom"],
+                      )}
+                    >
+                      <div>
+                        <Badge>MODULE {idx + 1}</Badge>
+                      </div>
+                      <Text as="h3" variant="title-md">
                         {ch.title}
-                      </h3>
+                      </Text>
                       {ch.description ? (
-                        <p className={tokens.overrides["card-meta"]}>{ch.description}</p>
+                        <Text variant="body-sm" tone="muted">
+                          {ch.description}
+                        </Text>
                       ) : null}
                     </div>
 
@@ -211,15 +199,17 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
                           <NextLink
                             href={`/courses/${course.slug}?lesson=${lesson.slug}`}
                             className={cn(
-                              "flex items-center justify-between p-3.5 rounded-lg border border-line",
+                              "flex items-center justify-between p-3.5 rounded-md border border-line",
                               tokens.overrides["button-secondary-hover"],
                             )}
                           >
                             <div className="flex items-center gap-3">
-                              <span className="text-neutral-500">
-                                <Icon icon={lesson.videoUrl ? VideoIcon : FileIcon} />
+                              <span className={tokens.overrides["card-meta"]}>
+                                <Icon
+                                  icon={lesson.videoUrl ? VideoIcon : FileIcon}
+                                />
                               </span>
-                              <span className={cn(tokens.typography["body-md"], tokens.overrides["count-strong"])}>
+                              <span className={tokens.typography["body-md"]}>
                                 {lesson.title}
                               </span>
                             </div>
@@ -227,15 +217,13 @@ export default async function CourseDetailPage({ params, searchParams }: PagePro
                               <span className={tokens.overrides["card-meta"]}>
                                 {lesson.durationMinutes} min
                               </span>
-                              <span className="text-neutral-400">
-                                <Icon icon={ArrowRightIcon} />
-                              </span>
+                              <Icon icon={ArrowRightIcon} />
                             </div>
                           </NextLink>
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </Card>
                 ))}
               </div>
             </div>

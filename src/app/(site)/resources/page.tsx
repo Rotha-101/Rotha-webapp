@@ -7,10 +7,20 @@ import {
 } from "@primer/octicons-react";
 import type { Metadata } from "next";
 
-import { Container } from "@/components/primitives/container";
+import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
+import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
+import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
+import {
+  JapanScenicShowcase,
+  type JapanShowcaseSlide,
+} from "@/components/islands/japan-scenic-showcase";
+import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
+import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
+import { HubHeader } from "@/components/sections/hub-header";
+import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listLearningResources } from "@/lib/cms/admin-queries";
 import { cn } from "@/lib/cn";
@@ -21,84 +31,210 @@ export const metadata: Metadata = {
     "Hand-picked data science cheatsheets, mathematical statistics textbooks, open energy datasets, and high-performance tools curated by Chea Rotha.",
 };
 
-export default async function LearningResourcesPage() {
-  const resources = await listLearningResources();
+interface PageProps {
+  searchParams?: Promise<{ category?: string; search?: string }>;
+}
 
-  const getIcon = (cat: string) => {
-    switch (cat) {
-      case "cheatsheet":
-        return FileCodeIcon;
-      case "dataset":
-        return DatabaseIcon;
-      case "book":
-        return BookIcon;
-      default:
-        return StackIcon;
-    }
+const getIcon = (cat: string) => {
+  switch (cat) {
+    case "cheatsheet":
+      return FileCodeIcon;
+    case "dataset":
+      return DatabaseIcon;
+    case "book":
+      return BookIcon;
+    default:
+      return StackIcon;
+  }
+};
+
+export default async function LearningResourcesPage({ searchParams }: PageProps) {
+  const resolved = searchParams ? await searchParams : {};
+  const activeType = resolved.category || "";
+  const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
+
+  const allResources = await listLearningResources();
+  let resources = allResources;
+  if (activeType) {
+    resources = resources.filter((r) => r.category === activeType);
+  }
+  if (search) {
+    resources = resources.filter(
+      (r) =>
+        r.title.toLowerCase().includes(search) ||
+        r.description.toLowerCase().includes(search) ||
+        r.category.toLowerCase().includes(search),
+    );
+  }
+
+  const backdrop = JAPAN_TAB_BACKDROPS.resources;
+  const RESOURCE_SHORT_LABELS: Record<string, string> = {
+    "Pandas & NumPy Time-Series Cheatsheet": "Pandas Guide",
+    "Open Power System Data — Grid & Renewable Generation": "Power Datasets",
+    "Forecasting: Principles and Practice (Hyndman & Athanasopoulos)": "FPP3 Book",
+    "Scikit-Learn Model Evaluation & Pipeline Guide": "Sklearn Pipelines",
   };
+
+  const showcaseSlides: JapanShowcaseSlide[] = allResources
+    .slice(0, 4)
+    .map((item, idx) => ({
+      id: item.id,
+      shortLabel:
+        RESOURCE_SHORT_LABELS[item.title] ||
+        item.title.split(" ").slice(0, 2).join(" ") ||
+        `Resource ${idx + 1}`,
+      title: item.title,
+      summary: item.description,
+      sectionHeading: `${item.category.toUpperCase()} · ${item.isFree ? "Free Open Access" : "Premium Reference"}`,
+      sectionBody:
+        "Vetted directly for applied econometric forecasting, Python data pipelines, and energy grid research workflows.",
+      footerLead: `Curated Toolkit #${idx + 1} — `,
+      footerHighlight: "Browse full library ↓",
+      ctaHref: "#directory",
+      backdropSrc: backdrop.src,
+      backdropAlt: backdrop.alt,
+    }));
+
+  const CATEGORIES = [
+    { label: "All Resources", slug: "", count: allResources.length },
+    {
+      label: "Cheatsheets",
+      slug: "cheatsheet",
+      count: allResources.filter((r) => r.category === "cheatsheet").length,
+    },
+    {
+      label: "Datasets",
+      slug: "dataset",
+      count: allResources.filter((r) => r.category === "dataset").length,
+    },
+    {
+      label: "Books",
+      slug: "book",
+      count: allResources.filter((r) => r.category === "book").length,
+    },
+    {
+      label: "Tools",
+      slug: "tool",
+      count: allResources.filter((r) => r.category === "tool").length,
+    },
+  ];
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-12 sm:py-16 flex flex-col gap-12">
-        {/* Header */}
-        <div className="flex flex-col gap-4 max-w-4xl">
-          <div className="flex items-center gap-2">
-            <span className={tokens.overrides["badge-code"]}>CURATED REPOSITORY</span>
-            <span className={tokens.overrides["card-meta"]}>Verified Toolkits & Literature</span>
-          </div>
-          <Text as="h1" variant="display-sm">
-            Developer & Data Scientist Resources
-          </Text>
-          <Text variant="body-md" className={tokens.overrides["text-muted"]}>
-            A curated index of high-utility cheat sheets, open datasets, textbooks, and documentation for machine learning engineering and quantitative modeling.
-          </Text>
-        </div>
+      {showcaseSlides.length > 0 ? (
+        <JapanScenicShowcase
+          brandMark="resources."
+          ariaLabel="Curated learning resources showcase"
+          topLinks={[
+            { label: "Toolkit Index", href: "#directory" },
+            { label: "Tutorials", href: "/tutorials" },
+            { label: "Courses", href: "/courses" },
+          ]}
+          slides={showcaseSlides}
+        />
+      ) : null}
 
-        {/* Resources Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {resources.map((item) => (
-            <div
-              key={item.id}
-              className={cn(
-                tokens.overrides["admin-panel"],
-                "flex flex-col justify-between gap-6 p-6 border hover:border-line-strong hover:shadow-sm transition-all",
-              )}
-            >
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between">
-                  <div className="size-10 rounded-lg bg-canvas-subtle border border-line flex items-center justify-center text-fg">
-                    <Icon icon={getIcon(item.category)} />
-                  </div>
-                  <span className={tokens.overrides["badge-code"]}>
-                    {item.isFree ? "Free Access" : "Premium"}
-                  </span>
-                </div>
+      <section id="directory" className="scroll-mt-16">
+        <Container className="py-12 sm:py-16 flex flex-col gap-10">
+          <HubHeader
+            eyebrow="Curated Repository"
+            eyebrowNote="Verified Toolkits, Open Datasets & Literature"
+            title="Developer & Data Scientist Resources"
+            description="A vetted index of high-utility cheatsheets, global energy and macro datasets, quantitative textbooks, and modeling toolkits."
+            stats={[
+              { label: "Verified resources", value: allResources.length },
+              { label: "Open access", value: allResources.filter((r) => r.isFree).length },
+            ]}
+          />
 
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-xs uppercase font-semibold tracking-wider text-neutral-500">
-                    {item.category}
-                  </span>
-                  <h2 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
-                    {item.title}
-                  </h2>
-                  <p className={cn(tokens.typography["body-sm"], tokens.overrides["text-muted"])}>
-                    {item.description}
-                  </p>
-                </div>
-              </div>
+          <HubFilterBar
+            baseHref="/resources#directory"
+            activeCategory={activeType}
+            categories={CATEGORIES}
+            searchQuery={resolved.search ?? ""}
+            searchPlaceholder="Search resources..."
+          />
 
-              <div className="pt-4 border-t border-line">
-                <Button variant="secondary" asChild className="w-full justify-between">
-                  <a href={item.url} target="_blank" rel="noopener noreferrer">
-                    Access resource
-                    <Icon icon={ArrowUpRightIcon} />
-                  </a>
-                </Button>
-              </div>
+          {resources.length === 0 ? (
+            <EmptyStatePanel
+              title="No resources match your filter"
+              description="Reset the category filter or search for Pandas, Statsmodels, or Power Data."
+              resetHref="/resources#directory"
+              resetLabel="View all resources"
+            />
+          ) : (
+            <div className={tokens.layout["feature-grid-3"]}>
+              {resources.map((item) => {
+                const media = resolveMediaAsset(null, "resources", [
+                  item.category,
+                ]);
+                return (
+                  <article
+                    key={item.id}
+                    className={cn(
+                      tokens.overrides["project-card-shell"],
+                      "flex h-full flex-col",
+                    )}
+                  >
+                    <EditorialMediaFrame
+                      src={media.src}
+                      alt={media.alt}
+                      sizes="(min-width: 1024px) 33vw, 100vw"
+                      unoptimized={media.isPlaceholder}
+                    />
+
+                    <div className={tokens.overrides["project-card-body"]}>
+                      <div className="flex flex-col gap-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className={tokens.overrides["service-icon-box"]}>
+                              <Icon icon={getIcon(item.category)} />
+                            </span>
+                            <Badge>{item.category}</Badge>
+                          </div>
+                          <span className={tokens.overrides["badge-success"]}>
+                            {item.isFree ? "Free Access" : "Premium"}
+                          </span>
+                        </div>
+
+                        <Text as="h2" variant="title-md">
+                          {item.title}
+                        </Text>
+
+                        <Text variant="body-sm" tone="muted" className="text-pretty">
+                          {item.description}
+                        </Text>
+                      </div>
+
+                      <div
+                        className={cn(
+                          "mt-auto pt-4",
+                          tokens.overrides["hairline-top"],
+                        )}
+                      >
+                        <Button
+                          variant="secondary"
+                          asChild
+                          className="w-full justify-between"
+                        >
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span>Access resource</span>
+                            <Icon icon={ArrowUpRightIcon} />
+                          </a>
+                        </Button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
-          ))}
-        </div>
-      </Container>
+          )}
+        </Container>
+      </section>
     </div>
   );
 }

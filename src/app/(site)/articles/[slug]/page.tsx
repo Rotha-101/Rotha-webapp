@@ -7,7 +7,7 @@ import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
 import { Container } from "@/components/primitives/container";
 import { Text } from "@/components/primitives/text";
-import { JAPAN_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
+import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getArticleBySlug, listArticles } from "@/lib/cms/admin-queries";
 import { formatEditorialDate } from "@/lib/cms/format";
@@ -48,11 +48,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     (a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
   );
   const related = ordered.filter((a) => a.id !== article.id).slice(0, 2);
-  const articleIdx = Math.max(
-    0,
-    ordered.findIndex((a) => a.id === article.id),
-  );
-  const backdrop = JAPAN_BACKDROPS[articleIdx % JAPAN_BACKDROPS.length];
+  const backdrop = JAPAN_TAB_BACKDROPS.articles;
   const media = resolveMediaAsset(article.coverUrl, "articles", [
     article.slug,
     article.categorySlug,

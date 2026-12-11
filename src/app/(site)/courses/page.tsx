@@ -2,10 +2,20 @@ import { ArrowRightIcon, CheckCircleIcon, ClockIcon } from "@primer/octicons-rea
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
-import { Container } from "@/components/primitives/container";
+import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
+import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
+import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
+import {
+  JapanScenicShowcase,
+  type JapanShowcaseSlide,
+} from "@/components/islands/japan-scenic-showcase";
+import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
+import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
+import { HubHeader } from "@/components/sections/hub-header";
+import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listCourses } from "@/lib/cms/admin-queries";
 import { cn } from "@/lib/cn";
@@ -16,91 +26,210 @@ export const metadata: Metadata = {
     "Structured technical courses on Battery Energy Storage Systems (BESS), Machine Learning, and Time-Series Analytics with verified syllabi and learning objectives.",
 };
 
-export default async function CoursesHubPage() {
-  const courses = await listCourses();
+interface PageProps {
+  searchParams?: Promise<{ category?: string; search?: string }>;
+}
+
+const COURSE_SHORT_LABELS: Record<string, string> = {
+  "bess-analytics-ems-engineering": "BESS Engineering",
+  "hybrid-time-series-forecasting-python": "Hybrid Forecasting",
+};
+
+export default async function CoursesHubPage({ searchParams }: PageProps) {
+  const resolved = searchParams ? await searchParams : {};
+  const activeLevel = resolved.category || "";
+  const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
+
+  const allCourses = await listCourses();
+  let courses = allCourses;
+  if (activeLevel) {
+    courses = courses.filter((c) => c.difficulty === activeLevel);
+  }
+  if (search) {
+    courses = courses.filter(
+      (c) =>
+        c.title.toLowerCase().includes(search) ||
+        c.description.toLowerCase().includes(search) ||
+        c.category.toLowerCase().includes(search),
+    );
+  }
+
+  const backdrop = JAPAN_TAB_BACKDROPS.courses;
+  const showcaseSlides: JapanShowcaseSlide[] = allCourses.map((c, idx) => ({
+    id: c.id,
+    shortLabel: COURSE_SHORT_LABELS[c.slug] || c.category || `Course ${idx + 1}`,
+    title: c.title,
+    summary: c.description,
+    sectionHeading: `Structured Syllabus · ${c.estimatedDuration}`,
+    sectionBody:
+      c.objectives && c.objectives.length > 0
+        ? `Key outcomes: ${c.objectives.slice(0, 2).join("; ")}.`
+        : "Modular curriculum combining mathematical theory, production code, and applied exercises.",
+    footerLead: `Instructor: ${c.instructorName} · ${c.difficulty} — `,
+    footerHighlight: "Explore syllabus →",
+    ctaHref: `/courses/${c.slug}`,
+    backdropSrc: backdrop.src,
+    backdropAlt: backdrop.alt,
+  }));
+
+  const filterTabs = [
+    { label: "All Courses", slug: "", count: allCourses.length },
+    {
+      label: "Intermediate",
+      slug: "intermediate",
+      count: allCourses.filter((c) => c.difficulty === "intermediate").length,
+    },
+    {
+      label: "Advanced",
+      slug: "advanced",
+      count: allCourses.filter((c) => c.difficulty === "advanced").length,
+    },
+  ];
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-12 sm:py-16 flex flex-col gap-12">
-        {/* Hub Header */}
-        <div className="flex flex-col gap-4 max-w-4xl">
-          <div className="flex items-center gap-2">
-            <span className={tokens.overrides["badge-code"]}>MINI LMS</span>
-            <span className={tokens.overrides["card-meta"]}>Structured Professional Curriculum</span>
-          </div>
-          <Text as="h1" variant="display-sm">
-            Master Specialized Engineering & Data Science
-          </Text>
-          <Text variant="body-md" className={tokens.overrides["text-muted"]}>
-            Curated short courses designed to bridge the gap between academic theory and production energy storage and machine learning engineering.
-          </Text>
-        </div>
+      {showcaseSlides.length > 0 ? (
+        <JapanScenicShowcase
+          brandMark="courses."
+          ariaLabel="Short courses showcase"
+          topLinks={[
+            { label: "Syllabi", href: "#directory" },
+            { label: "Tutorials", href: "/tutorials" },
+            { label: "Research", href: "/research" },
+          ]}
+          slides={showcaseSlides}
+        />
+      ) : null}
 
-        {/* Courses Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {courses.map((c) => (
-            <div
-              key={c.id}
-              className={cn(
-                tokens.overrides["admin-panel"],
-                "flex flex-col justify-between gap-8 p-8 border-2 hover:border-line-strong hover:shadow-sm transition-all",
-              )}
-            >
-              <div className="flex flex-col gap-5">
-                <div className="flex items-center justify-between">
-                  <span className={tokens.overrides["badge-code"]}>{c.category}</span>
-                  <div className="flex items-center gap-1.5 text-xs text-neutral-500">
-                    <Icon icon={ClockIcon} />
-                    <span>{c.estimatedDuration}</span>
-                  </div>
-                </div>
+      <section id="directory" className="scroll-mt-16">
+        <Container className="py-12 sm:py-16 flex flex-col gap-10">
+          <HubHeader
+            eyebrow="Mini LMS"
+            eyebrowNote="Structured Professional Curriculum"
+            title="Master Specialized Engineering & Data Science"
+            description="Curated short courses designed to bridge quantitative mathematics, battery storage operations, and production machine learning pipelines."
+            stats={[
+              { label: "Available courses", value: allCourses.length },
+              { label: "Curriculum", value: "Modules + Exercises" },
+            ]}
+          />
 
-                <div className="flex flex-col gap-2">
-                  <h2 className={cn(tokens.typography["title-lg"], tokens.overrides["text-ink"])}>
-                    {c.title}
-                  </h2>
-                  <p className={cn(tokens.typography["body-md"], tokens.overrides["text-muted"])}>
-                    {c.description}
-                  </p>
-                </div>
+          <HubFilterBar
+            baseHref="/courses#directory"
+            activeCategory={activeLevel}
+            categories={filterTabs}
+            searchQuery={resolved.search ?? ""}
+            searchPlaceholder="Search courses..."
+          />
 
-                {/* Objectives */}
-                {c.objectives && c.objectives.length ? (
-                  <div className="flex flex-col gap-2 pt-2">
-                    <span className={cn(tokens.overrides["card-meta"], tokens.overrides["count-strong"])}>
-                      What you will learn:
-                    </span>
-                    <ul role="list" className="flex flex-col gap-1.5">
-                      {c.objectives.slice(0, 3).map((obj) => (
-                        <li key={obj} className="flex items-start gap-2 text-xs text-fg-muted">
-                          <span className="shrink-0 text-emerald-500 mt-0.5">
-                            <Icon icon={CheckCircleIcon} />
+          {courses.length === 0 ? (
+            <EmptyStatePanel
+              title="No courses match your filter"
+              description="Clear your difficulty filter or try searching for BESS or Forecasting."
+              resetHref="/courses#directory"
+              resetLabel="View all courses"
+            />
+          ) : (
+            <div className={tokens.layout["feature-grid-2"]}>
+              {courses.map((c) => {
+                const media = resolveMediaAsset(null, "courses", [
+                  c.slug,
+                  c.category,
+                ]);
+                return (
+                  <article
+                    key={c.id}
+                    className={cn(
+                      tokens.overrides["project-card-shell"],
+                      "flex h-full flex-col",
+                    )}
+                  >
+                    <NextLink href={`/courses/${c.slug}`} className="block">
+                      <EditorialMediaFrame
+                        src={media.src}
+                        alt={media.alt}
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                        unoptimized={media.isPlaceholder}
+                      />
+                    </NextLink>
+
+                    <div className={tokens.overrides["project-card-body"]}>
+                      <div className="flex flex-col gap-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <Badge>{c.category}</Badge>
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-1",
+                              tokens.overrides["card-meta"],
+                            )}
+                          >
+                            <Icon icon={ClockIcon} />
+                            {c.estimatedDuration}
                           </span>
-                          <span>{obj}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
+                        </div>
 
-              <div className="flex flex-col gap-4 pt-6 border-t border-line">
-                <div className="flex items-center justify-between text-xs text-neutral-500">
-                  <span>Instructor: <strong>{c.instructorName}</strong></span>
-                  <span className="capitalize">Difficulty: {c.difficulty}</span>
-                </div>
+                        <NextLink
+                          href={`/courses/${c.slug}`}
+                          className={tokens.overrides["link-hover"]}
+                        >
+                          <Text as="h2" variant="title-lg">
+                            {c.title}
+                          </Text>
+                        </NextLink>
 
-                <Button variant="primary" asChild className="w-full justify-center">
-                  <NextLink href={`/courses/${c.slug}`}>
-                    Explore course & syllabus
-                    <Icon icon={ArrowRightIcon} />
-                  </NextLink>
-                </Button>
-              </div>
+                        <Text variant="body-md" tone="muted" className="text-pretty">
+                          {c.description}
+                        </Text>
+
+                        {c.objectives && c.objectives.length > 0 ? (
+                          <div className="flex flex-col gap-2 pt-1">
+                            <span className={tokens.overrides["card-meta"]}>
+                              What you will learn:
+                            </span>
+                            <ul role="list" className="flex flex-col gap-1.5">
+                              {c.objectives.slice(0, 3).map((obj) => (
+                                <li
+                                  key={obj}
+                                  className="flex items-start gap-2 text-sm text-fg-muted"
+                                >
+                                  <span className="shrink-0 mt-0.5 text-success">
+                                    <Icon icon={CheckCircleIcon} />
+                                  </span>
+                                  <span>{obj}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
+                      </div>
+
+                      <div
+                        className={cn(
+                          "mt-auto flex flex-wrap items-center justify-between gap-3 pt-4",
+                          tokens.overrides["hairline-top"],
+                        )}
+                      >
+                        <span
+                          className={cn(tokens.overrides["card-meta"], "capitalize")}
+                        >
+                          {c.instructorName} · {c.difficulty}
+                        </span>
+
+                        <Button variant="primary" size="small" asChild>
+                          <NextLink href={`/courses/${c.slug}`}>
+                            Explore syllabus
+                            <Icon icon={ArrowRightIcon} />
+                          </NextLink>
+                        </Button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
-          ))}
-        </div>
-      </Container>
+          )}
+        </Container>
+      </section>
     </div>
   );
 }

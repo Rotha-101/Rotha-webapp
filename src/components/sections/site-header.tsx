@@ -18,6 +18,7 @@ const NAV_LINKS_KM: Record<string, string> = {
   "#experience": TRANSLATIONS.km.nav.experience,
   "#testimonials": TRANSLATIONS.km.nav.testimonials,
   "/#work": TRANSLATIONS.km.nav.work,
+  "/projects": TRANSLATIONS.km.nav.work,
   "/": "ទំព័រដើម",
   "/#hero": "ទំព័រដើម",
   "/articles": "អត្ថបទ",
