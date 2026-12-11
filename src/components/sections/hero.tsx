@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { BrandGitHub } from "@/components/icons/brand/github";
 import { BrandX } from "@/components/icons/brand/x";
+import { JapanStageEdgeNav } from "@/components/islands/japan-stage-edge-nav";
 import { headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
 import { JapanVerticalQuote } from "@/components/primitives/japan-vertical-quote";
@@ -12,8 +13,6 @@ import { JAPAN_BACKDROPS } from "@/content/placeholders";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
-import { cn } from "@/lib/cn";
-import { getAdjacentTabs } from "@/lib/tab-navigation";
 
 const GLYPHS = {
   github: BrandGitHub,
@@ -37,7 +36,6 @@ const HERO_BOTTOM_TABS = [
 export async function Hero() {
   const { hero, site } = await getSiteData();
   const backdrop = JAPAN_BACKDROPS[0];
-  const { prev: prevTab, next: nextTab } = getAdjacentTabs("/");
   const socials = site.social.map((social) => ({
     label: social.label,
     href: social.href,
@@ -63,34 +61,7 @@ export async function Hero() {
 
         <div aria-hidden="true" className={tokens.overrides["japan-stage-scrim"]} />
         <JapanVerticalQuote />
-
-        <Link
-          href={prevTab.href}
-          variant="unstyled"
-          aria-label={`Back to ${prevTab.label}`}
-          title={`Back to ${prevTab.label}`}
-          className={cn(
-            tokens.overrides["japan-edge-prev"],
-            tokens.overrides["japan-chevron-btn"],
-            "hidden sm:inline-flex",
-          )}
-        >
-          &lt;&lt;
-        </Link>
-
-        <Link
-          href={nextTab.href}
-          variant="unstyled"
-          aria-label={`Next to ${nextTab.label}`}
-          title={`Next to ${nextTab.label}`}
-          className={cn(
-            tokens.overrides["japan-edge-next"],
-            tokens.overrides["japan-chevron-btn"],
-            "hidden sm:inline-flex",
-          )}
-        >
-          &gt;&gt;
-        </Link>
+        <JapanStageEdgeNav initialPathname="/" />
 
         <Container className="relative z-20 flex flex-1 flex-col justify-between py-6 sm:py-9">
           {/* Top Stage Micro-Header */}

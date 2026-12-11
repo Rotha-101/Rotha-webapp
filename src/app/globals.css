@@ -651,6 +651,33 @@ body:has(dialog[open]) {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  animation: japan-stage-fade-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes japan-stage-fade-in {
+  from {
+    opacity: 0.72;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes japan-stage-content-enter {
+  from {
+    opacity: 0.75;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.japan-stage > .relative.z-20 {
+  animation: japan-stage-content-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .japan-stage-scrim {
@@ -705,8 +732,8 @@ body:has(dialog[open]) {
 /* Vertical Japanese (tategaki) developer craft quote along the right rail. */
 .japan-vertical-quote {
   position: absolute;
-  right: clamp(3.75rem, 6vw, 7rem);
-  top: 52%;
+  right: clamp(5.5rem, 8vw, 8.5rem);
+  top: 46%;
   transform: translateY(-50%);
   z-index: 15;
   display: flex;
@@ -895,26 +922,128 @@ body:has(dialog[open]) {
   color: var(--japan-ink);
 }
 
-.japan-edge-prev {
+.japan-edge-nav-btn {
   position: absolute;
-  left: 1.5rem;
   top: 52%;
   transform: translateY(-50%);
-  z-index: 20;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(8, 18, 26, 0.48);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.japan-edge-next {
-  position: absolute;
+.japan-edge-nav-prev {
+  left: 1.5rem;
+}
+
+.japan-edge-nav-next {
   right: 1.5rem;
-  top: 52%;
-  transform: translateY(-50%);
-  z-index: 20;
+}
+
+.japan-edge-nav-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.japan-edge-nav-label {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(8, 18, 26, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  transition:
+    opacity 200ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.japan-edge-nav-prev .japan-edge-nav-label {
+  left: 0;
+}
+
+.japan-edge-nav-next .japan-edge-nav-label {
+  right: 0;
+}
+
+.japan-edge-nav-btn:hover,
+.japan-edge-nav-btn:focus-visible {
+  background: rgba(12, 24, 34, 0.82);
+  border-color: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44);
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.japan-edge-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.japan-edge-nav-btn[data-pending="true"] {
+  border-color: rgba(239, 35, 60, 0.75);
+  background: rgba(12, 24, 34, 0.85);
+}
+
+.japan-edge-nav-prev:hover .japan-edge-nav-icon,
+.japan-edge-nav-prev:focus-visible .japan-edge-nav-icon {
+  transform: translateX(-2px);
+}
+
+.japan-edge-nav-next:hover .japan-edge-nav-icon,
+.japan-edge-nav-next:focus-visible .japan-edge-nav-icon {
+  transform: translateX(2px);
+}
+
+.japan-edge-nav-btn:hover .japan-edge-nav-label,
+.japan-edge-nav-btn:focus-visible .japan-edge-nav-label {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (max-width: 639px) {
-  .japan-edge-prev,
-  .japan-edge-next {
+  .japan-edge-nav-btn {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .japan-stage-bg,
+  .japan-stage > .relative.z-20 {
+    animation: none;
+  }
+  .japan-edge-nav-btn,
+  .japan-edge-nav-icon,
+  .japan-edge-nav-label {
+    transition: none;
   }
 }
 

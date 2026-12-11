@@ -7,6 +7,7 @@ import NextLink from "next/link";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 import type { Href } from "@/content/types";
+import { TAB_NAV_START_EVENT } from "@/lib/tab-navigation";
 
 export interface HeaderNavLink {
   readonly href: Href;
@@ -94,6 +95,19 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
       }
     };
   }, [pathname]);
+
+  useEffect(() => {
+    const onTabNavStart = (event: Event) => {
+      const custom = event as CustomEvent<{ href?: string }>;
+      if (custom.detail?.href) {
+        setPendingHref(custom.detail.href);
+      }
+    };
+    window.addEventListener(TAB_NAV_START_EVENT, onTabNavStart);
+    return () => {
+      window.removeEventListener(TAB_NAV_START_EVENT, onTabNavStart);
+    };
+  }, []);
 
   const checkIsActive = (href: string) => {
     if (pendingHref !== null) {

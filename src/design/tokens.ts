@@ -354,8 +354,11 @@ export const overrides = {
   "japan-nav-active": "japan-nav-active",
   "japan-nav-sep": "japan-nav-sep",
   "japan-chevron-btn": "japan-chevron-btn",
-  "japan-edge-prev": "japan-edge-prev",
-  "japan-edge-next": "japan-edge-next",
+  "japan-edge-nav-btn": "japan-edge-nav-btn",
+  "japan-edge-nav-prev": "japan-edge-nav-prev",
+  "japan-edge-nav-next": "japan-edge-nav-next",
+  "japan-edge-nav-icon": "japan-edge-nav-icon",
+  "japan-edge-nav-label": "japan-edge-nav-label",
 } as const;
 
 /** Only the six responsive collapses DESIGN.md itself names. */
