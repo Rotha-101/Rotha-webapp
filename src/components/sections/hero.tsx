@@ -13,6 +13,7 @@ import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
+import { getAdjacentTabs } from "@/lib/tab-navigation";
 
 const GLYPHS = {
   github: BrandGitHub,
@@ -36,6 +37,7 @@ const HERO_BOTTOM_TABS = [
 export async function Hero() {
   const { hero, site } = await getSiteData();
   const backdrop = JAPAN_BACKDROPS[0];
+  const { prev: prevTab, next: nextTab } = getAdjacentTabs("/");
   const socials = site.social.map((social) => ({
     label: social.label,
     href: social.href,
@@ -63,9 +65,24 @@ export async function Hero() {
         <JapanVerticalQuote />
 
         <Link
-          href="#work"
+          href={prevTab.href}
           variant="unstyled"
-          aria-label="Scroll to selected work"
+          aria-label={`Back to ${prevTab.label}`}
+          title={`Back to ${prevTab.label}`}
+          className={cn(
+            tokens.overrides["japan-edge-prev"],
+            tokens.overrides["japan-chevron-btn"],
+            "hidden sm:inline-flex",
+          )}
+        >
+          &lt;&lt;
+        </Link>
+
+        <Link
+          href={nextTab.href}
+          variant="unstyled"
+          aria-label={`Next to ${nextTab.label}`}
+          title={`Next to ${nextTab.label}`}
           className={cn(
             tokens.overrides["japan-edge-next"],
             tokens.overrides["japan-chevron-btn"],
@@ -100,7 +117,7 @@ export async function Hero() {
           </div>
 
           {/* Left Editorial Stack Over Open Sky */}
-          <div className="my-auto py-8 pl-2 sm:pl-4 lg:pl-6 max-w-2xl flex flex-col gap-5">
+          <div className="my-auto py-8 pl-2 sm:pl-10 lg:pl-8 max-w-2xl flex flex-col gap-5">
             <div className="flex items-center gap-4">
               <div className={tokens.overrides["japan-avatar-frame"]}>
                 <Image

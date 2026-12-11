@@ -354,6 +354,7 @@ export const overrides = {
   "japan-nav-active": "japan-nav-active",
   "japan-nav-sep": "japan-nav-sep",
   "japan-chevron-btn": "japan-chevron-btn",
+  "japan-edge-prev": "japan-edge-prev",
   "japan-edge-next": "japan-edge-next",
 } as const;
 

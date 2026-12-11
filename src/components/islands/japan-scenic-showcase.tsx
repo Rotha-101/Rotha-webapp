@@ -3,11 +3,13 @@
 import { useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 
 import { Container } from "@/components/primitives/container";
 import { JapanVerticalQuote } from "@/components/primitives/japan-vertical-quote";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
+import { getAdjacentTabs } from "@/lib/tab-navigation";
 
 export type JapanShowcaseSlide = {
   readonly id: string;
@@ -45,6 +47,8 @@ export function JapanScenicShowcase({
   quoteLines,
   quoteTranslation,
 }: JapanScenicShowcaseProps) {
+  const pathname = usePathname();
+  const { prev: prevTab, next: nextTab } = getAdjacentTabs(pathname);
   const [activeIndex, setActiveIndex] = useState(0);
 
   if (slides.length === 0) return null;
@@ -87,20 +91,31 @@ export function JapanScenicShowcase({
       <div aria-hidden="true" className={tokens.overrides["japan-stage-scrim"]} />
       <JapanVerticalQuote lines={quoteLines} translation={quoteTranslation} />
 
-      {slides.length > 1 ? (
-        <button
-          type="button"
-          onClick={handleNext}
-          aria-label="Next showcase slide"
-          className={cn(
-            tokens.overrides["japan-edge-next"],
-            tokens.overrides["japan-chevron-btn"],
-            "hidden sm:inline-flex",
-          )}
-        >
-          &gt;&gt;
-        </button>
-      ) : null}
+      <NextLink
+        href={prevTab.href}
+        aria-label={`Back to ${prevTab.label}`}
+        title={`Back to ${prevTab.label}`}
+        className={cn(
+          tokens.overrides["japan-edge-prev"],
+          tokens.overrides["japan-chevron-btn"],
+          "hidden sm:inline-flex",
+        )}
+      >
+        &lt;&lt;
+      </NextLink>
+
+      <NextLink
+        href={nextTab.href}
+        aria-label={`Next to ${nextTab.label}`}
+        title={`Next to ${nextTab.label}`}
+        className={cn(
+          tokens.overrides["japan-edge-next"],
+          tokens.overrides["japan-chevron-btn"],
+          "hidden sm:inline-flex",
+        )}
+      >
+        &gt;&gt;
+      </NextLink>
 
       <Container className="relative z-20 flex flex-1 flex-col justify-between py-6 sm:py-9">
         {/* Stage Micro-Header */}
@@ -123,7 +138,7 @@ export function JapanScenicShowcase({
         </div>
 
         {/* Left Editorial Stack Over Open Sky */}
-        <div className="my-auto py-8 pl-2 sm:pl-4 lg:pl-6 max-w-2xl flex flex-col gap-5">
+        <div className="my-auto py-8 pl-2 sm:pl-10 lg:pl-8 max-w-2xl flex flex-col gap-5">
           <h1 className={tokens.overrides["japan-title"]}>{active.title}</h1>
 
           <p className={tokens.overrides["japan-body"]}>{active.summary}</p>
