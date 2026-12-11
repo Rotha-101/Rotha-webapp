@@ -1,19 +1,13 @@
 import Image from "next/image";
-import { LocationIcon } from "@primer/octicons-react";
 
 import { BrandGitHub } from "@/components/icons/brand/github";
 import { BrandX } from "@/components/icons/brand/x";
-import { Badge } from "@/components/primitives/badge";
 import { headingId } from "@/components/primitives/band-header";
-import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
-import { Icon } from "@/components/primitives/icon";
 import { Link } from "@/components/primitives/link";
-import { Section } from "@/components/primitives/section";
-import { SocialList } from "@/components/primitives/social-list";
-import { Text } from "@/components/primitives/text";
 import { Trans } from "@/components/primitives/trans";
 import { TrustBar } from "@/components/sections/trust-bar";
+import { JAPAN_BACKDROPS } from "@/content/placeholders";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
@@ -24,8 +18,23 @@ const GLYPHS = {
   x: BrandX,
 } as const;
 
+const HERO_TOP_LINKS = [
+  { label: "Services", km: "សេវាកម្ម", href: "#services" },
+  { label: "Work", km: "ស្នាដៃ", href: "#work" },
+  { label: "About", km: "អំពីខ្ញុំ", href: "#about" },
+  { label: "Contact", km: "ទំនាក់ទំនង", href: "#contact" },
+] as const;
+
+const HERO_BOTTOM_TABS = [
+  { label: "Services", href: "#services", active: false },
+  { label: "Work", href: "#work", active: true },
+  { label: "About", href: "#about", active: false },
+  { label: "Articles", href: "/articles", active: false },
+] as const;
+
 export async function Hero() {
   const { hero, site } = await getSiteData();
+  const backdrop = JAPAN_BACKDROPS[0];
   const socials = site.social.map((social) => ({
     label: social.label,
     href: social.href,
@@ -33,33 +42,91 @@ export async function Hero() {
   }));
 
   return (
-    <Section id="hero" surface="canvas" labelledBy={headingId("hero")}>
-      <Container>
-        <div className={cn(tokens.layout["hero-grid"], "items-center")}>
-          {/* Column 1: Editorial Typography & Intro */}
-          <div
-            className={cn(
-              tokens.layout["hero-col-content"],
-              "flex flex-col items-start",
-            )}
-          >
-            <Badge variant="default">
-              <Trans en={hero.eyebrow} km={TRANSLATIONS.km.hero.eyebrow} />
-            </Badge>
+    <section
+      id="hero"
+      aria-labelledby={headingId("hero")}
+      className={tokens.overrides["band-canvas"]}
+    >
+      <div className={tokens.overrides["japan-stage"]}>
+        <Image
+          src={backdrop.src}
+          alt={backdrop.alt}
+          fill
+          priority
+          sizes="100vw"
+          unoptimized
+          className={tokens.overrides["japan-stage-bg"]}
+        />
 
-            <h1
-              id={headingId("hero")}
-              className={cn("mt-4", tokens.overrides["hero-headline"])}
+        <div aria-hidden="true" className={tokens.overrides["japan-stage-scrim"]} />
+        <div aria-hidden="true" className={tokens.overrides["japan-sun-disc"]} />
+
+        <Link
+          href="#work"
+          variant="unstyled"
+          aria-label="Scroll to selected work"
+          className={cn(
+            tokens.overrides["japan-edge-next"],
+            tokens.overrides["japan-chevron-btn"],
+            "hidden sm:inline-flex",
+          )}
+        >
+          &gt;&gt;
+        </Link>
+
+        <Container className="relative z-20 flex flex-1 flex-col justify-between py-6 sm:py-9">
+          {/* Top Stage Micro-Header */}
+          <div className="flex items-center justify-between gap-6">
+            <span className={tokens.overrides["japan-wordmark"]}>
+              chearotha.
+            </span>
+
+            <nav
+              aria-label="Portfolio sections"
+              className="hidden sm:flex items-center gap-7"
             >
-              Chea Rotha
-            </h1>
+              {HERO_TOP_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  variant="unstyled"
+                  className={tokens.overrides["japan-top-link"]}
+                >
+                  <Trans en={item.label} km={item.km} />
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-            <div className={tokens.overrides["hero-title-badge"]}>
+          {/* Left Editorial Stack Over Open Sky */}
+          <div className="my-auto py-8 pl-8 sm:pl-16 lg:pl-20 max-w-2xl flex flex-col gap-5">
+            <div className="flex items-center gap-4">
+              <div className={tokens.overrides["japan-avatar-frame"]}>
+                <Image
+                  src={hero.portrait.src}
+                  alt={hero.portrait.alt || "Chea Rotha"}
+                  fill
+                  priority
+                  sizes="52px"
+                  className={tokens.overrides["project-media-image"]}
+                />
+              </div>
+
+              <h1 id={headingId("hero")} className={tokens.overrides["japan-title"]}>
+                Chea Rotha
+              </h1>
+            </div>
+
+            <p className={tokens.overrides["japan-body"]}>
+              <Trans en={hero.subhead} km={TRANSLATIONS.km.hero.subhead} />
+            </p>
+
+            <div className="flex items-center gap-4 pt-1">
               <span
                 aria-hidden="true"
-                className={tokens.overrides["hero-title-dot"]}
+                className={tokens.overrides["japan-accent-rule"]}
               />
-              <h2>
+              <h2 className={tokens.overrides["japan-subhead"]}>
                 <Trans
                   en="Data Scientist & Machine Learning Engineer"
                   km={TRANSLATIONS.km.hero.terminal.statusValue}
@@ -67,123 +134,118 @@ export async function Hero() {
               </h2>
             </div>
 
-            <Text
-              variant="body-md"
-              className={cn(
-                tokens.overrides["hero-subhead"],
-                "mt-5 max-w-xl text-pretty",
-              )}
-            >
+            <p className={tokens.overrides["japan-body-muted"]}>
+              <Trans en={hero.eyebrow} km={TRANSLATIONS.km.hero.eyebrow} />
+              {" · "}
               <Trans
-                en={hero.subhead}
-                km={TRANSLATIONS.km.hero.subhead}
+                en={site.availability.label}
+                km={TRANSLATIONS.km.hero.availability}
               />
-            </Text>
+            </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button variant="primary" size="large" asChild>
-                <Link href={hero.primary.href} variant="unstyled">
-                  <Trans
-                    en={hero.primary.label}
-                    km={TRANSLATIONS.km.hero.primary}
-                  />
-                </Link>
-              </Button>
-              <Button variant="secondary" size="large" asChild>
-                <Link href={hero.secondary.href} variant="unstyled">
-                  <Trans
-                    en={hero.secondary.label}
-                    km={TRANSLATIONS.km.hero.secondary}
-                  />
-                </Link>
-              </Button>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-2">
+              <Link
+                href={hero.primary.href}
+                variant="unstyled"
+                className={tokens.overrides["japan-cta-link"]}
+              >
+                <span>
+                  <Trans en={hero.location} km={TRANSLATIONS.km.hero.location} />
+                  {" — "}
+                </span>
+                <span className={tokens.overrides["japan-cta-underline"]}>
+                  <Trans en={hero.primary.label} km={TRANSLATIONS.km.hero.primary} />
+                </span>
+              </Link>
+
+              <Link
+                href={hero.secondary.href}
+                variant="unstyled"
+                className={tokens.overrides["japan-top-link"]}
+              >
+                <Trans
+                  en={`${hero.secondary.label} →`}
+                  km={`${TRANSLATIONS.km.hero.secondary} →`}
+                />
+              </Link>
+
+              {socials.length > 0 ? (
+                <div className="flex items-center gap-4">
+                  {socials.map(({ label, href, Glyph }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className={tokens.overrides["japan-top-link"]}
+                    >
+                      <Glyph className="size-4" />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
             </div>
+          </div>
 
-            <div className="mt-7 flex flex-col gap-2">
-              <p className="flex items-center gap-2">
-                <Icon icon={LocationIcon} />
-                <Text as="span" variant="body-sm" tone="muted">
-                  <Trans
-                    en={hero.location}
-                    km={TRANSLATIONS.km.hero.location}
-                  />
-                </Text>
-              </p>
-              <p className="ml-0.5 flex items-center gap-2">
-                <span className="relative flex size-2 shrink-0">
-                  {site.availability.available ? (
+          {/* Bottom Panoramic Strip */}
+          <div className="flex items-center justify-between gap-4 pt-2">
+            <Link
+              href="#contact"
+              variant="unstyled"
+              aria-label="Jump to contact section"
+              className={tokens.overrides["japan-chevron-btn"]}
+            >
+              &lt;&lt;
+            </Link>
+
+            <nav
+              aria-label="Quick tracks"
+              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6"
+            >
+              {HERO_BOTTOM_TABS.map((tab, idx) => (
+                <span
+                  key={tab.href}
+                  className="inline-flex items-center gap-4 sm:gap-6"
+                >
+                  {idx > 0 ? (
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        tokens.overrides["availability-dot"],
-                        "absolute inset-0 opacity-75 motion-safe:animate-ping",
-                      )}
-                    />
+                      className={tokens.overrides["japan-nav-sep"]}
+                    >
+                      {"//"}
+                    </span>
                   ) : null}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      site.availability.available
-                        ? tokens.overrides["availability-dot"]
-                        : tokens.overrides["availability-dot-muted"],
-                      "relative",
-                    )}
-                  />
+                  <Link
+                    href={tab.href}
+                    variant="unstyled"
+                    className={
+                      tab.active
+                        ? tokens.overrides["japan-nav-active"]
+                        : tokens.overrides["japan-nav-link"]
+                    }
+                  >
+                    {tab.label}
+                  </Link>
                 </span>
-                <Text as="span" variant="body-sm" tone="muted">
-                  <Trans
-                    en={site.availability.label}
-                    km={TRANSLATIONS.km.hero.availability}
-                  />
-                </Text>
-              </p>
-            </div>
+              ))}
+            </nav>
 
-            {socials.length > 0 ? (
-              <div className="mt-4">
-                <SocialList items={socials} />
-              </div>
-            ) : null}
-          </div>
-
-          {/* Column 2: Framed Portrait Box */}
-          <div
-            className={cn(
-              tokens.layout["hero-col-mockup"],
-              "flex items-center justify-center lg:justify-end",
-            )}
-          >
-            <figure
-              className={cn(
-                "w-full max-w-sm",
-                tokens.overrides["photo-frame-card"],
-              )}
+            <Link
+              href="#services"
+              variant="unstyled"
+              aria-label="Jump to services section"
+              className={tokens.overrides["japan-chevron-btn"]}
             >
-              <div className="relative aspect-4/5 w-full overflow-hidden">
-                <Image
-                  src={hero.portrait.src}
-                  alt={hero.portrait.alt || "Chea Rotha"}
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 100vw, 384px"
-                  className="object-cover object-top"
-                />
-              </div>
-              <figcaption className={tokens.overrides["photo-frame-caption"]}>
-                <span>
-                  <Trans
-                    en="Applied Math & Statistics · ITC"
-                    km="គណិតវិទ្យាអនុវត្ត និងស្ថិតិ · ITC"
-                  />
-                </span>
-                <Badge variant="success">2025</Badge>
-              </figcaption>
-            </figure>
+              &gt;&gt;
+            </Link>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
 
-      <TrustBar />
-    </Section>
+      <div className="pb-12">
+        <TrustBar />
+      </div>
+    </section>
   );
 }

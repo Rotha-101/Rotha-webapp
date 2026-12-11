@@ -340,6 +340,7 @@ export const overrides = {
   "japan-sun-disc": "japan-sun-disc",
   "japan-sun-disc-sm": "japan-sun-disc-sm",
   "japan-accent-rule": "japan-accent-rule",
+  "japan-avatar-frame": "japan-avatar-frame",
   "japan-wordmark": "japan-wordmark",
   "japan-top-link": "japan-top-link",
   "japan-title": "japan-title",
