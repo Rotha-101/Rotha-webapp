@@ -139,10 +139,10 @@ export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
     height: 1080,
   },
   news: {
-    src: "https://images.pexels.com/photos/31130316/pexels-photo-31130316.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Illuminated five-story wooden temple pagoda glowing softly at night in Japan",
-    width: 1920,
-    height: 1080,
+    src: "https://upload.wikimedia.org/wikipedia/commons/2/22/Kinkakuji.jpg",
+    alt: "Kinkaku-ji Golden Pavilion gleaming in sunset light over Kyoko-chi pond in Kyoto, Japan",
+    width: 1000,
+    height: 667,
   },
   resources: {
     src: "https://images.pexels.com/photos/35405502/pexels-photo-35405502/free-photo-of-byodo-in-temple-reflection-in-uji-kyoto.jpeg?auto=compress&cs=tinysrgb&w=1920",
