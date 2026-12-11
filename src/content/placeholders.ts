@@ -139,8 +139,8 @@ export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
     height: 1080,
   },
   news: {
-    src: "https://images.pexels.com/photos/35324791/pexels-photo-35324791/free-photo-of-stunning-view-of-tokyo-skytree-against-blue-sky.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Tokyo Skytree rising above the modern Tokyo metropolitan skyline in Japan",
+    src: "https://images.pexels.com/photos/31130316/pexels-photo-31130316.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Illuminated five-story wooden temple pagoda glowing softly at night in Japan",
     width: 1920,
     height: 1080,
   },
