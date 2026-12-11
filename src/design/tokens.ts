@@ -70,6 +70,8 @@ export const overrides = {
   wordmark: "font-sans text-sm font-semibold text-fg",
   "wordmark-pill":
     "inline-flex items-center justify-center h-8 min-w-8 px-2 rounded-md border border-line bg-canvas text-fg font-semibold text-sm hover:bg-hover transition-colors cursor-pointer select-none",
+  "wordmark-avatar":
+    "relative inline-flex size-9 shrink-0 overflow-hidden rounded-full border border-line-strong bg-canvas-subtle hover:opacity-90 transition-opacity cursor-pointer select-none",
   "wordmark-dark": "font-sans text-sm font-semibold text-fg",
   "caption-muted": "text-caption font-normal text-fg-muted",
   "band-canvas": "bg-canvas text-fg",

@@ -100,9 +100,10 @@ export function MobileNav({
             <Link
               href={wordmark.href}
               variant="unstyled"
+              aria-label="Chea Rotha — Home"
               onClick={close}
               className={cn(
-                tokens.overrides["wordmark-pill"],
+                tokens.overrides["wordmark-avatar"],
                 tokens.overrides["focus-ring"],
               )}
             >

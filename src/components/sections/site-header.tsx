@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { HeaderNav } from "@/components/islands/header-nav";
 import { LanguageSwitcher } from "@/components/islands/language-switcher";
 import { MobileNav } from "@/components/islands/mobile-nav";
@@ -9,6 +11,7 @@ import { Trans } from "@/components/primitives/trans";
 import { NAV } from "@/content/nav";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 const NAV_LINKS_KM: Record<string, string> = {
@@ -29,7 +32,9 @@ const NAV_LINKS_KM: Record<string, string> = {
   "/research": "ការស្រាវជ្រាវ",
 };
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const { hero } = await getSiteData();
+
   const bilingualLinks = NAV.links.map((link) => ({
     href: link.href,
     label: <Trans en={link.label} km={NAV_LINKS_KM[link.href] ?? link.label} />,
@@ -45,9 +50,20 @@ export function SiteHeader() {
     label: <Trans en={NAV.cta.label} km={TRANSLATIONS.km.nav.cta} />,
   };
 
+  const avatarMark = (
+    <Image
+      src={hero.portrait.src}
+      alt={hero.portrait.alt || "Chea Rotha"}
+      fill
+      priority
+      sizes="36px"
+      className={tokens.overrides["project-media-image"]}
+    />
+  );
+
   const bilingualWordmark = {
     href: NAV.wordmark.href,
-    label: <Trans en={NAV.wordmark.label} km={TRANSLATIONS.km.nav.wordmark} />,
+    label: avatarMark,
   };
 
   return (
@@ -66,12 +82,13 @@ export function SiteHeader() {
         <Link
           href={NAV.wordmark.href}
           variant="unstyled"
+          aria-label="Chea Rotha — Home"
           className={cn(
-            tokens.overrides["wordmark-pill"],
+            tokens.overrides["wordmark-avatar"],
             tokens.overrides["focus-ring"],
           )}
         >
-          {bilingualWordmark.label}
+          {avatarMark}
         </Link>
 
         <HeaderNav links={bilingualLinks} landmarkLabel={NAV.landmarkLabel} />
