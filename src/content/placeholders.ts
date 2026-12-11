@@ -121,8 +121,8 @@ export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
     height: 1080,
   },
   articles: {
-    src: "https://images.pexels.com/photos/33297792/pexels-photo-33297792/free-photo-of-majestic-senso-ji-temple-gate-in-tokyo.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Senso-ji Temple gate and traditional crimson lantern in Asakusa, Tokyo",
+    src: "https://images.pexels.com/photos/36717832/pexels-photo-36717832/free-photo-of-scenic-view-of-kiyomizu-dera-temple-in-kyoto.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    alt: "Kiyomizu-dera Temple and vermilion pagoda overlooking misty hillsides in Kyoto, Japan",
     width: 1920,
     height: 1080,
   },
