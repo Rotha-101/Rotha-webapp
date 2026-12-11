@@ -157,10 +157,10 @@ export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
     height: 1280,
   },
   research: {
-    src: "https://upload.wikimedia.org/wikipedia/commons/2/22/Kinkakuji.jpg",
-    alt: "Kinkaku-ji Golden Pavilion mirrored in Kyoko-chi pond surrounded by Kyoto pines",
+    src: "https://upload.wikimedia.org/wikipedia/commons/8/84/Sensoji_at_night.JPG",
+    alt: "Senso-ji Temple Main Hall and Five-Story Pagoda illuminated at night in Tokyo, Japan",
     width: 1920,
-    height: 1280,
+    height: 1264,
   },
 } as const;
 
