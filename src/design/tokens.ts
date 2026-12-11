@@ -173,7 +173,14 @@ export const overrides = {
   "tech-logo-wide": "h-6 w-auto",
   "tech-logo-narrow": "h-10 w-auto",
   "tech-logo-slot":
-    "flex size-10 shrink-0 items-center justify-center rounded-md border border-line bg-canvas-subtle",
+    "flex size-10 shrink-0 items-center justify-center rounded-md border border-line bg-canvas-subtle transition duration-200 group-hover/tile:border-line-strong group-hover/tile:shadow-xs",
+  "tech-item-tile":
+    "group/tile flex shrink-0 items-center gap-2.5 whitespace-nowrap transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
+  "tech-marquee-viewport": "tech-marquee-viewport",
+  "tech-marquee-track": "tech-marquee-track",
+  "tech-marquee-track-reverse": "tech-marquee-track-reverse",
+  "tech-marquee-group": "tech-marquee-group",
+  "tech-marquee-clone": "tech-marquee-clone",
   "client-logo":
     "h-6 w-auto object-contain opacity-80 hover:opacity-100 dark:invert transition-opacity",
   "client-logo-sm":

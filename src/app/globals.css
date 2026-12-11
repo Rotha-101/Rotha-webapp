@@ -274,6 +274,65 @@
     calc(var(--typewriter-delay, 0ms) + var(--typewriter-duration, 0ms));
 }
 
+@keyframes tech-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 0.25rem;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2rem,
+    black calc(100% - 2rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2rem,
+    black calc(100% - 2rem),
+    transparent
+  );
+}
+
+.tech-marquee-track,
+.tech-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.tech-marquee-track {
+  animation: tech-marquee-scroll 34s linear infinite;
+}
+
+.tech-marquee-track-reverse {
+  animation: tech-marquee-scroll 38s linear infinite reverse;
+}
+
+.tech-marquee-viewport:hover .tech-marquee-track,
+.tech-marquee-viewport:hover .tech-marquee-track-reverse,
+.tech-marquee-viewport:focus-within .tech-marquee-track,
+.tech-marquee-viewport:focus-within .tech-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+.tech-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
 :root {
   /* Lets `block-size: 0` -> `block-size: auto` animate, which is what makes the
      FAQ accordion open smoothly instead of snapping. Chromium-only; elsewhere it
@@ -524,5 +583,28 @@ body:has(dialog[open]) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .tech-marquee-viewport {
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .tech-marquee-track,
+  .tech-marquee-track-reverse {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+
+  .tech-marquee-group {
+    flex-wrap: wrap;
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .tech-marquee-clone {
+    display: none;
   }
 }

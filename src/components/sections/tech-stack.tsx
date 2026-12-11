@@ -70,11 +70,36 @@ export async function TechStack() {
                   </Text>
                 </div>
 
-                <ul role="list" className="flex flex-wrap gap-x-6 gap-y-4">
-                  {group.items.map((item) => (
-                    <TechItem key={item.name} item={item} />
-                  ))}
-                </ul>
+                <div className={tokens.overrides["tech-marquee-viewport"]}>
+                  <div
+                    className={
+                      index % 2 === 1
+                        ? tokens.overrides["tech-marquee-track-reverse"]
+                        : tokens.overrides["tech-marquee-track"]
+                    }
+                  >
+                    <ul
+                      role="list"
+                      className={tokens.overrides["tech-marquee-group"]}
+                    >
+                      {group.items.map((item) => (
+                        <TechItem key={item.name} item={item} />
+                      ))}
+                    </ul>
+                    <ul
+                      role="list"
+                      aria-hidden="true"
+                      className={cn(
+                        tokens.overrides["tech-marquee-group"],
+                        tokens.overrides["tech-marquee-clone"],
+                      )}
+                    >
+                      {group.items.map((item) => (
+                        <TechItem key={`${item.name}-clone`} item={item} />
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </Card>
             );
           })}
