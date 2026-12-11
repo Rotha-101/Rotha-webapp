@@ -151,10 +151,10 @@ export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
     height: 1080,
   },
   projects: {
-    src: "https://images.pexels.com/photos/35333669/pexels-photo-35333669/free-photo-of-chureito-pagoda-with-mount-fuji-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    alt: "Chureito Pagoda silhouette with Mount Fuji at sunset twilight in Japan",
+    src: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Itsukushima_Gate.jpg",
+    alt: "Floating crimson O-Torii gate of Itsukushima Shrine on calm Seto Inland Sea waters, Miyajima",
     width: 1920,
-    height: 1080,
+    height: 1280,
   },
   research: {
     src: "https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=1920",
