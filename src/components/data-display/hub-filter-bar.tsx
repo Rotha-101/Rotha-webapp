@@ -75,7 +75,7 @@ export function HubFilterBar({
         <form
           action={pathname}
           method="GET"
-          className="flex w-full max-w-xs items-center gap-2"
+          className="flex w-full max-w-sm items-center gap-2"
         >
           {activeCategory ? (
             <input type="hidden" name="category" value={activeCategory} />
@@ -83,7 +83,7 @@ export function HubFilterBar({
           <div className="relative flex-1">
             <span
               className={cn(
-                "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5",
+                "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3",
                 tokens.overrides["card-meta"],
               )}
             >
@@ -95,10 +95,10 @@ export function HubFilterBar({
               defaultValue={searchQuery}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className={cn(tokens.overrides.input, "pl-8")}
+              className={cn(tokens.overrides.input, "pl-9")}
             />
           </div>
-          <Button variant="secondary" type="submit">
+          <Button variant="secondary" size="small" type="submit">
             Filter
           </Button>
         </form>

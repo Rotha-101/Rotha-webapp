@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRightIcon } from "@primer/octicons-react";
 
-import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { Icon } from "@/components/primitives/icon";
 import { Link } from "@/components/primitives/link";
@@ -94,27 +93,35 @@ export function ProjectCard({
         </div>
 
         <div className="mt-auto flex flex-col gap-4">
-          <ul role="list" className="flex flex-wrap gap-1.5">
+          <ul role="list" className="flex flex-wrap gap-2">
             {project.stack.map((item) => (
               <li key={item}>
-                <Badge>{item}</Badge>
+                <span className={tokens.overrides["project-stack-chip"]}>
+                  {item}
+                </span>
               </li>
             ))}
           </ul>
 
-          <Button
-            variant="secondary"
-            asChild
-            className="self-start"
-          >
-            <Link href={project.href} variant="unstyled" className="inline-flex items-center gap-1.5">
-              <Trans
-                en={project.linkLabel}
-                km={TRANSLATIONS.km.work.viewProject}
-              />
-              <Icon icon={ArrowUpRightIcon} />
-            </Link>
-          </Button>
+          <div className={tokens.overrides["project-footer-bar"]}>
+            <span className={tokens.overrides["project-domain-label"]}>
+              {project.domain}
+            </span>
+
+            <Button variant="secondary" size="small" asChild>
+              <Link
+                href={project.href}
+                variant="unstyled"
+                className="inline-flex items-center gap-1.5"
+              >
+                <Trans
+                  en={project.linkLabel}
+                  km={TRANSLATIONS.km.work.viewProject}
+                />
+                <Icon icon={ArrowUpRightIcon} />
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </article>

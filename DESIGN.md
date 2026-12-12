@@ -60,11 +60,11 @@ components:
   text-link: "bg-transparent text-accent hover:underline underline-offset-2 text-sm font-normal transition-colors"
   top-nav: "bg-header text-fg border-b border-line text-sm h-16"
   nav-pill-group: "flex gap-1"
-  feature-card: "bg-canvas text-fg border border-line rounded-md p-4"
-  feature-icon-card: "bg-canvas text-fg border border-line rounded-md p-4 hover:shadow-sm transition-shadow"
+  feature-card: "bg-canvas text-fg border border-line rounded-lg p-5 transition-all duration-200 hover:border-line-strong"
+  feature-icon-card: "bg-canvas text-fg border border-line rounded-lg p-5 hover:border-line-strong hover:shadow-sm transition-all duration-200"
   category-tab: "h-8 px-2 rounded-md text-sm text-fg hover:bg-hover transition-colors"
   avatar-circle: "bg-canvas-subtle text-fg border border-line size-8 rounded-full font-semibold text-sm flex items-center justify-center"
-  badge-pill: "inline-flex items-center h-5 px-2 rounded-full border border-line text-caption font-medium text-fg-muted"
+  badge-pill: "inline-flex items-center h-6 px-2.5 rounded-full border border-line bg-canvas-subtle text-caption font-medium text-fg-muted"
   footer: "bg-canvas-subtle text-fg-muted border-t border-line text-sm py-10"
 ---
 

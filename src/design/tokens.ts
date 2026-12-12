@@ -54,14 +54,15 @@ export const components = {
     "bg-transparent text-accent hover:underline underline-offset-2 text-sm font-normal transition-colors",
   "top-nav": "bg-header text-fg border-b border-line text-sm h-16",
   "nav-pill-group": "flex gap-1",
-  "feature-card": "bg-canvas text-fg border border-line rounded-md p-4",
+  "feature-card":
+    "bg-canvas text-fg border border-line rounded-lg p-5 transition-all duration-200 hover:border-line-strong",
   "feature-icon-card":
-    "bg-canvas text-fg border border-line rounded-md p-4 hover:shadow-sm transition-shadow",
+    "bg-canvas text-fg border border-line rounded-lg p-5 hover:border-line-strong hover:shadow-sm transition-all duration-200",
   "category-tab": "h-8 px-2 rounded-md text-sm text-fg hover:bg-hover transition-colors",
   "avatar-circle":
     "bg-canvas-subtle text-fg border border-line size-8 rounded-full font-semibold text-sm flex items-center justify-center",
   "badge-pill":
-    "inline-flex items-center h-5 px-2 rounded-full border border-line text-caption font-medium text-fg-muted",
+    "inline-flex items-center h-6 px-2.5 rounded-full border border-line bg-canvas-subtle text-caption font-medium text-fg-muted",
   footer: "bg-canvas-subtle text-fg-muted border-t border-line text-sm py-10",
 } as const;
 
@@ -165,11 +166,11 @@ export const overrides = {
   "availability-dot": "size-2 rounded-full bg-success",
   "availability-dot-muted": "size-2 rounded-full bg-fg-subtle",
   "photo-frame": "overflow-hidden rounded-lg border border-line bg-canvas",
-  "photo-frame-card": "overflow-hidden rounded-md border border-line bg-canvas",
+  "photo-frame-card": "overflow-hidden rounded-lg border border-line bg-canvas",
   "photo-frame-caption":
     "border-t border-line bg-canvas-subtle px-4 py-3 flex items-center justify-between gap-2 text-caption text-fg-muted",
   "about-quickbits-box":
-    "rounded-md border border-line bg-canvas p-5 flex flex-col gap-3",
+    "rounded-lg border border-line bg-canvas p-6 flex flex-col gap-3.5",
   "about-bullet-dot": "mt-2 size-1.5 shrink-0 rounded-full bg-accent-emphasis",
   "tech-logo": "h-8 w-auto",
   "tech-logo-wide": "h-6 w-auto",
@@ -197,13 +198,19 @@ export const overrides = {
   "availability-pill-dark":
     "inline-flex items-center gap-2 rounded-full border border-success-muted bg-success-subtle px-2.5 py-0.5 text-caption font-medium text-success",
   "project-card-shell":
-    "group overflow-hidden rounded-md border border-line bg-canvas text-fg hover:shadow-sm transition-shadow",
+    "group overflow-hidden rounded-lg border border-line bg-canvas text-fg hover:border-line-strong hover:shadow-sm transition-all duration-200",
   "project-media-flush":
     "relative aspect-video w-full overflow-hidden bg-canvas-subtle border-b border-line",
   "project-media-flush-featured":
     "relative aspect-video lg:aspect-auto lg:min-h-80 lg:h-full w-full overflow-hidden bg-canvas-subtle border-b lg:border-b-0 lg:border-r border-line",
   "project-card-body": "flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6",
-  "project-role-row": "border-t border-line-muted pt-3 text-body text-fg-muted",
+  "project-role-row":
+    "border-l-2 border-line-strong pl-3 text-caption font-medium leading-5 text-fg-muted",
+  "project-stack-chip":
+    "inline-flex items-center h-6 px-2.5 rounded-md border border-line bg-canvas-subtle text-caption font-medium text-fg-muted transition-colors group-hover:border-line-strong",
+  "project-footer-bar":
+    "flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line-muted",
+  "project-domain-label": "font-mono text-caption text-fg-subtle truncate",
   "project-media-frame":
     "relative aspect-video w-full overflow-hidden rounded-md border border-line bg-canvas-subtle",
   "project-media-image":
@@ -213,7 +220,7 @@ export const overrides = {
   "service-icon-box":
     "flex size-10 items-center justify-center rounded-md border border-line bg-canvas-subtle text-fg-muted",
   "company-logo-slot":
-    "flex items-center justify-center rounded-md border border-line bg-canvas p-2.5 h-14 sm:h-16 w-36 sm:w-44 shrink-0",
+    "flex items-center justify-center rounded-md border border-line bg-fg-on-emphasis p-2.5 h-14 sm:h-16 w-36 sm:w-44 shrink-0",
   "bullet-dot": "mt-2 size-1.5 shrink-0 rounded-full bg-fg-subtle",
   "timeline-badge":
     "inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-line bg-canvas-subtle px-3 py-1.5 text-body font-medium tabular-nums text-fg",
@@ -241,12 +248,12 @@ export const overrides = {
     "relative bg-hover font-semibold text-fg before:absolute before:inset-y-1 before:left-0 before:w-0.5 before:rounded-full before:bg-accent-emphasis",
   "admin-nav-link-hover": "transition-colors hover:bg-hover",
   input:
-    "block w-full h-8 rounded-md border border-line bg-control px-3 text-sm text-fg inset-shadow-xs placeholder:text-fg-subtle transition-colors",
+    "block w-full h-8 rounded-md border border-line bg-control px-3 text-sm text-fg inset-shadow-xs placeholder:text-fg-subtle focus-visible:outline-none focus-visible:border-accent-emphasis focus-visible:ring-2 focus-visible:ring-accent-muted transition-all",
   "input-hover": "hover:border-line-strong",
-  "input-invalid": "aria-invalid:border-danger-emphasis",
+  "input-invalid": "aria-invalid:border-danger-emphasis aria-invalid:focus-visible:ring-danger-muted",
   "input-disabled":
     "disabled:bg-control-disabled disabled:text-fg-muted disabled:cursor-not-allowed disabled:shadow-none read-only:bg-control-disabled",
-  textarea: "min-h-24 h-auto py-2 resize-y",
+  textarea: "min-h-28 h-auto py-2.5 leading-6 resize-y",
   "input-mono": "font-mono",
   select: "pr-8",
   checkbox:
@@ -302,30 +309,30 @@ export const overrides = {
   "badge-info":
     "inline-flex items-center px-2 h-5 rounded-full text-caption font-medium border border-accent-muted bg-accent-subtle text-accent",
   "badge-code":
-    "inline-flex items-center font-mono text-caption px-2 h-5 rounded-sm bg-neutral-muted text-fg",
+    "inline-flex items-center font-mono text-caption px-2.5 h-6 rounded-md border border-line bg-canvas-subtle text-fg",
   "quick-action-pill":
     "inline-flex items-center gap-1.5 px-3 h-7 rounded-md text-caption font-medium border border-btn-border bg-btn hover:bg-btn-hover text-fg shadow-xs transition-colors",
   "bar-track": "h-2 w-full rounded-full bg-neutral-muted overflow-hidden",
   "bar-fill": "h-full rounded-full bg-accent-emphasis transition-all duration-500",
   "attention-card":
-    "flex items-start justify-between gap-4 p-4 rounded-md border border-attention-muted bg-attention-subtle text-fg",
+    "flex items-start justify-between gap-4 p-4 rounded-lg border border-attention-muted bg-attention-subtle text-fg",
   "code-box":
-    "rounded-md border border-line bg-canvas-inset text-fg overflow-hidden",
+    "rounded-lg border border-line bg-canvas-inset text-fg overflow-hidden",
   "code-header":
     "flex items-center justify-between border-b border-line bg-canvas-subtle px-4 py-2 text-caption font-mono text-fg-muted",
   "code-pre": "p-4 text-caption font-mono overflow-x-auto leading-5 text-fg",
   "output-box":
-    "rounded-md border border-line bg-canvas-inset p-4 font-mono text-caption leading-5 text-fg",
+    "rounded-lg border border-line bg-canvas-inset p-4 font-mono text-caption leading-5 text-fg",
   "interactive-pane":
-    "flex flex-col gap-3 rounded-md border border-line bg-canvas p-4",
+    "flex flex-col gap-3 rounded-lg border border-line bg-canvas p-5",
   "tag-pill":
-    "inline-flex items-center px-2 h-5 rounded-full text-caption font-medium border border-line text-fg-muted",
+    "inline-flex items-center px-2.5 h-6 rounded-md border border-line bg-canvas-subtle text-caption font-medium text-fg-muted",
   "hub-filter-pill":
-    "inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-canvas px-3 text-body font-medium text-fg-muted hover:bg-hover hover:text-fg transition-colors",
+    "inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-canvas px-3 text-body font-medium text-fg-muted hover:border-line-strong hover:bg-hover hover:text-fg transition-colors",
   "hub-filter-pill-active":
     "inline-flex h-8 items-center gap-1.5 rounded-md border border-accent-emphasis bg-accent-subtle px-3 text-body font-semibold text-accent transition-colors",
   "article-lead-card":
-    "group overflow-hidden rounded-md border border-line bg-canvas text-fg hover:shadow-sm transition-shadow lg:grid lg:grid-cols-12 lg:items-stretch",
+    "group overflow-hidden rounded-lg border border-line bg-canvas text-fg hover:border-line-strong hover:shadow-sm transition-all duration-200 lg:grid lg:grid-cols-12 lg:items-stretch",
   "article-quote":
     "border-l-2 border-accent-emphasis bg-canvas-subtle px-4 py-3 rounded-r-md text-base italic leading-7 text-fg-muted",
   "article-author-chip":
