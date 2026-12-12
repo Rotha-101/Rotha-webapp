@@ -93,21 +93,27 @@
   0% {
     rotate: 0deg;
   }
+
   15% {
     rotate: 14deg;
   }
+
   30% {
     rotate: -8deg;
   }
+
   45% {
     rotate: 14deg;
   }
+
   60% {
     rotate: -4deg;
   }
+
   75% {
     rotate: 10deg;
   }
+
   100% {
     rotate: 0deg;
   }
@@ -117,6 +123,7 @@
   from {
     translate: 0 100%;
   }
+
   to {
     translate: 0 0;
   }
@@ -126,6 +133,7 @@
   from {
     translate: 0 0;
   }
+
   to {
     translate: 0 100%;
   }
@@ -135,6 +143,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -144,6 +153,7 @@
   from {
     opacity: 1;
   }
+
   to {
     opacity: 0;
   }
@@ -153,6 +163,7 @@
   from {
     translate: 0 0;
   }
+
   to {
     translate: -50% 0;
   }
@@ -172,9 +183,11 @@
     transform: scale(0.55);
     opacity: 0.4;
   }
+
   60% {
     transform: scale(1.15);
   }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -208,6 +221,7 @@
   from {
     width: 0;
   }
+
   to {
     width: calc(var(--typewriter-steps, 24) * 1ch);
   }
@@ -216,6 +230,7 @@
 /* Constant keyframes + default fill (none): the caret exists ONLY between its
    line's start and end; outside that window the base opacity: 0 wins. */
 @keyframes typewriter-caret-on {
+
   from,
   to {
     opacity: 1;
@@ -232,8 +247,7 @@
   /* pre, not nowrap: space runs never collapse, so 1ch × count stays exact. */
   white-space: pre;
   max-width: 100%;
-  animation: typewriter-reveal var(--typewriter-duration, 600ms)
-    steps(var(--typewriter-steps, 24), end) backwards;
+  animation: typewriter-reveal var(--typewriter-duration, 600ms) steps(var(--typewriter-steps, 24), end) backwards;
   animation-delay: var(--typewriter-delay, 0ms);
 }
 
@@ -242,6 +256,7 @@
    hidden by overflow. currentColor inherits each line's tone for free. */
 @utility typewriter-caret {
   position: relative;
+
   &::after {
     content: "";
     position: absolute;
@@ -278,6 +293,7 @@
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -287,20 +303,16 @@
   width: 100%;
   overflow: hidden;
   padding-block: 0.25rem;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 2rem,
-    black calc(100% - 2rem),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 2rem,
-    black calc(100% - 2rem),
-    transparent
-  );
+  -webkit-mask-image: linear-gradient(to right,
+      transparent,
+      black 2rem,
+      black calc(100% - 2rem),
+      transparent);
+  mask-image: linear-gradient(to right,
+      transparent,
+      black 2rem,
+      black calc(100% - 2rem),
+      transparent);
 }
 
 .tech-marquee-track,
@@ -489,20 +501,25 @@ body:has(dialog[open]) {
     #services {
       view-timeline-name: --nav-services;
     }
+
     #work {
       view-timeline-name: --nav-work;
     }
+
     #about {
       view-timeline-name: --nav-about;
     }
+
     #experience {
       view-timeline-name: --nav-experience;
     }
+
     #testimonials {
       view-timeline-name: --nav-testimonials;
     }
 
     @keyframes nav-current {
+
       from,
       to {
         color: var(--nav-active-color);
@@ -513,18 +530,22 @@ body:has(dialog[open]) {
       animation: nav-current linear;
       animation-timeline: --nav-services;
     }
+
     a[href="#work"] .nav-label {
       animation: nav-current linear;
       animation-timeline: --nav-work;
     }
+
     a[href="#about"] .nav-label {
       animation: nav-current linear;
       animation-timeline: --nav-about;
     }
+
     a[href="#experience"] .nav-label {
       animation: nav-current linear;
       animation-timeline: --nav-experience;
     }
+
     a[href="#testimonials"] .nav-label {
       animation: nav-current linear;
       animation-timeline: --nav-testimonials;
@@ -542,6 +563,7 @@ body:has(dialog[open]) {
    Work then free-scrolling to About a live :target rule would hold Work lit
    against the spy. */
 @supports not (timeline-scope: --nav-services) {
+
   body:has(#services:target) a[href="#services"] .nav-label,
   body:has(#work:target) a[href="#work"] .nav-label,
   body:has(#about:target) a[href="#about"] .nav-label,
@@ -552,6 +574,7 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   body:has(#services:target) a[href="#services"] .nav-label,
   body:has(#work:target) a[href="#work"] .nav-label,
   body:has(#about:target) a[href="#about"] .nav-label,
@@ -574,6 +597,7 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   /* ::details-content is not matched by * — without it the FAQ still slides. */
   *,
   *::before,
@@ -659,6 +683,7 @@ body:has(dialog[open]) {
     opacity: 0.72;
     transform: scale(1.015);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -670,13 +695,14 @@ body:has(dialog[open]) {
     opacity: 0.75;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.japan-stage > .relative.z-20 {
+.japan-stage>.relative.z-20 {
   animation: japan-stage-content-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -685,47 +711,37 @@ body:has(dialog[open]) {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(
-      95deg,
+    linear-gradient(95deg,
       rgba(8, 22, 30, 0.62) 0%,
       rgba(10, 26, 34, 0.36) 44%,
       rgba(10, 26, 34, 0.08) 74%,
-      rgba(8, 20, 28, 0.36) 100%
-    ),
-    linear-gradient(
-      180deg,
+      rgba(8, 20, 28, 0.36) 100%),
+    linear-gradient(180deg,
       rgba(6, 16, 22, 0.38) 0%,
       transparent 22%,
       transparent 72%,
-      rgba(6, 12, 16, 0.72) 100%
-    );
+      rgba(6, 12, 16, 0.72) 100%);
 }
 
 .japan-detail-hero .japan-stage-scrim {
   background:
-    linear-gradient(
-      95deg,
+    linear-gradient(95deg,
       rgba(8, 20, 28, 0.78) 0%,
       rgba(10, 24, 32, 0.54) 55%,
-      rgba(10, 24, 32, 0.25) 100%
-    ),
-    linear-gradient(
-      180deg,
+      rgba(10, 24, 32, 0.25) 100%),
+    linear-gradient(180deg,
       rgba(6, 14, 20, 0.45) 0%,
       transparent 35%,
-      rgba(6, 12, 16, 0.65) 100%
-    );
+      rgba(6, 12, 16, 0.65) 100%);
 }
 
 @media (max-width: 767px) {
   .japan-stage-scrim {
     background:
-      linear-gradient(
-        180deg,
+      linear-gradient(180deg,
         rgba(8, 22, 30, 0.72) 0%,
         rgba(10, 26, 34, 0.54) 58%,
-        rgba(6, 12, 16, 0.82) 100%
-      );
+        rgba(6, 12, 16, 0.82) 100%);
   }
 }
 
@@ -1036,10 +1052,12 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .japan-stage-bg,
-  .japan-stage > .relative.z-20 {
+  .japan-stage>.relative.z-20 {
     animation: none;
   }
+
   .japan-edge-nav-btn,
   .japan-edge-nav-icon,
   .japan-edge-nav-label {
@@ -1056,11 +1074,13 @@ body:has(dialog[open]) {
 }
 
 @keyframes career-beacon-pulse {
+
   0%,
   100% {
     transform: scale(1);
     opacity: 0.55;
   }
+
   50% {
     transform: scale(1.65);
     opacity: 0;
@@ -1074,6 +1094,69 @@ body:has(dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .career-beacon-ring {
     animation: none;
+  }
+}
+
+/* Hand-drawn career journey diagram palette (light + dark parity) */
+:root,
+[data-theme="light"] {
+  --sketch-paper: #ffffff;
+  --sketch-ink: #222222;
+  --sketch-muted: #6e7781;
+  --sketch-outline: #9aa2ac;
+  --sketch-arrow: #9fa4aa;
+  --sketch-teal: #57c4b6;
+  --sketch-teal-shade: #389f92;
+  --sketch-sky: #6cb8de;
+  --sketch-coral: #e75c48;
+  --sketch-gold: #eab949;
+}
+
+.dark,
+[data-theme="dark"] {
+  --sketch-paper: #0d1117;
+  --sketch-ink: #f0f6fc;
+  --sketch-muted: #9198a1;
+  --sketch-outline: #656c76;
+  --sketch-arrow: #525860;
+  --sketch-teal: #49b6a8;
+  --sketch-teal-shade: #2d877b;
+  --sketch-sky: #58a6ff;
+  --sketch-coral: #f26d5b;
+  --sketch-gold: #e3b341;
+}
+
+.sketch-hand {
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
+}
+
+.sketch-node {
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sketch-node:hover {
+  transform: scale(1.035);
+}
+
+.sketch-node:focus {
+  outline: none;
+}
+
+.sketch-node:focus-visible {
+  outline: 2px dashed var(--sketch-ink);
+  outline-offset: 6px;
+}
+
+.sketch-node[data-active="true"] {
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--sketch-ink) 16%, transparent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-node {
+    transition: none;
   }
 }
 
