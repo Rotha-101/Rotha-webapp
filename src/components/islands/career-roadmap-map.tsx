@@ -12,6 +12,8 @@ type CareerStation = {
   readonly period: string;
   readonly title: string;
   readonly organization: string;
+  readonly learned: string;
+  readonly achieved: string;
   readonly bullets: readonly string[];
   readonly tags: readonly string[];
   readonly active?: boolean;
@@ -21,18 +23,24 @@ const STATIONS: readonly CareerStation[] = [
   {
     id: "origin",
     number: "01",
-    stageTag: "01 • WHY? & CRAFT • Sunrise Institute",
+    stageTag: "01 • LEARNED & TAUGHT • Sunrise Institute",
     period: "Jan 2024 – Feb 2025 · 1 yr 2 mos",
     title: "Instructor – Data Science",
     organization: "Sunrise Institute · Data & Tech Academy",
+    learned:
+      "Translated Applied Mathematics & Statistics (ITC) into practical ML pedagogy, exploratory analysis, and structured technical mentorship.",
+    achieved:
+      "Mentored cohorts of future data analysts through capstone ML models, Power BI dashboards, and production Python workflows.",
     bullets: [
-      "Train future analysts in data science, predictive modeling, machine learning, and analytical workflows.",
-      "Mentored students on real-world projects, machine learning, and data engineering fundamentals.",
+      "Taught exploratory data analysis (EDA), statistics, machine learning, forecasting, and visualization using Python and Power BI.",
+      "Guided students in building dashboards, performing analytical modeling, and deriving actionable insights from real-world datasets.",
+      "Designed hands-on exercises and mini-projects to strengthen analytical problem-solving and production coding skills.",
     ],
     tags: [
       "Data Science",
       "Machine Learning",
       "Python",
+      "Power BI",
       "Mentorship",
       "Curriculum Design",
     ],
@@ -40,14 +48,18 @@ const STATIONS: readonly CareerStation[] = [
   {
     id: "research",
     number: "02",
-    stageTag: "02 • BRAND & PIVOT • Ministry of Planning",
+    stageTag: "02 • LAST WORKSPACE · BUILT & SCALED • Ministry of Planning",
     period: "Feb 2025 – Oct 2025 · 9 mos",
     title: "Associate Data Scientist",
     organization: "Ministry of Planning, Cambodia · Government",
+    learned:
+      "Deepened econometric time-series rigor—stationarity testing, feature engineering on national indicators, and hybrid ML/statistical ensembling.",
+    achieved:
+      "Improved national economic & inflation projection accuracy with an end-to-end XGBoost + LSTM + SARIMAX pipeline and policy dashboards.",
     bullets: [
       "Developed a hybrid inflation forecasting model (XGBoost + LSTM + SARIMAX), improving accuracy of national economic projections.",
       "Engineered end-to-end data pipelines for macroeconomic indicators, including statistical cleaning, feature engineering, and stationarity testing.",
-      "Analyzed global commodities & domestic drivers, producing interactive dashboards and reports.",
+      "Analyzed global commodities & domestic drivers, producing interactive dashboards and reports for national economic planning.",
     ],
     tags: [
       "Macroeconomic Forecasting",
@@ -60,14 +72,18 @@ const STATIONS: readonly CareerStation[] = [
   {
     id: "active",
     number: "03",
-    stageTag: "03 • NETWORK & DEPLOY • SchneiTec (Active)",
+    stageTag: "03 • CURRENT & ACHIEVED • SchneiTec (Active)",
     period: "Dec 2025 – Present · 1 yr 1 mo",
     title: "BESS Data / Systems Engineer",
     organization: "SchneiTec · Energy Storage Engineering · Phnom Penh",
+    learned:
+      "Mastered utility-scale grid telemetry, SCADA/EMS real-time signal correlation, and battery State of Charge (SOC) dispatch optimization.",
+    achieved:
+      "Built live monitoring dashboards & anomaly/fluctuation detection correlating plant frequency with NCC dispatch commands.",
     bullets: [
       "Analyze high-frequency time-series telemetry (Active Power, Frequency, SOC, Voltage, Reactive Power) from EMS and SCADA platforms.",
-      "Build and maintain interactive dashboards for real-time monitoring of grid and plant performance.",
-      "Monitor battery State of Charge (SOC), optimize charge/discharge cycles, and detect power fluctuations.",
+      "Build and maintain interactive dashboards for real-time monitoring of grid and plant performance, correlating frequency with dispatch behavior.",
+      "Monitor battery State of Charge (SOC), optimize charge/discharge cycles, and detect power fluctuations and system faults.",
     ],
     tags: [
       "BESS Telemetry",
@@ -198,21 +214,21 @@ export function CareerRoadmapMap() {
               {/* BACKGROUND FLOW ARROWS & FEEDBACK LOOPS                   */}
               {/* --------------------------------------------------------- */}
 
-              {/* START title (hollow block outline letters, top-left) */}
+              {/* MY PATH title (hollow block outline letters, top-left) */}
               <text
-                x="44"
-                y="74"
+                x="34"
+                y="70"
                 fill="none"
                 stroke="var(--sketch-outline)"
                 strokeWidth="1.6"
-                fontSize="42"
+                fontSize="31"
                 fontWeight="700"
-                letterSpacing="3"
+                letterSpacing="2"
               >
-                START
+                MY PATH
               </text>
 
-              {/* Dashed upper feedback arc: BACK TO STEP ONE, IF NEEDED */}
+              {/* Dashed upper feedback arc: REFINED STATS & THEORY */}
               <path
                 d="M 335 330 C 315 245, 370 115, 224 100"
                 fill="none"
@@ -234,34 +250,34 @@ export function CareerRoadmapMap() {
                 x="358"
                 y="128"
                 fill="var(--sketch-muted)"
-                fontSize="14.5"
+                fontSize="14"
                 fontWeight="600"
                 letterSpacing="0.8"
               >
-                BACK TO
+                REFINED
               </text>
               <text
                 x="358"
                 y="150"
                 fill="var(--sketch-muted)"
-                fontSize="14.5"
+                fontSize="14"
                 fontWeight="600"
                 letterSpacing="0.8"
               >
-                STEP ONE,
+                STATS &amp;
               </text>
               <text
                 x="372"
                 y="172"
                 fill="var(--sketch-muted)"
-                fontSize="14.5"
+                fontSize="14"
                 fontWeight="600"
                 letterSpacing="0.8"
               >
-                IF NEEDED
+                THEORY
               </text>
 
-              {/* Short thick grey brush arrow: WHY? -> WHAT & HOW? */}
+              {/* Short thick grey brush arrow: LEARNED MATH & ML -> WHAT I DID & TAUGHT */}
               <path
                 d="M 122 212 Q 130 228 134 240"
                 fill="none"
@@ -271,9 +287,9 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
 
-              {/* Curved brush arrow: WHAT & HOW? -> STUDY / TRY */}
+              {/* Curved brush arrow: WHAT I DID -> COURSE LABS / BUILT MODELS */}
               <path
-                d="M 244 338 L 282 338"
+                d="M 248 338 L 284 338"
                 fill="none"
                 stroke="var(--sketch-arrow)"
                 strokeWidth="9"
@@ -281,7 +297,7 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
 
-              {/* Curved brush arrow: TRY/STUDY -> BRAND/PIVOT */}
+              {/* Curved brush arrow: COURSE LABS -> HYBRID MODELS / TIME SERIES */}
               <path
                 d="M 436 334 Q 465 325 486 304"
                 fill="none"
@@ -291,7 +307,7 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
 
-              {/* Forked upper arrow: BRAND/PIVOT -> NETWORK */}
+              {/* Forked upper arrow: HYBRID MODELS -> SCADA & EMS */}
               <path
                 d="M 650 302 Q 705 282 745 215"
                 fill="none"
@@ -301,9 +317,9 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
 
-              {/* Forked lower arrow: BRAND/PIVOT -> APPLY */}
+              {/* Forked lower arrow: HYBRID MODELS -> ACHIEVED sheet */}
               <path
-                d="M 650 308 Q 718 338 740 422"
+                d="M 650 308 Q 704 338 726 420"
                 fill="none"
                 stroke="var(--sketch-arrow)"
                 strokeWidth="10"
@@ -311,9 +327,9 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
 
-              {/* Tall straight down brush arrow: NETWORK -> APPLY */}
+              {/* Tall straight down brush arrow: SCADA & EMS -> ACHIEVED */}
               <path
-                d="M 832 232 L 832 392"
+                d="M 824 232 L 824 384"
                 fill="none"
                 stroke="var(--sketch-arrow)"
                 strokeWidth="11"
@@ -321,7 +337,7 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
 
-              {/* Top-right curved arrow: NETWORK -> NEW JOB (SOMETIMES) */}
+              {/* Top-right curved arrow: SCADA & EMS -> BESS ENG. (REAL-TIME) */}
               <path
                 d="M 950 166 Q 992 186 994 228"
                 fill="none"
@@ -331,19 +347,19 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
               <text
-                x="864"
+                x="874"
                 y="218"
                 fill="var(--sketch-muted)"
                 fontSize="14"
                 fontWeight="600"
                 letterSpacing="1"
               >
-                SOMETIMES
+                REAL-TIME
               </text>
 
-              {/* Bottom-right curved arrow: APPLY -> NEW JOB (USUALLY) */}
+              {/* Bottom-right curved arrow: ACHIEVED -> BESS ENG. (SCALED) */}
               <path
-                d="M 898 484 Q 948 464 968 386"
+                d="M 918 504 Q 974 484 990 394"
                 fill="none"
                 stroke="var(--sketch-arrow)"
                 strokeWidth="9.5"
@@ -351,19 +367,19 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
               <text
-                x="892"
-                y="422"
+                x="914"
+                y="450"
                 fill="var(--sketch-muted)"
-                fontSize="14"
+                fontSize="11.5"
                 fontWeight="600"
-                letterSpacing="1"
+                letterSpacing="0.7"
               >
-                USUALLY
+                SCALED
               </text>
 
-              {/* Long bottom dashed arc: WHAT & HOW? -> APPLY (LESS STRATEGIC APPROACH) */}
+              {/* Long bottom dashed arc: WHAT I DID -> ACHIEVED (HANDS-ON SYSTEMS SHIPPED) */}
               <path
-                d="M 182 430 C 265 568, 575 568, 756 544"
+                d="M 182 430 C 265 568, 560 568, 726 544"
                 fill="none"
                 stroke="var(--sketch-ink)"
                 strokeWidth="2.3"
@@ -375,31 +391,31 @@ export function CareerRoadmapMap() {
                 x="230"
                 y="546"
                 fill="var(--sketch-muted)"
-                fontSize="14.5"
+                fontSize="14"
                 fontWeight="600"
                 letterSpacing="0.8"
               >
-                LESS
+                HANDS-ON
               </text>
               <text
                 x="218"
                 y="570"
                 fill="var(--sketch-muted)"
-                fontSize="14.5"
+                fontSize="14"
                 fontWeight="600"
                 letterSpacing="0.8"
               >
-                STRATEGIC
+                SYSTEMS
               </text>
               <text
-                x="220"
+                x="224"
                 y="594"
                 fill="var(--sketch-muted)"
-                fontSize="14.5"
+                fontSize="14"
                 fontWeight="600"
                 letterSpacing="0.8"
               >
-                APPROACH
+                SHIPPED
               </text>
               <path
                 d="M 282 518 Q 285 496 294 484"
@@ -438,7 +454,7 @@ export function CareerRoadmapMap() {
                   pointerEvents="all"
                 />
                 {/* Experience Stamp 01: Sunrise Institute */}
-                <g transform="translate(234, 14)">
+                <g transform="translate(248, 14)">
                   <path
                     d="M 2 52 Q -22 64 -44 92"
                     fill="none"
@@ -498,42 +514,53 @@ export function CareerRoadmapMap() {
                     Jan 2024 – Feb 2025 · ML &amp; EDA
                   </text>
                 </g>
-                {/* Puffy Cloud #1: WHY? */}
+                {/* Puffy Cloud #1: LEARNED MATH & ML */}
                 <path
-                  d="M 55 152
-                     C 38 142, 42 114, 66 112
-                     C 72 90, 108 86, 122 104
-                     C 142 92, 174 104, 172 126
-                     C 194 134, 192 168, 170 176
-                     C 168 198, 134 206, 116 192
-                     C 98 208, 64 202, 58 182
-                     C 38 178, 38 158, 55 152 Z"
+                  d="M 52 152
+                     C 32 142, 38 112, 66 110
+                     C 74 88, 114 84, 128 102
+                     C 150 90, 184 102, 182 126
+                     C 206 134, 204 168, 180 176
+                     C 178 198, 140 206, 120 192
+                     C 100 208, 62 202, 56 182
+                     C 34 178, 34 158, 52 152 Z"
                   fill="var(--sketch-paper)"
                   stroke="var(--sketch-ink)"
                   strokeWidth="2.4"
                   strokeLinejoin="round"
                 />
                 <text
-                  x="114"
-                  y="156"
+                  x="118"
+                  y="144"
                   textAnchor="middle"
                   fill="var(--sketch-ink)"
-                  fontSize="24"
+                  fontSize="15.5"
                   fontWeight="700"
-                  letterSpacing="1.5"
+                  letterSpacing="1"
                 >
-                  WHY?
+                  LEARNED
+                </text>
+                <text
+                  x="118"
+                  y="168"
+                  textAnchor="middle"
+                  fill="var(--sketch-ink)"
+                  fontSize="15.5"
+                  fontWeight="700"
+                  letterSpacing="0.8"
+                >
+                  MATH &amp; ML
                 </text>
 
-                {/* Puffy Cloud #2: WHAT & HOW? */}
+                {/* Puffy Cloud #2: WHAT I DID & TAUGHT */}
                 <path
                   d="M 88 332
                      C 66 320, 72 286, 98 284
                      C 108 260, 148 256, 162 276
-                     C 186 262, 224 276, 222 302
-                     C 246 314, 244 352, 218 362
-                     C 216 388, 176 398, 156 380
-                     C 136 400, 96 392, 90 368
+                     C 186 262, 228 276, 226 302
+                     C 250 314, 248 352, 222 362
+                     C 220 388, 180 398, 160 380
+                     C 138 400, 96 392, 90 368
                      C 68 362, 68 340, 88 332 Z"
                   fill="var(--sketch-paper)"
                   stroke="var(--sketch-ink)"
@@ -541,67 +568,77 @@ export function CareerRoadmapMap() {
                   strokeLinejoin="round"
                 />
                 <text
-                  x="156"
+                  x="159"
                   y="324"
                   textAnchor="middle"
                   fill="var(--sketch-ink)"
-                  fontSize="22"
+                  fontSize="16"
                   fontWeight="700"
-                  letterSpacing="1.2"
-                >
-                  WHAT
-                </text>
-                <text
-                  x="156"
-                  y="354"
-                  textAnchor="middle"
-                  fill="var(--sketch-ink)"
-                  fontSize="22"
-                  fontWeight="700"
-                  letterSpacing="1.2"
-                >
-                  &amp; HOW?
-                </text>
-
-                {/* Left Annotations: VISION & ACTION PLAN */}
-                <text
-                  x="12"
-                  y="298"
-                  fill="var(--sketch-muted)"
-                  fontSize="13.5"
-                  fontWeight="600"
                   letterSpacing="0.8"
                 >
-                  VISION
+                  WHAT I DID
+                </text>
+                <text
+                  x="159"
+                  y="350"
+                  textAnchor="middle"
+                  fill="var(--sketch-ink)"
+                  fontSize="16"
+                  fontWeight="700"
+                  letterSpacing="0.8"
+                >
+                  &amp; TAUGHT
+                </text>
+
+                {/* Left Annotations: TAUGHT PYTHON & MENTORED ANALYSTS */}
+                <text
+                  x="8"
+                  y="282"
+                  fill="var(--sketch-muted)"
+                  fontSize="11.5"
+                  fontWeight="600"
+                  letterSpacing="0.5"
+                >
+                  TAUGHT
+                </text>
+                <text
+                  x="6"
+                  y="298"
+                  fill="var(--sketch-muted)"
+                  fontSize="11.5"
+                  fontWeight="600"
+                  letterSpacing="0.5"
+                >
+                  PYTHON
                 </text>
                 <path
-                  d="M 60 303 Q 72 308 82 314"
+                  d="M 60 301 Q 70 307 79 313"
                   fill="none"
                   stroke="var(--sketch-outline)"
                   strokeWidth="1.2"
                 />
                 <text
-                  x="8"
-                  y="352"
+                  x="2"
+                  y="356"
                   fill="var(--sketch-muted)"
-                  fontSize="13.5"
+                  fontSize="10.5"
                   fontWeight="600"
-                  letterSpacing="0.8"
+                  letterSpacing="0.4"
                 >
-                  ACTION
+                  MENTORED
                 </text>
                 <text
-                  x="14"
-                  y="370"
+                  x="4"
+                  y="372"
                   fill="var(--sketch-muted)"
-                  fontSize="13.5"
+                  fontSize="10.5"
                   fontWeight="600"
-                  letterSpacing="0.8"
+                  letterSpacing="0.4"
                 >
-                  PLAN
+                  ANALYSTS
                 </text>
                 <path
-                  d="M 56 368 Q 68 366 76 360"
+                  d="M 62 372 Q 71 368 78 361"
                   fill="none"
                   stroke="var(--sketch-outline)"
                   strokeWidth="1.2"
@@ -649,11 +686,11 @@ export function CareerRoadmapMap() {
                     textAnchor="middle"
                     transform="rotate(21, 46, 24)"
                     fill="var(--sketch-ink)"
-                    fontSize="11.5"
+                    fontSize="10.5"
                     fontWeight="700"
-                    letterSpacing="0.8"
+                    letterSpacing="0.6"
                   >
-                    STUDY
+                    COURSE
                   </text>
                   <text
                     x="41"
@@ -661,15 +698,15 @@ export function CareerRoadmapMap() {
                     textAnchor="middle"
                     transform="rotate(21, 41, 38)"
                     fill="var(--sketch-ink)"
-                    fontSize="11.5"
+                    fontSize="10.5"
                     fontWeight="700"
-                    letterSpacing="0.8"
+                    letterSpacing="0.6"
                   >
-                    IT
+                    LABS
                   </text>
                 </g>
 
-                {/* Diagonal Teal Hammer: TRY IT (IF POSSIBLE) */}
+                {/* Diagonal Teal Hammer: BUILT MODELS */}
                 <g transform="translate(316, 376)">
                   {/* Hammer handle */}
                   <polygon
@@ -691,31 +728,31 @@ export function CareerRoadmapMap() {
                     x="54"
                     y="62"
                     fill="var(--sketch-ink)"
-                    fontSize="15.5"
+                    fontSize="15"
                     fontWeight="700"
-                    letterSpacing="1"
+                    letterSpacing="0.8"
                   >
-                    TRY
+                    BUILT
                   </text>
                   <text
-                    x="56"
+                    x="54"
                     y="82"
                     fill="var(--sketch-ink)"
-                    fontSize="15.5"
+                    fontSize="15"
                     fontWeight="700"
-                    letterSpacing="1"
+                    letterSpacing="0.8"
                   >
-                    IT
+                    MODELS
                   </text>
                   <text
                     x="32"
                     y="108"
                     fill="var(--sketch-muted)"
-                    fontSize="13.5"
+                    fontSize="13"
                     fontWeight="600"
                     letterSpacing="0.6"
                   >
-                    (IF POSSIBLE)
+                    (EDA &amp; BI)
                   </text>
                 </g>
               </g>
@@ -810,26 +847,26 @@ export function CareerRoadmapMap() {
                     Feb – Oct 2025 · XGBoost + LSTM
                   </text>
                 </g>
-                {/* INDUSTRY TERMINOLOGY pointer annotation */}
+                {/* NATIONAL FORECASTS pointer annotation */}
                 <text
                   x="414"
                   y="236"
                   fill="var(--sketch-muted)"
-                  fontSize="14.5"
+                  fontSize="14"
                   fontWeight="600"
                   letterSpacing="0.8"
                 >
-                  INDUSTRY
+                  NATIONAL
                 </text>
                 <text
-                  x="394"
+                  x="398"
                   y="258"
                   fill="var(--sketch-muted)"
-                  fontSize="14.5"
+                  fontSize="14"
                   fontWeight="600"
                   letterSpacing="0.8"
                 >
-                  TERMINOLOGY
+                  FORECASTS
                 </text>
                 <path
                   d="M 504 234 Q 518 228 532 232"
@@ -838,7 +875,7 @@ export function CareerRoadmapMap() {
                   strokeWidth="1.3"
                 />
 
-                {/* Sky-Blue Triangular Shield Badge: BRAND */}
+                {/* Sky-Blue Triangular Shield Badge: HYBRID MODELS */}
                 <path
                   d="M 534 220 Q 576 214 618 220 L 614 268 Q 596 300 574 316 Q 550 298 538 268 Z"
                   fill="var(--sketch-sky)"
@@ -848,17 +885,28 @@ export function CareerRoadmapMap() {
                 />
                 <text
                   x="576"
-                  y="264"
+                  y="252"
                   textAnchor="middle"
                   fill="var(--sketch-ink)"
-                  fontSize="18"
+                  fontSize="13.5"
                   fontWeight="700"
-                  letterSpacing="1.2"
+                  letterSpacing="0.7"
                 >
-                  BRAND
+                  HYBRID
+                </text>
+                <text
+                  x="576"
+                  y="270"
+                  textAnchor="middle"
+                  fill="var(--sketch-ink)"
+                  fontSize="12"
+                  fontWeight="700"
+                  letterSpacing="0.7"
+                >
+                  MODELS
                 </text>
 
-                {/* Twin Sky-Blue Circular Arrows: PIVOT */}
+                {/* Twin Sky-Blue Circular Arrows: TIME SERIES */}
                 <g transform="translate(576, 392)">
                   {/* Top curved clockwise arrow */}
                   <path
@@ -878,18 +926,29 @@ export function CareerRoadmapMap() {
                   />
                   <text
                     x="0"
-                    y="5"
+                    y="-1"
                     textAnchor="middle"
                     fill="var(--sketch-ink)"
-                    fontSize="14.5"
+                    fontSize="10.5"
                     fontWeight="700"
-                    letterSpacing="1"
+                    letterSpacing="0.6"
                   >
-                    PIVOT
+                    TIME
+                  </text>
+                  <text
+                    x="0"
+                    y="12"
+                    textAnchor="middle"
+                    fill="var(--sketch-ink)"
+                    fontSize="10"
+                    fontWeight="700"
+                    letterSpacing="0.6"
+                  >
+                    SERIES
                   </text>
                 </g>
 
-                {/* EXISTING "CAREER CAPITAL" caption */}
+                {/* GOVT PIPELINES "SARIMAX + LSTM" caption */}
                 <path
                   d="M 576 436 L 576 452"
                   fill="none"
@@ -901,22 +960,22 @@ export function CareerRoadmapMap() {
                   y="474"
                   textAnchor="middle"
                   fill="var(--sketch-muted)"
-                  fontSize="14.5"
+                  fontSize="13.5"
                   fontWeight="600"
                   letterSpacing="0.8"
                 >
-                  EXISTING
+                  GOVT PIPELINES
                 </text>
                 <text
                   x="576"
                   y="496"
                   textAnchor="middle"
                   fill="var(--sketch-muted)"
-                  fontSize="14.5"
+                  fontSize="13.5"
                   fontWeight="600"
                   letterSpacing="0.8"
                 >
-                  &quot;CAREER CAPITAL&quot;
+                  &quot;SARIMAX + LSTM&quot;
                 </text>
               </g>
 
@@ -949,17 +1008,17 @@ export function CareerRoadmapMap() {
                   fill="transparent"
                   pointerEvents="all"
                 />
-                {/* NETWORK label & Coral-Red Hub-and-Spoke Graph */}
+                {/* SCADA & EMS label & Coral-Red Hub-and-Spoke Graph */}
                 <text
                   x="832"
                   y="62"
                   textAnchor="middle"
                   fill="var(--sketch-ink)"
-                  fontSize="20"
+                  fontSize="19"
                   fontWeight="700"
-                  letterSpacing="1.4"
+                  letterSpacing="1.2"
                 >
-                  NETWORK
+                  SCADA &amp; EMS
                 </text>
 
                 {/* Hub & Spoke edges */}
@@ -989,16 +1048,16 @@ export function CareerRoadmapMap() {
                   <circle cx="914" cy="108" r="4" />
                 </g>
 
-                {/* DIRECT & EXTENDED pointer labels */}
+                {/* ACTIVE MW & SOC / GRID pointer labels */}
                 <text
                   x="888"
                   y="144"
                   fill="var(--sketch-muted)"
-                  fontSize="13.5"
+                  fontSize="13"
                   fontWeight="600"
-                  letterSpacing="0.8"
+                  letterSpacing="0.7"
                 >
-                  DIRECT
+                  ACTIVE MW
                 </text>
                 <path
                   d="M 885 138 Q 872 132 866 122"
@@ -1010,11 +1069,11 @@ export function CareerRoadmapMap() {
                   x="934"
                   y="112"
                   fill="var(--sketch-muted)"
-                  fontSize="13.5"
+                  fontSize="13"
                   fontWeight="600"
-                  letterSpacing="0.8"
+                  letterSpacing="0.7"
                 >
-                  EXTENDED
+                  SOC / GRID
                 </text>
                 <line
                   x1="920"
@@ -1025,41 +1084,52 @@ export function CareerRoadmapMap() {
                   strokeWidth="1.1"
                 />
 
-                {/* APPLY Sheet Document */}
-                <g transform="translate(778, 412)">
+                {/* ACHIEVED Sheet Document (Expanded Real Workspace Deliverables) */}
+                <g transform="translate(736, 396)">
                   <rect
                     x="0"
                     y="0"
-                    width="108"
-                    height="148"
-                    rx="3"
+                    width="174"
+                    height="172"
+                    rx="4"
                     fill="var(--sketch-paper)"
                     stroke="var(--sketch-ink)"
                     strokeWidth="2.4"
                   />
                   <text
-                    x="54"
-                    y="34"
+                    x="87"
+                    y="30"
                     textAnchor="middle"
                     fill="var(--sketch-ink)"
-                    fontSize="20"
+                    fontSize="18"
                     fontWeight="700"
                     letterSpacing="1.2"
                   >
-                    APPLY
+                    ACHIEVED
                   </text>
-                  <g stroke="var(--sketch-ink)" strokeWidth="2.4" strokeLinecap="round">
-                    <line x1="16" y1="60" x2="36" y2="60" />
-                    <line x1="48" y1="60" x2="92" y2="60" />
-                    <line x1="16" y1="74" x2="26" y2="74" />
-                    <line x1="36" y1="74" x2="54" y2="74" />
-                    <line x1="66" y1="74" x2="92" y2="74" />
-                    <line x1="16" y1="88" x2="88" y2="88" />
-                    <line x1="16" y1="102" x2="52" y2="102" />
-                    <line x1="64" y1="102" x2="92" y2="102" />
-                    <line x1="16" y1="114" x2="48" y2="114" />
-                    <line x1="16" y1="126" x2="72" y2="126" />
-                  </g>
+                  <line
+                    x1="18"
+                    y1="42"
+                    x2="156"
+                    y2="42"
+                    stroke="var(--sketch-outline)"
+                    strokeWidth="1.3"
+                  />
+                  <text x="14" y="65" fill="var(--sketch-ink)" fontSize="11.5" fontWeight="600">
+                    • 100+ ML Analysts
+                  </text>
+                  <text x="14" y="88" fill="var(--sketch-ink)" fontSize="11.5" fontWeight="600">
+                    • Gov Inflation ML
+                  </text>
+                  <text x="14" y="111" fill="var(--sketch-ink)" fontSize="11.5" fontWeight="600">
+                    • Live BESS SCADA
+                  </text>
+                  <text x="14" y="134" fill="var(--sketch-ink)" fontSize="11.5" fontWeight="600">
+                    • SOC &amp; Grid Alerts
+                  </text>
+                  <text x="14" y="157" fill="var(--sketch-ink)" fontSize="11.5" fontWeight="600">
+                    • Python Pipelines
+                  </text>
                 </g>
 
                 {/* Gold Trophy Cup: NEW JOB */}
@@ -1118,22 +1188,22 @@ export function CareerRoadmapMap() {
                     y="30"
                     textAnchor="middle"
                     fill="var(--sketch-ink)"
-                    fontSize="16"
+                    fontSize="15"
                     fontWeight="700"
                     letterSpacing="1"
                   >
-                    NEW
+                    BESS
                   </text>
                   <text
                     x="50"
                     y="52"
                     textAnchor="middle"
                     fill="var(--sketch-ink)"
-                    fontSize="16"
+                    fontSize="15"
                     fontWeight="700"
                     letterSpacing="1"
                   >
-                    JOB
+                    ENG.
                   </text>
                 </g>
 
@@ -1263,6 +1333,25 @@ export function CareerRoadmapMap() {
                 </p>
               </div>
 
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <div className="rounded-md border border-line-muted bg-canvas-subtle px-3.5 py-2.5">
+                  <div className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
+                    What I Learned
+                  </div>
+                  <p className="mt-1 text-caption text-fg leading-relaxed">
+                    {focusedStation.learned}
+                  </p>
+                </div>
+                <div className="rounded-md border border-line-muted bg-canvas-subtle px-3.5 py-2.5">
+                  <div className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
+                    Key Achieved Outcome
+                  </div>
+                  <p className="mt-1 text-caption text-fg leading-relaxed">
+                    {focusedStation.achieved}
+                  </p>
+                </div>
+              </div>
+
               <ul role="list" className="flex flex-col gap-1.5 pt-1">
                 {focusedStation.bullets.map((bullet) => (
                   <li key={bullet} className="flex items-start gap-2.5">
@@ -1341,6 +1430,24 @@ export function CareerRoadmapMap() {
                     <p className="text-body text-fg-muted">
                       {station.organization}
                     </p>
+                    <div className="grid gap-2.5 sm:grid-cols-2 pt-1">
+                      <div className="rounded-md border border-line-muted bg-canvas-subtle px-3 py-2">
+                        <div className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
+                          What I Learned
+                        </div>
+                        <p className="mt-0.5 text-caption text-fg leading-relaxed">
+                          {station.learned}
+                        </p>
+                      </div>
+                      <div className="rounded-md border border-line-muted bg-canvas-subtle px-3 py-2">
+                        <div className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
+                          Key Achieved Outcome
+                        </div>
+                        <p className="mt-0.5 text-caption text-fg leading-relaxed">
+                          {station.achieved}
+                        </p>
+                      </div>
+                    </div>
                     <ul role="list" className="flex flex-col gap-1.5 pt-1">
                       {station.bullets.map((b) => (
                         <li key={b} className="flex items-start gap-2.5">
