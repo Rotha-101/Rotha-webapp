@@ -1110,6 +1110,10 @@ body:has(dialog[open]) {
   --sketch-sky: #6cb8de;
   --sketch-coral: #e75c48;
   --sketch-gold: #eab949;
+  --sketch-active: #1a7f37;
+  --sketch-wash-teal: #effaf8;
+  --sketch-wash-sky: #eff7fc;
+  --sketch-wash-gold: #fdf9eb;
 }
 
 .dark,
@@ -1124,6 +1128,10 @@ body:has(dialog[open]) {
   --sketch-sky: #58a6ff;
   --sketch-coral: #f26d5b;
   --sketch-gold: #e3b341;
+  --sketch-active: #3fb950;
+  --sketch-wash-teal: #112422;
+  --sketch-wash-sky: #111d2d;
+  --sketch-wash-gold: #221d11;
 }
 
 .sketch-hand {

@@ -103,7 +103,7 @@ export function CareerRoadmapMap() {
             Career Strategy &amp; Milestone Flow
           </span>
           <span className="hidden sm:inline text-caption text-fg-muted">
-            · Click any illustration element to inspect milestone details
+            · Click any stage or milestone stamp to inspect experience details
           </span>
         </div>
 
@@ -151,9 +151,9 @@ export function CareerRoadmapMap() {
             style={{ backgroundColor: "var(--sketch-paper)" }}
           >
             <svg
-              viewBox="0 0 1120 640"
+              viewBox="0 0 1275 640"
               role="group"
-              aria-label="Career journey sketch flowchart: Start with Why, What and How, Study It and Try It, Brand and Pivot, Network and Apply leading to New Job"
+              aria-label="Career journey sketch flowchart integrating Chea Rotha experience milestones: Sunrise Institute, Ministry of Planning, and SchneiTec"
               className="mx-auto w-full min-w-160 max-w-6xl select-none sketch-hand"
             >
               <defs>
@@ -343,7 +343,7 @@ export function CareerRoadmapMap() {
 
               {/* Bottom-right curved arrow: APPLY -> NEW JOB (USUALLY) */}
               <path
-                d="M 908 490 Q 982 478 998 394"
+                d="M 898 484 Q 948 464 968 386"
                 fill="none"
                 stroke="var(--sketch-arrow)"
                 strokeWidth="9.5"
@@ -351,8 +351,8 @@ export function CareerRoadmapMap() {
                 markerEnd="url(#sketch-brush-head)"
               />
               <text
-                x="906"
-                y="424"
+                x="892"
+                y="422"
                 fill="var(--sketch-muted)"
                 fontSize="14"
                 fontWeight="600"
@@ -427,16 +427,77 @@ export function CareerRoadmapMap() {
                   }
                 }}
               >
-                {/* Transparent pointer hit-target so clicking anywhere in the stage works */}
+                {/* Transparent pointer hit-target so clicking anywhere in the stage or stamp works */}
                 <rect
                   x="10"
-                  y="88"
-                  width="438"
-                  height="404"
+                  y="10"
+                  width="468"
+                  height="482"
                   rx="16"
                   fill="transparent"
                   pointerEvents="all"
                 />
+                {/* Experience Stamp 01: Sunrise Institute */}
+                <g transform="translate(234, 14)">
+                  <path
+                    d="M 2 52 Q -22 64 -44 92"
+                    fill="none"
+                    stroke="var(--sketch-outline)"
+                    strokeWidth="1.5"
+                    strokeDasharray="4 4"
+                  />
+                  {focusedId === "origin" && (
+                    <rect
+                      x="-4"
+                      y="-4"
+                      width="252"
+                      height="88"
+                      rx="11"
+                      fill="none"
+                      stroke="var(--sketch-teal-shade)"
+                      strokeWidth="1.6"
+                      strokeDasharray="5 4"
+                    />
+                  )}
+                  <rect
+                    x="0"
+                    y="0"
+                    width="244"
+                    height="80"
+                    rx="8"
+                    fill="var(--sketch-wash-teal)"
+                    stroke="var(--sketch-ink)"
+                    strokeWidth={focusedId === "origin" ? 2.4 : 1.7}
+                  />
+                  <text
+                    x="14"
+                    y="22"
+                    fill="var(--sketch-teal-shade)"
+                    fontSize="11"
+                    fontWeight="700"
+                    letterSpacing="0.8"
+                  >
+                    01 · SUNRISE INSTITUTE
+                  </text>
+                  <text
+                    x="14"
+                    y="43"
+                    fill="var(--sketch-ink)"
+                    fontSize="13.5"
+                    fontWeight="700"
+                  >
+                    Instructor – Data Science
+                  </text>
+                  <text
+                    x="14"
+                    y="63"
+                    fill="var(--sketch-muted)"
+                    fontSize="11"
+                    fontWeight="600"
+                  >
+                    Jan 2024 – Feb 2025 · ML &amp; EDA
+                  </text>
+                </g>
                 {/* Puffy Cloud #1: WHY? */}
                 <path
                   d="M 55 152
@@ -681,13 +742,74 @@ export function CareerRoadmapMap() {
                 {/* Transparent pointer hit-target so clicking anywhere in stage 2 works */}
                 <rect
                   x="392"
-                  y="210"
-                  width="248"
-                  height="296"
+                  y="46"
+                  width="352"
+                  height="460"
                   rx="16"
                   fill="transparent"
                   pointerEvents="all"
                 />
+                {/* Experience Stamp 02: Ministry of Planning */}
+                <g transform="translate(496, 52)">
+                  <path
+                    d="M 104 80 Q 98 118 88 154"
+                    fill="none"
+                    stroke="var(--sketch-outline)"
+                    strokeWidth="1.5"
+                    strokeDasharray="4 4"
+                  />
+                  {focusedId === "research" && (
+                    <rect
+                      x="-4"
+                      y="-4"
+                      width="256"
+                      height="88"
+                      rx="11"
+                      fill="none"
+                      stroke="var(--sketch-sky)"
+                      strokeWidth="1.6"
+                      strokeDasharray="5 4"
+                    />
+                  )}
+                  <rect
+                    x="0"
+                    y="0"
+                    width="248"
+                    height="80"
+                    rx="8"
+                    fill="var(--sketch-wash-sky)"
+                    stroke="var(--sketch-ink)"
+                    strokeWidth={focusedId === "research" ? 2.4 : 1.7}
+                  />
+                  <text
+                    x="14"
+                    y="22"
+                    fill="var(--sketch-sky)"
+                    fontSize="11"
+                    fontWeight="700"
+                    letterSpacing="0.8"
+                  >
+                    02 · MINISTRY OF PLANNING
+                  </text>
+                  <text
+                    x="14"
+                    y="43"
+                    fill="var(--sketch-ink)"
+                    fontSize="13.5"
+                    fontWeight="700"
+                  >
+                    Associate Data Scientist
+                  </text>
+                  <text
+                    x="14"
+                    y="63"
+                    fill="var(--sketch-muted)"
+                    fontSize="11"
+                    fontWeight="600"
+                  >
+                    Feb – Oct 2025 · XGBoost + LSTM
+                  </text>
+                </g>
                 {/* INDUSTRY TERMINOLOGY pointer annotation */}
                 <text
                   x="414"
@@ -821,7 +943,7 @@ export function CareerRoadmapMap() {
                 <rect
                   x="734"
                   y="38"
-                  width="342"
+                  width="532"
                   height="532"
                   rx="16"
                   fill="transparent"
@@ -1012,6 +1134,69 @@ export function CareerRoadmapMap() {
                     letterSpacing="1"
                   >
                     JOB
+                  </text>
+                </g>
+
+                {/* Experience Stamp 03: SchneiTec (Active Role) */}
+                <g transform="translate(1018, 434)">
+                  <path
+                    d="M 52 0 Q 34 -28 24 -60"
+                    fill="none"
+                    stroke="var(--sketch-outline)"
+                    strokeWidth="1.5"
+                    strokeDasharray="4 4"
+                  />
+                  {focusedId === "active" && (
+                    <rect
+                      x="-4"
+                      y="-4"
+                      width="248"
+                      height="90"
+                      rx="11"
+                      fill="none"
+                      stroke="var(--sketch-active)"
+                      strokeWidth="1.6"
+                      strokeDasharray="5 4"
+                    />
+                  )}
+                  <rect
+                    x="0"
+                    y="0"
+                    width="240"
+                    height="82"
+                    rx="8"
+                    fill="var(--sketch-wash-gold)"
+                    stroke="var(--sketch-ink)"
+                    strokeWidth={focusedId === "active" ? 2.4 : 1.7}
+                  />
+                  <circle cx="16" cy="18" r="4.5" fill="var(--sketch-active)" />
+                  <text
+                    x="27"
+                    y="22"
+                    fill="var(--sketch-active)"
+                    fontSize="11"
+                    fontWeight="700"
+                    letterSpacing="0.8"
+                  >
+                    03 · SCHNEITEC (ACTIVE)
+                  </text>
+                  <text
+                    x="14"
+                    y="43"
+                    fill="var(--sketch-ink)"
+                    fontSize="13.5"
+                    fontWeight="700"
+                  >
+                    BESS Data / Systems Eng.
+                  </text>
+                  <text
+                    x="14"
+                    y="64"
+                    fill="var(--sketch-muted)"
+                    fontSize="11"
+                    fontWeight="600"
+                  >
+                    Dec 2025 – Present · SCADA / SOC
                   </text>
                 </g>
               </g>
