@@ -315,6 +315,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
           description:
             "Complete relational database architecture designed to manage hotel bookings, guest records, room allocation, service billing, and staff scheduling.",
         },
+        "ess-data-visualization": {
+          name: "ESS Data Visualization",
+          role: "Data Engineer & Visualization Architect — built multi-plant battery telemetry pipelines, automated Excel validation inspection, cycle-counting calculations, and MATLAB/report export workflows.",
+          description:
+            "Interactive energy storage telemetry visualization and validation toolbox featuring multi-plant distribution charts, file validation debugging, cycle calculations, and daily performance graphs.",
+        },
       },
     },
     about: {
@@ -647,6 +653,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
           role: "Database Designer & Developer — រចនាដ្យាក្រាម ERD បង្កើត Relational Schemas កម្រិត 3NF លើ 6 អង្គភាពចម្បង និងគ្រប់គ្រង SQL Workflows។",
           description:
             "ស្ថាបត្យកម្មមូលដ្ឋានទិន្នន័យពេញលេញសម្រាប់គ្រប់គ្រងការកក់បន្ទប់ ព័ត៌មានភ្ញៀវ ការចាត់ចែងបន្ទប់ ការចេញវិក្កយបត្រ និងកាលវិភាគបុគ្គលិក។",
+        },
+        "ess-data-visualization": {
+          name: "ESS Data Visualization",
+          role: "Data Engineer & Visualization Architect — អភិវឌ្ឍប្រព័ន្ធវិភាគនិងបង្ហាញទិន្នន័យថាមពលថ្មពហុស្ថានីយ ការត្រួតពិនិត្យឯកសារ Excel ការគណនាវដ្ត និងការនាំចេញរបាយការណ៍ស្វ័យប្រវត្ត។",
+          description:
+            "ឧបករណ៍បង្ហាញនិងផ្ទៀងផ្ទាត់ទិន្នន័យស្តុកថាមពល (ESS) ដែលរួមមានក្រាហ្វិកចែកចាយពហុស្ថានីយ ការគណនាវដ្តថ្ម ក្រាហ្វវាយតម្លៃប្រចាំថ្ងៃ និងការត្រួតពិនិត្យគុណភាពទិន្នន័យ។",
         },
       },
     },

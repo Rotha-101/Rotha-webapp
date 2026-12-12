@@ -28,11 +28,13 @@ export function ProjectCard({
   const pDomain = project.domain.toLowerCase();
   const projectKm =
     TRANSLATIONS.km.work.projects[project.id] ??
-    (pDomain.includes("schneitec") || pName.includes("bess")
-      ? TRANSLATIONS.km.work.projects["bess-ops"]
-      : pDomain.includes("capred") || pName.includes("women")
-        ? TRANSLATIONS.km.work.projects.wice
-        : TRANSLATIONS.km.work.projects["pv-thesis"]);
+    (pName.includes("ess") && pName.includes("visualization")
+      ? TRANSLATIONS.km.work.projects["ess-data-visualization"]
+      : pDomain.includes("schneitec") || pName.includes("bess")
+        ? TRANSLATIONS.km.work.projects["bess-ops"]
+        : pDomain.includes("capred") || pName.includes("women")
+          ? TRANSLATIONS.km.work.projects.wice
+          : TRANSLATIONS.km.work.projects["pv-thesis"]);
 
   return (
     <article

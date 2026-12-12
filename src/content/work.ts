@@ -1,3 +1,4 @@
+import bessTrackerCover from "@/assets/images/work/bess-tracker.png";
 import cropYieldCover from "@/assets/images/work/crop-yield.jpg";
 import hotelDbCover from "@/assets/images/work/hotel-db.jpg";
 import laptopPriceCover from "@/assets/images/work/laptop-price.jpg";
@@ -94,6 +95,29 @@ export const WORK = {
         alt: "Relational database management console outlining entity-relationship structures, foreign keys, and table normalization.",
       },
       linkLabel: "View database schema",
+    },
+    {
+      id: "ess-data-visualization",
+      name: "ESS Data Visualization",
+      domain: "github.com",
+      href: "https://github.com/Rotha-101/ESS-TOOL-V3",
+      featured: false,
+      description:
+        "Interactive energy storage telemetry visualization and validation toolbox featuring multi-plant distribution charts, file validation debugging, cycle calculations, and daily performance graphs.",
+      role: "Data Engineer & Visualization Architect — built multi-plant battery telemetry pipelines, automated Excel validation inspection, cycle-counting calculations, and MATLAB/report export workflows.",
+      stack: [
+        "Python",
+        "TypeScript",
+        "BESS Telemetry",
+        "SCADA Analytics",
+        "Data Visualization",
+        "Excel Pipelines",
+      ],
+      screenshot: {
+        src: bessTrackerCover,
+        alt: "EMS Toolbox platform displaying plant status KPIs, distribution donut charts, data quality score, and Excel validation preview table.",
+      },
+      linkLabel: "View repository",
     },
   ],
 } as const satisfies WorkContent;
