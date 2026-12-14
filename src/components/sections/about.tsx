@@ -55,7 +55,7 @@ export async function About() {
   const km = TRANSLATIONS.km.about;
 
   return (
-    <Section id="about" surface="soft" labelledBy={headingId("about")}>
+    <Section id="about" surface="canvas" labelledBy={headingId("about")}>
       <Container>
         {/* about.header ships no subhead — reading one is a compile error. */}
         <BandHeader

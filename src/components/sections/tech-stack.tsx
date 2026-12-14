@@ -20,7 +20,7 @@ export async function TechStack() {
   const leadSpansFullRow = tech.groups.length % 2 === 1;
 
   return (
-    <Section id="stack" surface="canvas" labelledBy={headingId("stack")}>
+    <Section id="stack" surface="soft" labelledBy={headingId("stack")}>
       <Container>
         <BandHeader
           id="stack"

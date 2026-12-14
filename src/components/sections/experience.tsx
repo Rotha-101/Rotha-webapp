@@ -13,7 +13,7 @@ export async function Experience() {
   return (
     <Section
       id="experience"
-      surface="soft"
+      surface="canvas"
       labelledBy={headingId("experience")}
     >
       <Container>

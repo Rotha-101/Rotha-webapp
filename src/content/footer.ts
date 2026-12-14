@@ -14,7 +14,6 @@ export const FOOTER = {
       heading: "Sections",
       links: [
         { label: "Services", href: "#services" },
-        { label: "Work", href: "#work" },
         { label: "About", href: "#about" },
         { label: "Tools", href: "#stack" },
         { label: "Experience", href: "#experience" },
@@ -39,6 +38,7 @@ export const FOOTER = {
       id: "resources",
       heading: "Resources",
       links: [
+        { label: "Projects", href: "/projects" },
         { label: "Research", href: "/research" },
         { label: "Download CV", href: "/files/chea-rotha-cv.pdf" },
         { label: "llms.txt", href: "/llms.txt" },

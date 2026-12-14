@@ -15,7 +15,7 @@ export async function Testimonials() {
   return (
     <Section
       id="testimonials"
-      surface="canvas"
+      surface="soft"
       labelledBy={headingId("testimonials")}
     >
       <Container>

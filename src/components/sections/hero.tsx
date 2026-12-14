@@ -21,14 +21,14 @@ const GLYPHS = {
 
 const HERO_TOP_LINKS = [
   { label: "Services", km: "សេវាកម្ម", href: "#services" },
-  { label: "Work", km: "ស្នាដៃ", href: "#work" },
+  { label: "Projects", km: "គម្រោង", href: "/projects" },
   { label: "About", km: "អំពីខ្ញុំ", href: "#about" },
   { label: "Contact", km: "ទំនាក់ទំនង", href: "#contact" },
 ] as const;
 
 const HERO_BOTTOM_TABS = [
   { label: "Services", href: "#services", active: false },
-  { label: "Work", href: "#work", active: true },
+  { label: "Projects", href: "/projects", active: true },
   { label: "About", href: "#about", active: false },
   { label: "Articles", href: "/articles", active: false },
 ] as const;
@@ -148,7 +148,7 @@ export async function Hero() {
               </Link>
 
               <Link
-                href={hero.secondary.href}
+                href={hero.secondary.href === "#work" ? "/projects" : hero.secondary.href}
                 variant="unstyled"
                 className={tokens.overrides["japan-top-link"]}
               >

@@ -1180,7 +1180,7 @@ body:has(dialog[open]) {
 /* ========================================================================== */
 :root,
 [data-theme="light"] {
-  --samurai-surface: #ffffff;
+  --samurai-surface: #f6f8fa;
   --samurai-border: #d0d7de;
   --samurai-border-accent: #e5b8bb;
   --samurai-ink: #1f2328;
