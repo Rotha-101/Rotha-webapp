@@ -9,8 +9,6 @@ import {
   JapanScenicShowcase,
   type JapanShowcaseSlide,
 } from "@/components/islands/japan-scenic-showcase";
-import { Badge } from "@/components/primitives/badge";
-import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
@@ -19,6 +17,21 @@ import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listTutorials } from "@/lib/cms/admin-queries";
 import { cn } from "@/lib/cn";
+
+const TUTORIAL_SKETCH_VARIANTS = [
+  {
+    card: tokens.overrides["article-sketch-teal"],
+    icon: tokens.overrides["service-icon-teal"],
+  },
+  {
+    card: tokens.overrides["article-sketch-sky"],
+    icon: tokens.overrides["service-icon-sky"],
+  },
+  {
+    card: tokens.overrides["article-sketch-gold"],
+    icon: tokens.overrides["service-icon-gold"],
+  },
+] as const;
 
 export const metadata: Metadata = {
   title: "Interactive Programming Tutorials | Chea Rotha",
@@ -108,17 +121,19 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
       <section id="directory" className="scroll-mt-16">
         <Container className="py-12 sm:py-16 flex flex-col gap-10">
           <HubHeader
-            eyebrow="Practical Tutorials"
-            eyebrowNote="Step-by-Step Interactive Curriculum"
-            title="Learn Coding & Machine Learning Hands-On"
+            variant="sketch"
+            eyebrow="Tutorials"
+            eyebrowNote="Step-by-Step Interactive Curriculum."
+            title="Practical Interactive Tracks"
             description="Self-paced technical chapters built for applied data scientists—complete with annotated Python snippets, expected console outputs, and knowledge checks."
             stats={[
-              { label: "Learning tracks", value: allTutorials.length },
-              { label: "Format", value: "Code + Quiz" },
+              { label: "learning tracks", value: allTutorials.length },
+              { label: "format", value: "Code + Quiz" },
             ]}
           />
 
           <HubFilterBar
+            variant="sketch"
             baseHref="/tutorials#directory"
             activeCategory={activeLevel}
             categories={filterTabs}
@@ -128,6 +143,7 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
 
           {tutorials.length === 0 ? (
             <EmptyStatePanel
+              variant="sketch"
               title="No tutorials match your filter"
               description="Reset the difficulty filter or try searching for Python, Time Series, or BESS."
               resetHref="/tutorials#directory"
@@ -141,42 +157,52 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                   : tokens.layout["feature-grid-2"],
               )}
             >
-              {tutorials.map((tut) => {
+              {tutorials.map((tut, idx) => {
                 const media = resolveMediaAsset(null, "tutorials", [
                   tut.slug,
                   tut.category,
                 ]);
+                const palette =
+                  TUTORIAL_SKETCH_VARIANTS[
+                    idx % TUTORIAL_SKETCH_VARIANTS.length
+                  ];
+
                 return (
-                  <article
-                    key={tut.id}
-                    className={cn(
-                      tokens.overrides["project-card-shell"],
-                      "flex h-full flex-col",
-                    )}
-                  >
-                    <NextLink href={`/tutorials/${tut.slug}`} className="block">
-                      <EditorialMediaFrame
-                        src={media.src}
-                        alt={media.alt}
-                        sizes="(min-width: 1024px) 33vw, 100vw"
-                        unoptimized={media.isPlaceholder}
-                      />
+                  <article key={tut.id} className={palette.card}>
+                    <NextLink
+                      href={`/tutorials/${tut.slug}`}
+                      className={cn(
+                        "block",
+                        tokens.overrides["article-sketch-media-wrap"],
+                      )}
+                      aria-label={tut.title}
+                    >
+                      <div className={tokens.overrides["article-sketch-media-frame"]}>
+                        <EditorialMediaFrame
+                          src={media.src}
+                          alt={media.alt}
+                          sizes="(min-width: 1024px) 33vw, 100vw"
+                          unoptimized={media.isPlaceholder}
+                        />
+                      </div>
                     </NextLink>
 
                     <div className={tokens.overrides["project-card-body"]}>
                       <div className="flex flex-col gap-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className={tokens.overrides["service-icon-box"]}>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5">
+                            <span className={palette.icon}>
                               <Icon
                                 icon={
                                   tut.icon === "LineChart" ? GraphIcon : CodeIcon
                                 }
                               />
                             </span>
-                            <Badge>{tut.category}</Badge>
+                            <span className={tokens.overrides["article-sketch-category"]}>
+                              {tut.category}
+                            </span>
                           </div>
-                          <span className={tokens.overrides["badge-success"]}>
+                          <span className={tokens.overrides["tutorial-sketch-live"]}>
                             Interactive
                           </span>
                         </div>
@@ -197,8 +223,8 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
 
                       <div
                         className={cn(
-                          "mt-auto flex items-center justify-between gap-3 pt-3",
-                          tokens.overrides["hairline-top"],
+                          "mt-auto flex items-center justify-between gap-3 pt-3.5",
+                          tokens.overrides["article-sketch-divider"],
                         )}
                       >
                         <span
@@ -207,12 +233,13 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                           Level: {tut.difficulty}
                         </span>
 
-                        <Button variant="primary" size="small" asChild>
-                          <NextLink href={`/tutorials/${tut.slug}`}>
-                            Start tutorial
-                            <Icon icon={ArrowRightIcon} />
-                          </NextLink>
-                        </Button>
+                        <NextLink
+                          href={`/tutorials/${tut.slug}`}
+                          className={tokens.overrides["hub-sketch-btn"]}
+                        >
+                          Start tutorial
+                          <Icon icon={ArrowRightIcon} />
+                        </NextLink>
                       </div>
                     </div>
                   </article>

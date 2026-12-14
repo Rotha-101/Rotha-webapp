@@ -42,11 +42,25 @@ export function CodeBlock({
       </div>
 
       {expectedOutput ? (
-        <div className="flex flex-col gap-1.5">
-          <span className={cn(tokens.overrides["card-meta"], tokens.overrides["count-strong"])}>
+        <div className="flex flex-col items-start gap-2">
+          <span
+            className={
+              isSketch
+                ? tokens.overrides["article-sketch-category"]
+                : cn(tokens.overrides["card-meta"], tokens.overrides["count-strong"])
+            }
+          >
             Expected Output:
           </span>
-          <div className={tokens.overrides["output-box"]}>
+          <div
+            className={cn(
+              "w-full",
+              isSketch
+                ? tokens.overrides["article-sketch-quote"]
+                : tokens.overrides["output-box"],
+              isSketch && "font-mono text-caption not-italic",
+            )}
+          >
             <pre className="whitespace-pre-wrap">{expectedOutput}</pre>
           </div>
         </div>

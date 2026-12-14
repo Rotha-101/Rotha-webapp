@@ -11,8 +11,6 @@ import { notFound } from "next/navigation";
 import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
 import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
-import { Button } from "@/components/primitives/button";
-import { Card } from "@/components/primitives/card";
 import { CodeBlock } from "@/components/primitives/code-block";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
@@ -76,18 +74,20 @@ export default async function TutorialReaderPage({
       <Container className="py-10 sm:py-14 flex flex-col gap-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Curriculum Tree Sidebar */}
-          <Card
-            surface="muted"
-            as="div"
-            className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-4 p-5"
+          <aside
+            aria-label="Tutorial Curriculum"
+            className={cn(
+              "lg:col-span-4 lg:sticky lg:top-24",
+              tokens.overrides["tutorial-sketch-sidebar"],
+            )}
           >
             <div
               className={cn(
-                "flex flex-col gap-1 pb-3",
-                tokens.overrides["hairline-bottom"],
+                "flex flex-col gap-2 pb-3.5",
+                tokens.overrides["hub-sketch-filter-bar"],
               )}
             >
-              <span className={tokens.overrides["badge-code"]}>
+              <span className={cn(tokens.overrides["article-sketch-category"], "self-start")}>
                 TUTORIAL CURRICULUM
               </span>
               <Text as="h2" variant="title-md">
@@ -103,7 +103,7 @@ export default async function TutorialReaderPage({
                   </span>
                   <ul
                     role="list"
-                    className="flex flex-col gap-1 border-l-2 border-line pl-2"
+                    className={tokens.overrides["tutorial-sketch-rail"]}
                   >
                     {ch.lessons.map((lesson) => {
                       const isActive = lesson.id === activeLesson?.id;
@@ -112,10 +112,12 @@ export default async function TutorialReaderPage({
                           <NextLink
                             href={`/tutorials/${tutorial.slug}?lesson=${lesson.slug}`}
                             className={cn(
-                              "flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-colors",
                               isActive
-                                ? tokens.overrides["hub-filter-pill-active"]
-                                : tokens.overrides["button-secondary-hover"],
+                                ? cn(
+                                    tokens.overrides["hub-sketch-pill-active"],
+                                    "w-full justify-between",
+                                  )
+                                : tokens.overrides["tutorial-sketch-lesson"],
                             )}
                           >
                             <span className="truncate">{lesson.title}</span>
@@ -128,7 +130,7 @@ export default async function TutorialReaderPage({
                 </div>
               ))}
             </nav>
-          </Card>
+          </aside>
 
           {/* Active Lesson Workspace */}
           <div className="lg:col-span-8 flex flex-col gap-6">
@@ -136,15 +138,15 @@ export default async function TutorialReaderPage({
               <div className="flex flex-col gap-6">
                 <div
                   className={cn(
-                    "flex flex-col gap-2 pb-4",
-                    tokens.overrides["hairline-bottom"],
+                    "flex flex-col gap-2.5 pb-4",
+                    tokens.overrides["hub-sketch-filter-bar"],
                   )}
                 >
-                  <div className="flex items-center gap-2">
-                    <span className={tokens.overrides["badge-code"]}>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className={tokens.overrides["article-sketch-category"]}>
                       LESSON {currentIndex + 1} OF {allLessons.length}
                     </span>
-                    <span className={tokens.overrides["badge-success"]}>
+                    <span className={tokens.overrides["tutorial-sketch-live"]}>
                       Interactive
                     </span>
                   </div>
@@ -153,7 +155,7 @@ export default async function TutorialReaderPage({
                   </Text>
                 </div>
 
-                <RichMarkdown content={activeLesson.content} />
+                <RichMarkdown content={activeLesson.content} variant="sketch" />
 
                 {activeLesson.codeSnippet ? (
                   <div className="flex flex-col gap-2">
@@ -165,6 +167,7 @@ export default async function TutorialReaderPage({
                       language={activeLesson.language}
                       title={`${activeLesson.title} Example`}
                       expectedOutput={activeLesson.expectedOutput}
+                      variant="sketch"
                     />
                   </div>
                 ) : null}
@@ -178,38 +181,37 @@ export default async function TutorialReaderPage({
                 <div
                   className={cn(
                     "flex flex-wrap items-center justify-between gap-4 pt-6 mt-4",
-                    tokens.overrides["hairline-top"],
+                    tokens.overrides["article-sketch-divider"],
                   )}
                 >
                   {prevLesson ? (
-                    <Button variant="secondary" asChild>
-                      <NextLink
-                        href={`/tutorials/${tutorial.slug}?lesson=${prevLesson.slug}`}
-                      >
-                        <Icon icon={ArrowLeftIcon} />
-                        Previous: {prevLesson.title}
-                      </NextLink>
-                    </Button>
+                    <NextLink
+                      href={`/tutorials/${tutorial.slug}?lesson=${prevLesson.slug}`}
+                      className={tokens.overrides["hub-sketch-btn"]}
+                    >
+                      <Icon icon={ArrowLeftIcon} />
+                      Previous: {prevLesson.title}
+                    </NextLink>
                   ) : (
                     <div />
                   )}
 
                   {nextLesson ? (
-                    <Button variant="primary" asChild>
-                      <NextLink
-                        href={`/tutorials/${tutorial.slug}?lesson=${nextLesson.slug}`}
-                      >
-                        Next: {nextLesson.title}
-                        <Icon icon={ArrowRightIcon} />
-                      </NextLink>
-                    </Button>
+                    <NextLink
+                      href={`/tutorials/${tutorial.slug}?lesson=${nextLesson.slug}`}
+                      className={tokens.overrides["hub-sketch-pill-active"]}
+                    >
+                      Next: {nextLesson.title}
+                      <Icon icon={ArrowRightIcon} />
+                    </NextLink>
                   ) : (
-                    <Button variant="primary" asChild>
-                      <NextLink href="/tutorials">
-                        <Icon icon={CheckCircleIcon} />
-                        Complete Tutorial
-                      </NextLink>
-                    </Button>
+                    <NextLink
+                      href="/tutorials"
+                      className={tokens.overrides["hub-sketch-pill-active"]}
+                    >
+                      <Icon icon={CheckCircleIcon} />
+                      Complete Tutorial
+                    </NextLink>
                   )}
                 </div>
               </div>

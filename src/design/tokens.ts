@@ -366,6 +366,10 @@ export const overrides = {
   "article-sketch-quote": "article-sketch-quote",
   "article-sketch-code-box": "article-sketch-code-box",
   "article-sketch-code-header": "article-sketch-code-header",
+  "tutorial-sketch-live": "tutorial-sketch-live",
+  "tutorial-sketch-sidebar": "tutorial-sketch-sidebar",
+  "tutorial-sketch-rail": "tutorial-sketch-rail",
+  "tutorial-sketch-lesson": "tutorial-sketch-lesson",
   "article-lead-card":
     "group overflow-hidden rounded-lg border border-line bg-canvas text-fg hover:border-line-strong hover:shadow-sm transition-all duration-200 lg:grid lg:grid-cols-12 lg:items-stretch",
   "article-quote":

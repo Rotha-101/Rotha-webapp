@@ -2344,6 +2344,57 @@ html[lang="km"] .sketch-section-eyebrow {
   color: var(--sketch-ink);
 }
 
+.tutorial-sketch-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.55rem;
+  padding: 0 0.6rem;
+  background-color: var(--sketch-wash-teal);
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 9999px;
+  box-shadow: 2px 2px 0 var(--sketch-active);
+  color: var(--sketch-active);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.tutorial-sketch-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--sketch-paper);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 14px 5px 12px 6px / 5px 12px 6px 14px;
+  box-shadow: 5px 5px 0 var(--sketch-outline);
+}
+
+.tutorial-sketch-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-left: 1.5px dashed var(--sketch-outline);
+  padding-left: 0.65rem;
+}
+
+.tutorial-sketch-lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px 3px 8px 3px;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.tutorial-sketch-lesson:hover {
+  background-color: var(--sketch-wash-sky);
+  color: var(--sketch-ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hub-sketch-pill,
   .hub-sketch-pill-active,
