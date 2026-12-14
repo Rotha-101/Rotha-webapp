@@ -31,13 +31,14 @@ export function SamuraiJapanQuote() {
             fill="var(--samurai-sun-wash)"
             stroke="var(--samurai-crimson)"
             strokeWidth="1.4"
+            className="samurai-sun-disc"
           />
 
           {/* Diagonal katana blade & hilt behind left shoulder */}
           <path
             d="M 22 98 L 94 22 L 98 24 L 28 102 Z"
             fill="var(--samurai-blade)"
-            opacity="0.85"
+            className="samurai-katana-blade"
           />
           <line
             x1="21"
@@ -153,6 +154,10 @@ export function SamuraiJapanQuote() {
 
       {/* Crimson Hanko seal & concise meaning */}
       <div className={tokens.overrides["samurai-footer-meta"]}>
+        <span
+          aria-hidden="true"
+          className={tokens.overrides["samurai-hairline"]}
+        />
         <span aria-hidden="true" className={tokens.overrides["samurai-hanko"]}>
           五輪
         </span>

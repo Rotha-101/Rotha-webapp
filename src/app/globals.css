@@ -1222,13 +1222,14 @@ body:has(dialog[open]) {
 
 .samurai-quote-rail:hover {
   border-color: var(--samurai-border-accent);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--samurai-crimson) 12%, transparent);
 }
 
 .samurai-crest-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   flex-shrink: 0;
 }
 
@@ -1236,6 +1237,39 @@ body:has(dialog[open]) {
   width: 4.75rem;
   height: 4.75rem;
   display: block;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.samurai-quote-rail:hover .samurai-crest-svg {
+  transform: scale(1.05);
+}
+
+@keyframes samurai-sun-breathe {
+  0%, 100% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--samurai-crimson) 32%, transparent));
+  }
+}
+
+@keyframes samurai-blade-shimmer {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.samurai-sun-disc {
+  animation: samurai-sun-breathe 5.5s ease-in-out infinite;
+}
+
+.samurai-katana-blade {
+  animation: samurai-blade-shimmer 4.5s ease-in-out infinite;
 }
 
 .samurai-hairline {
@@ -1317,10 +1351,11 @@ body:has(dialog[open]) {
 
 @media (min-width: 1024px) {
   .samurai-quote-rail {
+    position: sticky;
+    top: 6rem;
     flex-direction: column;
-    justify-content: space-between;
-    width: 9.5rem;
-    min-height: 100%;
+    justify-content: flex-start;
+    width: 9.75rem;
     padding: 1.5rem 0.95rem;
     gap: 1.25rem;
     flex-shrink: 0;
@@ -1336,24 +1371,24 @@ body:has(dialog[open]) {
     align-items: flex-start;
     justify-content: center;
     gap: 0.7rem;
-    padding: 0.5rem 0;
+    padding: 0.25rem 0;
   }
 
   .samurai-vertical-main,
   .samurai-vertical-sub {
     writing-mode: vertical-rl;
     text-orientation: upright;
-    letter-spacing: 0.28em;
-    line-height: 1.75;
+    letter-spacing: 0.24em;
+    line-height: 1.72;
   }
 
   .samurai-vertical-main {
-    font-size: 1.0625rem;
+    font-size: 1rem;
   }
 
   .samurai-vertical-sub {
     font-size: 0.875rem;
-    padding-top: 1.5rem;
+    padding-top: 1.35rem;
   }
 }
 
@@ -1371,7 +1406,13 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .samurai-quote-rail {
+  .samurai-quote-rail,
+  .samurai-crest-svg {
     transition: none;
+  }
+
+  .samurai-sun-disc,
+  .samurai-katana-blade {
+    animation: none;
   }
 }
