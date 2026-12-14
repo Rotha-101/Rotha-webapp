@@ -391,6 +391,7 @@ export const overrides = {
   "about-sketch-bit-text": "about-sketch-bit-text",
   "about-sketch-dot": "about-sketch-dot",
   "sketch-section-eyebrow": "sketch-section-eyebrow",
+  "sketch-section-eyebrow-text": "sketch-section-eyebrow-text",
   "sketch-section-eyebrow-dot": "sketch-section-eyebrow-dot",
   "sketch-section-heading": "sketch-section-heading",
 } as const;

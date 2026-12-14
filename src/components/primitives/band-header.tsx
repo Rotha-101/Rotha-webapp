@@ -40,7 +40,9 @@ export function BandHeader({
           aria-hidden="true"
           className={tokens.overrides["sketch-section-eyebrow-dot"]}
         />
-        <span>{eyebrow}</span>
+        <span className={tokens.overrides["sketch-section-eyebrow-text"]}>
+          {eyebrow}
+        </span>
       </span>
       <Text
         as="h2"
