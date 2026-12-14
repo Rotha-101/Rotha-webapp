@@ -153,6 +153,8 @@ export const overrides = {
   "sheet-backdrop": "backdrop:bg-backdrop",
   "footer-divider": "border-t border-line-muted",
   "footer-heading": "text-caption font-semibold text-fg",
+  "footer-sketch": "footer-sketch-surface",
+  "footer-content": "footer-sketch-content",
   "footer-link":
     "text-body text-fg-muted hover:text-accent hover:underline underline-offset-2 transition-colors",
   "skip-link":

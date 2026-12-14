@@ -1,6 +1,7 @@
 import { BrandGitHub } from "@/components/icons/brand/github";
 import { BrandX } from "@/components/icons/brand/x";
 import { Container } from "@/components/primitives/container";
+import { FooterSketchBackdrop } from "@/components/primitives/footer-sketch-backdrop";
 import { Link } from "@/components/primitives/link";
 import { SocialList } from "@/components/primitives/social-list";
 import { Text } from "@/components/primitives/text";
@@ -68,9 +69,10 @@ export async function SiteFooter() {
   return (
     <footer
       aria-label={footer.landmarkLabel}
-      className={tokens.components["footer"]}
+      className={cn(tokens.components["footer"], tokens.overrides["footer-sketch"])}
     >
-      <Container>
+      <FooterSketchBackdrop />
+      <Container className={tokens.overrides["footer-content"]}>
         <div className={tokens.layout["footer-grid"]}>
           <div className="flex flex-col items-start gap-4">
             <p className={tokens.overrides["wordmark-dark"]}>
