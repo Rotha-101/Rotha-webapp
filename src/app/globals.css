@@ -2812,45 +2812,7 @@ html[lang="km"] .sketch-section-eyebrow {
 
 .contact-sketch-card {
   position: relative;
-  background-color: var(--sketch-paper);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--sketch-outline) 26%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
-  border: 2px solid var(--sketch-ink);
-  border-top: 5px solid var(--sketch-teal);
-  border-radius: 16px 6px 14px 8px / 6px 14px 6px 16px;
-  box-shadow: 6px 6px 0 var(--sketch-teal);
-  padding: 2.5rem 1.25rem 2.25rem;
   color: var(--sketch-ink);
-}
-
-@media (min-width: 640px) {
-  .contact-sketch-card {
-    padding: 3rem 2.25rem 2.75rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .contact-sketch-card {
-    padding: 3.25rem 3rem 3rem;
-  }
-}
-
-.contact-sketch-card::before {
-  content: "";
-  position: absolute;
-  top: -0.68rem;
-  left: 50%;
-  width: 6rem;
-  height: 1.35rem;
-  transform: translateX(-50%) rotate(-1.5deg);
-  background-color: color-mix(in srgb, var(--sketch-gold) 45%, transparent);
-  border: 1.5px dashed var(--sketch-outline);
-  border-radius: 2px 5px 3px 2px;
-  pointer-events: none;
-  z-index: 2;
 }
 
 .contact-sketch-status {
