@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-import { Badge } from "@/components/primitives/badge";
 import { BandHeader, headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
@@ -70,8 +69,8 @@ export async function About() {
                 leaving only the CSS aspect box to reserve space. With a plain
                 static import both reserve it, so the layout cannot shift even
                 if one breaks. */}
-            <figure className={tokens.overrides["photo-frame-card"]}>
-              <div className="aspect-4/5 w-full overflow-hidden">
+            <figure className={tokens.overrides["about-sketch-photo"]}>
+              <div className={tokens.overrides["about-sketch-photo-inner"]}>
                 <Image
                   src={about.photo.src}
                   alt={about.photo.alt}
@@ -80,20 +79,22 @@ export async function About() {
                   className="h-full w-full object-cover object-top"
                 />
               </div>
-              <figcaption className={tokens.overrides["photo-frame-caption"]}>
-                <span>
+              <figcaption className={tokens.overrides["about-sketch-caption"]}>
+                <span className={tokens.overrides["about-sketch-hand"]}>
                   <Trans
                     en="Chea Rotha · Phnom Penh"
                     km="ជា រដ្ឋា · រាជធានីភ្នំពេញ"
                   />
                 </span>
-                <Badge variant="default">ITC</Badge>
+                <span className={tokens.overrides["about-sketch-badge"]}>
+                  ITC
+                </span>
               </figcaption>
             </figure>
           </div>
 
           <div className="flex flex-col gap-8 md:col-span-7 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
-            <div className="flex min-w-0 max-w-prose flex-1 flex-col gap-5">
+            <div className={cn(tokens.overrides["about-sketch-bio"], "flex min-w-0 max-w-prose flex-1 flex-col gap-5")}>
               <div className="lang-en flex flex-col gap-5">
               {about.paragraphs.map((segments, idx) => (
                 <RichParagraph
@@ -103,10 +104,14 @@ export async function About() {
                 />
               ))}
 
-              <div className={tokens.overrides["about-quickbits-box"]}>
+              <div className={tokens.overrides["about-sketch-quickbits"]}>
                 {/* as="p" matters: title-sm renders a heading by default, and a
                     lead-in must not join the page's heading outline. */}
-                <Text as="p" variant="title-sm">
+                <Text
+                  as="p"
+                  variant="title-sm"
+                  className={tokens.overrides["about-sketch-quickbits-title"]}
+                >
                   {about.quickBitsLead}
                 </Text>
 
@@ -118,7 +123,7 @@ export async function About() {
                     <li key={bit} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className={tokens.overrides["about-bullet-dot"]}
+                        className={tokens.overrides["about-sketch-dot"]}
                       />
                       <Text as="span" variant="body-md" tone="muted">
                         {bit}
@@ -149,8 +154,12 @@ export async function About() {
                 </Text>
               ) : null}
 
-              <div className={tokens.overrides["about-quickbits-box"]}>
-                <Text as="p" variant="title-sm">
+              <div className={tokens.overrides["about-sketch-quickbits"]}>
+                <Text
+                  as="p"
+                  variant="title-sm"
+                  className={tokens.overrides["about-sketch-quickbits-title"]}
+                >
                   {km.quickBitsLead}
                 </Text>
 
@@ -162,7 +171,7 @@ export async function About() {
                     <li key={bit} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className={tokens.overrides["about-bullet-dot"]}
+                        className={tokens.overrides["about-sketch-dot"]}
                       />
                       <Text as="span" variant="body-md" tone="muted">
                         {bit}

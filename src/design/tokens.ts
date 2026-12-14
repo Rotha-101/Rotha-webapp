@@ -378,6 +378,15 @@ export const overrides = {
   "samurai-footer-meta": "samurai-footer-meta",
   "samurai-hanko": "samurai-hanko",
   "samurai-translation": "samurai-translation",
+  "about-sketch-photo": "about-sketch-photo",
+  "about-sketch-photo-inner": "aspect-4/5 w-full overflow-hidden about-sketch-photo-inner",
+  "about-sketch-caption": "about-sketch-caption",
+  "about-sketch-hand": "about-sketch-hand",
+  "about-sketch-badge": "about-sketch-badge",
+  "about-sketch-bio": "about-sketch-bio",
+  "about-sketch-quickbits": "about-sketch-quickbits",
+  "about-sketch-quickbits-title": "about-sketch-quickbits-title",
+  "about-sketch-dot": "about-sketch-dot",
 } as const;
 
 /** Only the six responsive collapses DESIGN.md itself names. */

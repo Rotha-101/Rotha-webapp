@@ -1213,16 +1213,17 @@ body:has(dialog[open]) {
   gap: 1.25rem;
   width: 100%;
   padding: 1.25rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--samurai-border);
+  border-radius: 14px 5px 12px 6px / 6px 12px 5px 14px;
+  border: 2px solid var(--sketch-ink);
   background-color: var(--samurai-surface);
-  color: var(--samurai-ink);
-  transition: border-color 200ms ease, box-shadow 200ms ease;
+  color: var(--sketch-ink);
+  box-shadow: 5px 5px 0 var(--sketch-outline);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .samurai-quote-rail:hover {
-  border-color: var(--samurai-border-accent);
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--samurai-crimson) 12%, transparent);
+  border-color: var(--samurai-crimson);
+  box-shadow: 6px 6px 0 var(--samurai-crimson);
 }
 
 .samurai-crest-wrap {
@@ -1273,9 +1274,9 @@ body:has(dialog[open]) {
 }
 
 .samurai-hairline {
-  width: 2rem;
-  height: 1px;
-  background-color: var(--samurai-border-accent);
+  width: 2.5rem;
+  height: 0;
+  border-top: 1.5px dashed var(--sketch-outline);
   flex-shrink: 0;
 }
 
@@ -1325,10 +1326,12 @@ body:has(dialog[open]) {
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  border: 1.5px solid var(--samurai-crimson);
-  border-radius: 0.25rem;
+  border: 1.8px solid var(--samurai-crimson);
+  border-radius: 5px 3px 6px 4px;
   color: var(--samurai-crimson);
   background-color: var(--samurai-sun-wash);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--samurai-crimson) 45%, transparent);
+  transform: rotate(-3deg);
   font-family:
     "Yu Mincho",
     "Hiragino Mincho ProN",
@@ -1344,9 +1347,10 @@ body:has(dialog[open]) {
 
 .samurai-translation {
   margin: 0;
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
   font-size: 0.6875rem;
   line-height: 1.45;
-  color: var(--samurai-muted);
+  color: var(--sketch-muted);
 }
 
 @media (min-width: 1024px) {
@@ -1355,7 +1359,7 @@ body:has(dialog[open]) {
     top: 6rem;
     flex-direction: column;
     justify-content: flex-start;
-    width: 9.75rem;
+    width: 10.25rem;
     padding: 1.5rem 0.95rem;
     gap: 1.25rem;
     flex-shrink: 0;
@@ -1465,4 +1469,119 @@ body:has(dialog[open]) {
   background-image: var(--seigaiha-glow-soft), var(--seigaiha-tile-soft);
   background-repeat: no-repeat, repeat;
   background-size: 100% 100%, 120px 60px;
+}
+
+/* ========================================================================== */
+/* ABOUT SECTION SKETCHBOOK UI (Light + Dark mode parity)                     */
+/* ========================================================================== */
+.about-sketch-photo {
+  position: relative;
+  padding: 0.75rem 0.75rem 0;
+  background-color: var(--sketch-paper);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 14px 4px 12px 6px / 5px 12px 4px 14px;
+  box-shadow: 5px 5px 0 var(--sketch-outline);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+/* Washi masking tape strip holding the sketchbook portrait */
+.about-sketch-photo::before {
+  content: "";
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  width: 5rem;
+  height: 1.35rem;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background-color: color-mix(in srgb, var(--sketch-gold) 45%, transparent);
+  border: 1.5px dashed var(--sketch-outline);
+  border-radius: 2px 4px 3px 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.about-sketch-photo:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--sketch-ink);
+}
+
+.about-sketch-photo-inner {
+  border-radius: 8px 3px 4px 3px;
+  border: 1.5px solid var(--sketch-ink);
+}
+
+.about-sketch-caption {
+  margin-top: 0.75rem;
+  border-top: 1.5px dashed var(--sketch-outline);
+  padding: 0.75rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--sketch-ink);
+}
+
+.about-sketch-hand {
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sketch-ink);
+}
+
+.about-sketch-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.55rem;
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 6px 3px 7px 4px;
+  background-color: var(--sketch-wash-teal);
+  color: var(--sketch-ink);
+  box-shadow: 2px 2px 0 var(--sketch-outline);
+  transform: rotate(-2deg);
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.about-sketch-bio {
+  border-left: 2px dashed var(--sketch-outline);
+  padding-left: 1.25rem;
+}
+
+.about-sketch-quickbits {
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background-color: var(--sketch-paper);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 12px 5px 14px 4px / 4px 14px 5px 12px;
+  box-shadow: 4px 4px 0 var(--sketch-outline);
+}
+
+.about-sketch-quickbits-title {
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px dashed var(--sketch-outline);
+  color: var(--sketch-ink);
+}
+
+.about-sketch-dot {
+  margin-top: 0.45rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  flex-shrink: 0;
+  border: 1.5px solid var(--sketch-ink);
+  background-color: var(--sketch-sky);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-sketch-photo {
+    transition: none;
+  }
+
+  .about-sketch-photo:hover {
+    transform: none;
+  }
 }

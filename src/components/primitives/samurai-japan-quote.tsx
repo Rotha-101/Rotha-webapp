@@ -16,32 +16,46 @@ export function SamuraiJapanQuote() {
       title={fullTranslationEn}
       className={tokens.overrides["samurai-quote-rail"]}
     >
-      {/* Minimalist ink-wash Samurai warrior + Kabuto helmet + Katana emblem */}
+      {/* Hand-inked sketchbook Samurai warrior + Kabuto helmet + Katana emblem */}
       <div className={tokens.overrides["samurai-crest-wrap"]}>
         <svg
           viewBox="0 0 120 120"
           aria-hidden="true"
           className={tokens.overrides["samurai-crest-svg"]}
         >
-          {/* Rising crimson sun wash behind Samurai bust */}
+          {/* Rising crimson sun wash + sketchy double ink contour */}
           <circle
             cx="60"
             cy="56"
-            r="44"
+            r="43"
             fill="var(--samurai-sun-wash)"
             stroke="var(--samurai-crimson)"
-            strokeWidth="1.4"
+            strokeWidth="1.6"
+            strokeDasharray="18 3 42 4 28 3"
             className="samurai-sun-disc"
           />
+          <circle
+            cx="60"
+            cy="56"
+            r="46"
+            fill="none"
+            stroke="var(--samurai-crimson)"
+            strokeWidth="0.9"
+            strokeDasharray="6 6 24 8"
+            opacity="0.6"
+          />
 
-          {/* Diagonal katana blade & hilt behind left shoulder */}
+          {/* Diagonal hand-sketched katana blade & hilt behind shoulder */}
           <path
-            d="M 22 98 L 94 22 L 98 24 L 28 102 Z"
+            d="M 21 99 L 94 21 L 98 24 L 27 103 Z"
             fill="var(--samurai-blade)"
+            stroke="var(--sketch-ink)"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
             className="samurai-katana-blade"
           />
           <line
-            x1="21"
+            x1="20"
             y1="88"
             x2="33"
             y2="98"
@@ -50,79 +64,95 @@ export function SamuraiJapanQuote() {
             strokeLinecap="round"
           />
 
-          {/* Golden crescent kuwagata helmet horns */}
+          {/* Golden crescent kuwagata helmet horns with sketchy double edge */}
           <path
             d="M 60 36 C 46 29, 34 19, 31 11 C 39 17, 49 23, 60 28 C 71 23, 81 17, 89 11 C 86 19, 74 29, 60 36 Z"
             fill="var(--samurai-gold)"
-            stroke="var(--samurai-ink)"
-            strokeWidth="1.6"
+            stroke="var(--sketch-ink)"
+            strokeWidth="1.8"
             strokeLinejoin="round"
+          />
+          <path
+            d="M 35 14 Q 47 25 59 31 M 85 14 Q 73 25 61 31"
+            fill="none"
+            stroke="var(--sketch-ink)"
+            strokeWidth="0.9"
+            strokeDasharray="4 2"
           />
           <circle
             cx="60"
             cy="32"
             r="3.2"
             fill="var(--samurai-crimson)"
-            stroke="var(--samurai-ink)"
-            strokeWidth="1.3"
+            stroke="var(--sketch-ink)"
+            strokeWidth="1.4"
           />
 
-          {/* Kabuto domed helmet bowl */}
+          {/* Kabuto domed helmet bowl with ink hatching lines */}
           <path
             d="M 38 56 C 38 38, 82 38, 82 56 L 87 64 C 72 60, 48 60, 33 64 Z"
             fill="var(--samurai-ink)"
-            stroke="var(--samurai-ink)"
-            strokeWidth="1.6"
+            stroke="var(--sketch-ink)"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
-
-          {/* Kabuto ridge lines */}
           <path
-            d="M 60 40 L 60 59 M 49 43 L 45 60 M 71 43 L 75 60"
+            d="M 60 40 L 60 59 M 49 43 L 45 60 M 71 43 L 75 60 M 43 49 L 40 59 M 77 49 L 80 59"
             fill="none"
-            stroke="var(--samurai-surface)"
-            strokeWidth="1.2"
+            stroke="var(--sketch-paper)"
+            strokeWidth="1.15"
             strokeLinecap="round"
-            opacity="0.7"
+            opacity="0.72"
           />
 
-          {/* Shikoro flared neck guard plates */}
+          {/* Shikoro flared neck guard plates with sketch cross-ticks */}
           <path
-            d="M 32 64 L 22 77 L 35 76 M 88 64 L 98 77 L 85 76"
+            d="M 32 64 L 21 77 L 35 76 M 88 64 L 99 77 L 85 76"
             fill="var(--samurai-ink)"
-            stroke="var(--samurai-ink)"
-            strokeWidth="1.5"
+            stroke="var(--sketch-ink)"
+            strokeWidth="1.6"
             strokeLinejoin="round"
           />
 
           {/* Shadowed Menpo face guard & resolute warrior jawline */}
           <path
             d="M 46 61 L 74 61 L 70 79 Q 60 85 50 79 Z"
-            fill="var(--samurai-surface)"
-            stroke="var(--samurai-ink)"
-            strokeWidth="1.8"
+            fill="var(--sketch-paper)"
+            stroke="var(--sketch-ink)"
+            strokeWidth="1.9"
             strokeLinejoin="round"
           />
-          {/* Narrow focused eyes slit */}
+          {/* Focused eyes & sketchy brow */}
           <path
             d="M 50 67 L 57 68 M 70 67 L 63 68"
             fill="none"
-            stroke="var(--samurai-ink)"
+            stroke="var(--sketch-ink)"
             strokeWidth="2.1"
             strokeLinecap="round"
           />
-          {/* Menpo chin armor accent */}
+          {/* Menpo chin armor + pencil hatch lines */}
           <path
             d="M 49 74 Q 60 80 71 74 L 68 81 Q 60 86 52 81 Z"
             fill="var(--samurai-ink)"
           />
 
-          {/* Do shoulder & kimono armor bust */}
+          {/* Do shoulder & kimono bust + ink hatch strokes */}
           <path
             d="M 28 104 C 31 86, 44 82, 60 82 C 76 82, 89 86, 92 104 Z"
             fill="var(--samurai-ink)"
+            stroke="var(--sketch-ink)"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
           />
-          {/* Subtle crimson armor lacing V-trim */}
+          <path
+            d="M 34 98 L 41 88 M 39 101 L 45 91 M 86 98 L 79 88 M 81 101 L 75 91"
+            fill="none"
+            stroke="var(--sketch-paper)"
+            strokeWidth="1"
+            strokeLinecap="round"
+            opacity="0.55"
+          />
+          {/* Crimson armor lacing V-trim */}
           <path
             d="M 49 84 L 60 98 L 71 84"
             fill="none"
