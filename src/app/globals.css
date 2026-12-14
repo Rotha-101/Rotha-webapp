@@ -1355,8 +1355,6 @@ body:has(dialog[open]) {
 
 @media (min-width: 1024px) {
   .samurai-quote-rail {
-    position: sticky;
-    top: 6rem;
     flex-direction: column;
     justify-content: flex-start;
     width: 10.25rem;

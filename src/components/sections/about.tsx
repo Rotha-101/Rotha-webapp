@@ -64,7 +64,7 @@ export async function About() {
         />
 
         <div className="mt-10 sm:mt-12 grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-5 md:sticky md:top-24">
+          <div className="md:col-span-5">
             {/* No fill prop: fill throws away the image's own width/height,
                 leaving only the CSS aspect box to reserve space. With a plain
                 static import both reserve it, so the layout cannot shift even
