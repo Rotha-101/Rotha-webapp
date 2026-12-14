@@ -219,6 +219,12 @@ export const overrides = {
     "inline-flex items-center gap-1.5 rounded-full border border-success-muted bg-success-subtle px-2.5 py-0.5 text-caption font-medium text-success",
   "service-icon-box":
     "flex size-10 items-center justify-center rounded-md border border-line bg-canvas-subtle text-fg-muted",
+  "service-card-teal": "service-card-teal",
+  "service-card-sky": "service-card-sky",
+  "service-card-gold": "service-card-gold",
+  "service-icon-teal": "flex size-11 items-center justify-center service-icon-teal",
+  "service-icon-sky": "flex size-11 items-center justify-center service-icon-sky",
+  "service-icon-gold": "flex size-11 items-center justify-center service-icon-gold",
   "company-logo-slot":
     "flex items-center justify-center rounded-md border border-line bg-fg-on-emphasis p-2.5 h-14 sm:h-16 w-36 sm:w-44 shrink-0",
   "bullet-dot": "mt-2 size-1.5 shrink-0 rounded-full bg-fg-subtle",

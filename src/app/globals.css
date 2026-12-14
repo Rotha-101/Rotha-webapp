@@ -1667,3 +1667,99 @@ html[lang="km"] .sketch-section-eyebrow {
   color: var(--sketch-ink);
   -webkit-text-stroke: 0;
 }
+
+/* ========================================================================== */
+/* THREE-COLOR SERVICES CAPABILITY CARDS (Light + Dark mode parity)           */
+/* ========================================================================== */
+:root,
+[data-theme="light"] {
+  --service-gold-fg: #9a6700;
+}
+
+.dark,
+[data-theme="dark"] {
+  --service-gold-fg: #e3b341;
+}
+
+.service-card-teal,
+.service-card-sky,
+.service-card-gold {
+  border: 2px solid var(--sketch-ink);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.service-card-teal {
+  background-color: var(--sketch-wash-teal);
+  border-top: 4px solid var(--sketch-teal);
+  border-radius: 12px 5px 14px 6px / 5px 12px 6px 14px;
+  box-shadow: 4px 4px 0 var(--sketch-teal);
+}
+
+.service-card-sky {
+  background-color: var(--sketch-wash-sky);
+  border-top: 4px solid var(--sketch-sky);
+  border-radius: 6px 14px 5px 12px / 12px 5px 14px 6px;
+  box-shadow: 4px 4px 0 var(--sketch-sky);
+}
+
+.service-card-gold {
+  background-color: var(--sketch-wash-gold);
+  border-top: 4px solid var(--sketch-gold);
+  border-radius: 14px 6px 12px 5px / 6px 14px 5px 12px;
+  box-shadow: 4px 4px 0 var(--sketch-gold);
+}
+
+.service-card-teal:hover,
+.service-card-sky:hover,
+.service-card-gold:hover {
+  transform: translate(-2px, -2px);
+}
+
+.service-card-teal:hover {
+  box-shadow: 6px 6px 0 var(--sketch-teal-shade);
+}
+
+.service-card-sky:hover {
+  box-shadow: 6px 6px 0 var(--sketch-sky);
+}
+
+.service-card-gold:hover {
+  box-shadow: 6px 6px 0 var(--sketch-gold);
+}
+
+.service-icon-teal,
+.service-icon-sky,
+.service-icon-gold {
+  background-color: var(--sketch-paper);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 8px 4px 9px 4px;
+}
+
+.service-icon-teal {
+  color: var(--sketch-teal-shade);
+  box-shadow: 2px 2px 0 var(--sketch-teal);
+}
+
+.service-icon-sky {
+  color: var(--sketch-sky);
+  box-shadow: 2px 2px 0 var(--sketch-sky);
+}
+
+.service-icon-gold {
+  color: var(--service-gold-fg);
+  box-shadow: 2px 2px 0 var(--sketch-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card-teal,
+  .service-card-sky,
+  .service-card-gold {
+    transition: none;
+  }
+
+  .service-card-teal:hover,
+  .service-card-sky:hover,
+  .service-card-gold:hover {
+    transform: none;
+  }
+}

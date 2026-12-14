@@ -10,6 +10,21 @@ import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
+const SERVICE_VARIANTS = [
+  {
+    card: tokens.overrides["service-card-teal"],
+    icon: tokens.overrides["service-icon-teal"],
+  },
+  {
+    card: tokens.overrides["service-card-sky"],
+    icon: tokens.overrides["service-icon-sky"],
+  },
+  {
+    card: tokens.overrides["service-card-gold"],
+    icon: tokens.overrides["service-icon-gold"],
+  },
+] as const;
+
 export function Services() {
   const km = TRANSLATIONS.km.capabilities;
 
@@ -33,18 +48,22 @@ export function Services() {
           role="list"
           className={cn(tokens.layout["feature-grid-3"], "mt-10 sm:mt-12")}
         >
-          {CAPABILITIES.items.map((item) => {
+          {CAPABILITIES.items.map((item, idx) => {
             const itemKm = km.items[item.id];
+            const palette = SERVICE_VARIANTS[idx % SERVICE_VARIANTS.length];
             return (
               <Card
                 key={item.id}
                 as="li"
                 surface="muted"
-                className="group flex flex-col items-start gap-3 p-6"
+                className={cn(
+                  "group flex flex-col items-start gap-3 p-6",
+                  palette.card,
+                )}
               >
                 {/* Look up by item.icon, never item.id — id names the
                     capability, icon names the glyph. */}
-                <div className={tokens.overrides["service-icon-box"]}>
+                <div className={palette.icon}>
                   <Icon icon={CAPABILITY_ICONS[item.icon]} size="md" />
                 </div>
                 <Text as="h3" variant="title-md">
