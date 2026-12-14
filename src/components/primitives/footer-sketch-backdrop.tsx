@@ -1,6 +1,6 @@
 /**
- * Hand-drawn dense architectural cityscape skyline with multi-color watercolor
- * washes, puffy clouds, and rising trajectory arrows (Light + Dark parity).
+ * Hand-drawn dense architectural cityscape skyline in monochrome black, white,
+ * and gray tones with clouds and rising arrows (Light + Dark mode parity).
  */
 export function FooterSketchBackdrop() {
   return (
@@ -202,12 +202,12 @@ export function FooterSketchBackdrop() {
         </g>
 
         {/* ------------------------------------------------------------------ */}
-        {/* 4. DENSE MULTI-COLOR CITYSCAPE (Teal, Sky, Gold, Coral & Slate)    */}
+        {/* 4. DENSE MONOCHROME CITYSCAPE (White, Mist, Ash, Graphite & Charcoal) */}
         {/* ------------------------------------------------------------------ */}
         <g className="footer-sketch-buildings" strokeLinecap="round" strokeLinejoin="round">
           {/* --- LEFT DISTRICT (x = 0..420) --- */}
-          {/* B1: Sky */}
-          <g className="footer-bldg-sky">
+          {/* B1: Mist light-gray */}
+          <g className="footer-bldg-mist">
             <polygon points="8,440 8,334 46,322 46,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="8,440 8,334 46,322 46,440" className="bldg-wash" />
             <polygon points="46,440 46,322 68,332 68,440" className="bldg-flank" />
@@ -219,8 +219,8 @@ export function FooterSketchBackdrop() {
             <line x1="68" y1="332" x2="68" y2="440" stroke="currentColor" strokeWidth="1" />
           </g>
 
-          {/* B2: Gold tall tower */}
-          <g className="footer-bldg-gold">
+          {/* B2: Paper white tall tower */}
+          <g className="footer-bldg-paper">
             <polygon points="62,440 62,286 100,272 100,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="62,440 62,286 100,272 100,440" className="bldg-wash" />
             <polygon points="62,440 62,286 100,272 100,440" fill="url(#footer-window-grid)" />
@@ -233,8 +233,8 @@ export function FooterSketchBackdrop() {
             <line x1="88" y1="276" x2="88" y2="258" stroke="currentColor" strokeWidth="0.95" />
           </g>
 
-          {/* B3: Coral low annex */}
-          <g className="footer-bldg-coral">
+          {/* B3: Charcoal low annex */}
+          <g className="footer-bldg-charcoal">
             <polygon points="118,440 118,354 152,344 152,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="118,440 118,354 152,344 152,440" className="bldg-wash" />
             <polygon points="152,440 152,344 176,356 176,440" className="bldg-flank" />
@@ -244,8 +244,8 @@ export function FooterSketchBackdrop() {
             <line x1="176" y1="356" x2="176" y2="440" stroke="currentColor" strokeWidth="0.95" />
           </g>
 
-          {/* B4: Teal mid-high tower */}
-          <g className="footer-bldg-teal">
+          {/* B4: Ash mid-gray tower */}
+          <g className="footer-bldg-ash">
             <polygon points="168,440 168,298 206,284 206,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="168,440 168,298 206,284 206,440" className="bldg-wash" />
             <polygon points="168,440 168,298 206,284 206,440" fill="url(#footer-window-grid)" />
@@ -257,8 +257,8 @@ export function FooterSketchBackdrop() {
             <line x1="234" y1="298" x2="234" y2="440" stroke="currentColor" strokeWidth="1.05" />
           </g>
 
-          {/* B5: Sky stepped crown tower */}
-          <g className="footer-bldg-sky">
+          {/* B5: Paper white stepped crown tower */}
+          <g className="footer-bldg-paper">
             <polygon points="238,440 238,314 278,300 278,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="238,440 238,314 278,300 278,440" className="bldg-wash" />
             <polygon points="278,440 278,300 306,316 306,440" className="bldg-flank" />
@@ -271,8 +271,8 @@ export function FooterSketchBackdrop() {
             <line x1="306" y1="316" x2="306" y2="440" stroke="currentColor" strokeWidth="1.05" />
           </g>
 
-          {/* B6: Slate */}
-          <g className="footer-bldg-slate">
+          {/* B6: Graphite dark-gray */}
+          <g className="footer-bldg-graphite">
             <polygon points="300,440 300,342 338,330 338,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="300,440 300,342 338,330 338,440" className="bldg-wash" />
             <polygon points="338,440 338,330 364,342 364,440" className="bldg-flank" />
@@ -283,8 +283,8 @@ export function FooterSketchBackdrop() {
             <line x1="364" y1="342" x2="364" y2="440" stroke="currentColor" strokeWidth="1" />
           </g>
 
-          {/* B7: Gold */}
-          <g className="footer-bldg-gold">
+          {/* B7: Mist light-gray */}
+          <g className="footer-bldg-mist">
             <polygon points="356,440 356,318 394,306 394,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="356,440 356,318 394,306 394,440" className="bldg-wash" />
             <polygon points="356,440 356,318 394,306 394,440" fill="url(#footer-window-grid)" />
@@ -296,8 +296,8 @@ export function FooterSketchBackdrop() {
           </g>
 
           {/* --- CENTER DISTRICT (x = 415..980) --- */}
-          {/* B8: Teal */}
-          <g className="footer-bldg-teal">
+          {/* B8: Charcoal */}
+          <g className="footer-bldg-charcoal">
             <polygon points="414,440 414,358 450,348 450,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="414,440 414,358 450,348 450,440" className="bldg-wash" />
             <polygon points="450,440 450,348 474,360 474,440" className="bldg-flank" />
@@ -307,8 +307,8 @@ export function FooterSketchBackdrop() {
             <line x1="474" y1="360" x2="474" y2="440" stroke="currentColor" strokeWidth="0.95" />
           </g>
 
-          {/* B9: Coral */}
-          <g className="footer-bldg-coral">
+          {/* B9: Paper white */}
+          <g className="footer-bldg-paper">
             <polygon points="478,440 478,340 512,330 512,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="478,440 478,340 512,330 512,440" className="bldg-wash" />
             <polygon points="478,440 478,340 512,330 512,440" fill="url(#footer-window-grid)" />
@@ -319,8 +319,8 @@ export function FooterSketchBackdrop() {
             <line x1="538" y1="342" x2="538" y2="440" stroke="currentColor" strokeWidth="0.95" />
           </g>
 
-          {/* B10: Slate */}
-          <g className="footer-bldg-slate">
+          {/* B10: Ash */}
+          <g className="footer-bldg-ash">
             <polygon points="540,440 540,368 576,358 576,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="540,440 540,368 576,358 576,440" className="bldg-wash" />
             <polygon points="576,440 576,358 602,370 602,440" className="bldg-flank" />
@@ -330,8 +330,8 @@ export function FooterSketchBackdrop() {
             <line x1="602" y1="370" x2="602" y2="440" stroke="currentColor" strokeWidth="0.9" />
           </g>
 
-          {/* B11: Sky narrow center spire */}
-          <g className="footer-bldg-sky">
+          {/* B11: Graphite narrow center spire */}
+          <g className="footer-bldg-graphite">
             <polygon points="598,440 598,334 628,324 628,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="598,440 598,334 628,324 628,440" className="bldg-wash" />
             <polygon points="598,440 598,334 628,324 628,440" fill="url(#footer-window-grid)" />
@@ -342,8 +342,8 @@ export function FooterSketchBackdrop() {
             <line x1="628" y1="320" x2="628" y2="304" stroke="currentColor" strokeWidth="0.9" />
           </g>
 
-          {/* B12: Gold */}
-          <g className="footer-bldg-gold">
+          {/* B12: Mist */}
+          <g className="footer-bldg-mist">
             <polygon points="648,440 648,354 686,344 686,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="648,440 648,354 686,344 686,440" className="bldg-wash" />
             <polygon points="686,440 686,344 712,356 712,440" className="bldg-flank" />
@@ -352,8 +352,8 @@ export function FooterSketchBackdrop() {
             <line x1="686" y1="340" x2="686" y2="440" stroke="currentColor" strokeWidth="1.05" />
           </g>
 
-          {/* B13: Teal */}
-          <g className="footer-bldg-teal">
+          {/* B13: Paper white */}
+          <g className="footer-bldg-paper">
             <polygon points="710,440 710,336 746,326 746,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="710,440 710,336 746,326 746,440" className="bldg-wash" />
             <polygon points="710,440 710,336 746,326 746,440" fill="url(#footer-window-grid)" />
@@ -363,8 +363,8 @@ export function FooterSketchBackdrop() {
             <line x1="746" y1="322" x2="746" y2="440" stroke="currentColor" strokeWidth="1.05" />
           </g>
 
-          {/* B14: Coral */}
-          <g className="footer-bldg-coral">
+          {/* B14: Charcoal */}
+          <g className="footer-bldg-charcoal">
             <polygon points="772,440 772,358 808,348 808,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="772,440 772,358 808,348 808,440" className="bldg-wash" />
             <polygon points="808,440 808,348 834,360 834,440" className="bldg-flank" />
@@ -373,8 +373,8 @@ export function FooterSketchBackdrop() {
             <line x1="808" y1="344" x2="808" y2="440" stroke="currentColor" strokeWidth="1" />
           </g>
 
-          {/* B15: Sky */}
-          <g className="footer-bldg-sky">
+          {/* B15: Ash */}
+          <g className="footer-bldg-ash">
             <polygon points="832,440 832,324 868,312 868,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="832,440 832,324 868,312 868,440" className="bldg-wash" />
             <polygon points="832,440 832,324 868,312 868,440" fill="url(#footer-window-grid)" />
@@ -384,8 +384,8 @@ export function FooterSketchBackdrop() {
             <line x1="868" y1="308" x2="868" y2="440" stroke="currentColor" strokeWidth="1.1" />
           </g>
 
-          {/* B16: Gold */}
-          <g className="footer-bldg-gold">
+          {/* B16: Mist */}
+          <g className="footer-bldg-mist">
             <polygon points="894,440 894,344 930,332 930,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
             <polygon points="894,440 894,344 930,332 930,440" className="bldg-wash" />
             <polygon points="930,440 930,332 958,346 958,440" className="bldg-flank" />
@@ -395,8 +395,8 @@ export function FooterSketchBackdrop() {
             <line x1="958" y1="346" x2="958" y2="440" stroke="currentColor" strokeWidth="0.95" />
           </g>
 
-          {/* B17: Slate */}
-          <g className="footer-bldg-slate">
+          {/* B17: Graphite */}
+          <g className="footer-bldg-graphite">
             <polygon points="956,440 956,312 992,300 992,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="956,440 956,312 992,300 992,440" className="bldg-wash" />
             <polygon points="956,440 956,312 992,300 992,440" fill="url(#footer-window-grid)" />
@@ -407,8 +407,8 @@ export function FooterSketchBackdrop() {
           </g>
 
           {/* --- RIGHT DISTRICT + WIREFRAME TOWERS (x = 1015..1440) --- */}
-          {/* Wireframe Tower 1 (Sky blueprint lines) */}
-          <g className="footer-sketch-wireframe footer-bldg-sky" stroke="currentColor">
+          {/* Wireframe Tower 1 (Charcoal ink drafting lines) */}
+          <g className="footer-sketch-wireframe footer-bldg-charcoal" stroke="currentColor">
             <polyline points="1032,440 1032,334 1086,314 1086,440" strokeWidth="1.05" />
             <polyline points="1086,314 1126,332 1126,440" strokeWidth="1" />
             <polyline points="1046,328 1046,278 1090,264 1090,314" strokeWidth="1" />
@@ -422,15 +422,15 @@ export function FooterSketchBackdrop() {
             <polygon points="1186,343 1178,340 1179,347" fill="currentColor" fillOpacity="0.35" strokeWidth="0.65" />
           </g>
 
-          {/* Wireframe Tower 2 (Coral drafting accents) */}
-          <g className="footer-sketch-wireframe footer-bldg-coral" stroke="currentColor">
+          {/* Wireframe Tower 2 (Ash gray drafting accents) */}
+          <g className="footer-sketch-wireframe footer-bldg-ash" stroke="currentColor">
             <polyline points="1136,440 1136,348 1178,334 1178,440" strokeWidth="0.95" />
             <polyline points="1178,334 1206,348 1206,440" strokeWidth="0.9" />
             <line x1="1120" y1="354" x2="1224" y2="318" strokeWidth="0.7" />
           </g>
 
-          {/* B18: Teal */}
-          <g className="footer-bldg-teal">
+          {/* B18: Paper white */}
+          <g className="footer-bldg-paper">
             <polygon points="1202,440 1202,306 1244,292 1244,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="1202,440 1202,306 1244,292 1244,440" className="bldg-wash" />
             <polygon points="1202,440 1202,306 1244,292 1244,440" fill="url(#footer-window-grid)" />
@@ -442,8 +442,8 @@ export function FooterSketchBackdrop() {
             <line x1="1274" y1="306" x2="1274" y2="440" stroke="currentColor" strokeWidth="1" />
           </g>
 
-          {/* B19: Gold tallest right-edge spire */}
-          <g className="footer-bldg-gold">
+          {/* B19: Graphite tallest right-edge spire */}
+          <g className="footer-bldg-graphite">
             <polygon points="1272,440 1272,278 1314,264 1314,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="1272,440 1272,278 1314,264 1314,440" className="bldg-wash" />
             <polygon points="1272,440 1272,278 1314,264 1314,440" fill="url(#footer-window-grid)" />
@@ -455,8 +455,8 @@ export function FooterSketchBackdrop() {
             <line x1="1344" y1="280" x2="1344" y2="440" stroke="currentColor" strokeWidth="1.05" />
           </g>
 
-          {/* B20: Coral */}
-          <g className="footer-bldg-coral">
+          {/* B20: Mist */}
+          <g className="footer-bldg-mist">
             <polygon points="1342,440 1342,324 1380,312 1380,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="1342,440 1342,324 1380,312 1380,440" className="bldg-wash" />
             <polygon points="1380,440 1380,312 1406,326 1406,440" className="bldg-flank" />
@@ -466,8 +466,8 @@ export function FooterSketchBackdrop() {
             <line x1="1406" y1="326" x2="1406" y2="440" stroke="currentColor" strokeWidth="1" />
           </g>
 
-          {/* B21: Sky edge anchor block */}
-          <g className="footer-bldg-sky">
+          {/* B21: Charcoal edge anchor block */}
+          <g className="footer-bldg-charcoal">
             <polygon points="1398,440 1398,342 1432,332 1432,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
             <polygon points="1398,440 1398,342 1432,332 1432,440" className="bldg-wash" />
             <polygon points="1398,440 1398,342 1432,332 1432,440" fill="url(#footer-window-grid)" />

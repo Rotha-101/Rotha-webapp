@@ -1770,76 +1770,76 @@ html[lang="km"] .sketch-section-eyebrow {
 /* ========================================================================== */
 :root,
 [data-theme="light"] {
-  --footer-sketch-paper: #f5f6f3;
-  --footer-sketch-ink: rgba(44, 52, 64, 0.32);
-  --footer-sketch-distant: rgba(71, 85, 105, 0.14);
-  --footer-sketch-cloud: rgba(55, 65, 81, 0.28);
-  --footer-sketch-arrow: rgba(44, 52, 64, 0.25);
+  --footer-sketch-paper: #f6f6f6;
+  --footer-sketch-ink: rgba(24, 24, 24, 0.36);
+  --footer-sketch-distant: rgba(48, 48, 48, 0.14);
+  --footer-sketch-cloud: rgba(36, 36, 36, 0.28);
+  --footer-sketch-arrow: rgba(28, 28, 28, 0.26);
   --footer-sketch-veil:
     radial-gradient(
       ellipse 72% 64% at 44% 32%,
-      rgba(245, 246, 243, 0.56) 0%,
-      rgba(245, 246, 243, 0.22) 60%,
+      rgba(246, 246, 246, 0.56) 0%,
+      rgba(246, 246, 246, 0.22) 60%,
       transparent 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(245, 246, 243, 0.48) 0%,
-      rgba(245, 246, 243, 0.16) 52%,
-      rgba(245, 246, 243, 0.06) 100%
+      rgba(246, 246, 246, 0.48) 0%,
+      rgba(246, 246, 246, 0.16) 52%,
+      rgba(246, 246, 246, 0.05) 100%
     );
-  --footer-bldg-teal-wash: rgba(87, 196, 182, 0.26);
-  --footer-bldg-teal-flank: rgba(56, 159, 146, 0.34);
-  --footer-bldg-teal-stroke: rgba(24, 121, 109, 0.48);
-  --footer-bldg-sky-wash: rgba(108, 184, 222, 0.26);
-  --footer-bldg-sky-flank: rgba(65, 146, 196, 0.34);
-  --footer-bldg-sky-stroke: rgba(31, 108, 168, 0.48);
-  --footer-bldg-gold-wash: rgba(234, 185, 73, 0.26);
-  --footer-bldg-gold-flank: rgba(206, 150, 32, 0.34);
-  --footer-bldg-gold-stroke: rgba(154, 103, 0, 0.46);
-  --footer-bldg-coral-wash: rgba(231, 92, 72, 0.21);
-  --footer-bldg-coral-flank: rgba(204, 72, 54, 0.30);
-  --footer-bldg-coral-stroke: rgba(176, 56, 40, 0.44);
-  --footer-bldg-slate-wash: rgba(140, 158, 182, 0.22);
-  --footer-bldg-slate-flank: rgba(104, 122, 148, 0.30);
-  --footer-bldg-slate-stroke: rgba(58, 70, 88, 0.44);
+  --footer-bldg-paper-wash: rgba(255, 255, 255, 0.94);
+  --footer-bldg-paper-flank: rgba(212, 212, 212, 0.46);
+  --footer-bldg-paper-stroke: rgba(24, 24, 24, 0.42);
+  --footer-bldg-mist-wash: rgba(229, 229, 229, 0.65);
+  --footer-bldg-mist-flank: rgba(176, 176, 176, 0.48);
+  --footer-bldg-mist-stroke: rgba(28, 28, 28, 0.46);
+  --footer-bldg-ash-wash: rgba(192, 192, 192, 0.42);
+  --footer-bldg-ash-flank: rgba(132, 132, 132, 0.44);
+  --footer-bldg-ash-stroke: rgba(22, 22, 22, 0.48);
+  --footer-bldg-graphite-wash: rgba(138, 138, 138, 0.34);
+  --footer-bldg-graphite-flank: rgba(84, 84, 84, 0.40);
+  --footer-bldg-graphite-stroke: rgba(18, 18, 18, 0.52);
+  --footer-bldg-charcoal-wash: rgba(78, 78, 78, 0.28);
+  --footer-bldg-charcoal-flank: rgba(34, 34, 34, 0.36);
+  --footer-bldg-charcoal-stroke: rgba(12, 12, 12, 0.58);
 }
 
 .dark,
 [data-theme="dark"] {
-  --footer-sketch-paper: #11161e;
-  --footer-sketch-ink: rgba(203, 213, 225, 0.25);
-  --footer-sketch-distant: rgba(148, 163, 184, 0.12);
-  --footer-sketch-cloud: rgba(186, 200, 220, 0.22);
-  --footer-sketch-arrow: rgba(186, 200, 220, 0.22);
+  --footer-sketch-paper: #121212;
+  --footer-sketch-ink: rgba(228, 228, 228, 0.28);
+  --footer-sketch-distant: rgba(176, 176, 176, 0.13);
+  --footer-sketch-cloud: rgba(208, 208, 208, 0.24);
+  --footer-sketch-arrow: rgba(208, 208, 208, 0.24);
   --footer-sketch-veil:
     radial-gradient(
       ellipse 72% 64% at 44% 32%,
-      rgba(17, 22, 30, 0.54) 0%,
-      rgba(17, 22, 30, 0.20) 60%,
+      rgba(18, 18, 18, 0.54) 0%,
+      rgba(18, 18, 18, 0.20) 60%,
       transparent 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(17, 22, 30, 0.46) 0%,
-      rgba(17, 22, 30, 0.16) 54%,
-      rgba(17, 22, 30, 0.06) 100%
+      rgba(18, 18, 18, 0.46) 0%,
+      rgba(18, 18, 18, 0.16) 54%,
+      rgba(18, 18, 18, 0.05) 100%
     );
-  --footer-bldg-teal-wash: rgba(73, 182, 168, 0.20);
-  --footer-bldg-teal-flank: rgba(45, 135, 123, 0.28);
-  --footer-bldg-teal-stroke: rgba(94, 212, 197, 0.38);
-  --footer-bldg-sky-wash: rgba(88, 166, 255, 0.20);
-  --footer-bldg-sky-flank: rgba(56, 132, 224, 0.28);
-  --footer-bldg-sky-stroke: rgba(121, 192, 255, 0.38);
-  --footer-bldg-gold-wash: rgba(227, 179, 65, 0.20);
-  --footer-bldg-gold-flank: rgba(187, 140, 32, 0.28);
-  --footer-bldg-gold-stroke: rgba(235, 196, 98, 0.38);
-  --footer-bldg-coral-wash: rgba(242, 109, 91, 0.18);
-  --footer-bldg-coral-flank: rgba(204, 76, 60, 0.26);
-  --footer-bldg-coral-stroke: rgba(248, 134, 118, 0.36);
-  --footer-bldg-slate-wash: rgba(148, 163, 184, 0.16);
-  --footer-bldg-slate-flank: rgba(110, 126, 148, 0.24);
-  --footer-bldg-slate-stroke: rgba(186, 200, 220, 0.34);
+  --footer-bldg-paper-wash: rgba(242, 242, 242, 0.18);
+  --footer-bldg-paper-flank: rgba(212, 212, 212, 0.26);
+  --footer-bldg-paper-stroke: rgba(245, 245, 245, 0.42);
+  --footer-bldg-mist-wash: rgba(186, 186, 186, 0.16);
+  --footer-bldg-mist-flank: rgba(144, 144, 144, 0.24);
+  --footer-bldg-mist-stroke: rgba(224, 224, 224, 0.38);
+  --footer-bldg-ash-wash: rgba(138, 138, 138, 0.16);
+  --footer-bldg-ash-flank: rgba(96, 96, 96, 0.24);
+  --footer-bldg-ash-stroke: rgba(204, 204, 204, 0.35);
+  --footer-bldg-graphite-wash: rgba(88, 88, 88, 0.20);
+  --footer-bldg-graphite-flank: rgba(56, 56, 56, 0.30);
+  --footer-bldg-graphite-stroke: rgba(184, 184, 184, 0.34);
+  --footer-bldg-charcoal-wash: rgba(36, 36, 36, 0.42);
+  --footer-bldg-charcoal-flank: rgba(12, 12, 12, 0.52);
+  --footer-bldg-charcoal-stroke: rgba(214, 214, 214, 0.36);
 }
 
 .footer-sketch-surface {
@@ -1867,34 +1867,34 @@ html[lang="km"] .sketch-section-eyebrow {
   color: var(--footer-sketch-ink);
 }
 
-.footer-bldg-teal {
-  color: var(--footer-bldg-teal-stroke);
-  --bldg-wash: var(--footer-bldg-teal-wash);
-  --bldg-flank: var(--footer-bldg-teal-flank);
+.footer-bldg-paper {
+  color: var(--footer-bldg-paper-stroke);
+  --bldg-wash: var(--footer-bldg-paper-wash);
+  --bldg-flank: var(--footer-bldg-paper-flank);
 }
 
-.footer-bldg-sky {
-  color: var(--footer-bldg-sky-stroke);
-  --bldg-wash: var(--footer-bldg-sky-wash);
-  --bldg-flank: var(--footer-bldg-sky-flank);
+.footer-bldg-mist {
+  color: var(--footer-bldg-mist-stroke);
+  --bldg-wash: var(--footer-bldg-mist-wash);
+  --bldg-flank: var(--footer-bldg-mist-flank);
 }
 
-.footer-bldg-gold {
-  color: var(--footer-bldg-gold-stroke);
-  --bldg-wash: var(--footer-bldg-gold-wash);
-  --bldg-flank: var(--footer-bldg-gold-flank);
+.footer-bldg-ash {
+  color: var(--footer-bldg-ash-stroke);
+  --bldg-wash: var(--footer-bldg-ash-wash);
+  --bldg-flank: var(--footer-bldg-ash-flank);
 }
 
-.footer-bldg-coral {
-  color: var(--footer-bldg-coral-stroke);
-  --bldg-wash: var(--footer-bldg-coral-wash);
-  --bldg-flank: var(--footer-bldg-coral-flank);
+.footer-bldg-graphite {
+  color: var(--footer-bldg-graphite-stroke);
+  --bldg-wash: var(--footer-bldg-graphite-wash);
+  --bldg-flank: var(--footer-bldg-graphite-flank);
 }
 
-.footer-bldg-slate {
-  color: var(--footer-bldg-slate-stroke);
-  --bldg-wash: var(--footer-bldg-slate-wash);
-  --bldg-flank: var(--footer-bldg-slate-flank);
+.footer-bldg-charcoal {
+  color: var(--footer-bldg-charcoal-stroke);
+  --bldg-wash: var(--footer-bldg-charcoal-wash);
+  --bldg-flank: var(--footer-bldg-charcoal-flank);
 }
 
 .bldg-wash {
