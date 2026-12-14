@@ -2612,52 +2612,12 @@ html[lang="km"] .sketch-section-eyebrow {
 .about-meme-card {
   position: relative;
   margin-top: 2.75rem;
-  padding: 1.25rem 1.25rem 0;
-  background-color: var(--sketch-paper);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--sketch-outline) 26%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
-  border: 2px solid var(--sketch-ink);
-  border-radius: 16px 6px 14px 5px / 6px 14px 5px 16px;
-  box-shadow: 6px 6px 0 var(--sketch-outline);
-}
-
-/* Washi masking tape anchoring the 4K sketchbook meme sheet */
-.about-meme-card::before {
-  content: "";
-  position: absolute;
-  top: -0.65rem;
-  left: 50%;
-  width: 6.5rem;
-  height: 1.35rem;
-  transform: translateX(-50%) rotate(-1.5deg);
-  background-color: color-mix(in srgb, var(--sketch-gold) 45%, transparent);
-  border: 1.5px dashed var(--sketch-outline);
-  border-radius: 3px;
-  pointer-events: none;
-  z-index: 2;
 }
 
 .about-meme-svg {
   width: 100%;
   height: auto;
   display: block;
-}
-
-.about-meme-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 0.25rem 0.9rem;
-  margin-top: 0.5rem;
-  border-top: 1.5px dashed var(--sketch-outline);
-  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
-  font-size: 0.8125rem;
-  color: var(--sketch-muted);
 }
 
 .meme-ink {

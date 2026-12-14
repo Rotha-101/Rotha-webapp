@@ -1,4 +1,3 @@
-import { Trans } from "@/components/primitives/trans";
 import {
   CanopyGroup,
   CanopyInfoBox,
@@ -19,7 +18,7 @@ import * as tokens from "@/design/tokens";
  */
 export function AboutVibeSketch() {
   return (
-    <figure className={tokens.overrides["about-meme-card"]}>
+    <div className={tokens.overrides["about-meme-card"]}>
       <svg
         viewBox="0 0 2400 1640"
         fill="none"
@@ -505,16 +504,6 @@ export function AboutVibeSketch() {
           <path d="M1768 1396 C1778 1392 1782 1414 1770 1418" fill="none" stroke="currentColor" className="meme-ink" strokeWidth="2" />
         </g>
       </svg>
-
-      <figcaption className={tokens.overrides["about-meme-caption"]}>
-        <span>
-          <Trans
-            en="Field Note · Quiet surface, busy engineering mind — BESS telemetry, econometrics, quantum circuits & neural pipelines."
-            km="កំណត់ហេតុ · ភាពស្ងប់ស្ងាត់ខាងក្រៅ និងគំនិតវិស្វកម្មខាងក្នុង — ទិន្នន័យ BESS ម៉ូដែលសេដ្ឋកិច្ច និងប្រព័ន្ធ ML។"
-          />
-        </span>
-        <span>4K Vector Sketch · 60 Panels</span>
-      </figcaption>
-    </figure>
+    </div>
   );
 }

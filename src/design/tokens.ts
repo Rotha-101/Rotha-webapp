@@ -379,7 +379,6 @@ export const overrides = {
   "tutorial-notebook-cta": "tutorial-notebook-cta",
   "about-meme-card": "about-meme-card",
   "about-meme-svg": "about-meme-svg",
-  "about-meme-caption": "about-meme-caption",
   "article-lead-card":
     "group overflow-hidden rounded-lg border border-line bg-canvas text-fg hover:border-line-strong hover:shadow-sm transition-all duration-200 lg:grid lg:grid-cols-12 lg:items-stretch",
   "article-quote":
