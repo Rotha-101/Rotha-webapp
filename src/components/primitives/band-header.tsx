@@ -36,20 +36,14 @@ export function BandHeader({
       )}
     >
       <span className={tokens.overrides["sketch-section-eyebrow"]}>
-        <span
-          aria-hidden="true"
-          className={tokens.overrides["sketch-section-eyebrow-dot"]}
-        />
-        <span className={tokens.overrides["sketch-section-eyebrow-text"]}>
-          {eyebrow}
-        </span>
+        {eyebrow}
       </span>
       <Text
         as="h2"
         id={headingId(id)}
-        variant="display-md"
+        variant="title-md"
         className={cn(
-          "mt-4 text-balance",
+          "mt-2 text-balance",
           tokens.overrides["sketch-section-heading"],
         )}
       >
