@@ -52,7 +52,7 @@ export function HubFilterBar({
           : tokens.overrides["hairline-bottom"],
       )}
     >
-      <nav aria-label="Topic filters" className="flex flex-wrap items-center gap-2.5">
+      <nav aria-label="Topic filters" className="flex flex-wrap items-center gap-2">
         {categories.map((cat) => {
           const isActive = activeCategory === cat.slug;
           const activeClass = isSketch
@@ -83,7 +83,10 @@ export function HubFilterBar({
         <form
           action={pathname}
           method="GET"
-          className="flex w-full max-w-sm items-center gap-2.5"
+          className={cn(
+            "flex w-full shrink-0 items-center gap-2",
+            isSketch ? "max-w-xs" : "max-w-sm",
+          )}
         >
           {activeCategory ? (
             <input type="hidden" name="category" value={activeCategory} />

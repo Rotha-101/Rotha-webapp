@@ -138,13 +138,13 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
         <Container className="py-12 sm:py-16 flex flex-col gap-10">
           <HubHeader
             variant="sketch"
-            eyebrow="Knowledge Hub"
-            eyebrowNote="Applied Data Science & Systems Engineering"
-            title="All Published Articles"
+            eyebrow="Articles"
+            eyebrowNote="Applied Data Science & Systems Engineering."
+            title="Knowledge Hub & Field Notes"
             description="Browse and filter field notes across utility battery telemetry, econometric forecasting, machine learning, and data architecture."
             stats={[
-              { label: "Published articles", value: allArticles.length },
-              { label: "Topics covered", value: categories.length },
+              { label: "published articles", value: allArticles.length },
+              { label: "topics covered", value: categories.length },
             ]}
           />
 

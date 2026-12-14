@@ -2062,13 +2062,20 @@ html[lang="km"] .sketch-section-eyebrow {
 
 .hub-sketch-stat {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.45rem;
-  padding: 0.3rem 0.75rem;
-  background-color: var(--sketch-paper);
-  border: 1.5px solid var(--sketch-ink);
-  border-radius: 9px 4px 10px 4px;
-  box-shadow: 3px 3px 0 var(--sketch-outline);
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+}
+
+.hub-sketch-stat::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  flex-shrink: 0;
+  background-color: var(--sketch-teal);
+  border: 1px solid var(--sketch-ink);
+  transform: rotate(45deg);
 }
 
 .hub-sketch-filter-bar {
@@ -2078,27 +2085,28 @@ html[lang="km"] .sketch-section-eyebrow {
 .hub-sketch-pill,
 .hub-sketch-pill-active {
   display: inline-flex;
-  height: 2.125rem;
+  height: 1.95rem;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0 0.85rem;
-  border-radius: 8px 4px 9px 4px;
-  font-size: 0.8125rem;
-  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  gap: 0.4rem;
+  padding: 0 0.7rem;
+  border-radius: 7px 3px 8px 3px;
+  font-size: 0.78125rem;
+  white-space: nowrap;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 .hub-sketch-pill {
   background-color: var(--sketch-paper);
-  border: 1.5px solid var(--sketch-ink);
+  border: 1px solid var(--sketch-outline);
   color: var(--fg-muted);
   font-weight: 500;
-  box-shadow: 2px 2px 0 var(--sketch-outline);
 }
 
 .hub-sketch-pill:hover {
   transform: translate(-1px, -1px);
+  border-color: var(--sketch-ink);
   color: var(--sketch-ink);
-  box-shadow: 3px 3px 0 var(--sketch-ink);
+  box-shadow: 2px 2px 0 var(--sketch-outline);
 }
 
 .hub-sketch-pill-active {
@@ -2106,18 +2114,18 @@ html[lang="km"] .sketch-section-eyebrow {
   border: 2px solid var(--sketch-ink);
   color: var(--sketch-ink);
   font-weight: 700;
-  box-shadow: 3px 3px 0 var(--sketch-teal);
+  box-shadow: 2px 2px 0 var(--sketch-teal);
 }
 
 .hub-sketch-search {
   width: 100%;
-  height: 2.25rem;
+  height: 2.05rem;
   padding-right: 0.75rem;
   background-color: var(--sketch-paper);
-  border: 2px solid var(--sketch-ink);
-  border-radius: 9px 4px 10px 4px;
-  box-shadow: 3px 3px 0 var(--sketch-outline);
-  font-size: 0.875rem;
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 8px 4px 9px 4px;
+  box-shadow: 2px 2px 0 var(--sketch-outline);
+  font-size: 0.8125rem;
   color: var(--fg-default);
 }
 
@@ -2127,30 +2135,31 @@ html[lang="km"] .sketch-section-eyebrow {
 
 .hub-sketch-search:focus {
   outline: none;
-  box-shadow: 3px 3px 0 var(--sketch-sky);
+  box-shadow: 2px 2px 0 var(--sketch-sky);
 }
 
 .hub-sketch-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  height: 2.25rem;
-  padding: 0 0.85rem;
+  gap: 0.35rem;
+  height: 2.05rem;
+  padding: 0 0.75rem;
   background-color: var(--sketch-paper);
-  border: 2px solid var(--sketch-ink);
-  border-radius: 7px 4px 8px 3px;
-  box-shadow: 3px 3px 0 var(--sketch-ink);
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 7px 3px 8px 3px;
+  box-shadow: 2px 2px 0 var(--sketch-ink);
   color: var(--sketch-ink);
-  font-size: 0.8125rem;
+  font-size: 0.78125rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
 .hub-sketch-btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--sketch-ink);
+  box-shadow: 3px 3px 0 var(--sketch-ink);
 }
 
 .article-sketch-teal,
