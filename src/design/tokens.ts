@@ -390,6 +390,9 @@ export const overrides = {
   "about-sketch-quickbits-title": "about-sketch-quickbits-title",
   "about-sketch-bit-text": "about-sketch-bit-text",
   "about-sketch-dot": "about-sketch-dot",
+  "sketch-section-eyebrow": "sketch-section-eyebrow",
+  "sketch-section-eyebrow-dot": "sketch-section-eyebrow-dot",
+  "sketch-section-heading": "sketch-section-heading",
 } as const;
 
 /** Only the six responsive collapses DESIGN.md itself names. */

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { Badge } from "@/components/primitives/badge";
 import { Text } from "@/components/primitives/text";
 import type { SectionId } from "@/content/types";
+import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
 // The <h2> id and the <section> aria-labelledby both come from this one
@@ -35,12 +35,21 @@ export function BandHeader({
         className,
       )}
     >
-      <Badge>{eyebrow}</Badge>
+      <span className={tokens.overrides["sketch-section-eyebrow"]}>
+        <span
+          aria-hidden="true"
+          className={tokens.overrides["sketch-section-eyebrow-dot"]}
+        />
+        <span>{eyebrow}</span>
+      </span>
       <Text
         as="h2"
         id={headingId(id)}
         variant="display-md"
-        className="mt-3 text-balance"
+        className={cn(
+          "mt-4 text-balance",
+          tokens.overrides["sketch-section-heading"],
+        )}
       >
         {heading}
       </Text>

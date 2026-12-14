@@ -1613,3 +1613,80 @@ body:has(dialog[open]) {
     transform: none;
   }
 }
+
+/* ========================================================================== */
+/* BOLD HAND-DRAWN SKETCH SECTION TITLES (BandHeader — Light + Dark parity)   */
+/* ========================================================================== */
+.sketch-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.9rem;
+  background-color: var(--sketch-wash-teal);
+  color: var(--sketch-ink);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 11px 4px 13px 5px / 5px 12px 4px 11px;
+  box-shadow: 3px 3px 0 var(--sketch-outline);
+  transform: rotate(-1.25deg);
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.sketch-section-eyebrow:hover {
+  transform: rotate(0deg) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--sketch-ink);
+}
+
+.sketch-section-eyebrow-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex-shrink: 0;
+  border: 1.5px solid var(--sketch-ink);
+  background-color: var(--sketch-teal);
+  transform: rotate(45deg);
+}
+
+.sketch-section-heading {
+  position: relative;
+  display: inline-block;
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
+  font-size: clamp(1.375rem, 2.3vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0.005em;
+  color: var(--sketch-ink);
+  padding-bottom: 0.45rem;
+}
+
+/* Hand-drawn teal ink underline bar beneath section headings */
+.sketch-section-heading::after {
+  content: "";
+  display: block;
+  margin-top: 0.35rem;
+  width: clamp(4.5rem, 32%, 9.5rem);
+  height: 4px;
+  border-radius: 999px 4px 999px 6px;
+  background-color: var(--sketch-teal);
+  border: 1px solid var(--sketch-ink);
+  transform: rotate(-0.8deg);
+}
+
+html[lang="km"] .sketch-section-eyebrow,
+html[lang="km"] .sketch-section-heading {
+  font-family: var(--font-kantumruy), "Segoe Print", sans-serif;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-section-eyebrow {
+    transition: none;
+  }
+
+  .sketch-section-eyebrow:hover {
+    transform: rotate(-1.25deg);
+  }
+}
