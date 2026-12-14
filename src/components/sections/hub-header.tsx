@@ -16,6 +16,7 @@ type HubHeaderProps = {
   title: ReactNode;
   description: ReactNode;
   stats?: readonly HubStat[];
+  variant?: "default" | "sketch";
   className?: string;
 };
 
@@ -25,20 +26,33 @@ export function HubHeader({
   title,
   description,
   stats,
+  variant = "default",
   className,
 }: HubHeaderProps) {
+  const isSketch = variant === "sketch";
+
   return (
     <header className={cn("flex flex-col gap-4 max-w-4xl", className)}>
-      <div className="flex flex-wrap items-center gap-2.5">
-        <Badge>{eyebrow}</Badge>
+      <div className="flex flex-wrap items-center gap-3">
+        {isSketch ? (
+          <span className={tokens.overrides["hub-sketch-kicker"]}>{eyebrow}</span>
+        ) : (
+          <Badge>{eyebrow}</Badge>
+        )}
         {eyebrowNote ? (
           <span className={tokens.overrides["card-meta"]}>{eyebrowNote}</span>
         ) : null}
       </div>
 
-      <Text as="h1" variant="display-md" className="text-balance">
-        {title}
-      </Text>
+      {isSketch ? (
+        <h1 className={cn("text-balance", tokens.overrides["sketch-section-eyebrow"])}>
+          {title}
+        </h1>
+      ) : (
+        <Text as="h1" variant="display-md" className="text-balance">
+          {title}
+        </Text>
+      )}
 
       <Text
         variant="body-md"
@@ -49,9 +63,16 @@ export function HubHeader({
       </Text>
 
       {stats && stats.length > 0 ? (
-        <dl className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+        <dl className="flex flex-wrap items-center gap-3 pt-1">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex items-baseline gap-2">
+            <div
+              key={stat.label}
+              className={
+                isSketch
+                  ? tokens.overrides["hub-sketch-stat"]
+                  : "flex items-baseline gap-2"
+              }
+            >
               <dt className={tokens.overrides["card-meta"]}>{stat.label}</dt>
               <dd className={tokens.overrides["count-strong"]}>{stat.value}</dd>
             </div>

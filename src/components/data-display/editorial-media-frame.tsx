@@ -8,6 +8,7 @@ type EditorialMediaFrameProps = {
   alt: string;
   sizes: string;
   variant?: "flush" | "flush-featured" | "hero";
+  sketch?: boolean;
   priority?: boolean;
   caption?: string;
   unoptimized?: boolean;
@@ -19,6 +20,7 @@ export function EditorialMediaFrame({
   alt,
   sizes,
   variant = "flush",
+  sketch = false,
   priority = false,
   caption,
   unoptimized = false,
@@ -26,20 +28,41 @@ export function EditorialMediaFrame({
 }: EditorialMediaFrameProps) {
   if (variant === "hero") {
     return (
-      <figure className={cn(tokens.overrides["photo-frame-card"], className)}>
-        <div className={tokens.overrides["project-media-flush"]}>
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes={sizes}
-            priority={priority}
-            unoptimized={unoptimized}
-            className={tokens.overrides["project-media-image"]}
-          />
+      <figure
+        className={cn(
+          sketch
+            ? tokens.overrides["editorial-sketch-hero-frame"]
+            : tokens.overrides["photo-frame-card"],
+          className,
+        )}
+      >
+        <div
+          className={
+            sketch
+              ? tokens.overrides["article-sketch-media-frame"]
+              : tokens.overrides["project-media-flush"]
+          }
+        >
+          <div className={tokens.overrides["project-media-flush"]}>
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              sizes={sizes}
+              priority={priority}
+              unoptimized={unoptimized}
+              className={tokens.overrides["project-media-image"]}
+            />
+          </div>
         </div>
         {caption ? (
-          <figcaption className={tokens.overrides["photo-frame-caption"]}>
+          <figcaption
+            className={
+              sketch
+                ? tokens.overrides["editorial-sketch-hero-caption"]
+                : tokens.overrides["photo-frame-caption"]
+            }
+          >
             <span>{caption}</span>
           </figcaption>
         ) : null}

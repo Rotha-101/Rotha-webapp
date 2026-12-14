@@ -11,6 +11,7 @@ type EmptyStatePanelProps = {
   description: string;
   resetHref?: string;
   resetLabel?: string;
+  variant?: "default" | "sketch";
 };
 
 export function EmptyStatePanel({
@@ -18,10 +19,25 @@ export function EmptyStatePanel({
   description,
   resetHref,
   resetLabel = "Reset filters",
+  variant = "default",
 }: EmptyStatePanelProps) {
+  const isSketch = variant === "sketch";
+
   return (
-    <div className={tokens.overrides["empty-state-box"]}>
-      <span className={tokens.overrides["service-icon-box"]}>
+    <div
+      className={
+        isSketch
+          ? tokens.overrides["hub-sketch-empty"]
+          : tokens.overrides["empty-state-box"]
+      }
+    >
+      <span
+        className={
+          isSketch
+            ? tokens.overrides["service-icon-sky"]
+            : tokens.overrides["service-icon-box"]
+        }
+      >
         <Icon icon={InboxIcon} />
       </span>
       <Text as="h2" variant="title-md">
@@ -31,9 +47,15 @@ export function EmptyStatePanel({
         {description}
       </Text>
       {resetHref ? (
-        <Button variant="secondary" asChild className="mt-1">
-          <NextLink href={resetHref}>{resetLabel}</NextLink>
-        </Button>
+        isSketch ? (
+          <NextLink href={resetHref} className={tokens.overrides["hub-sketch-btn"]}>
+            {resetLabel}
+          </NextLink>
+        ) : (
+          <Button variant="secondary" asChild className="mt-1">
+            <NextLink href={resetHref}>{resetLabel}</NextLink>
+          </Button>
+        )
       ) : null}
     </div>
   );

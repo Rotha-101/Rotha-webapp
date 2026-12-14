@@ -7,16 +7,32 @@ export function CodeBlock({
   language = "python",
   title,
   expectedOutput,
+  variant = "default",
 }: {
   code: string;
   language?: string;
   title?: string;
   expectedOutput?: string | null;
+  variant?: "default" | "sketch";
 }) {
+  const isSketch = variant === "sketch";
+
   return (
     <div className="my-4 flex flex-col gap-3">
-      <div className={tokens.overrides["code-box"]}>
-        <div className={tokens.overrides["code-header"]}>
+      <div
+        className={
+          isSketch
+            ? tokens.overrides["article-sketch-code-box"]
+            : tokens.overrides["code-box"]
+        }
+      >
+        <div
+          className={
+            isSketch
+              ? tokens.overrides["article-sketch-code-header"]
+              : tokens.overrides["code-header"]
+          }
+        >
           <span>{title || language}</span>
           <CopyButton value={code} label="Copy" copiedLabel="Copied!" />
         </div>

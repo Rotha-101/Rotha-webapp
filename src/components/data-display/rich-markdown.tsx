@@ -28,10 +28,16 @@ function renderInline(text: string): ReactNode[] {
 
 type RichMarkdownProps = {
   content: string;
+  variant?: "default" | "sketch";
   className?: string;
 };
 
-export function RichMarkdown({ content, className }: RichMarkdownProps) {
+export function RichMarkdown({
+  content,
+  variant = "default",
+  className,
+}: RichMarkdownProps) {
+  const isSketch = variant === "sketch";
   const chunks = content.split(/(```[a-zA-Z0-9_-]*\n[\s\S]*?\n```)/g);
 
   return (
@@ -41,7 +47,14 @@ export function RichMarkdown({ content, className }: RichMarkdownProps) {
         if (codeMatch) {
           const lang = codeMatch[1] || "python";
           const code = codeMatch[2];
-          return <CodeBlock key={chunkIdx} code={code} language={lang} />;
+          return (
+            <CodeBlock
+              key={chunkIdx}
+              code={code}
+              language={lang}
+              variant={variant}
+            />
+          );
         }
 
         const blocks = chunk.split(/\n{2,}/);
@@ -62,7 +75,12 @@ export function RichMarkdown({ content, className }: RichMarkdownProps) {
             return (
               <div
                 key={key}
-                className={cn("mt-4 pb-2", tokens.overrides["hairline-bottom"])}
+                className={cn(
+                  "mt-4 pb-2",
+                  isSketch
+                    ? tokens.overrides["article-sketch-divider"]
+                    : tokens.overrides["hairline-bottom"],
+                )}
               >
                 <Text as="h2" variant="title-lg">
                   {trimmed.slice(3).trim()}
@@ -100,7 +118,14 @@ export function RichMarkdown({ content, className }: RichMarkdownProps) {
               .map((line) => line.replace(/^>\s?/, ""))
               .join(" ");
             return (
-              <blockquote key={key} className={tokens.overrides["article-quote"]}>
+              <blockquote
+                key={key}
+                className={
+                  isSketch
+                    ? tokens.overrides["article-sketch-quote"]
+                    : tokens.overrides["article-quote"]
+                }
+              >
                 {renderInline(quoteText)}
               </blockquote>
             );

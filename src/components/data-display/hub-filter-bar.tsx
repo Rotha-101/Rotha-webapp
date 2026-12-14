@@ -19,6 +19,7 @@ type HubFilterBarProps = {
   searchQuery?: string;
   searchPlaceholder?: string;
   showSearch?: boolean;
+  variant?: "default" | "sketch";
 };
 
 export function HubFilterBar({
@@ -28,9 +29,11 @@ export function HubFilterBar({
   searchQuery = "",
   searchPlaceholder = "Search...",
   showSearch = true,
+  variant = "default",
 }: HubFilterBarProps) {
   const [pathname, hashPart] = baseHref.split("#");
   const suffix = hashPart ? `#${hashPart}` : "";
+  const isSketch = variant === "sketch";
 
   const buildHref = (slug: string) => {
     const params = new URLSearchParams();
@@ -43,22 +46,27 @@ export function HubFilterBar({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 pb-4 lg:flex-row lg:items-center lg:justify-between",
-        tokens.overrides["hairline-bottom"],
+        "flex flex-col gap-4 pb-5 lg:flex-row lg:items-center lg:justify-between",
+        isSketch
+          ? tokens.overrides["hub-sketch-filter-bar"]
+          : tokens.overrides["hairline-bottom"],
       )}
     >
-      <nav aria-label="Topic filters" className="flex flex-wrap items-center gap-2">
+      <nav aria-label="Topic filters" className="flex flex-wrap items-center gap-2.5">
         {categories.map((cat) => {
           const isActive = activeCategory === cat.slug;
+          const activeClass = isSketch
+            ? tokens.overrides["hub-sketch-pill-active"]
+            : tokens.overrides["hub-filter-pill-active"];
+          const idleClass = isSketch
+            ? tokens.overrides["hub-sketch-pill"]
+            : tokens.overrides["hub-filter-pill"];
+
           return (
             <NextLink
               key={cat.slug || "all"}
               href={buildHref(cat.slug)}
-              className={
-                isActive
-                  ? tokens.overrides["hub-filter-pill-active"]
-                  : tokens.overrides["hub-filter-pill"]
-              }
+              className={isActive ? activeClass : idleClass}
             >
               <span>{cat.label}</span>
               {typeof cat.count === "number" ? (
@@ -75,7 +83,7 @@ export function HubFilterBar({
         <form
           action={pathname}
           method="GET"
-          className="flex w-full max-w-sm items-center gap-2"
+          className="flex w-full max-w-sm items-center gap-2.5"
         >
           {activeCategory ? (
             <input type="hidden" name="category" value={activeCategory} />
@@ -95,12 +103,23 @@ export function HubFilterBar({
               defaultValue={searchQuery}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className={cn(tokens.overrides.input, "pl-9")}
+              className={cn(
+                isSketch
+                  ? tokens.overrides["hub-sketch-search"]
+                  : tokens.overrides.input,
+                "pl-9",
+              )}
             />
           </div>
-          <Button variant="secondary" size="small" type="submit">
-            Filter
-          </Button>
+          {isSketch ? (
+            <button type="submit" className={tokens.overrides["hub-sketch-btn"]}>
+              Filter
+            </button>
+          ) : (
+            <Button variant="secondary" size="small" type="submit">
+              Filter
+            </Button>
+          )}
         </form>
       ) : null}
     </div>

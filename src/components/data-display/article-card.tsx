@@ -26,10 +26,18 @@ export type ArticleSummaryDto = {
   readonly createdAt: Date;
 };
 
+const ARTICLE_SKETCH_VARIANTS = [
+  tokens.overrides["article-sketch-teal"],
+  tokens.overrides["article-sketch-sky"],
+  tokens.overrides["article-sketch-gold"],
+] as const;
+
 type ArticleCardProps = {
   article: ArticleSummaryDto;
   sizes: string;
   featured?: boolean;
+  index?: number;
+  variant?: "default" | "sketch";
   className?: string;
 };
 
@@ -37,6 +45,8 @@ export function ArticleCard({
   article,
   sizes,
   featured = false,
+  index = 0,
+  variant = "default",
   className,
 }: ArticleCardProps) {
   const media = resolveMediaAsset(article.coverUrl, "articles", [
@@ -46,29 +56,48 @@ export function ArticleCard({
   const publishedDate = formatEditorialDate(
     article.publishedAt ?? article.createdAt,
   );
+  const isSketch = variant === "sketch";
+  const sketchClass =
+    ARTICLE_SKETCH_VARIANTS[index % ARTICLE_SKETCH_VARIANTS.length];
+
+  const shellClass = featured
+    ? cn(
+        tokens.overrides["article-lead-card"],
+        isSketch && sketchClass,
+      )
+    : isSketch
+      ? sketchClass
+      : cn(tokens.overrides["project-card-shell"], "flex h-full flex-col");
+
+  const mediaFrame = (
+    <EditorialMediaFrame
+      src={media.src}
+      alt={media.alt}
+      sizes={sizes}
+      variant={featured ? "flush-featured" : "flush"}
+      priority={featured}
+      unoptimized={media.isPlaceholder}
+    />
+  );
 
   return (
-    <article
-      className={cn(
-        featured
-          ? tokens.overrides["article-lead-card"]
-          : cn(tokens.overrides["project-card-shell"], "flex h-full flex-col"),
-        className,
-      )}
-    >
+    <article className={cn(shellClass, className)}>
       <NextLink
         href={`/articles/${article.slug}`}
-        className={cn("block", featured && "lg:col-span-7")}
+        className={cn(
+          "block",
+          featured && "lg:col-span-7",
+          isSketch && !featured && tokens.overrides["article-sketch-media-wrap"],
+        )}
         aria-label={article.title}
       >
-        <EditorialMediaFrame
-          src={media.src}
-          alt={media.alt}
-          sizes={sizes}
-          variant={featured ? "flush-featured" : "flush"}
-          priority={featured}
-          unoptimized={media.isPlaceholder}
-        />
+        {isSketch && !featured ? (
+          <div className={tokens.overrides["article-sketch-media-frame"]}>
+            {mediaFrame}
+          </div>
+        ) : (
+          mediaFrame
+        )}
       </NextLink>
 
       <div
@@ -86,7 +115,13 @@ export function ArticleCard({
                   Featured Article
                 </span>
               ) : null}
-              <Badge>{article.categoryName || "Engineering"}</Badge>
+              {isSketch ? (
+                <span className={tokens.overrides["article-sketch-category"]}>
+                  {article.categoryName || "Engineering"}
+                </span>
+              ) : (
+                <Badge>{article.categoryName || "Engineering"}</Badge>
+              )}
             </div>
             <span
               className={cn(
@@ -103,7 +138,10 @@ export function ArticleCard({
             href={`/articles/${article.slug}`}
             className={tokens.overrides["link-hover"]}
           >
-            <Text as={featured ? "h2" : "h3"} variant={featured ? "title-lg" : "title-md"}>
+            <Text
+              as={featured ? "h2" : "h3"}
+              variant={featured ? "title-lg" : "title-md"}
+            >
               {article.title}
             </Text>
           </NextLink>
@@ -122,7 +160,15 @@ export function ArticleCard({
             <ul role="list" className="flex flex-wrap gap-1.5">
               {article.tags.slice(0, 3).map((tag) => (
                 <li key={tag}>
-                  <span className={tokens.overrides["badge-code"]}>#{tag}</span>
+                  <span
+                    className={
+                      isSketch
+                        ? tokens.overrides["article-sketch-tag"]
+                        : tokens.overrides["badge-code"]
+                    }
+                  >
+                    #{tag}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -130,20 +176,32 @@ export function ArticleCard({
 
           <div
             className={cn(
-              "flex flex-wrap items-center justify-between gap-3 pt-3",
-              tokens.overrides["hairline-top"],
+              "flex flex-wrap items-center justify-between gap-3 pt-3.5",
+              isSketch
+                ? tokens.overrides["article-sketch-divider"]
+                : tokens.overrides["hairline-top"],
             )}
           >
             <span className={tokens.overrides["card-meta"]}>
               {article.authorName} · {publishedDate}
             </span>
 
-            <Button variant="secondary" asChild>
-              <NextLink href={`/articles/${article.slug}`}>
+            {isSketch ? (
+              <NextLink
+                href={`/articles/${article.slug}`}
+                className={tokens.overrides["hub-sketch-btn"]}
+              >
                 {featured ? "Read article" : "Read"}
                 <Icon icon={ArrowRightIcon} />
               </NextLink>
-            </Button>
+            ) : (
+              <Button variant="secondary" asChild>
+                <NextLink href={`/articles/${article.slug}`}>
+                  {featured ? "Read article" : "Read"}
+                  <Icon icon={ArrowRightIcon} />
+                </NextLink>
+              </Button>
+            )}
           </div>
         </div>
       </div>

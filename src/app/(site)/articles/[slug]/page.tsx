@@ -6,7 +6,6 @@ import { EditorialMediaFrame } from "@/components/data-display/editorial-media-f
 import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
 import { Container } from "@/components/primitives/container";
-import { Text } from "@/components/primitives/text";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getArticleBySlug, listArticles } from "@/lib/cms/admin-queries";
@@ -76,25 +75,26 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           alt={media.alt}
           sizes="(min-width: 1024px) 896px, 100vw"
           variant="hero"
+          sketch
           priority
           unoptimized={media.isPlaceholder}
           caption={`${article.categoryName || "Engineering"} · ${publishedDate}`}
         />
 
         <article className="py-2">
-          <RichMarkdown content={article.content} />
+          <RichMarkdown content={article.content} variant="sketch" />
         </article>
 
         {article.tags.length > 0 ? (
           <div
             className={cn(
               "flex flex-wrap items-center gap-2 pt-6",
-              tokens.overrides["hairline-top"],
+              tokens.overrides["article-sketch-divider"],
             )}
           >
             <span className={tokens.overrides["card-meta"]}>Tags:</span>
             {article.tags.map((tag) => (
-              <span key={tag} className={tokens.overrides["tag-pill"]}>
+              <span key={tag} className={tokens.overrides["article-sketch-tag"]}>
                 #{tag}
               </span>
             ))}
@@ -105,18 +105,20 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           <section
             aria-label="Related Technical Reads"
             className={cn(
-              "flex flex-col gap-5 mt-4 pt-8",
-              tokens.overrides["hairline-top"],
+              "flex flex-col gap-6 mt-4 pt-8",
+              tokens.overrides["article-sketch-divider"],
             )}
           >
-            <Text as="h2" variant="title-lg">
+            <h2 className={tokens.overrides["sketch-section-eyebrow"]}>
               Related Technical Reads
-            </Text>
+            </h2>
             <div className={tokens.layout["feature-grid-2"]}>
-              {related.map((rel) => (
+              {related.map((rel, idx) => (
                 <ArticleCard
                   key={rel.id}
                   article={rel}
+                  index={idx}
+                  variant="sketch"
                   sizes="(min-width: 768px) 50vw, 100vw"
                 />
               ))}

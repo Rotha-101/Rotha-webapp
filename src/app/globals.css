@@ -2040,3 +2040,316 @@ html[lang="km"] .sketch-section-eyebrow {
     transform: none;
   }
 }
+
+/* ========================================================================== */
+/* ARTICLES HUB & EDITORIAL READER SKETCHBOOK UI (Light + Dark mode parity) */
+/* ========================================================================== */
+.hub-sketch-kicker {
+  display: inline-flex;
+  align-items: center;
+  height: 1.65rem;
+  padding: 0 0.65rem;
+  background-color: var(--sketch-paper);
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 8px 3px 9px 4px;
+  box-shadow: 2px 2px 0 var(--sketch-teal);
+  color: var(--sketch-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transform: rotate(-1.5deg);
+}
+
+.hub-sketch-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  background-color: var(--sketch-paper);
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 9px 4px 10px 4px;
+  box-shadow: 3px 3px 0 var(--sketch-outline);
+}
+
+.hub-sketch-filter-bar {
+  border-bottom: 1.5px dashed var(--sketch-outline);
+}
+
+.hub-sketch-pill,
+.hub-sketch-pill-active {
+  display: inline-flex;
+  height: 2.125rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.85rem;
+  border-radius: 8px 4px 9px 4px;
+  font-size: 0.8125rem;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.hub-sketch-pill {
+  background-color: var(--sketch-paper);
+  border: 1.5px solid var(--sketch-ink);
+  color: var(--fg-muted);
+  font-weight: 500;
+  box-shadow: 2px 2px 0 var(--sketch-outline);
+}
+
+.hub-sketch-pill:hover {
+  transform: translate(-1px, -1px);
+  color: var(--sketch-ink);
+  box-shadow: 3px 3px 0 var(--sketch-ink);
+}
+
+.hub-sketch-pill-active {
+  background-color: var(--sketch-wash-teal);
+  border: 2px solid var(--sketch-ink);
+  color: var(--sketch-ink);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--sketch-teal);
+}
+
+.hub-sketch-search {
+  width: 100%;
+  height: 2.25rem;
+  padding-right: 0.75rem;
+  background-color: var(--sketch-paper);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 9px 4px 10px 4px;
+  box-shadow: 3px 3px 0 var(--sketch-outline);
+  font-size: 0.875rem;
+  color: var(--fg-default);
+}
+
+.hub-sketch-search::placeholder {
+  color: var(--fg-subtle);
+}
+
+.hub-sketch-search:focus {
+  outline: none;
+  box-shadow: 3px 3px 0 var(--sketch-sky);
+}
+
+.hub-sketch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 0.85rem;
+  background-color: var(--sketch-paper);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 7px 4px 8px 3px;
+  box-shadow: 3px 3px 0 var(--sketch-ink);
+  color: var(--sketch-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.hub-sketch-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--sketch-ink);
+}
+
+.article-sketch-teal,
+.article-sketch-sky,
+.article-sketch-gold {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid var(--sketch-ink);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.article-sketch-teal {
+  background-color: var(--sketch-wash-teal);
+  border-top: 4px solid var(--sketch-teal);
+  border-radius: 14px 5px 12px 6px / 5px 12px 6px 14px;
+  box-shadow: 5px 5px 0 var(--sketch-teal);
+  --article-accent: var(--sketch-teal-shade);
+  --article-shadow: var(--sketch-teal);
+}
+
+.article-sketch-sky {
+  background-color: var(--sketch-wash-sky);
+  border-top: 4px solid var(--sketch-sky);
+  border-radius: 6px 14px 5px 12px / 12px 5px 14px 6px;
+  box-shadow: 5px 5px 0 var(--sketch-sky);
+  --article-accent: var(--sketch-sky);
+  --article-shadow: var(--sketch-sky);
+}
+
+.article-sketch-gold {
+  background-color: var(--sketch-wash-gold);
+  border-top: 4px solid var(--sketch-gold);
+  border-radius: 12px 6px 14px 5px / 6px 14px 5px 12px;
+  box-shadow: 5px 5px 0 var(--sketch-gold);
+  --article-accent: var(--service-gold-fg);
+  --article-shadow: var(--sketch-gold);
+}
+
+.article-sketch-teal:hover,
+.article-sketch-sky:hover,
+.article-sketch-gold:hover {
+  transform: translate(-2px, -2px);
+}
+
+.article-sketch-teal:hover {
+  box-shadow: 7px 7px 0 var(--sketch-teal-shade);
+}
+
+.article-sketch-sky:hover {
+  box-shadow: 7px 7px 0 var(--sketch-sky);
+}
+
+.article-sketch-gold:hover {
+  box-shadow: 7px 7px 0 var(--sketch-gold);
+}
+
+.article-sketch-media-wrap {
+  padding: 0.75rem 0.75rem 0;
+}
+
+.article-sketch-media-frame {
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 8px 4px 7px 5px;
+  overflow: hidden;
+  background-color: var(--sketch-paper);
+  box-shadow: 3px 3px 0 var(--sketch-outline);
+}
+
+.article-sketch-category {
+  display: inline-flex;
+  align-items: center;
+  height: 1.55rem;
+  padding: 0 0.6rem;
+  background-color: var(--sketch-paper);
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 7px 3px 8px 4px;
+  box-shadow: 2px 2px 0 var(--article-shadow);
+  color: var(--sketch-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transform: rotate(-1deg);
+}
+
+.article-sketch-divider {
+  border-top: 1.5px dashed var(--sketch-outline);
+}
+
+.article-sketch-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 1.45rem;
+  padding: 0 0.5rem;
+  background-color: var(--sketch-paper);
+  border: 1px solid var(--sketch-outline);
+  border-radius: 6px 3px 7px 3px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
+.hub-sketch-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  background-color: var(--sketch-paper);
+  border: 2px dashed var(--sketch-ink);
+  border-radius: 14px 6px 12px 5px;
+  box-shadow: 5px 5px 0 var(--sketch-outline);
+}
+
+.editorial-sketch-hero-frame {
+  position: relative;
+  padding: 0.75rem 0.75rem 0;
+  background-color: var(--sketch-paper);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 14px 4px 12px 6px / 5px 12px 4px 14px;
+  box-shadow: 5px 5px 0 var(--sketch-outline);
+}
+
+.editorial-sketch-hero-frame::before {
+  content: "";
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.35rem;
+  transform: translateX(-50%) rotate(-2deg);
+  background-color: color-mix(in srgb, var(--sketch-gold) 45%, transparent);
+  border: 1.5px dashed var(--sketch-outline);
+  border-radius: 2px 4px 3px 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.editorial-sketch-hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.35rem 0.75rem;
+  margin-top: 0.5rem;
+  border-top: 1.5px dashed var(--sketch-outline);
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
+  font-size: 0.8125rem;
+  color: var(--sketch-muted);
+}
+
+.article-sketch-quote {
+  padding: 0.9rem 1.15rem;
+  background-color: var(--sketch-wash-teal);
+  border: 1.5px dashed var(--sketch-outline);
+  border-left: 4px solid var(--sketch-teal);
+  border-radius: 4px 12px 10px 4px;
+  box-shadow: 3px 3px 0 var(--sketch-outline);
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--fg-default);
+}
+
+.article-sketch-code-box {
+  overflow: hidden;
+  background-color: var(--sketch-paper);
+  border: 2px solid var(--sketch-ink);
+  border-radius: 10px 4px 12px 5px;
+  box-shadow: 4px 4px 0 var(--sketch-outline);
+  color: var(--fg-default);
+}
+
+.article-sketch-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background-color: var(--sketch-wash-sky);
+  border-bottom: 1.5px dashed var(--sketch-outline);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--sketch-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-sketch-pill,
+  .hub-sketch-pill-active,
+  .hub-sketch-btn,
+  .article-sketch-teal,
+  .article-sketch-sky,
+  .article-sketch-gold {
+    transition: none;
+  }
+
+  .hub-sketch-pill:hover,
+  .hub-sketch-btn:hover,
+  .article-sketch-teal:hover,
+  .article-sketch-sky:hover,
+  .article-sketch-gold:hover {
+    transform: none;
+  }
+}

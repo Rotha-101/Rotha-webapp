@@ -137,6 +137,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
       <section id="directory" className="scroll-mt-16">
         <Container className="py-12 sm:py-16 flex flex-col gap-10">
           <HubHeader
+            variant="sketch"
             eyebrow="Knowledge Hub"
             eyebrowNote="Applied Data Science & Systems Engineering"
             title="All Published Articles"
@@ -148,6 +149,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
           />
 
           <HubFilterBar
+            variant="sketch"
             baseHref="/articles#directory"
             activeCategory={activeCategory}
             categories={filterTabs}
@@ -157,6 +159,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
 
           {articles.length === 0 ? (
             <EmptyStatePanel
+              variant="sketch"
               title="No articles match your filter"
               description="Try clearing the topic filter or searching for another keyword such as BESS, forecasting, or Postgres."
               resetHref="/articles#directory"
@@ -170,10 +173,12 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
                   : tokens.layout["feature-grid-2"],
               )}
             >
-              {articles.map((art) => (
+              {articles.map((art, idx) => (
                 <ArticleCard
                   key={art.id}
                   article={art}
+                  index={idx}
+                  variant="sketch"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
               ))}
