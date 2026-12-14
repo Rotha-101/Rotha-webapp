@@ -75,9 +75,9 @@ export const overrides = {
     "relative inline-flex size-9 shrink-0 overflow-hidden rounded-full border border-line-strong bg-canvas-subtle hover:opacity-90 transition-opacity cursor-pointer select-none",
   "wordmark-dark": "font-sans text-sm font-semibold text-fg",
   "caption-muted": "text-caption font-normal text-fg-muted",
-  "band-canvas": "bg-canvas text-fg",
-  "band-soft": "bg-canvas-subtle text-fg border-y border-line",
-  "band-dark": "bg-canvas-inset text-fg border-y border-line",
+  "band-canvas": "bg-canvas text-fg band-seigaiha-canvas",
+  "band-soft": "bg-canvas-subtle text-fg border-y border-line band-seigaiha-soft",
+  "band-dark": "bg-canvas-inset text-fg border-y border-line band-seigaiha-canvas",
   "graph-network-canvas":
     "fixed inset-0 -z-10 pointer-events-none transform-gpu will-change-transform",
   "trust-wordmark": "font-sans text-sm font-medium text-fg-muted",
