@@ -273,7 +273,9 @@ export const aboutHeaderSchema = sectionHeaderSchema.omit({ subhead: true });
 const socialSchema = z.object({
   label: required("Label", 40),
   href: httpsUrlSchema("Profile URL"),
-  icon: z.enum(["github", "x"], { error: "Choose an icon." }),
+  icon: z.enum(["github", "linkedin", "threads", "x"], {
+    error: "Choose an icon.",
+  }),
 });
 
 function isTimeZone(value: string): boolean {
@@ -315,7 +317,9 @@ export const profileSchema = z.object({
   social: list(
     z
       .array(socialSchema)
-      .max(2, { error: "Two social links at most (GitHub and X have icons)." })
+      .max(4, {
+        error: "Four social links at most (GitHub, LinkedIn, Threads and X have icons).",
+      })
       .refine((items) => new Set(items.map((i) => i.icon)).size === items.length, {
         error: "Each icon can be used once.",
       }),

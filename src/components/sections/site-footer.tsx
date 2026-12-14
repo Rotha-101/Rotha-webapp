@@ -1,5 +1,4 @@
-import { BrandGitHub } from "@/components/icons/brand/github";
-import { BrandX } from "@/components/icons/brand/x";
+import { BRAND_GLYPHS } from "@/components/icons/brand";
 import { Container } from "@/components/primitives/container";
 import { FooterSketchBackdrop } from "@/components/primitives/footer-sketch-backdrop";
 import { Link } from "@/components/primitives/link";
@@ -9,13 +8,6 @@ import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 import { getNow } from "@/lib/now";
-
-// Keyed by the profile's icon name, not the link label: renaming "GitHub" in
-// the admin must not silently drop its glyph.
-const BRAND_GLYPHS = {
-  github: BrandGitHub,
-  x: BrandX,
-} as const;
 
 const ROW_CLASS = cn(
   tokens.overrides["footer-link"],

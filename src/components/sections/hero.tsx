@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import { BrandGitHub } from "@/components/icons/brand/github";
-import { BrandX } from "@/components/icons/brand/x";
+import { BRAND_GLYPHS as GLYPHS } from "@/components/icons/brand";
 import { JapanStageEdgeNav } from "@/components/islands/japan-stage-edge-nav";
 import { headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
@@ -13,11 +12,6 @@ import { JAPAN_BACKDROPS } from "@/content/placeholders";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
-
-const GLYPHS = {
-  github: BrandGitHub,
-  x: BrandX,
-} as const;
 
 const HERO_TOP_LINKS = [
   { label: "Services", km: "សេវាកម្ម", href: "#services" },

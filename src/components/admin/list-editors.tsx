@@ -326,6 +326,8 @@ export function SocialLinksEditor({ name, defaultLinks }: { name: string; defaul
                     onChange={(e) => update(row.key, { ...row.value, icon: e.currentTarget.value })}
                   >
                     <option value="github">GitHub</option>
+                    <option value="linkedin">LinkedIn</option>
+                    <option value="threads">Threads</option>
                     <option value="x">X</option>
                   </Select>
                 </Field>
@@ -348,8 +350,15 @@ export function SocialLinksEditor({ name, defaultLinks }: { name: string; defaul
       <div>
         <Button
           variant="secondary"
-          onClick={() => add({ label: "", href: "https://", icon: rows.some((r) => r.value.icon === "github") ? "x" : "github" })}
-          disabled={rows.length >= 2}
+          onClick={() => {
+            const used = new Set(rows.map((r) => r.value.icon));
+            const nextIcon =
+              (["github", "linkedin", "threads", "x"] as const).find(
+                (name) => !used.has(name),
+              ) ?? "github";
+            add({ label: "", href: "https://", icon: nextIcon });
+          }}
+          disabled={rows.length >= 4}
         >
           <Icon icon={PlusIcon} />
           Add social link
