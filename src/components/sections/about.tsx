@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { AboutVibeSketch } from "@/components/primitives/about-vibe-sketch";
 import { BandHeader, headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
@@ -190,6 +191,8 @@ export async function About() {
             <SamuraiJapanQuote />
           </div>
         </div>
+
+        <AboutVibeSketch />
       </Container>
     </Section>
   );

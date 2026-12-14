@@ -2568,3 +2568,249 @@ html[lang="km"] .sketch-section-eyebrow {
     transform: none;
   }
 }
+
+/* ========================================================================== */
+/* ABOUT 4K MIND-CANOPY MEME SKETCH CARD (Light + Dark mode parity)           */
+/* Zero hex literals in .tsx — all ink, skin, cloth & spectral tones live here */
+/* ========================================================================== */
+:root,
+[data-theme="light"] {
+  --meme-cloud-fill: #ffffff;
+  --meme-skin: #fce4d6;
+  --meme-hair: #f5c946;
+  --meme-beard: #d4a64a;
+  --meme-dress: #2f7de1;
+  --meme-dress-flower: #ffffff;
+  --meme-chad-top: #1d2026;
+  --meme-aperture: #090e1d;
+  --meme-violet: #7c3aed;
+  --meme-cyan: #0891b2;
+  --meme-amber: #f59e0b;
+  --meme-magenta: #db2777;
+  --meme-blue: #2563eb;
+  --meme-emerald: #10b981;
+}
+
+.dark,
+[data-theme="dark"] {
+  --meme-cloud-fill: #121822;
+  --meme-skin: #ddb59f;
+  --meme-hair: #dfb343;
+  --meme-beard: #b58d3e;
+  --meme-dress: #3b82f6;
+  --meme-dress-flower: #f0f6fc;
+  --meme-chad-top: #1e2532;
+  --meme-aperture: #050811;
+  --meme-violet: #a78bfa;
+  --meme-cyan: #22d3ee;
+  --meme-amber: #fbbf24;
+  --meme-magenta: #f472b6;
+  --meme-blue: #60a5fa;
+  --meme-emerald: #34d399;
+}
+
+.about-meme-card {
+  position: relative;
+  margin-top: 2.75rem;
+  padding: 1.25rem 1.25rem 0;
+  background-color: var(--sketch-paper);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--sketch-outline) 26%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  border: 2px solid var(--sketch-ink);
+  border-radius: 16px 6px 14px 5px / 6px 14px 5px 16px;
+  box-shadow: 6px 6px 0 var(--sketch-outline);
+}
+
+/* Washi masking tape anchoring the 4K sketchbook meme sheet */
+.about-meme-card::before {
+  content: "";
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  width: 6.5rem;
+  height: 1.35rem;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background-color: color-mix(in srgb, var(--sketch-gold) 45%, transparent);
+  border: 1.5px dashed var(--sketch-outline);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.about-meme-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-meme-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.25rem 0.9rem;
+  margin-top: 0.5rem;
+  border-top: 1.5px dashed var(--sketch-outline);
+  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
+  font-size: 0.8125rem;
+  color: var(--sketch-muted);
+}
+
+.meme-ink {
+  color: var(--sketch-ink);
+}
+
+.meme-muted {
+  color: var(--sketch-muted);
+}
+
+.meme-cloud {
+  fill: var(--meme-cloud-fill);
+  stroke: var(--sketch-ink);
+}
+
+.meme-skin {
+  fill: var(--meme-skin);
+  stroke: var(--sketch-ink);
+}
+
+.meme-hair {
+  fill: var(--meme-hair);
+  stroke: var(--sketch-ink);
+}
+
+.meme-beard {
+  fill: var(--meme-beard);
+  stroke: var(--sketch-ink);
+}
+
+.meme-dress {
+  fill: var(--meme-dress);
+  stroke: var(--sketch-ink);
+}
+
+.meme-dress-flower {
+  fill: var(--meme-dress-flower);
+}
+
+.meme-chad-top {
+  fill: var(--meme-chad-top);
+  stroke: var(--sketch-ink);
+}
+
+.meme-aperture {
+  fill: var(--meme-aperture);
+  stroke: var(--sketch-ink);
+}
+
+.meme-stop-blue {
+  stop-color: var(--meme-blue);
+}
+
+.meme-stop-cyan {
+  stop-color: var(--meme-cyan);
+}
+
+.meme-stop-emerald {
+  stop-color: var(--meme-emerald);
+}
+
+.meme-stop-amber {
+  stop-color: var(--meme-amber);
+}
+
+.meme-stop-coral {
+  stop-color: var(--sketch-coral);
+}
+
+.meme-stop-violet {
+  stop-color: var(--meme-violet);
+}
+
+.meme-stop-magenta {
+  stop-color: var(--meme-magenta);
+}
+
+.meme-stop-paper {
+  stop-color: var(--sketch-paper);
+}
+
+.meme-stroke-sky {
+  stroke: var(--sketch-sky);
+}
+
+.meme-stroke-teal {
+  stroke: var(--sketch-teal);
+}
+
+.meme-stroke-coral {
+  stroke: var(--sketch-coral);
+}
+
+.meme-stroke-gold {
+  stroke: var(--sketch-gold);
+}
+
+.meme-stroke-violet {
+  stroke: var(--meme-violet);
+}
+
+.meme-stroke-cyan {
+  stroke: var(--meme-cyan);
+}
+
+.meme-stroke-magenta {
+  stroke: var(--meme-magenta);
+}
+
+.meme-fill-sky {
+  fill: var(--sketch-sky);
+}
+
+.meme-fill-teal {
+  fill: var(--sketch-teal);
+}
+
+.meme-fill-coral {
+  fill: var(--sketch-coral);
+}
+
+.meme-fill-gold {
+  fill: var(--sketch-gold);
+}
+
+.meme-fill-violet {
+  fill: var(--meme-violet);
+}
+
+.meme-fill-cyan {
+  fill: var(--meme-cyan);
+}
+
+.meme-fill-magenta {
+  fill: var(--meme-magenta);
+}
+
+.meme-fill-paper {
+  fill: var(--sketch-paper);
+}
+
+.meme-fill-ink {
+  fill: var(--sketch-ink);
+}
+
+.meme-fill-wash-teal {
+  fill: var(--sketch-wash-teal);
+}
+
+.meme-fill-wash-sky {
+  fill: var(--sketch-wash-sky);
+}
+
+.meme-fill-wash-gold {
+  fill: var(--sketch-wash-gold);
+}
