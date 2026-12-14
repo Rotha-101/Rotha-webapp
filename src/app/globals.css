@@ -1174,3 +1174,204 @@ body:has(dialog[open]) {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* ========================================================================== */
+/* SAMURAI JAPAN QUOTE RAIL (#about right column — light & dark parity)       */
+/* ========================================================================== */
+:root,
+[data-theme="light"] {
+  --samurai-surface: #f8fafc;
+  --samurai-border: #d0d7de;
+  --samurai-border-accent: #e5b8bb;
+  --samurai-ink: #1f2328;
+  --samurai-muted: #59636e;
+  --samurai-crimson: #c82333;
+  --samurai-sun-wash: #fbe9eb;
+  --samurai-blade: #6e7781;
+  --samurai-gold: #b08800;
+}
+
+.dark,
+[data-theme="dark"] {
+  --samurai-surface: #0f141b;
+  --samurai-border: #2a313c;
+  --samurai-border-accent: #5d2329;
+  --samurai-ink: #f0f6fc;
+  --samurai-muted: #8b949e;
+  --samurai-crimson: #ef4444;
+  --samurai-sun-wash: #2b1318;
+  --samurai-blade: #9ca3af;
+  --samurai-gold: #e3b341;
+}
+
+.samurai-quote-rail {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--samurai-border);
+  background-color: var(--samurai-surface);
+  color: var(--samurai-ink);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.samurai-quote-rail:hover {
+  border-color: var(--samurai-border-accent);
+}
+
+.samurai-crest-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.samurai-crest-svg {
+  width: 4.75rem;
+  height: 4.75rem;
+  display: block;
+}
+
+.samurai-hairline {
+  width: 2rem;
+  height: 1px;
+  background-color: var(--samurai-border-accent);
+  flex-shrink: 0;
+}
+
+.samurai-vertical-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family:
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    "Noto Serif JP",
+    "Yu Gothic",
+    serif;
+}
+
+.samurai-vertical-main,
+.samurai-vertical-sub {
+  margin: 0;
+  line-height: 1.65;
+  letter-spacing: 0.08em;
+}
+
+.samurai-vertical-main {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--samurai-ink);
+}
+
+.samurai-vertical-sub {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--samurai-muted);
+}
+
+.samurai-footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.samurai-hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--samurai-crimson);
+  border-radius: 0.25rem;
+  color: var(--samurai-crimson);
+  background-color: var(--samurai-sun-wash);
+  font-family:
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    "Noto Serif JP",
+    serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  user-select: none;
+}
+
+.samurai-translation {
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: var(--samurai-muted);
+}
+
+@media (min-width: 1024px) {
+  .samurai-quote-rail {
+    flex-direction: column;
+    justify-content: space-between;
+    width: 9.5rem;
+    min-height: 100%;
+    padding: 1.5rem 0.95rem;
+    gap: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .samurai-crest-svg {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .samurai-vertical-cols {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0;
+  }
+
+  .samurai-vertical-main,
+  .samurai-vertical-sub {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.28em;
+    line-height: 1.75;
+  }
+
+  .samurai-vertical-main {
+    font-size: 1.0625rem;
+  }
+
+  .samurai-vertical-sub {
+    font-size: 0.875rem;
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .samurai-quote-rail {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .samurai-footer-meta {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .samurai-quote-rail {
+    transition: none;
+  }
+}

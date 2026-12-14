@@ -4,6 +4,7 @@ import { Badge } from "@/components/primitives/badge";
 import { BandHeader, headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
+import { SamuraiJapanQuote } from "@/components/primitives/samurai-japan-quote";
 import { Section } from "@/components/primitives/section";
 import { Text } from "@/components/primitives/text";
 import { Trans } from "@/components/primitives/trans";
@@ -91,8 +92,9 @@ export async function About() {
             </figure>
           </div>
 
-          <div className="flex max-w-prose flex-col gap-5 md:col-span-7">
-            <div className="lang-en flex flex-col gap-5">
+          <div className="flex flex-col gap-8 md:col-span-7 lg:flex-row lg:items-stretch lg:justify-between lg:gap-6">
+            <div className="flex min-w-0 max-w-prose flex-1 flex-col gap-5">
+              <div className="lang-en flex flex-col gap-5">
               {about.paragraphs.map((segments, idx) => (
                 <RichParagraph
                   key={paragraphKey(segments)}
@@ -174,6 +176,9 @@ export async function About() {
                 {km.closing}
               </Text>
             </div>
+            </div>
+
+            <SamuraiJapanQuote />
           </div>
         </div>
       </Container>

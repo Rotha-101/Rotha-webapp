@@ -368,6 +368,16 @@ export const overrides = {
   "japan-edge-nav-next": "japan-edge-nav-next",
   "japan-edge-nav-icon": "japan-edge-nav-icon",
   "japan-edge-nav-label": "japan-edge-nav-label",
+  "samurai-quote-rail": "samurai-quote-rail",
+  "samurai-crest-wrap": "samurai-crest-wrap",
+  "samurai-crest-svg": "samurai-crest-svg",
+  "samurai-hairline": "samurai-hairline",
+  "samurai-vertical-cols": "samurai-vertical-cols",
+  "samurai-vertical-main": "samurai-vertical-main",
+  "samurai-vertical-sub": "samurai-vertical-sub",
+  "samurai-footer-meta": "samurai-footer-meta",
+  "samurai-hanko": "samurai-hanko",
+  "samurai-translation": "samurai-translation",
 } as const;
 
 /** Only the six responsive collapses DESIGN.md itself names. */
