@@ -31,7 +31,7 @@ function RichParagraph({
     <Text
       variant="body-md"
       className={cn(
-        lead ? tokens.overrides["prose-lead"] : tokens.overrides["prose-body"],
+        lead ? tokens.overrides["about-sketch-lead"] : tokens.overrides["about-sketch-body"],
         "text-pretty",
       )}
     >
@@ -93,9 +93,9 @@ export async function About() {
             </figure>
           </div>
 
-          <div className="flex flex-col gap-8 md:col-span-7 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
-            <div className={cn(tokens.overrides["about-sketch-bio"], "flex min-w-0 max-w-prose flex-1 flex-col gap-5")}>
-              <div className="lang-en flex flex-col gap-5">
+          <div className="flex flex-col gap-8 md:col-span-7 lg:flex-row lg:items-stretch lg:justify-between lg:gap-5">
+            <div className={cn(tokens.overrides["about-sketch-bio"], "flex min-w-0 max-w-prose flex-1 flex-col gap-3")}>
+              <div className="lang-en flex flex-col gap-3">
               {about.paragraphs.map((segments, idx) => (
                 <RichParagraph
                   key={paragraphKey(segments)}
@@ -117,15 +117,15 @@ export async function About() {
 
                 <ul
                   role="list"
-                  className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2"
+                  className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2"
                 >
                   {about.quickBits.map((bit) => (
-                    <li key={bit} className="flex items-start gap-2.5">
+                    <li key={bit} className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
                         className={tokens.overrides["about-sketch-dot"]}
                       />
-                      <Text as="span" variant="body-md" tone="muted">
+                      <Text as="span" variant="body-md" className={tokens.overrides["about-sketch-bit-text"]}>
                         {bit}
                       </Text>
                     </li>
@@ -133,23 +133,23 @@ export async function About() {
                 </ul>
               </div>
 
-              <Text variant="body-md" className={cn(tokens.overrides["prose-body"], "text-pretty")}>
+              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
                 {about.closing}
               </Text>
             </div>
 
-            <div className="lang-km flex flex-col gap-5">
-              <Text variant="body-md" className={cn(tokens.overrides["prose-lead"], "text-pretty")}>
+            <div className="lang-km flex flex-col gap-3">
+              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-lead"], "text-pretty")}>
                 {km.paragraph1}
               </Text>
-              <Text variant="body-md" className={cn(tokens.overrides["prose-body"], "text-pretty")}>
+              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
                 {km.paragraph2}
               </Text>
-              <Text variant="body-md" className={cn(tokens.overrides["prose-body"], "text-pretty")}>
+              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
                 {km.paragraph3}
               </Text>
               {km.paragraph4 ? (
-                <Text variant="body-md" className={cn(tokens.overrides["prose-body"], "text-pretty")}>
+                <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
                   {km.paragraph4}
                 </Text>
               ) : null}
@@ -165,15 +165,15 @@ export async function About() {
 
                 <ul
                   role="list"
-                  className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2"
+                  className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2"
                 >
                   {km.quickBits.map((bit) => (
-                    <li key={bit} className="flex items-start gap-2.5">
+                    <li key={bit} className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
                         className={tokens.overrides["about-sketch-dot"]}
                       />
-                      <Text as="span" variant="body-md" tone="muted">
+                      <Text as="span" variant="body-md" className={tokens.overrides["about-sketch-bit-text"]}>
                         {bit}
                       </Text>
                     </li>
@@ -181,7 +181,7 @@ export async function About() {
                 </ul>
               </div>
 
-              <Text variant="body-md" className={cn(tokens.overrides["prose-body"], "text-pretty")}>
+              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
                 {km.closing}
               </Text>
             </div>

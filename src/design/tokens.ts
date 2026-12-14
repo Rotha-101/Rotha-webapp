@@ -384,8 +384,11 @@ export const overrides = {
   "about-sketch-hand": "about-sketch-hand",
   "about-sketch-badge": "about-sketch-badge",
   "about-sketch-bio": "about-sketch-bio",
+  "about-sketch-lead": "about-sketch-lead",
+  "about-sketch-body": "about-sketch-body",
   "about-sketch-quickbits": "about-sketch-quickbits",
   "about-sketch-quickbits-title": "about-sketch-quickbits-title",
+  "about-sketch-bit-text": "about-sketch-bit-text",
   "about-sketch-dot": "about-sketch-dot",
 } as const;
 
