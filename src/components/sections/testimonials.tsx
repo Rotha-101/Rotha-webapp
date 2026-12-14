@@ -33,11 +33,16 @@ export async function Testimonials() {
             Safari/VoiceOver; the eslint config allowlists exactly this. */}
         <ul
           role="list"
-          className={cn(tokens.layout["feature-grid-3"], "mt-12")}
+          className={cn(
+            testimonials.items.length <= 2
+              ? tokens.layout["feature-grid-2"]
+              : tokens.layout["feature-grid-3"],
+            "mt-12",
+          )}
         >
-          {testimonials.items.map((testimonial) => (
+          {testimonials.items.map((testimonial, index) => (
             <li key={testimonial.id}>
-              <TestimonialCard testimonial={testimonial} />
+              <TestimonialCard testimonial={testimonial} index={index} />
             </li>
           ))}
         </ul>

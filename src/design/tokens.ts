@@ -227,6 +227,12 @@ export const overrides = {
   "service-icon-teal": "flex size-11 items-center justify-center service-icon-teal",
   "service-icon-sky": "flex size-11 items-center justify-center service-icon-sky",
   "service-icon-gold": "flex size-11 items-center justify-center service-icon-gold",
+  "testimonial-card-teal": "testimonial-sketch-teal",
+  "testimonial-card-sky": "testimonial-sketch-sky",
+  "testimonial-card-gold": "testimonial-sketch-gold",
+  "testimonial-quote-stamp": "testimonial-sketch-quote-stamp",
+  "testimonial-divider": "testimonial-sketch-divider",
+  "testimonial-avatar": "testimonial-sketch-avatar",
   "company-logo-slot":
     "flex items-center justify-center rounded-md border border-line bg-fg-on-emphasis p-2.5 h-14 sm:h-16 w-36 sm:w-44 shrink-0",
   "bullet-dot": "mt-2 size-1.5 shrink-0 rounded-full bg-fg-subtle",
