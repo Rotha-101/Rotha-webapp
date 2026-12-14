@@ -89,22 +89,9 @@ export async function Hero() {
 
           {/* Left Editorial Stack Over Open Sky */}
           <div className="my-auto py-8 pl-2 sm:pl-10 lg:pl-8 max-w-2xl flex flex-col gap-5">
-            <div className="flex items-center gap-4">
-              <div className={tokens.overrides["japan-avatar-frame"]}>
-                <Image
-                  src={hero.portrait.src}
-                  alt={hero.portrait.alt || "Chea Rotha"}
-                  fill
-                  priority
-                  sizes="52px"
-                  className={tokens.overrides["project-media-image"]}
-                />
-              </div>
-
-              <h1 id={headingId("hero")} className={tokens.overrides["japan-title"]}>
-                Chea Rotha
-              </h1>
-            </div>
+            <h1 id={headingId("hero")} className={tokens.overrides["japan-title"]}>
+              Chea Rotha
+            </h1>
 
             <p className={tokens.overrides["japan-body"]}>
               <Trans en={hero.subhead} km={TRANSLATIONS.km.hero.subhead} />
