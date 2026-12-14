@@ -370,6 +370,13 @@ export const overrides = {
   "tutorial-sketch-sidebar": "tutorial-sketch-sidebar",
   "tutorial-sketch-rail": "tutorial-sketch-rail",
   "tutorial-sketch-lesson": "tutorial-sketch-lesson",
+  "tutorial-notebook-teal": "tutorial-notebook-teal",
+  "tutorial-notebook-sky": "tutorial-notebook-sky",
+  "tutorial-notebook-coral": "tutorial-notebook-coral",
+  "tutorial-notebook-media": "tutorial-notebook-media",
+  "tutorial-notebook-media-inner": "tutorial-notebook-media-inner",
+  "tutorial-notebook-track": "tutorial-notebook-track",
+  "tutorial-notebook-cta": "tutorial-notebook-cta",
   "article-lead-card":
     "group overflow-hidden rounded-lg border border-line bg-canvas text-fg hover:border-line-strong hover:shadow-sm transition-all duration-200 lg:grid lg:grid-cols-12 lg:items-stretch",
   "article-quote":

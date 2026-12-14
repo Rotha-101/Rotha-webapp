@@ -2395,13 +2395,164 @@ html[lang="km"] .sketch-section-eyebrow {
   color: var(--sketch-ink);
 }
 
+/* ========================================================================== */
+/* TUTORIAL WORKBOOK CARDS (Dot-grid notebook sheet + stacked page shadow)    */
+/* Distinct from Services/Articles pastel fills: inked graph-notebook sheets. */
+/* ========================================================================== */
+.tutorial-notebook-teal,
+.tutorial-notebook-sky,
+.tutorial-notebook-coral {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--sketch-paper);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--sketch-outline) 32%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+  border: 2px solid var(--sketch-ink);
+  border-radius: 4px 14px 4px 12px / 12px 4px 14px 4px;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.tutorial-notebook-teal {
+  --tut-accent: var(--sketch-teal);
+  --tut-accent-fg: var(--sketch-teal-shade);
+  box-shadow:
+    5px 5px 0 -1px var(--sketch-paper),
+    5px 5px 0 1px var(--sketch-ink),
+    9px 9px 0 -1px var(--sketch-wash-teal),
+    9px 9px 0 1px var(--sketch-teal);
+}
+
+.tutorial-notebook-sky {
+  --tut-accent: var(--sketch-sky);
+  --tut-accent-fg: var(--sketch-sky);
+  box-shadow:
+    5px 5px 0 -1px var(--sketch-paper),
+    5px 5px 0 1px var(--sketch-ink),
+    9px 9px 0 -1px var(--sketch-wash-sky),
+    9px 9px 0 1px var(--sketch-sky);
+}
+
+.tutorial-notebook-coral {
+  --tut-accent: var(--sketch-coral);
+  --tut-accent-fg: var(--sketch-coral);
+  box-shadow:
+    5px 5px 0 -1px var(--sketch-paper),
+    5px 5px 0 1px var(--sketch-ink),
+    9px 9px 0 -1px var(--sketch-wash-gold),
+    9px 9px 0 1px var(--sketch-coral);
+}
+
+.tutorial-notebook-teal:hover,
+.tutorial-notebook-sky:hover,
+.tutorial-notebook-coral:hover {
+  transform: translate(-2px, -2px);
+}
+
+.tutorial-notebook-teal:hover {
+  box-shadow:
+    6px 6px 0 -1px var(--sketch-paper),
+    6px 6px 0 1px var(--sketch-ink),
+    11px 11px 0 -1px var(--sketch-wash-teal),
+    11px 11px 0 1px var(--sketch-teal-shade);
+}
+
+.tutorial-notebook-sky:hover {
+  box-shadow:
+    6px 6px 0 -1px var(--sketch-paper),
+    6px 6px 0 1px var(--sketch-ink),
+    11px 11px 0 -1px var(--sketch-wash-sky),
+    11px 11px 0 1px var(--sketch-sky);
+}
+
+.tutorial-notebook-coral:hover {
+  box-shadow:
+    6px 6px 0 -1px var(--sketch-paper),
+    6px 6px 0 1px var(--sketch-ink),
+    11px 11px 0 -1px var(--sketch-wash-gold),
+    11px 11px 0 1px var(--sketch-coral);
+}
+
+.tutorial-notebook-media {
+  position: relative;
+  margin: 1rem 0.9rem 0;
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 3px;
+  overflow: visible;
+  background-color: var(--sketch-paper);
+}
+
+/* Tinted masking tape strip holding each tutorial figure onto the dot-grid sheet */
+.tutorial-notebook-media::before {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.1rem;
+  transform: translateX(-50%) rotate(-1.8deg);
+  background-color: color-mix(in srgb, var(--tut-accent) 42%, transparent);
+  border: 1px dashed var(--sketch-ink);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tutorial-notebook-media-inner {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.tutorial-notebook-track {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  background-color: var(--sketch-ink);
+  color: var(--sketch-paper);
+  border-radius: 3px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tutorial-notebook-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.05rem;
+  padding: 0 0.85rem;
+  background-color: var(--sketch-ink);
+  color: var(--sketch-paper);
+  border: 1.5px solid var(--sketch-ink);
+  border-radius: 4px 8px 3px 7px;
+  box-shadow: 3px 3px 0 var(--tut-accent);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.tutorial-notebook-cta:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--tut-accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hub-sketch-pill,
   .hub-sketch-pill-active,
   .hub-sketch-btn,
   .article-sketch-teal,
   .article-sketch-sky,
-  .article-sketch-gold {
+  .article-sketch-gold,
+  .tutorial-notebook-teal,
+  .tutorial-notebook-sky,
+  .tutorial-notebook-coral,
+  .tutorial-notebook-cta {
     transition: none;
   }
 
@@ -2409,7 +2560,11 @@ html[lang="km"] .sketch-section-eyebrow {
   .hub-sketch-btn:hover,
   .article-sketch-teal:hover,
   .article-sketch-sky:hover,
-  .article-sketch-gold:hover {
+  .article-sketch-gold:hover,
+  .tutorial-notebook-teal:hover,
+  .tutorial-notebook-sky:hover,
+  .tutorial-notebook-coral:hover,
+  .tutorial-notebook-cta:hover {
     transform: none;
   }
 }

@@ -20,15 +20,15 @@ import { cn } from "@/lib/cn";
 
 const TUTORIAL_SKETCH_VARIANTS = [
   {
-    card: tokens.overrides["article-sketch-teal"],
+    card: tokens.overrides["tutorial-notebook-teal"],
     icon: tokens.overrides["service-icon-teal"],
   },
   {
-    card: tokens.overrides["article-sketch-sky"],
+    card: tokens.overrides["tutorial-notebook-sky"],
     icon: tokens.overrides["service-icon-sky"],
   },
   {
-    card: tokens.overrides["article-sketch-gold"],
+    card: tokens.overrides["tutorial-notebook-coral"],
     icon: tokens.overrides["service-icon-gold"],
   },
 ] as const;
@@ -173,11 +173,11 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                       href={`/tutorials/${tut.slug}`}
                       className={cn(
                         "block",
-                        tokens.overrides["article-sketch-media-wrap"],
+                        tokens.overrides["tutorial-notebook-media"],
                       )}
                       aria-label={tut.title}
                     >
-                      <div className={tokens.overrides["article-sketch-media-frame"]}>
+                      <div className={tokens.overrides["tutorial-notebook-media-inner"]}>
                         <EditorialMediaFrame
                           src={media.src}
                           alt={media.alt}
@@ -190,7 +190,10 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                     <div className={tokens.overrides["project-card-body"]}>
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex items-center gap-2">
+                            <span className={tokens.overrides["tutorial-notebook-track"]}>
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
                             <span className={palette.icon}>
                               <Icon
                                 icon={
@@ -235,7 +238,7 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
 
                         <NextLink
                           href={`/tutorials/${tut.slug}`}
-                          className={tokens.overrides["hub-sketch-btn"]}
+                          className={tokens.overrides["tutorial-notebook-cta"]}
                         >
                           Start tutorial
                           <Icon icon={ArrowRightIcon} />
