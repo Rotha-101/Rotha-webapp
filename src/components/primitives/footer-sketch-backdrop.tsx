@@ -1,6 +1,6 @@
 /**
- * Hand-drawn dense architectural cityscape skyline, puffy clouds, and rising
- * trajectory arrows decorating the public footer backdrop (Light + Dark parity).
+ * Hand-drawn dense architectural cityscape skyline with multi-color watercolor
+ * washes, puffy clouds, and rising trajectory arrows (Light + Dark parity).
  */
 export function FooterSketchBackdrop() {
   return (
@@ -120,14 +120,12 @@ export function FooterSketchBackdrop() {
         {/* 2. PUFFY DOODLE CLOUDS + SCRIBBLE SHADING + FLOATING CIRCLES       */}
         {/* ------------------------------------------------------------------ */}
         <g className="footer-sketch-clouds" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          {/* Upper-left puffy sketch cloud cluster */}
           <path
             d="M54 96 C41 94 35 81 43 70 C41 58 55 46 68 52 C76 40 97 43 99 60 C112 58 122 71 114 84 C120 94 107 104 96 100 C86 105 66 104 54 96 Z"
             strokeWidth="1.2"
           />
           <path d="M51 91 L59 85 L56 94 L67 85 L65 95 L77 86 L75 95 L87 86 L85 94 L95 87" strokeWidth="0.85" />
 
-          {/* Small high cumulus + floating circle */}
           <path
             d="M148 52 C140 50 138 41 144 36 C148 29 160 29 166 35 C175 34 181 44 174 51 C167 56 155 56 148 52 Z"
             strokeWidth="1"
@@ -135,27 +133,23 @@ export function FooterSketchBackdrop() {
           <path d="M148 48 L154 43 L153 49 L161 43 L160 49 L167 44" strokeWidth="0.7" />
           <circle cx="204" cy="76" r="10" strokeWidth="1" />
 
-          {/* Mid-left light cloud */}
           <path
             d="M238 158 C225 156 220 143 228 133 C225 120 240 109 253 115 C262 102 284 107 286 123 C300 123 308 138 299 151 C289 160 254 161 238 158 Z"
             strokeWidth="1.05"
           />
 
-          {/* Center-left cloud floating above mid-city */}
           <path
             d="M472 224 C459 222 453 209 461 199 C459 186 474 176 487 183 C496 171 516 176 518 193 C531 193 539 206 530 218 C521 226 488 227 472 224 Z"
             strokeWidth="1.05"
           />
           <path d="M469 218 L478 211 L476 220 L487 212 L485 220 L496 212" strokeWidth="0.75" />
 
-          {/* Center-right small cloud */}
           <path
             d="M842 152 C832 150 828 140 834 132 C832 122 844 114 854 119 C862 110 878 114 880 127 C890 127 896 138 889 147 C882 154 855 155 842 152 Z"
             strokeWidth="0.95"
           />
           <circle cx="914" cy="126" r="6.5" strokeWidth="0.9" />
 
-          {/* Upper-right cloud */}
           <path
             d="M1132 110 C1121 108 1116 97 1123 88 C1121 77 1134 68 1146 74 C1155 64 1173 69 1175 83 C1186 83 1192 94 1184 104 C1176 111 1145 112 1132 110 Z"
             strokeWidth="1"
@@ -167,7 +161,6 @@ export function FooterSketchBackdrop() {
         {/* 3. RISING SKETCH ARROWS + CURVED TRAJECTORY ARCS                   */}
         {/* ------------------------------------------------------------------ */}
         <g className="footer-sketch-arrows" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          {/* Vertical rising arrows from smaller rooftops */}
           <line x1="94" y1="304" x2="94" y2="218" strokeWidth="0.95" />
           <polyline points="90,225 94,217 98,225" strokeWidth="0.95" />
 
@@ -189,7 +182,6 @@ export function FooterSketchBackdrop() {
           <line x1="896" y1="320" x2="896" y2="232" strokeWidth="0.95" />
           <polyline points="892,239 896,231 900,239" strokeWidth="0.95" />
 
-          {/* Diagonal ascending arrows */}
           <line x1="466" y1="354" x2="548" y2="266" strokeWidth="1.05" />
           <polyline points="540,267 549,265 546,274" strokeWidth="1.05" />
 
@@ -199,7 +191,6 @@ export function FooterSketchBackdrop() {
           <line x1="1008" y1="304" x2="1096" y2="228" strokeWidth="1.05" />
           <polyline points="1088,229 1097,227 1094,236" strokeWidth="1.05" />
 
-          {/* Sweeping trajectory arcs over the city skyline */}
           <path d="M510 340 C542 222 658 148 836 186" strokeWidth="1" />
           <polygon points="840,187 832,181 831,189" fill="currentColor" fillOpacity="0.3" strokeWidth="0.85" />
 
@@ -211,152 +202,219 @@ export function FooterSketchBackdrop() {
         </g>
 
         {/* ------------------------------------------------------------------ */}
-        {/* 4. DENSE COMPACT CITYSCAPE BUILDINGS (26 smaller buildings across) */}
+        {/* 4. DENSE MULTI-COLOR CITYSCAPE (Teal, Sky, Gold, Coral & Slate)    */}
         {/* ------------------------------------------------------------------ */}
-        <g className="footer-sketch-buildings" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <g className="footer-sketch-buildings" strokeLinecap="round" strokeLinejoin="round">
           {/* --- LEFT DISTRICT (x = 0..420) --- */}
-          {/* B1 */}
-          <polygon points="8,440 8,334 46,322 46,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="46,440 46,322 68,332 68,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polygon points="8,440 8,334 46,322 46,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polyline points="6,335 46,322 71,334" strokeWidth="1.15" />
-          <line x1="8" y1="330" x2="8" y2="440" strokeWidth="1.05" />
-          <line x1="46" y1="318" x2="46" y2="440" strokeWidth="1.15" />
-          <line x1="68" y1="332" x2="68" y2="440" strokeWidth="1" />
+          {/* B1: Sky */}
+          <g className="footer-bldg-sky">
+            <polygon points="8,440 8,334 46,322 46,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="8,440 8,334 46,322 46,440" className="bldg-wash" />
+            <polygon points="46,440 46,322 68,332 68,440" className="bldg-flank" />
+            <polygon points="46,440 46,322 68,332 68,440" fill="url(#footer-hatch-diag)" />
+            <polygon points="8,440 8,334 46,322 46,440" fill="url(#footer-window-grid)" />
+            <polyline points="6,335 46,322 71,334" stroke="currentColor" strokeWidth="1.2" />
+            <line x1="8" y1="330" x2="8" y2="440" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="46" y1="318" x2="46" y2="440" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="68" y1="332" x2="68" y2="440" stroke="currentColor" strokeWidth="1" />
+          </g>
 
-          {/* B2 (compact tall tower) */}
-          <polygon points="62,440 62,286 100,272 100,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" stroke="none" />
-          <polygon points="62,440 62,286 100,272 100,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="100,440 100,272 126,286 126,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="59,287 100,272 129,288" strokeWidth="1.25" />
-          <line x1="62" y1="282" x2="62" y2="440" strokeWidth="1.15" />
-          <line x1="100" y1="268" x2="100" y2="440" strokeWidth="1.25" />
-          <line x1="126" y1="286" x2="126" y2="440" strokeWidth="1.05" />
-          <line x1="88" y1="276" x2="88" y2="258" strokeWidth="0.9" />
+          {/* B2: Gold tall tower */}
+          <g className="footer-bldg-gold">
+            <polygon points="62,440 62,286 100,272 100,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="62,440 62,286 100,272 100,440" className="bldg-wash" />
+            <polygon points="62,440 62,286 100,272 100,440" fill="url(#footer-window-grid)" />
+            <polygon points="100,440 100,272 126,286 126,440" className="bldg-flank" />
+            <polygon points="100,440 100,272 126,286 126,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="59,287 100,272 129,288" stroke="currentColor" strokeWidth="1.25" />
+            <line x1="62" y1="282" x2="62" y2="440" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="100" y1="268" x2="100" y2="440" stroke="currentColor" strokeWidth="1.25" />
+            <line x1="126" y1="286" x2="126" y2="440" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="88" y1="276" x2="88" y2="258" stroke="currentColor" strokeWidth="0.95" />
+          </g>
 
-          {/* B3 (low foreground annex) */}
-          <polygon points="118,440 118,354 152,344 152,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" stroke="none" />
-          <polygon points="152,440 152,344 176,356 176,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="115,355 152,344 179,357" strokeWidth="1.1" />
-          <line x1="152" y1="340" x2="152" y2="440" strokeWidth="1.1" />
-          <line x1="176" y1="356" x2="176" y2="440" strokeWidth="0.95" />
+          {/* B3: Coral low annex */}
+          <g className="footer-bldg-coral">
+            <polygon points="118,440 118,354 152,344 152,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="118,440 118,354 152,344 152,440" className="bldg-wash" />
+            <polygon points="152,440 152,344 176,356 176,440" className="bldg-flank" />
+            <polygon points="152,440 152,344 176,356 176,440" fill="url(#footer-hatch-diag)" />
+            <polyline points="115,355 152,344 179,357" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="152" y1="340" x2="152" y2="440" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="176" y1="356" x2="176" y2="440" stroke="currentColor" strokeWidth="0.95" />
+          </g>
 
-          {/* B4 (slender mid-high tower) */}
-          <polygon points="168,440 168,298 206,284 206,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" stroke="none" />
-          <polygon points="168,440 168,298 206,284 206,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="206,440 206,284 234,298 234,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="164,299 206,284 238,300" strokeWidth="1.2" />
-          <line x1="168" y1="294" x2="168" y2="440" strokeWidth="1.15" />
-          <line x1="206" y1="278" x2="206" y2="440" strokeWidth="1.25" />
-          <line x1="234" y1="298" x2="234" y2="440" strokeWidth="1.05" />
+          {/* B4: Teal mid-high tower */}
+          <g className="footer-bldg-teal">
+            <polygon points="168,440 168,298 206,284 206,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="168,440 168,298 206,284 206,440" className="bldg-wash" />
+            <polygon points="168,440 168,298 206,284 206,440" fill="url(#footer-window-grid)" />
+            <polygon points="206,440 206,284 234,298 234,440" className="bldg-flank" />
+            <polygon points="206,440 206,284 234,298 234,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="164,299 206,284 238,300" stroke="currentColor" strokeWidth="1.25" />
+            <line x1="168" y1="294" x2="168" y2="440" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="206" y1="278" x2="206" y2="440" stroke="currentColor" strokeWidth="1.25" />
+            <line x1="234" y1="298" x2="234" y2="440" stroke="currentColor" strokeWidth="1.05" />
+          </g>
 
-          {/* B5 (stepped crown skyscraper) */}
-          <polygon points="238,440 238,314 278,300 278,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" stroke="none" />
-          <polygon points="278,440 278,300 306,316 306,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polygon points="238,440 238,314 278,300 278,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="250,309 250,290 276,282 290,290 290,304" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="250,309 250,290 276,282 290,290 290,304" strokeWidth="1" />
-          <polyline points="234,315 278,300 310,317" strokeWidth="1.2" />
-          <line x1="278" y1="296" x2="278" y2="440" strokeWidth="1.2" />
-          <line x1="306" y1="316" x2="306" y2="440" strokeWidth="1.05" />
+          {/* B5: Sky stepped crown tower */}
+          <g className="footer-bldg-sky">
+            <polygon points="238,440 238,314 278,300 278,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="238,440 238,314 278,300 278,440" className="bldg-wash" />
+            <polygon points="278,440 278,300 306,316 306,440" className="bldg-flank" />
+            <polygon points="278,440 278,300 306,316 306,440" fill="url(#footer-hatch-cross)" />
+            <polygon points="238,440 238,314 278,300 278,440" fill="url(#footer-window-grid)" />
+            <polygon points="250,309 250,290 276,282 290,290 290,304" className="bldg-flank" />
+            <polyline points="250,309 250,290 276,282 290,290 290,304" stroke="currentColor" strokeWidth="1" />
+            <polyline points="234,315 278,300 310,317" stroke="currentColor" strokeWidth="1.2" />
+            <line x1="278" y1="296" x2="278" y2="440" stroke="currentColor" strokeWidth="1.2" />
+            <line x1="306" y1="316" x2="306" y2="440" stroke="currentColor" strokeWidth="1.05" />
+          </g>
 
-          {/* B6 */}
-          <polygon points="300,440 300,342 338,330 338,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="338,440 338,330 364,342 364,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="297,343 338,330 367,344" strokeWidth="1.15" />
-          <line x1="300" y1="338" x2="300" y2="440" strokeWidth="1.05" />
-          <line x1="338" y1="326" x2="338" y2="440" strokeWidth="1.15" />
-          <line x1="364" y1="342" x2="364" y2="440" strokeWidth="1" />
+          {/* B6: Slate */}
+          <g className="footer-bldg-slate">
+            <polygon points="300,440 300,342 338,330 338,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="300,440 300,342 338,330 338,440" className="bldg-wash" />
+            <polygon points="338,440 338,330 364,342 364,440" className="bldg-flank" />
+            <polygon points="338,440 338,330 364,342 364,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="297,343 338,330 367,344" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="300" y1="338" x2="300" y2="440" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="338" y1="326" x2="338" y2="440" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="364" y1="342" x2="364" y2="440" stroke="currentColor" strokeWidth="1" />
+          </g>
 
-          {/* B7 */}
-          <polygon points="356,440 356,318 394,306 394,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="356,440 356,318 394,306 394,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="394,440 394,306 420,318 420,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="353,319 394,306 423,320" strokeWidth="1.15" />
-          <line x1="394" y1="302" x2="394" y2="440" strokeWidth="1.15" />
-          <line x1="420" y1="318" x2="420" y2="440" strokeWidth="1" />
+          {/* B7: Gold */}
+          <g className="footer-bldg-gold">
+            <polygon points="356,440 356,318 394,306 394,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="356,440 356,318 394,306 394,440" className="bldg-wash" />
+            <polygon points="356,440 356,318 394,306 394,440" fill="url(#footer-window-grid)" />
+            <polygon points="394,440 394,306 420,318 420,440" className="bldg-flank" />
+            <polygon points="394,440 394,306 420,318 420,440" fill="url(#footer-hatch-diag)" />
+            <polyline points="353,319 394,306 423,320" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="394" y1="302" x2="394" y2="440" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="420" y1="318" x2="420" y2="440" stroke="currentColor" strokeWidth="1" />
+          </g>
 
-          {/* --- CENTER DISTRICT (x = 415..980 — compact lower urban skyline) --- */}
-          {/* B8 */}
-          <polygon points="414,440 414,358 450,348 450,440" fill="var(--footer-sketch-paper)" fillOpacity="0.86" stroke="none" />
-          <polygon points="450,440 450,348 474,360 474,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="411,359 450,348 477,361" strokeWidth="1.1" />
-          <line x1="450" y1="344" x2="450" y2="440" strokeWidth="1.05" />
-          <line x1="474" y1="360" x2="474" y2="440" strokeWidth="0.95" />
+          {/* --- CENTER DISTRICT (x = 415..980) --- */}
+          {/* B8: Teal */}
+          <g className="footer-bldg-teal">
+            <polygon points="414,440 414,358 450,348 450,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="414,440 414,358 450,348 450,440" className="bldg-wash" />
+            <polygon points="450,440 450,348 474,360 474,440" className="bldg-flank" />
+            <polygon points="450,440 450,348 474,360 474,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="411,359 450,348 477,361" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="450" y1="344" x2="450" y2="440" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="474" y1="360" x2="474" y2="440" stroke="currentColor" strokeWidth="0.95" />
+          </g>
 
-          {/* B9 */}
-          <polygon points="478,440 478,340 512,330 512,440" fill="var(--footer-sketch-paper)" fillOpacity="0.86" stroke="none" />
-          <polygon points="478,440 478,340 512,330 512,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="512,440 512,330 538,342 538,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="475,341 512,330 541,343" strokeWidth="1.05" />
-          <line x1="512" y1="326" x2="512" y2="440" strokeWidth="1.05" />
-          <line x1="538" y1="342" x2="538" y2="440" strokeWidth="0.95" />
+          {/* B9: Coral */}
+          <g className="footer-bldg-coral">
+            <polygon points="478,440 478,340 512,330 512,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="478,440 478,340 512,330 512,440" className="bldg-wash" />
+            <polygon points="478,440 478,340 512,330 512,440" fill="url(#footer-window-grid)" />
+            <polygon points="512,440 512,330 538,342 538,440" className="bldg-flank" />
+            <polygon points="512,440 512,330 538,342 538,440" fill="url(#footer-hatch-diag)" />
+            <polyline points="475,341 512,330 541,343" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="512" y1="326" x2="512" y2="440" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="538" y1="342" x2="538" y2="440" stroke="currentColor" strokeWidth="0.95" />
+          </g>
 
-          {/* B10 */}
-          <polygon points="540,440 540,368 576,358 576,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="576,440 576,358 602,370 602,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="537,369 576,358 605,371" strokeWidth="1.05" />
-          <line x1="576" y1="354" x2="576" y2="440" strokeWidth="1.05" />
-          <line x1="602" y1="370" x2="602" y2="440" strokeWidth="0.9" />
+          {/* B10: Slate */}
+          <g className="footer-bldg-slate">
+            <polygon points="540,440 540,368 576,358 576,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="540,440 540,368 576,358 576,440" className="bldg-wash" />
+            <polygon points="576,440 576,358 602,370 602,440" className="bldg-flank" />
+            <polygon points="576,440 576,358 602,370 602,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="537,369 576,358 605,371" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="576" y1="354" x2="576" y2="440" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="602" y1="370" x2="602" y2="440" stroke="currentColor" strokeWidth="0.9" />
+          </g>
 
-          {/* B11 (narrow center spire) */}
-          <polygon points="598,440 598,334 628,324 628,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="598,440 598,334 628,324 628,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="628,440 628,324 652,336 652,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="595,335 628,324 655,337" strokeWidth="1.1" />
-          <line x1="628" y1="320" x2="628" y2="440" strokeWidth="1.05" />
-          <line x1="628" y1="320" x2="628" y2="304" strokeWidth="0.85" />
+          {/* B11: Sky narrow center spire */}
+          <g className="footer-bldg-sky">
+            <polygon points="598,440 598,334 628,324 628,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="598,440 598,334 628,324 628,440" className="bldg-wash" />
+            <polygon points="598,440 598,334 628,324 628,440" fill="url(#footer-window-grid)" />
+            <polygon points="628,440 628,324 652,336 652,440" className="bldg-flank" />
+            <polygon points="628,440 628,324 652,336 652,440" fill="url(#footer-hatch-diag)" />
+            <polyline points="595,335 628,324 655,337" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="628" y1="320" x2="628" y2="440" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="628" y1="320" x2="628" y2="304" stroke="currentColor" strokeWidth="0.9" />
+          </g>
 
-          {/* B12 */}
-          <polygon points="648,440 648,354 686,344 686,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="686,440 686,344 712,356 712,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="645,355 686,344 715,357" strokeWidth="1.05" />
-          <line x1="686" y1="340" x2="686" y2="440" strokeWidth="1.05" />
+          {/* B12: Gold */}
+          <g className="footer-bldg-gold">
+            <polygon points="648,440 648,354 686,344 686,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="648,440 648,354 686,344 686,440" className="bldg-wash" />
+            <polygon points="686,440 686,344 712,356 712,440" className="bldg-flank" />
+            <polygon points="686,440 686,344 712,356 712,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="645,355 686,344 715,357" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="686" y1="340" x2="686" y2="440" stroke="currentColor" strokeWidth="1.05" />
+          </g>
 
-          {/* B13 */}
-          <polygon points="710,440 710,336 746,326 746,440" fill="var(--footer-sketch-paper)" fillOpacity="0.86" stroke="none" />
-          <polygon points="710,440 710,336 746,326 746,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="746,440 746,326 772,338 772,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="707,337 746,326 775,339" strokeWidth="1.1" />
-          <line x1="746" y1="322" x2="746" y2="440" strokeWidth="1.05" />
+          {/* B13: Teal */}
+          <g className="footer-bldg-teal">
+            <polygon points="710,440 710,336 746,326 746,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="710,440 710,336 746,326 746,440" className="bldg-wash" />
+            <polygon points="710,440 710,336 746,326 746,440" fill="url(#footer-window-grid)" />
+            <polygon points="746,440 746,326 772,338 772,440" className="bldg-flank" />
+            <polygon points="746,440 746,326 772,338 772,440" fill="url(#footer-hatch-diag)" />
+            <polyline points="707,337 746,326 775,339" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="746" y1="322" x2="746" y2="440" stroke="currentColor" strokeWidth="1.05" />
+          </g>
 
-          {/* B14 */}
-          <polygon points="772,440 772,358 808,348 808,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="808,440 808,348 834,360 834,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="769,359 808,348 837,361" strokeWidth="1.05" />
-          <line x1="808" y1="344" x2="808" y2="440" strokeWidth="1" />
+          {/* B14: Coral */}
+          <g className="footer-bldg-coral">
+            <polygon points="772,440 772,358 808,348 808,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="772,440 772,358 808,348 808,440" className="bldg-wash" />
+            <polygon points="808,440 808,348 834,360 834,440" className="bldg-flank" />
+            <polygon points="808,440 808,348 834,360 834,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="769,359 808,348 837,361" stroke="currentColor" strokeWidth="1.05" />
+            <line x1="808" y1="344" x2="808" y2="440" stroke="currentColor" strokeWidth="1" />
+          </g>
 
-          {/* B15 */}
-          <polygon points="832,440 832,324 868,312 868,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="832,440 832,324 868,312 868,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="868,440 868,312 894,324 894,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="829,325 868,312 897,325" strokeWidth="1.15" />
-          <line x1="868" y1="308" x2="868" y2="440" strokeWidth="1.1" />
+          {/* B15: Sky */}
+          <g className="footer-bldg-sky">
+            <polygon points="832,440 832,324 868,312 868,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="832,440 832,324 868,312 868,440" className="bldg-wash" />
+            <polygon points="832,440 832,324 868,312 868,440" fill="url(#footer-window-grid)" />
+            <polygon points="868,440 868,312 894,324 894,440" className="bldg-flank" />
+            <polygon points="868,440 868,312 894,324 894,440" fill="url(#footer-hatch-diag)" />
+            <polyline points="829,325 868,312 897,325" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="868" y1="308" x2="868" y2="440" stroke="currentColor" strokeWidth="1.1" />
+          </g>
 
-          {/* B16 */}
-          <polygon points="894,440 894,344 930,332 930,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="930,440 930,332 958,346 958,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="891,345 930,332 961,347" strokeWidth="1.1" />
-          <line x1="930" y1="328" x2="930" y2="440" strokeWidth="1.1" />
-          <line x1="958" y1="346" x2="958" y2="440" strokeWidth="0.95" />
+          {/* B16: Gold */}
+          <g className="footer-bldg-gold">
+            <polygon points="894,440 894,344 930,332 930,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" />
+            <polygon points="894,440 894,344 930,332 930,440" className="bldg-wash" />
+            <polygon points="930,440 930,332 958,346 958,440" className="bldg-flank" />
+            <polygon points="930,440 930,332 958,346 958,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="891,345 930,332 961,347" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="930" y1="328" x2="930" y2="440" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="958" y1="346" x2="958" y2="440" stroke="currentColor" strokeWidth="0.95" />
+          </g>
 
-          {/* B17 */}
-          <polygon points="956,440 956,312 992,300 992,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="956,440 956,312 992,300 992,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="992,440 992,300 1018,314 1018,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="953,313 992,300 1021,315" strokeWidth="1.15" />
-          <line x1="992" y1="296" x2="992" y2="440" strokeWidth="1.15" />
+          {/* B17: Slate */}
+          <g className="footer-bldg-slate">
+            <polygon points="956,440 956,312 992,300 992,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="956,440 956,312 992,300 992,440" className="bldg-wash" />
+            <polygon points="956,440 956,312 992,300 992,440" fill="url(#footer-window-grid)" />
+            <polygon points="992,440 992,300 1018,314 1018,440" className="bldg-flank" />
+            <polygon points="992,440 992,300 1018,314 1018,440" fill="url(#footer-hatch-diag)" />
+            <polyline points="953,313 992,300 1021,315" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="992" y1="296" x2="992" y2="440" stroke="currentColor" strokeWidth="1.15" />
+          </g>
 
           {/* --- RIGHT DISTRICT + WIREFRAME TOWERS (x = 1015..1440) --- */}
-          {/* Compact Wireframe Construction Skyscraper 1 */}
-          <g className="footer-sketch-wireframe">
+          {/* Wireframe Tower 1 (Sky blueprint lines) */}
+          <g className="footer-sketch-wireframe footer-bldg-sky" stroke="currentColor">
             <polyline points="1032,440 1032,334 1086,314 1086,440" strokeWidth="1.05" />
             <polyline points="1086,314 1126,332 1126,440" strokeWidth="1" />
             <polyline points="1046,328 1046,278 1090,264 1090,314" strokeWidth="1" />
             <polyline points="1090,264 1114,276 1114,326" strokeWidth="0.95" />
             <polyline points="1062,272 1062,250 1090,240 1102,246 1102,268" strokeWidth="0.9" />
 
-            {/* Drafting perspective construction lines */}
             <line x1="1002" y1="346" x2="1164" y2="286" strokeWidth="0.8" />
             <line x1="1018" y1="288" x2="1142" y2="248" strokeWidth="0.75" />
             <line x1="1086" y1="230" x2="1086" y2="320" strokeWidth="0.8" />
@@ -364,47 +422,63 @@ export function FooterSketchBackdrop() {
             <polygon points="1186,343 1178,340 1179,347" fill="currentColor" fillOpacity="0.35" strokeWidth="0.65" />
           </g>
 
-          {/* Compact Wireframe Tower 2 */}
-          <g className="footer-sketch-wireframe">
+          {/* Wireframe Tower 2 (Coral drafting accents) */}
+          <g className="footer-sketch-wireframe footer-bldg-coral" stroke="currentColor">
             <polyline points="1136,440 1136,348 1178,334 1178,440" strokeWidth="0.95" />
             <polyline points="1178,334 1206,348 1206,440" strokeWidth="0.9" />
             <line x1="1120" y1="354" x2="1224" y2="318" strokeWidth="0.7" />
           </g>
 
-          {/* B18 */}
-          <polygon points="1202,440 1202,306 1244,292 1244,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="1202,440 1202,306 1244,292 1244,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="1244,440 1244,292 1274,306 1274,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="1198,307 1244,292 1278,308" strokeWidth="1.2" />
-          <line x1="1202" y1="302" x2="1202" y2="440" strokeWidth="1.1" />
-          <line x1="1244" y1="286" x2="1244" y2="440" strokeWidth="1.2" />
-          <line x1="1274" y1="306" x2="1274" y2="440" strokeWidth="1" />
+          {/* B18: Teal */}
+          <g className="footer-bldg-teal">
+            <polygon points="1202,440 1202,306 1244,292 1244,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="1202,440 1202,306 1244,292 1244,440" className="bldg-wash" />
+            <polygon points="1202,440 1202,306 1244,292 1244,440" fill="url(#footer-window-grid)" />
+            <polygon points="1244,440 1244,292 1274,306 1274,440" className="bldg-flank" />
+            <polygon points="1244,440 1244,292 1274,306 1274,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="1198,307 1244,292 1278,308" stroke="currentColor" strokeWidth="1.2" />
+            <line x1="1202" y1="302" x2="1202" y2="440" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="1244" y1="286" x2="1244" y2="440" stroke="currentColor" strokeWidth="1.2" />
+            <line x1="1274" y1="306" x2="1274" y2="440" stroke="currentColor" strokeWidth="1" />
+          </g>
 
-          {/* B19 (tallest right-edge compact spire) */}
-          <polygon points="1272,440 1272,278 1314,264 1314,440" fill="var(--footer-sketch-paper)" fillOpacity="0.9" stroke="none" />
-          <polygon points="1272,440 1272,278 1314,264 1314,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="1314,440 1314,264 1344,280 1344,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="1268,279 1314,264 1348,282" strokeWidth="1.25" />
-          <line x1="1314" y1="258" x2="1314" y2="440" strokeWidth="1.25" />
-          <line x1="1314" y1="258" x2="1314" y2="240" strokeWidth="0.9" />
-          <line x1="1344" y1="280" x2="1344" y2="440" strokeWidth="1.05" />
+          {/* B19: Gold tallest right-edge spire */}
+          <g className="footer-bldg-gold">
+            <polygon points="1272,440 1272,278 1314,264 1314,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="1272,440 1272,278 1314,264 1314,440" className="bldg-wash" />
+            <polygon points="1272,440 1272,278 1314,264 1314,440" fill="url(#footer-window-grid)" />
+            <polygon points="1314,440 1314,264 1344,280 1344,440" className="bldg-flank" />
+            <polygon points="1314,440 1314,264 1344,280 1344,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="1268,279 1314,264 1348,282" stroke="currentColor" strokeWidth="1.25" />
+            <line x1="1314" y1="258" x2="1314" y2="440" stroke="currentColor" strokeWidth="1.25" />
+            <line x1="1314" y1="258" x2="1314" y2="240" stroke="currentColor" strokeWidth="0.95" />
+            <line x1="1344" y1="280" x2="1344" y2="440" stroke="currentColor" strokeWidth="1.05" />
+          </g>
 
-          {/* B20 */}
-          <polygon points="1342,440 1342,324 1380,312 1380,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="1380,440 1380,312 1406,326 1406,440" fill="url(#footer-hatch-diag)" stroke="none" />
-          <polyline points="1338,325 1380,312 1409,327" strokeWidth="1.15" />
-          <line x1="1380" y1="308" x2="1380" y2="440" strokeWidth="1.15" />
-          <line x1="1406" y1="326" x2="1406" y2="440" strokeWidth="1" />
+          {/* B20: Coral */}
+          <g className="footer-bldg-coral">
+            <polygon points="1342,440 1342,324 1380,312 1380,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="1342,440 1342,324 1380,312 1380,440" className="bldg-wash" />
+            <polygon points="1380,440 1380,312 1406,326 1406,440" className="bldg-flank" />
+            <polygon points="1380,440 1380,312 1406,326 1406,440" fill="url(#footer-hatch-diag)" />
+            <polyline points="1338,325 1380,312 1409,327" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="1380" y1="308" x2="1380" y2="440" stroke="currentColor" strokeWidth="1.15" />
+            <line x1="1406" y1="326" x2="1406" y2="440" stroke="currentColor" strokeWidth="1" />
+          </g>
 
-          {/* B21 (far-right edge anchor block) */}
-          <polygon points="1398,440 1398,342 1432,332 1432,440" fill="var(--footer-sketch-paper)" fillOpacity="0.88" stroke="none" />
-          <polygon points="1398,440 1398,342 1432,332 1432,440" fill="url(#footer-window-grid)" stroke="none" />
-          <polygon points="1432,440 1432,332 1446,340 1446,440" fill="url(#footer-hatch-cross)" stroke="none" />
-          <polyline points="1395,343 1432,332 1446,340" strokeWidth="1.1" />
-          <line x1="1432" y1="328" x2="1432" y2="440" strokeWidth="1.1" />
+          {/* B21: Sky edge anchor block */}
+          <g className="footer-bldg-sky">
+            <polygon points="1398,440 1398,342 1432,332 1432,440" fill="var(--footer-sketch-paper)" fillOpacity="0.92" />
+            <polygon points="1398,440 1398,342 1432,332 1432,440" className="bldg-wash" />
+            <polygon points="1398,440 1398,342 1432,332 1432,440" fill="url(#footer-window-grid)" />
+            <polygon points="1432,440 1432,332 1446,340 1446,440" className="bldg-flank" />
+            <polygon points="1432,440 1432,332 1446,340 1446,440" fill="url(#footer-hatch-cross)" />
+            <polyline points="1395,343 1432,332 1446,340" stroke="currentColor" strokeWidth="1.1" />
+            <line x1="1432" y1="328" x2="1432" y2="440" stroke="currentColor" strokeWidth="1.1" />
+          </g>
 
           {/* Ground baseline double sketch stroke */}
-          <line x1="0" y1="438" x2="1440" y2="438" strokeWidth="1.1" />
+          <line x1="0" y1="438" x2="1440" y2="438" stroke="currentColor" strokeWidth="1.1" />
         </g>
       </svg>
 

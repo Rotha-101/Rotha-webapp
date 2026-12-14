@@ -1777,17 +1777,32 @@ html[lang="km"] .sketch-section-eyebrow {
   --footer-sketch-arrow: rgba(44, 52, 64, 0.25);
   --footer-sketch-veil:
     radial-gradient(
-      ellipse 72% 72% at 44% 36%,
-      rgba(245, 246, 243, 0.62) 0%,
-      rgba(245, 246, 243, 0.28) 64%,
+      ellipse 72% 64% at 44% 32%,
+      rgba(245, 246, 243, 0.56) 0%,
+      rgba(245, 246, 243, 0.22) 60%,
       transparent 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(245, 246, 243, 0.54) 0%,
-      rgba(245, 246, 243, 0.24) 55%,
-      rgba(245, 246, 243, 0.16) 100%
+      rgba(245, 246, 243, 0.48) 0%,
+      rgba(245, 246, 243, 0.16) 52%,
+      rgba(245, 246, 243, 0.06) 100%
     );
+  --footer-bldg-teal-wash: rgba(87, 196, 182, 0.26);
+  --footer-bldg-teal-flank: rgba(56, 159, 146, 0.34);
+  --footer-bldg-teal-stroke: rgba(24, 121, 109, 0.48);
+  --footer-bldg-sky-wash: rgba(108, 184, 222, 0.26);
+  --footer-bldg-sky-flank: rgba(65, 146, 196, 0.34);
+  --footer-bldg-sky-stroke: rgba(31, 108, 168, 0.48);
+  --footer-bldg-gold-wash: rgba(234, 185, 73, 0.26);
+  --footer-bldg-gold-flank: rgba(206, 150, 32, 0.34);
+  --footer-bldg-gold-stroke: rgba(154, 103, 0, 0.46);
+  --footer-bldg-coral-wash: rgba(231, 92, 72, 0.21);
+  --footer-bldg-coral-flank: rgba(204, 72, 54, 0.30);
+  --footer-bldg-coral-stroke: rgba(176, 56, 40, 0.44);
+  --footer-bldg-slate-wash: rgba(140, 158, 182, 0.22);
+  --footer-bldg-slate-flank: rgba(104, 122, 148, 0.30);
+  --footer-bldg-slate-stroke: rgba(58, 70, 88, 0.44);
 }
 
 .dark,
@@ -1799,17 +1814,32 @@ html[lang="km"] .sketch-section-eyebrow {
   --footer-sketch-arrow: rgba(186, 200, 220, 0.22);
   --footer-sketch-veil:
     radial-gradient(
-      ellipse 72% 72% at 44% 36%,
-      rgba(17, 22, 30, 0.58) 0%,
-      rgba(17, 22, 30, 0.24) 64%,
+      ellipse 72% 64% at 44% 32%,
+      rgba(17, 22, 30, 0.54) 0%,
+      rgba(17, 22, 30, 0.20) 60%,
       transparent 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(17, 22, 30, 0.52) 0%,
-      rgba(17, 22, 30, 0.24) 58%,
-      rgba(17, 22, 30, 0.14) 100%
+      rgba(17, 22, 30, 0.46) 0%,
+      rgba(17, 22, 30, 0.16) 54%,
+      rgba(17, 22, 30, 0.06) 100%
     );
+  --footer-bldg-teal-wash: rgba(73, 182, 168, 0.20);
+  --footer-bldg-teal-flank: rgba(45, 135, 123, 0.28);
+  --footer-bldg-teal-stroke: rgba(94, 212, 197, 0.38);
+  --footer-bldg-sky-wash: rgba(88, 166, 255, 0.20);
+  --footer-bldg-sky-flank: rgba(56, 132, 224, 0.28);
+  --footer-bldg-sky-stroke: rgba(121, 192, 255, 0.38);
+  --footer-bldg-gold-wash: rgba(227, 179, 65, 0.20);
+  --footer-bldg-gold-flank: rgba(187, 140, 32, 0.28);
+  --footer-bldg-gold-stroke: rgba(235, 196, 98, 0.38);
+  --footer-bldg-coral-wash: rgba(242, 109, 91, 0.18);
+  --footer-bldg-coral-flank: rgba(204, 76, 60, 0.26);
+  --footer-bldg-coral-stroke: rgba(248, 134, 118, 0.36);
+  --footer-bldg-slate-wash: rgba(148, 163, 184, 0.16);
+  --footer-bldg-slate-flank: rgba(110, 126, 148, 0.24);
+  --footer-bldg-slate-stroke: rgba(186, 200, 220, 0.34);
 }
 
 .footer-sketch-surface {
@@ -1834,6 +1864,45 @@ html[lang="km"] .sketch-section-eyebrow {
   width: 100%;
   height: 100%;
   display: block;
+  color: var(--footer-sketch-ink);
+}
+
+.footer-bldg-teal {
+  color: var(--footer-bldg-teal-stroke);
+  --bldg-wash: var(--footer-bldg-teal-wash);
+  --bldg-flank: var(--footer-bldg-teal-flank);
+}
+
+.footer-bldg-sky {
+  color: var(--footer-bldg-sky-stroke);
+  --bldg-wash: var(--footer-bldg-sky-wash);
+  --bldg-flank: var(--footer-bldg-sky-flank);
+}
+
+.footer-bldg-gold {
+  color: var(--footer-bldg-gold-stroke);
+  --bldg-wash: var(--footer-bldg-gold-wash);
+  --bldg-flank: var(--footer-bldg-gold-flank);
+}
+
+.footer-bldg-coral {
+  color: var(--footer-bldg-coral-stroke);
+  --bldg-wash: var(--footer-bldg-coral-wash);
+  --bldg-flank: var(--footer-bldg-coral-flank);
+}
+
+.footer-bldg-slate {
+  color: var(--footer-bldg-slate-stroke);
+  --bldg-wash: var(--footer-bldg-slate-wash);
+  --bldg-flank: var(--footer-bldg-slate-flank);
+}
+
+.bldg-wash {
+  fill: var(--bldg-wash);
+}
+
+.bldg-flank {
+  fill: var(--bldg-flank);
 }
 
 .footer-sketch-distant {
