@@ -2727,6 +2727,22 @@ html[lang="km"] .sketch-section-eyebrow {
   stroke: var(--meme-magenta);
 }
 
+.meme-stroke-emerald {
+  stroke: var(--meme-emerald);
+}
+
+.meme-stroke-blue {
+  stroke: var(--meme-blue);
+}
+
+.meme-fill-emerald {
+  fill: var(--meme-emerald);
+}
+
+.meme-fill-blue {
+  fill: var(--meme-blue);
+}
+
 .meme-fill-sky {
   fill: var(--sketch-sky);
 }
