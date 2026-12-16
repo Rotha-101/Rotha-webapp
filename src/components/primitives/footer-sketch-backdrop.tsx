@@ -13,6 +13,7 @@ export function FooterSketchBackdrop() {
         alt=""
         fill
         sizes="100vw"
+        unoptimized
         priority={false}
         className="footer-photo-bg footer-photo-light"
       />
@@ -21,6 +22,7 @@ export function FooterSketchBackdrop() {
         alt=""
         fill
         sizes="100vw"
+        unoptimized
         priority={false}
         className="footer-photo-bg footer-photo-dark"
       />
