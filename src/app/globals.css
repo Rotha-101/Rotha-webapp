@@ -834,19 +834,11 @@ body:has(dialog[open]) {
 }
 
 .japan-title {
-  font-family: var(--font-japan-brush), "Segoe Print", "Bradley Hand", cursive, serif;
-  font-size: clamp(2.65rem, 4.8vw, 4.25rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: 0.025em;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--japan-ink);
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
-}
-
-html[lang="km"] .japan-title {
-  font-family: var(--font-kantumruy), "Kantumruy Pro", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: 0;
 }
 
 .japan-subhead {
