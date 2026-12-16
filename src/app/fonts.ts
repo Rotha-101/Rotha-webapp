@@ -1,4 +1,4 @@
-import { Kantumruy_Pro } from "next/font/google";
+import { Kantumruy_Pro, Kaushan_Script } from "next/font/google";
 
 export const fontKhmer = Kantumruy_Pro({
   variable: "--font-kantumruy",
@@ -8,4 +8,14 @@ export const fontKhmer = Kantumruy_Pro({
   preload: false,
   adjustFontFallback: true,
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
+
+export const fontJapanBrush = Kaushan_Script({
+  variable: "--font-japan-brush",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400"],
+  preload: false,
+  adjustFontFallback: true,
+  fallback: ["ui-serif", "Georgia", "serif"],
 });
