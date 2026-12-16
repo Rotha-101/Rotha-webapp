@@ -1808,17 +1808,12 @@ html[lang="km"] .sketch-section-eyebrow {
   --footer-sketch-cloud: rgba(36, 36, 36, 0.28);
   --footer-sketch-arrow: rgba(28, 28, 28, 0.26);
   --footer-sketch-veil:
-    radial-gradient(
-      ellipse 72% 64% at 44% 32%,
-      rgba(246, 246, 246, 0.56) 0%,
-      rgba(246, 246, 246, 0.22) 60%,
-      transparent 100%
-    ),
     linear-gradient(
       to bottom,
-      rgba(246, 246, 246, 0.48) 0%,
-      rgba(246, 246, 246, 0.16) 52%,
-      rgba(246, 246, 246, 0.05) 100%
+      rgba(246, 246, 246, 0.96) 0%,
+      rgba(246, 246, 246, 0.90) 48%,
+      rgba(246, 246, 246, 0.56) 62%,
+      transparent 82%
     );
   --footer-bldg-paper-wash: rgba(255, 255, 255, 0.94);
   --footer-bldg-paper-flank: rgba(212, 212, 212, 0.46);
@@ -1835,6 +1830,11 @@ html[lang="km"] .sketch-section-eyebrow {
   --footer-bldg-charcoal-wash: rgba(78, 78, 78, 0.28);
   --footer-bldg-charcoal-flank: rgba(34, 34, 34, 0.36);
   --footer-bldg-charcoal-stroke: rgba(12, 12, 12, 0.58);
+  --footer-japan-sun: #d9262e;
+  --footer-sakura-petal: #fbcfe8;
+  --footer-sakura-blush: #f472b6;
+  --footer-sakura-stroke: #9d174d;
+  --footer-sakura-branch: rgba(34, 34, 34, 0.34);
 }
 
 .dark,
@@ -1845,17 +1845,12 @@ html[lang="km"] .sketch-section-eyebrow {
   --footer-sketch-cloud: rgba(208, 208, 208, 0.24);
   --footer-sketch-arrow: rgba(208, 208, 208, 0.24);
   --footer-sketch-veil:
-    radial-gradient(
-      ellipse 72% 64% at 44% 32%,
-      rgba(18, 18, 18, 0.54) 0%,
-      rgba(18, 18, 18, 0.20) 60%,
-      transparent 100%
-    ),
     linear-gradient(
       to bottom,
-      rgba(18, 18, 18, 0.46) 0%,
-      rgba(18, 18, 18, 0.16) 54%,
-      rgba(18, 18, 18, 0.05) 100%
+      rgba(18, 18, 18, 0.92) 0%,
+      rgba(18, 18, 18, 0.82) 34%,
+      rgba(18, 18, 18, 0.36) 60%,
+      transparent 82%
     );
   --footer-bldg-paper-wash: rgba(242, 242, 242, 0.18);
   --footer-bldg-paper-flank: rgba(212, 212, 212, 0.26);
@@ -1872,6 +1867,11 @@ html[lang="km"] .sketch-section-eyebrow {
   --footer-bldg-charcoal-wash: rgba(36, 36, 36, 0.42);
   --footer-bldg-charcoal-flank: rgba(12, 12, 12, 0.52);
   --footer-bldg-charcoal-stroke: rgba(214, 214, 214, 0.36);
+  --footer-japan-sun: #c81e28;
+  --footer-sakura-petal: #f9a8d4;
+  --footer-sakura-blush: #f472b6;
+  --footer-sakura-stroke: #fdf2f8;
+  --footer-sakura-branch: rgba(228, 228, 228, 0.28);
 }
 
 .footer-sketch-surface {
@@ -1879,7 +1879,14 @@ html[lang="km"] .sketch-section-eyebrow {
   overflow: hidden;
   background-color: var(--footer-sketch-paper);
   padding-top: 3rem;
-  padding-bottom: 3.75rem;
+  padding-bottom: 10.5rem;
+}
+
+@media (min-width: 768px) {
+  .footer-sketch-surface {
+    padding-top: 3.25rem;
+    padding-bottom: 14.5rem;
+  }
 }
 
 .footer-sketch-layer {
@@ -1957,10 +1964,96 @@ html[lang="km"] .sketch-section-eyebrow {
   opacity: 0.9;
 }
 
+.footer-japan-sun {
+  fill: var(--footer-japan-sun);
+  opacity: 0.84;
+}
+
+.dark .footer-japan-sun,
+[data-theme="dark"] .footer-japan-sun {
+  opacity: 0.68;
+}
+
+.footer-sakura-branch {
+  color: var(--footer-sakura-branch);
+}
+
+@keyframes footer-sakura-sway-a {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-6px, 5px) rotate(8deg);
+  }
+}
+
+@keyframes footer-sakura-sway-b {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(7px, 4px) rotate(-10deg);
+  }
+}
+
+.footer-sakura-drift-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: footer-sakura-sway-a 6.5s ease-in-out infinite;
+}
+
+.footer-sakura-drift-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: footer-sakura-sway-b 7.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-sakura-drift-a,
+  .footer-sakura-drift-b {
+    animation: none;
+  }
+}
+
 .footer-sketch-veil {
   position: absolute;
   inset: 0;
   background: var(--footer-sketch-veil);
+}
+
+@media (max-width: 767px) {
+  .footer-sketch-veil {
+    background: linear-gradient(
+      to bottom,
+      var(--footer-sketch-paper) 0%,
+      color-mix(in srgb, var(--footer-sketch-paper) 92%, transparent) 68%,
+      color-mix(in srgb, var(--footer-sketch-paper) 74%, transparent) 80%,
+      transparent 96%
+    );
+  }
+}
+
+.footer-photo-bg {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.footer-photo-light {
+  display: block;
+}
+
+.footer-photo-dark {
+  display: none;
+}
+
+.dark .footer-photo-light,
+[data-theme="dark"] .footer-photo-light {
+  display: none;
+}
+
+.dark .footer-photo-dark,
+[data-theme="dark"] .footer-photo-dark {
+  display: block;
 }
 
 .footer-sketch-content {
