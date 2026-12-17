@@ -229,11 +229,12 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
           "relative flex items-center gap-1",
         )}
       >
-        {/* Hardware-accelerated 2px accent-emphasis active indicator bar */}
+        {/* 2px rust underline that slides to the active tab, sitting on the
+            header hairline (Tokyo reference). */}
         {pillStyle && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-4 h-0.5 rounded-full bg-accent-emphasis transition-all duration-200 ease-out motion-reduce:transition-none"
+            className={tokens.overrides["tokyo-nav-indicator"]}
             style={{
               left: `${pillStyle.left + 8}px`,
               width: `${Math.max(pillStyle.width - 16, 16)}px`,
@@ -258,11 +259,10 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
                 href={link.href}
                 prefetch={true}
                 className={cn(
-                  tokens.components["category-tab"],
-                  "inline-flex items-center cursor-pointer select-none",
+                  tokens.overrides["tokyo-nav-link"],
                   active
-                    ? tokens.overrides["category-tab-active"]
-                    : tokens.overrides["category-tab-inactive"],
+                    ? tokens.overrides["tokyo-nav-link-active"]
+                    : tokens.overrides["tokyo-nav-link-inactive"],
                   tokens.overrides["focus-ring-inline"],
                 )}
                 aria-current={active ? "page" : undefined}

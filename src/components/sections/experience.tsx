@@ -13,11 +13,12 @@ export async function Experience() {
   return (
     <Section
       id="experience"
-      surface="canvas"
+      surface="night"
       labelledBy={headingId("experience")}
     >
       <Container>
         <BandHeader
+          variant="tokyo"
           id="experience"
           eyebrow={<Trans en={experience.header.eyebrow} km={km.eyebrow} />}
           heading={<Trans en={experience.header.heading} km={km.heading} />}

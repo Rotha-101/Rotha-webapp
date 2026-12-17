@@ -1,131 +1,84 @@
-import Image from "next/image";
-
-import { BRAND_GLYPHS as GLYPHS } from "@/components/icons/brand";
-import { JapanStageEdgeNav } from "@/components/islands/japan-stage-edge-nav";
+import { HeroSlideshow } from "@/components/islands/hero-slideshow";
 import { headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
-import { JapanVerticalQuote } from "@/components/primitives/japan-vertical-quote";
-import { Link } from "@/components/primitives/link";
 import { Trans } from "@/components/primitives/trans";
-import { TrustBar } from "@/components/sections/trust-bar";
-import { JAPAN_BACKDROPS } from "@/content/placeholders";
+import { CAPABILITIES } from "@/content/capabilities";
+import { HERO_SLIDES } from "@/content/placeholders";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
+import { cn } from "@/lib/cn";
 
+// Tokyo-reference hero: full-bleed crossfading Japan backdrop, giant condensed
+// caps name, the vertical 01–05 pager on the right, and three "learn more"
+// teasers sitting on a hairline with a rust accent segment. The subhead,
+// availability, location and social links that used to live here are shown
+// by the About and Contact bands (and the footer) further down.
 export async function Hero() {
-  const { hero, site } = await getSiteData();
-  const backdrop = JAPAN_BACKDROPS[0];
-  const socials = site.social.map((social) => ({
-    label: social.label,
-    href: social.href,
-    Glyph: GLYPHS[social.icon],
-  }));
+  const { hero } = await getSiteData();
+  const kmCapabilities = TRANSLATIONS.km.capabilities.items;
 
   return (
     <section
       id="hero"
       aria-labelledby={headingId("hero")}
-      className={tokens.overrides["band-canvas"]}
+      className={tokens.overrides["tokyo-hero"]}
     >
-      <div className={tokens.overrides["japan-stage"]}>
-        <Image
-          src={backdrop.src}
-          alt={backdrop.alt}
-          fill
-          priority
-          sizes="100vw"
-          unoptimized
-          className={tokens.overrides["japan-stage-bg"]}
-        />
+      <HeroSlideshow slides={HERO_SLIDES} />
 
-        <div aria-hidden="true" className={tokens.overrides["japan-stage-scrim"]} />
-        <JapanVerticalQuote />
-        <JapanStageEdgeNav initialPathname="/" />
+      <Container className={tokens.overrides["tokyo-hero-content"]}>
+        <div className={tokens.overrides["tokyo-hero-main"]}>
+          <p className={tokens.overrides["tokyo-hero-eyebrow"]}>
+            <Trans en={hero.eyebrow} km={TRANSLATIONS.km.hero.eyebrow} />
+          </p>
 
-        <Container className="relative z-20 flex flex-1 flex-col justify-center py-10 sm:py-14">
-          {/* Left Editorial Stack Over Open Sky */}
-          <div className="my-auto py-8 pl-2 sm:pl-10 lg:pl-8 max-w-2xl flex flex-col gap-5">
-            <h1 id={headingId("hero")} className={tokens.overrides["japan-title"]}>
-              Chea Rotha
-            </h1>
+          {/* Bilingual name: "Chea Rotha" / "ជា រដ្ឋា", toggled by html[lang]
+              like every Trans. The line spans only break the name the way the
+              reference stacks "VISIT / TOKYO"; the space between them keeps
+              the accessible name two words. */}
+          <h1 id={headingId("hero")} className={tokens.overrides["tokyo-hero-title"]}>
+            <Trans
+              en={
+                <>
+                  <span className={tokens.overrides["tokyo-hero-title-line"]}>Chea</span>{" "}
+                  <span className={tokens.overrides["tokyo-hero-title-line"]}>Rotha</span>
+                </>
+              }
+              km={
+                <>
+                  <span className={tokens.overrides["tokyo-hero-title-line"]}>ជា</span>{" "}
+                  <span className={tokens.overrides["tokyo-hero-title-line"]}>រដ្ឋា</span>
+                </>
+              }
+            />
+          </h1>
+        </div>
 
-            <p className={tokens.overrides["japan-body"]}>
-              <Trans en={hero.subhead} km={TRANSLATIONS.km.hero.subhead} />
-            </p>
-
-            <div className="flex items-center gap-4 pt-1">
-              <span
-                aria-hidden="true"
-                className={tokens.overrides["japan-accent-rule"]}
-              />
-              <h2 className={tokens.overrides["japan-subhead"]}>
-                <Trans
-                  en="Data Scientist & Machine Learning Engineer"
-                  km={TRANSLATIONS.km.hero.terminal.statusValue}
-                />
-              </h2>
-            </div>
-
-            <p className={tokens.overrides["japan-body-muted"]}>
-              <Trans en={hero.eyebrow} km={TRANSLATIONS.km.hero.eyebrow} />
-              {" · "}
-              <Trans
-                en={site.availability.label}
-                km={TRANSLATIONS.km.hero.availability}
-              />
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-2">
-              <Link
-                href={hero.primary.href}
-                variant="unstyled"
-                className={tokens.overrides["japan-cta-link"]}
-              >
-                <span>
-                  <Trans en={hero.location} km={TRANSLATIONS.km.hero.location} />
-                  {" — "}
-                </span>
-                <span className={tokens.overrides["japan-cta-underline"]}>
-                  <Trans en={hero.primary.label} km={TRANSLATIONS.km.hero.primary} />
-                </span>
-              </Link>
-
-              <Link
-                href={hero.secondary.href === "#work" ? "/projects" : hero.secondary.href}
-                variant="unstyled"
-                className={tokens.overrides["japan-top-link"]}
-              >
-                <Trans
-                  en={`${hero.secondary.label} →`}
-                  km={`${TRANSLATIONS.km.hero.secondary} →`}
-                />
-              </Link>
-
-              {socials.length > 0 ? (
-                <div className="flex items-center gap-4">
-                  {socials.map(({ label, href, Glyph }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className={tokens.overrides["japan-top-link"]}
-                    >
-                      <Glyph className="size-4" />
-                    </a>
-                  ))}
-                </div>
-              ) : null}
-            </div>
+        <div className={tokens.overrides["tokyo-teasers-wrap"]}>
+          <ul role="list" className={tokens.overrides["tokyo-teasers"]}>
+            {CAPABILITIES.items.map((item) => (
+              <li key={item.id} className={tokens.overrides["tokyo-teaser"]}>
+                <p className={tokens.overrides["tokyo-teaser-body"]}>
+                  <Trans en={item.title} km={kmCapabilities[item.id]?.title ?? item.title} />
+                </p>
+                <a
+                  href="#services"
+                  className={cn(
+                    tokens.overrides["tokyo-more-link"],
+                    tokens.overrides["focus-ring-inline"],
+                  )}
+                >
+                  <Trans en="Learn more" km="ស្វែងយល់បន្ថែម" />
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div aria-hidden="true" className={tokens.overrides["tokyo-rule"]}>
+            <span className={tokens.overrides["tokyo-rule-accent"]} />
           </div>
-        </Container>
-      </div>
-
-      <div className="pb-12">
-        <TrustBar />
-      </div>
+        </div>
+      </Container>
     </section>
   );
 }

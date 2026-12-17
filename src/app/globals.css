@@ -1632,69 +1632,6 @@ body:has(dialog[open]) {
 }
 
 /* ========================================================================== */
-/* ABOUT SECTION — clean layout (Light + Dark mode parity)                    */
-/* No boxes or offset shadows: whitespace, hairlines, and two restrained       */
-/* Japanese accents (crimson hanko seal, crimson kanji numerals).             */
-/* ========================================================================== */
-.about-portrait {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.about-portrait-photo {
-  border-radius: 10px;
-  border: 1px solid var(--border-default);
-}
-
-.about-portrait-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border-default);
-}
-
-.about-portrait-name {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--fg-muted);
-}
-
-/* Hanko (判子) seal: small filled crimson stamp, the one bold accent. */
-.about-hanko-seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 4px;
-  background-color: var(--samurai-crimson);
-  color: var(--sketch-paper);
-  transform: rotate(-4deg);
-  font-family: var(--font-japan-brush), "Yu Mincho", serif;
-  font-size: 1.2rem;
-  line-height: 1;
-  font-synthesis: none;
-  user-select: none;
-}
-
-.about-lead {
-  font-size: 1.125rem;
-  line-height: 1.65;
-  color: var(--fg-default);
-}
-
-.about-body {
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--fg-muted);
-}
-
-/* ========================================================================== */
 /* BOLD CROSS-HATCHED SKETCH SECTION TITLES (BandHeader — Light + Dark parity)*/
 /* Matches hatched charcoal/graphite slab-serif pencil texture with stroke.    */
 /* ========================================================================== */
@@ -2782,17 +2719,6 @@ html[lang="km"] .sketch-section-eyebrow {
   --meme-emerald: #34d399;
 }
 
-.about-meme-card {
-  position: relative;
-  margin-top: 2.75rem;
-}
-
-.about-meme-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .meme-ink {
   color: var(--sketch-ink);
 }
@@ -3246,5 +3172,1346 @@ html[lang="km"] .sketch-section-eyebrow {
   .contact-sketch-social:hover,
   .contact-sketch-social:hover .contact-sketch-social-arrow {
     transform: none;
+  }
+}
+/* ========================================================================== */
+/* TOKYO EDITORIAL — site header + home page (reference "Visit Tokyo" layout) */
+/* Navy surfaces, white condensed caps, one rust accent. Home is dark-scoped */
+/* (.home-night) whatever the theme toggle says; the header always is.       */
+/* Contrast: white on --tokyo-accent 5.3:1, on --tokyo-accent-hover 4.7:1   */
+/* (both carry button text — never lighten them past 4.5:1; #c9532c was     */
+/* 4.4:1 and failed axe). --tokyo-accent-bright is for text/icons ON navy   */
+/* only (5.0:1 on #1b232e), never as a background behind white text.        */
+/* ========================================================================== */
+:root {
+  --tokyo-night: #1b232e;
+  --tokyo-night-alt: #161d27;
+  --tokyo-night-deep: #10161e;
+  --tokyo-accent: #b8481f;
+  --tokyo-accent-hover: #c24f22;
+  --tokyo-accent-bright: #e2703f;
+  --tokyo-ink: #ffffff;
+  --tokyo-ink-soft: rgba(255, 255, 255, 0.82);
+  --tokyo-ink-muted: rgba(255, 255, 255, 0.62);
+  --tokyo-line: rgba(255, 255, 255, 0.2);
+  --tokyo-line-faint: rgba(255, 255, 255, 0.08);
+  --tokyo-display: var(--font-tokyo-display), "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+}
+
+/* Primer's green primary button reads as off-brand on navy: inside the header
+   (incl. the mobile menu dialog) and the home page it takes the rust accent. */
+.site-header,
+.home-night {
+  --btn-primary-bg: var(--tokyo-accent);
+  --btn-primary-bg-hover: var(--tokyo-accent-hover);
+  --btn-primary-bg-active: var(--tokyo-accent-hover);
+  --btn-primary-border: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Header ------------------------------------------------------------- */
+.header-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 40px;
+  pointer-events: none;
+}
+
+/* Sticky, but pulls the page up under itself (negative margin = its own
+   height) so every photo hero runs behind it. The heroes pad their content
+   by the same 4rem. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  height: 4rem;
+  margin-bottom: -4rem;
+  color: var(--tokyo-ink);
+  background-color: transparent;
+  transition:
+    background-color 240ms ease,
+    box-shadow 240ms ease,
+    backdrop-filter 240ms ease;
+}
+
+.site-header[data-scrolled="true"],
+body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
+  background-color: rgba(22, 29, 39, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* No photo hero (404, an empty hub): nothing to overlay, so stop pulling the
+   page up under the bar. */
+body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
+  margin-bottom: 0;
+}
+
+.site-header-inner {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--tokyo-line);
+}
+
+.site-header[data-scrolled="true"] .site-header-inner {
+  border-bottom-color: var(--tokyo-line-faint);
+}
+
+.tokyo-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 999px;
+  color: var(--tokyo-ink);
+  transition: opacity 150ms ease;
+}
+
+.tokyo-brand:hover {
+  opacity: 0.88;
+}
+
+/* The reference's rust logo dot, as a ring around the portrait. */
+.tokyo-brand-avatar {
+  position: relative;
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--tokyo-accent);
+}
+
+.tokyo-brand-text {
+  display: none;
+  font-family: var(--tokyo-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 1280px) {
+  .tokyo-brand-text {
+    display: inline;
+  }
+}
+
+.tokyo-nav-link {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  padding: 0 0.5rem;
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color 150ms ease;
+}
+
+.tokyo-nav-link-inactive {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tokyo-nav-link-inactive:hover,
+.tokyo-nav-link-active {
+  color: var(--tokyo-ink);
+}
+
+.tokyo-nav-link-active {
+  font-weight: 700;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tokyo-nav-link {
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Left/width are set inline by HeaderNav; -1rem puts it on the hairline. */
+.tokyo-nav-indicator {
+  pointer-events: none;
+  position: absolute;
+  bottom: -1rem;
+  height: 2px;
+  background-color: var(--tokyo-accent);
+  transition:
+    left 200ms ease-out,
+    width 200ms ease-out,
+    opacity 200ms ease-out;
+}
+
+.tokyo-header-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 28px tall: above the WCAG 2.5.8 AA 24px minimum. */
+.tokyo-header-action {
+  display: none;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tokyo-ink);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.tokyo-header-action:hover {
+  border-color: var(--tokyo-ink);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tokyo-header-action-cta {
+  border-color: var(--tokyo-accent);
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-header-action-cta:hover {
+  border-color: var(--tokyo-accent-hover);
+  background-color: var(--tokyo-accent-hover);
+}
+
+@media (min-width: 1024px) {
+  .tokyo-header-action-cta {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1280px) {
+  .tokyo-header-action-cv {
+    display: inline-flex;
+  }
+}
+
+/* Every other page's photo hero clears the overlaid header. */
+.japan-stage,
+.japan-detail-hero {
+  padding-top: 4rem;
+}
+
+.japan-stage {
+  min-height: 100svh;
+}
+
+/* ---- Home scope --------------------------------------------------------- */
+/* Same element carries data-theme="dark"; these come later in the cascade
+   than primer.css, so the navy wins over the stock dark canvases. */
+.home-night {
+  color-scheme: dark;
+  --bg-canvas: var(--tokyo-night);
+  --bg-canvas-subtle: var(--tokyo-night-alt);
+  --bg-canvas-inset: var(--tokyo-night-deep);
+  --sketch-paper: var(--tokyo-night);
+  background-color: var(--tokyo-night);
+  color: var(--fg-default);
+}
+
+.band-night,
+.band-night-alt {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  color: var(--fg-default);
+}
+
+.band-night {
+  background-color: var(--tokyo-night);
+}
+
+.band-night-alt {
+  background-color: var(--tokyo-night-alt);
+}
+
+.tokyo-band-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.tokyo-band-eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-band-heading {
+  max-width: 44rem;
+  font-family: var(--tokyo-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-band-subhead {
+  max-width: 40rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-trust-strip {
+  background-color: var(--tokyo-night);
+  border-bottom: 1px solid var(--tokyo-line-faint);
+}
+
+/* Flatter cards on navy: hairline border, a rust top edge, no offset shadow. */
+.home-night :is(.service-card-teal, .service-card-sky, .service-card-gold) {
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.03);
+  box-shadow: none;
+}
+
+.home-night :is(.service-card-teal, .service-card-sky, .service-card-gold):hover {
+  border-color: var(--tokyo-line);
+  border-top-color: var(--tokyo-accent-bright);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- Hero --------------------------------------------------------------- */
+.tokyo-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--tokyo-night-deep);
+  color: var(--tokyo-ink);
+}
+
+.tokyo-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.tokyo-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+
+.tokyo-hero-slide[data-active="true"] {
+  opacity: 1;
+}
+
+/* Slow push-in while a slide is on screen. */
+.tokyo-hero-slide-image {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+  transition: transform 8s linear;
+}
+
+.tokyo-hero-slide[data-active="true"] .tokyo-hero-slide-image {
+  transform: scale(1);
+}
+
+.tokyo-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(16, 22, 30, 0.7) 0%,
+      rgba(16, 22, 30, 0.34) 45%,
+      rgba(16, 22, 30, 0.12) 70%,
+      rgba(16, 22, 30, 0.42) 100%),
+    linear-gradient(180deg,
+      rgba(16, 22, 30, 0.6) 0%,
+      rgba(16, 22, 30, 0) 22%,
+      rgba(16, 22, 30, 0) 52%,
+      rgba(27, 35, 46, 0.96) 100%);
+}
+
+.tokyo-hero-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-top: calc(4rem + clamp(2.5rem, 11vh, 7rem));
+  padding-bottom: 2.5rem;
+}
+
+.tokyo-hero-main {
+  display: flex;
+  max-width: 48rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.tokyo-hero-eyebrow,
+.tokyo-cta-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-hero-eyebrow::before,
+.tokyo-cta-eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  flex-shrink: 0;
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-hero-title {
+  font-family: var(--tokyo-display);
+  font-size: clamp(3.75rem, 10.5vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink);
+  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.25);
+}
+
+.tokyo-hero-title-line {
+  display: block;
+}
+
+/* Vertical 01–05 pager, flush with the right edge; the active number grows
+   and a hairline runs from it to the edge. */
+.tokyo-pager {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  transform: translateY(-50%);
+}
+
+.tokyo-pager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.tokyo-pager-btn {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.125rem 0 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.tokyo-pager-btn:hover,
+.tokyo-pager-btn[data-active="true"] {
+  color: var(--tokyo-ink);
+}
+
+.tokyo-pager-num {
+  min-width: 2ch;
+  line-height: 1;
+  transition: font-size 300ms ease;
+}
+
+.tokyo-pager-btn[data-active="true"] .tokyo-pager-num {
+  font-family: var(--tokyo-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.tokyo-pager-line {
+  width: clamp(2.5rem, 5vw, 5.5rem);
+  height: 1px;
+  background-color: var(--tokyo-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 400ms ease;
+}
+
+.tokyo-pager-btn[data-active="true"] .tokyo-pager-line {
+  transform: scaleX(1);
+}
+
+.tokyo-pager-toggle {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: var(--tokyo-ink);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.tokyo-pager-toggle:hover {
+  border-color: var(--tokyo-ink);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 767px) {
+  .tokyo-pager {
+    top: 5.25rem;
+    right: 1rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    transform: none;
+  }
+
+  .tokyo-pager-list {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .tokyo-pager-btn {
+    padding: 0.125rem 0.3rem;
+  }
+
+  .tokyo-pager-btn[data-active="true"] .tokyo-pager-num {
+    font-size: 1.125rem;
+  }
+
+  .tokyo-pager-line {
+    display: none;
+  }
+
+  .tokyo-pager-toggle {
+    margin-left: 0.25rem;
+  }
+}
+
+.tokyo-teasers-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tokyo-teasers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .tokyo-teasers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.tokyo-teaser {
+  display: flex;
+  max-width: 19rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.tokyo-teaser-body {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-more-link,
+.tokyo-view-all {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink);
+  transition: color 150ms ease;
+}
+
+.tokyo-more-link:hover,
+.tokyo-view-all:hover {
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-rule {
+  position: relative;
+  height: 1px;
+  background-color: var(--tokyo-line);
+}
+
+.tokyo-rule-accent {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 30%;
+  height: 3px;
+  background-color: var(--tokyo-accent);
+}
+
+@media (min-width: 768px) {
+  .tokyo-rule-accent {
+    width: calc((100% - 5rem) / 3);
+  }
+}
+
+/* ---- Featured projects rail -------------------------------------------- */
+.tokyo-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 75%;
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 2px;
+}
+
+.tokyo-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .tokyo-rail {
+    grid-auto-columns: calc((100% - 1.25rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tokyo-rail {
+    grid-auto-columns: calc((100% - 3 * 1.25rem) / 4);
+  }
+}
+
+.tokyo-rail-item {
+  scroll-snap-align: start;
+}
+
+.tokyo-card {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--tokyo-night-deep);
+  color: var(--tokyo-ink);
+}
+
+.tokyo-card-image {
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tokyo-card:hover .tokyo-card-image {
+  transform: scale(1.05);
+}
+
+.tokyo-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(16, 22, 30, 0.05) 35%,
+      rgba(16, 22, 30, 0.55) 68%,
+      rgba(16, 22, 30, 0.94) 100%);
+}
+
+.tokyo-card-body {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.5rem 1rem 1.25rem;
+  text-align: center;
+}
+
+.tokyo-card-title {
+  font-family: var(--tokyo-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.tokyo-card-caption {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tokyo-rail-footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .tokyo-view-all {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+  }
+}
+
+.tokyo-rail-controls {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.tokyo-rail-btn {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.25rem;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.tokyo-rail-btn:hover:not(:disabled) {
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-rail-btn:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.tokyo-rail-btn-line {
+  width: clamp(3rem, 8vw, 6.5rem);
+  height: 1px;
+  background-color: currentColor;
+}
+
+/* ---- Contact banner ---------------------------------------------------- */
+.tokyo-cta {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(40rem, 100svh, 56rem);
+  overflow: hidden;
+  background-color: var(--tokyo-night-deep);
+  color: var(--tokyo-ink);
+}
+
+/* Rainier's summit sits low-right and the Milky Way upper-left: anchor the
+   crop toward the bottom so the snowfield stays in frame on wide screens. */
+.tokyo-cta-bg {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 70%;
+}
+
+/* Starts at the band above's navy so the photo rises out of it. */
+.tokyo-cta-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg,
+      var(--tokyo-night-alt) 0%,
+      rgba(22, 29, 39, 0.35) 20%,
+      rgba(16, 22, 30, 0.1) 48%,
+      rgba(16, 22, 30, 0.78) 100%),
+    linear-gradient(90deg, rgba(16, 22, 30, 0.5) 0%, rgba(16, 22, 30, 0) 60%);
+}
+
+.tokyo-cta-inner {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-top: clamp(6rem, 12vw, 9rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.tokyo-cta-top {
+  position: relative;
+  display: flex;
+  max-width: 46rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.tokyo-cta-heading {
+  max-width: 15ch;
+  font-family: var(--tokyo-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.tokyo-cta-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-cta-play-ring {
+  display: inline-flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.tokyo-cta-play:hover .tokyo-cta-play-ring {
+  border-color: var(--tokyo-accent);
+  background-color: var(--tokyo-accent);
+  transform: scale(1.05);
+}
+
+.tokyo-cta-bottom {
+  display: grid;
+  align-items: end;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .tokyo-cta-bottom {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+  }
+}
+
+.tokyo-cta-info {
+  display: flex;
+  max-width: 27rem;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.tokyo-cta-body {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-cta-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tokyo-cta-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-cta-contact-link {
+  font-weight: 500;
+  color: var(--tokyo-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 4px;
+  transition:
+    color 150ms ease,
+    text-decoration-color 150ms ease;
+}
+
+.tokyo-cta-contact-link:hover {
+  color: var(--tokyo-accent-bright);
+  text-decoration-color: currentColor;
+}
+
+.tokyo-cta-socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tokyo-cta-social {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  color: var(--tokyo-ink);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.tokyo-cta-social:hover {
+  border-color: var(--tokyo-accent);
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-cta-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .tokyo-cta-cards {
+    grid-template-columns: repeat(2, 17rem);
+  }
+}
+
+.tokyo-cta-card {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 2px;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-cta-card-image {
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tokyo-cta-card:hover .tokyo-cta-card-image {
+  transform: scale(1.06);
+}
+
+.tokyo-cta-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 22, 30, 0.15) 0%, rgba(16, 22, 30, 0.7) 100%);
+}
+
+.tokyo-cta-card-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--tokyo-ink);
+  border-radius: 999px;
+  background-color: rgba(16, 22, 30, 0.25);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.tokyo-cta-card:hover .tokyo-cta-card-btn {
+  border-color: var(--tokyo-accent);
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-cta-card-label {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.85rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---- Khmer: no tracking or caps on Khmer script ------------------------ */
+html[lang="km"] :is(
+  .tokyo-nav-link,
+  .tokyo-header-action,
+  .tokyo-hero-eyebrow,
+  .tokyo-cta-eyebrow,
+  .tokyo-more-link,
+  .tokyo-view-all,
+  .tokyo-band-heading,
+  .tokyo-card-title,
+  .tokyo-cta-heading,
+  .tokyo-cta-card-label) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="km"] :is(.tokyo-band-heading, .tokyo-card-title, .tokyo-cta-heading) {
+  font-family: var(--font-kantumruy), sans-serif;
+  line-height: 1.4;
+}
+
+html[lang="km"] .tokyo-nav-link {
+  font-size: 0.8125rem;
+}
+
+/* ជា / រដ្ឋា: Kantumruy bold, one step smaller than the Oswald name. 1.05
+   keeps the two lines as tight as "CHEA / ROTHA" (line 1 has no subscript to
+   collide with); the bottom margin gives the stacked subscript in ដ្ឋ, which
+   hangs well below the baseline, room above the icon row. The selector
+   carries h1 to outrank the global html[lang="km"] h1 rule (line-height 1.35). */
+html[lang="km"] h1.tokyo-hero-title {
+  margin-bottom: 0.15em;
+  font-family: var(--font-kantumruy), "Noto Sans Khmer", sans-serif;
+  font-size: clamp(3.25rem, 9vw, 8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+/* ---- Reduced motion ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .tokyo-nav-indicator,
+  .tokyo-hero-slide,
+  .tokyo-hero-slide-image,
+  .tokyo-pager-num,
+  .tokyo-pager-line,
+  .tokyo-card-image,
+  .tokyo-cta-card-image,
+  .tokyo-cta-play-ring {
+    transition: none;
+  }
+
+  .tokyo-hero-slide-image,
+  .tokyo-hero-slide[data-active="true"] .tokyo-hero-slide-image,
+  .tokyo-card:hover .tokyo-card-image,
+  .tokyo-cta-card:hover .tokyo-cta-card-image,
+  .tokyo-cta-play:hover .tokyo-cta-play-ring {
+    transform: none;
+  }
+}
+
+/* ========================================================================== */
+/* TOKYO ABOUT — portrait card + editorial bio + numbered quick facts          */
+/* The portrait matches the project cards (2px corners, bottom scrim, caps     */
+/* name); the facts list reuses the hero pager's 01–05 numerals in rust.       */
+/* The copy runs the full column, edge-aligned with the header rule above.     */
+/* ========================================================================== */
+.tokyo-about-portrait {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--tokyo-night-deep);
+  color: var(--tokyo-ink);
+}
+
+/* Rust accent bar along the bottom edge, like the hero rule's accent. */
+.tokyo-about-portrait::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 28%;
+  height: 3px;
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-about-portrait-image {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.tokyo-about-portrait-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg,
+      rgba(16, 22, 30, 0) 50%,
+      rgba(16, 22, 30, 0.55) 74%,
+      rgba(16, 22, 30, 0.92) 100%);
+}
+
+.tokyo-about-portrait-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.5rem 1.5rem 1.6rem;
+}
+
+.tokyo-about-portrait-name {
+  font-family: var(--tokyo-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tokyo-about-portrait-meta {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-about-copy {
+  min-width: 0;
+}
+
+.tokyo-about-lead {
+  max-width: none;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--tokyo-accent);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-about-body {
+  max-width: none;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-about-lead a,
+.tokyo-about-body a {
+  color: var(--tokyo-ink);
+  text-decoration-color: var(--tokyo-accent-bright);
+  text-underline-offset: 0.2em;
+}
+
+.tokyo-about-facts {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--tokyo-line);
+}
+
+
+
+.tokyo-about-facts-title {
+  margin-bottom: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-about-fact {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--tokyo-line-faint);
+}
+
+.tokyo-about-fact-num {
+  font-family: var(--tokyo-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tokyo-accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.tokyo-about-fact-text {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-about-closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--tokyo-line);
+}
+
+.tokyo-about-closing-text {
+  flex: 1 1 28rem;
+  max-width: none;
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--tokyo-ink-soft);
+}
+
+html[lang="km"] .tokyo-about-portrait-name {
+  font-family: var(--font-kantumruy), "Noto Sans Khmer", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+html[lang="km"] .tokyo-about-portrait-meta,
+html[lang="km"] .tokyo-about-facts-title {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="km"] .tokyo-about-lead,
+html[lang="km"] .tokyo-about-body,
+html[lang="km"] .tokyo-about-fact-text,
+html[lang="km"] .tokyo-about-closing-text {
+  font-style: normal;
+  line-height: 1.85;
+  letter-spacing: 0;
+}
+
+/* ========================================================================== */
+/* VIBE MARQUEE — the 64 diagrams as one moving lane (Tech Stack idiom)        */
+/* ========================================================================== */
+.vibe-marquee {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  /* No card: the strip floats on the band, faded at both edges. */
+}
+
+.vibe-marquee-source {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vibe-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 3rem, black calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to right, transparent, black 3rem, black calc(100% - 3rem), transparent);
+}
+
+.vibe-marquee-track,
+.vibe-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Reuses the Tech Stack keyframes (translate to -50%: one full copy). */
+.vibe-marquee-track {
+  animation: tech-marquee-scroll 240s linear infinite;
+}
+
+.vibe-marquee-track-reverse {
+  animation: tech-marquee-scroll 130s linear infinite reverse;
+}
+
+.vibe-marquee-viewport:hover .vibe-marquee-track,
+.vibe-marquee-viewport:hover .vibe-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+.vibe-marquee-strip {
+  display: block;
+  flex-shrink: 0;
+  height: clamp(7rem, 10vw, 9.5rem);
+  width: auto;
+  /* aspect-ratio is set inline from the packed strip width. */
+  color: var(--fg-default);
+}
+
+.vibe-marquee-clone {
+  display: flex;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-marquee-viewport {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .vibe-marquee-track,
+  .vibe-marquee-track-reverse {
+    animation: none;
+    transform: none;
+  }
+
+  .vibe-marquee-clone {
+    display: none;
   }
 }

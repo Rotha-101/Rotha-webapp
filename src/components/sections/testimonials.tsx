@@ -15,11 +15,12 @@ export async function Testimonials() {
   return (
     <Section
       id="testimonials"
-      surface="soft"
+      surface="night-alt"
       labelledBy={headingId("testimonials")}
     >
       <Container>
         <BandHeader
+          variant="tokyo"
           id="testimonials"
           eyebrow={<Trans en={testimonials.header.eyebrow} km={km.eyebrow} />}
           heading={<Trans en={testimonials.header.heading} km={km.heading} />}

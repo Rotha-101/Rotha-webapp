@@ -4,7 +4,6 @@ import { AboutVibeSketch } from "@/components/primitives/about-vibe-sketch";
 import { BandHeader, headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
-import { SamuraiJapanQuote } from "@/components/primitives/samurai-japan-quote";
 import { Section } from "@/components/primitives/section";
 import { Text } from "@/components/primitives/text";
 import { Trans } from "@/components/primitives/trans";
@@ -32,7 +31,9 @@ function RichParagraph({
     <Text
       variant="body-md"
       className={cn(
-        lead ? tokens.overrides["about-lead"] : tokens.overrides["about-body"],
+        lead
+          ? tokens.overrides["tokyo-about-lead"]
+          : tokens.overrides["tokyo-about-body"],
         "text-pretty",
       )}
     >
@@ -50,75 +51,99 @@ function RichParagraph({
   );
 }
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+// Tokyo-editorial About: a flat portrait card captioned like the project
+// cards (caps name on a bottom gradient, rust accent bar), a larger lead line,
+// a numbered "quick facts" grid across the band (01–06, echoing the hero
+// pager), and a closing line that hands off to the contact banner.
 export async function About() {
   const { about } = await getSiteData();
   const km = TRANSLATIONS.km.about;
 
-  const kmParagraphs = [km.paragraph1, km.paragraph2, km.paragraph3, km.paragraph4].filter(
-    (paragraph): paragraph is string => Boolean(paragraph),
-  );
+  const kmParagraphs = [
+    km.paragraph1,
+    km.paragraph2,
+    km.paragraph3,
+    km.paragraph4,
+  ].filter((paragraph): paragraph is string => Boolean(paragraph));
+  const [leadEn, ...bodyEn] = about.paragraphs;
+  const [leadKm, ...bodyKm] = kmParagraphs;
 
   return (
-    <Section id="about" surface="canvas" labelledBy={headingId("about")}>
+    <Section id="about" surface="night" labelledBy={headingId("about")}>
       <Container>
         {/* about.header ships no subhead — reading one is a compile error. */}
         <BandHeader
+          variant="tokyo"
           id={about.header.id}
           eyebrow={<Trans en={about.header.eyebrow} km={km.eyebrow} />}
           heading={<Trans en={about.header.heading} km={km.heading} />}
         />
 
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
-          {/* Sticky from md up: the portrait stays in view beside the longer bio. */}
-          <div className="md:sticky md:top-24 md:col-span-4">
-            <figure className={tokens.overrides["about-portrait"]}>
-              {/* No fill prop: fill throws away the image's own width/height,
-                  leaving only the CSS aspect box to reserve space. With a plain
-                  static import both reserve it, so the layout cannot shift even
-                  if one breaks. */}
-              <div className={tokens.overrides["about-portrait-photo"]}>
-                <Image
-                  src={about.photo.src}
-                  alt={about.photo.alt}
-                  sizes="(min-width: 768px) 30vw, 100vw"
-                  placeholder="blur"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-
-              <figcaption className={tokens.overrides["about-portrait-caption"]}>
-                <span className={tokens.overrides["about-portrait-name"]}>
-                  <Trans
-                    en="Chea Rotha · Phnom Penh · ITC"
-                    km="ជា រដ្ឋា · រាជធានីភ្នំពេញ · ITC"
-                  />
+        <div className="mt-12 grid grid-cols-1 items-start gap-10 md:grid-cols-12 lg:gap-16">
+          {/* Left column: the portrait card, sized to sit beside the bio. */}
+          <div className="md:col-span-5 lg:col-span-4">
+            <figure className={tokens.overrides["tokyo-about-portrait"]}>
+              <Image
+                src={about.photo.src}
+                alt={about.photo.alt}
+                fill
+                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 100vw"
+                placeholder={about.photo.src.blurDataURL ? "blur" : "empty"}
+                className={tokens.overrides["tokyo-about-portrait-image"]}
+              />
+              <span
+                aria-hidden="true"
+                className={tokens.overrides["tokyo-about-portrait-scrim"]}
+              />
+              <figcaption
+                className={tokens.overrides["tokyo-about-portrait-caption"]}
+              >
+                <span className={tokens.overrides["tokyo-about-portrait-name"]}>
+                  <Trans en="Chea Rotha" km="ជា រដ្ឋា" />
                 </span>
-                {/* 誠 (makoto) = sincerity, a bushidō virtue. Decorative seal. */}
-                <span aria-hidden="true" lang="ja" className={tokens.overrides["about-hanko-seal"]}>
-                  誠
+                <span className={tokens.overrides["tokyo-about-portrait-meta"]}>
+                  <Trans en="Phnom Penh · ITC" km="រាជធានីភ្នំពេញ · ITC" />
                 </span>
               </figcaption>
             </figure>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-10 md:col-span-8">
-            <div className="lang-en flex max-w-prose flex-col gap-4">
-              {about.paragraphs.map((segments, idx) => (
+          {/* Right column: lead line, then the bio. */}
+          <div
+            className={cn(
+              tokens.overrides["tokyo-about-copy"],
+              "flex flex-col gap-5 md:col-span-7 lg:col-span-8",
+            )}
+          >
+            <div className="lang-en flex flex-col gap-5">
+              {leadEn ? <RichParagraph segments={leadEn} lead /> : null}
+              {bodyEn.map((segments) => (
                 <RichParagraph
                   key={paragraphKey(segments)}
                   segments={segments}
-                  lead={idx === 0}
                 />
               ))}
             </div>
-
-            <div className="lang-km flex max-w-prose flex-col gap-4">
-              {kmParagraphs.map((paragraph, idx) => (
+            <div className="lang-km flex flex-col gap-5">
+              {leadKm ? (
+                <Text
+                  variant="body-md"
+                  className={cn(
+                    tokens.overrides["tokyo-about-lead"],
+                    "text-pretty",
+                  )}
+                >
+                  {leadKm}
+                </Text>
+              ) : null}
+              {bodyKm.map((paragraph) => (
                 <Text
                   key={paragraph}
                   variant="body-md"
                   className={cn(
-                    idx === 0 ? tokens.overrides["about-lead"] : tokens.overrides["about-body"],
+                    tokens.overrides["tokyo-about-body"],
                     "text-pretty",
                   )}
                 >
@@ -126,17 +151,58 @@ export async function About() {
                 </Text>
               ))}
             </div>
-
-            <Text variant="body-md" className={cn("lang-en max-w-prose text-pretty", tokens.overrides["about-body"])}>
-              {about.closing}
-            </Text>
-            <Text variant="body-md" className={cn("lang-km max-w-prose text-pretty", tokens.overrides["about-body"])}>
-              {km.closing}
-            </Text>
           </div>
         </div>
 
-        <SamuraiJapanQuote layout="banner" />
+        {/* Quick facts: a 3-up grid under both columns keeps the band short. */}
+        <aside
+          aria-labelledby="about-facts-title"
+          className={cn(tokens.overrides["tokyo-about-facts"], "mt-12")}
+        >
+          <p
+            id="about-facts-title"
+            className={tokens.overrides["tokyo-about-facts-title"]}
+          >
+            <Trans
+              en={about.quickBitsLead.replace(/:$/, "")}
+              km={km.quickBitsLead.replace(/៖$/, "")}
+            />
+          </p>
+          <ol
+            role="list"
+            className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {about.quickBits.map((bit, index) => (
+              <li key={bit} className={tokens.overrides["tokyo-about-fact"]}>
+                <span
+                  aria-hidden="true"
+                  className={tokens.overrides["tokyo-about-fact-num"]}
+                >
+                  {pad(index + 1)}
+                </span>
+                <span className={tokens.overrides["tokyo-about-fact-text"]}>
+                  <Trans en={bit} km={km.quickBits[index] ?? bit} />
+                </span>
+              </li>
+            ))}
+          </ol>
+        </aside>
+
+        <div className={cn(tokens.overrides["tokyo-about-closing"], "mt-8")}>
+          <p className={tokens.overrides["tokyo-about-closing-text"]}>
+            <Trans en={about.closing} km={km.closing} />
+          </p>
+          <a
+            href="#contact"
+            className={cn(
+              tokens.overrides["tokyo-more-link"],
+              tokens.overrides["focus-ring-inline"],
+            )}
+          >
+            <Trans en="Let's talk" km={TRANSLATIONS.km.nav.cta} />
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
 
         <AboutVibeSketch />
       </Container>

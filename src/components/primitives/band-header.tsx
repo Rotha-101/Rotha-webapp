@@ -16,6 +16,9 @@ export type BandHeaderProps = {
   heading: ReactNode;
   subhead?: ReactNode;
   align?: "left" | "center";
+  /** "tokyo": the home page's centered small subtitle over a condensed caps
+      heading (reference "Visit Tokyo" layout). Always centered. */
+  variant?: "sketch" | "tokyo";
   className?: string;
 };
 
@@ -25,8 +28,23 @@ export function BandHeader({
   heading,
   subhead,
   align = "left",
+  variant = "sketch",
   className,
 }: BandHeaderProps) {
+  if (variant === "tokyo") {
+    return (
+      <div className={cn(tokens.overrides["tokyo-band-header"], className)}>
+        <span className={tokens.overrides["tokyo-band-eyebrow"]}>{eyebrow}</span>
+        <h2 id={headingId(id)} className={tokens.overrides["tokyo-band-heading"]}>
+          {heading}
+        </h2>
+        {subhead ? (
+          <p className={tokens.overrides["tokyo-band-subhead"]}>{subhead}</p>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(

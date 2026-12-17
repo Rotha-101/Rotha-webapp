@@ -1,4 +1,4 @@
-import { Kantumruy_Pro, Yomogi, Yuji_Boku } from "next/font/google";
+import { Kantumruy_Pro, Oswald, Yomogi, Yuji_Boku } from "next/font/google";
 
 export const fontKhmer = Kantumruy_Pro({
   variable: "--font-kantumruy",
@@ -35,4 +35,15 @@ export const fontJapanSketch = Yomogi({
   preload: false,
   adjustFontFallback: false,
   fallback: ["Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "serif"],
+});
+
+// Tall condensed display face for the Tokyo-editorial home page: the giant
+// hero name, band headings and the contact banner. Latin only, so it preloads
+// cheaply; Khmer copy keeps Kantumruy via the html[lang="km"] overrides.
+export const fontTokyoDisplay = Oswald({
+  variable: "--font-tokyo-display",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["500", "600", "700"],
+  fallback: ["Arial Narrow", "Roboto Condensed", "Impact", "sans-serif"],
 });

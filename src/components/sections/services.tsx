@@ -29,9 +29,10 @@ export function Services() {
   const km = TRANSLATIONS.km.capabilities;
 
   return (
-    <Section id="services" surface="soft" labelledBy={headingId("services")}>
+    <Section id="services" surface="night-alt" labelledBy={headingId("services")}>
       <Container>
         <BandHeader
+          variant="tokyo"
           id={CAPABILITIES.header.id}
           eyebrow={<Trans en={CAPABILITIES.header.eyebrow} km={km.eyebrow} />}
           heading={<Trans en={CAPABILITIES.header.heading} km={km.heading} />}

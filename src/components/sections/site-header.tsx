@@ -4,7 +4,6 @@ import { HeaderNav } from "@/components/islands/header-nav";
 import { LanguageSwitcher } from "@/components/islands/language-switcher";
 import { MobileNav } from "@/components/islands/mobile-nav";
 import { ThemeToggle } from "@/components/islands/theme-toggle";
-import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
 import { Trans } from "@/components/primitives/trans";
@@ -67,64 +66,66 @@ export async function SiteHeader() {
   };
 
   return (
-    // The hairline is always on. Showing it only after scroll would cost a
-    // client component with a scroll listener, and a page opened part-way
-    // down would render wrong until the first scroll event.
-    <header
-      className={cn(
-        "sticky top-0 z-40 w-full",
-        tokens.components["top-nav"],
-        tokens.overrides["hairline-bottom"],
-      )}
-    >
-      {/* h-full, not a second h-16: the height comes from the top-nav token. */}
-      <Container className="flex h-full items-center justify-between gap-4">
-        <Link
-          href={NAV.wordmark.href}
-          variant="unstyled"
-          aria-label="Chea Rotha — Home"
-          className={cn(
-            tokens.overrides["wordmark-avatar"],
-            tokens.overrides["focus-ring"],
-          )}
-        >
-          {avatarMark}
-        </Link>
-
-        <HeaderNav links={bilingualLinks} landmarkLabel={NAV.landmarkLabel} />
-
-        <div className="flex items-center gap-2">
-          <LanguageSwitcher />
-          <ThemeToggle />
-
-          {/* Raw <a download>, not Link: the CV must download, not navigate,
-              and Link has no download prop. */}
-          <Button
-            variant="secondary"
-            asChild
-            className={cn("hidden lg:inline-flex", tokens.overrides["header-action"])}
+    // Transparent over every page's photo hero, solid navy once scrolled
+    // (HeaderScrollState sets data-scrolled; globals.css also makes it solid
+    // on pages without a photo hero). Always dark-scoped: its text sits on a
+    // photo or on navy, never on the light canvas.
+    <header id="site-header" data-theme="dark" className={tokens.overrides["site-header"]}>
+      <Container className="h-full">
+        <div className={tokens.overrides["site-header-inner"]}>
+          <Link
+            href={NAV.wordmark.href}
+            variant="unstyled"
+            aria-label="Chea Rotha — Home"
+            className={cn(tokens.overrides["tokyo-brand"], tokens.overrides["focus-ring"])}
           >
-            <a href={NAV.cv.href} download>
+            <span className={tokens.overrides["tokyo-brand-avatar"]}>{avatarMark}</span>
+            <span aria-hidden="true" className={tokens.overrides["tokyo-brand-text"]}>
+              Chea Rotha
+            </span>
+          </Link>
+
+          <HeaderNav links={bilingualLinks} landmarkLabel={NAV.landmarkLabel} />
+
+          <div className={tokens.overrides["tokyo-header-actions"]}>
+            <LanguageSwitcher />
+            <ThemeToggle />
+
+            {/* Raw <a download>, not Link: the CV must download, not navigate,
+                and Link has no download prop. Both actions stay >= 24px tall
+                (WCAG 2.5.8 AA). */}
+            <a
+              href={NAV.cv.href}
+              download
+              className={cn(
+                tokens.overrides["tokyo-header-action"],
+                tokens.overrides["tokyo-header-action-cv"],
+                tokens.overrides["focus-ring"],
+              )}
+            >
               {bilingualCv.label}
             </a>
-          </Button>
-          <Button
-            variant="primary"
-            asChild
-            className={cn("hidden md:inline-flex", tokens.overrides["header-action"])}
-          >
-            <a href={NAV.cta.href}>{bilingualCta.label}</a>
-          </Button>
-          <MobileNav
-            wordmark={bilingualWordmark}
-            links={bilingualLinks}
-            cv={bilingualCv}
-            cta={bilingualCta}
-            openLabel={NAV.menuOpenLabel}
-            closeLabel={NAV.menuCloseLabel}
-            title={NAV.menuTitle}
-            className="md:hidden"
-          />
+            <a
+              href={NAV.cta.href}
+              className={cn(
+                tokens.overrides["tokyo-header-action"],
+                tokens.overrides["tokyo-header-action-cta"],
+                tokens.overrides["focus-ring"],
+              )}
+            >
+              {bilingualCta.label}
+            </a>
+            <MobileNav
+              wordmark={bilingualWordmark}
+              links={bilingualLinks}
+              cv={bilingualCv}
+              cta={bilingualCta}
+              openLabel={NAV.menuOpenLabel}
+              closeLabel={NAV.menuCloseLabel}
+              title={NAV.menuTitle}
+              className="md:hidden"
+            />
+          </div>
         </div>
       </Container>
     </header>

@@ -278,3 +278,34 @@ export function resolveMediaAsset(
     isPlaceholder: true,
   };
 }
+
+/**
+ * Home hero slideshow, in pager order (01–05). Slide 01 is the LCP image and
+ * the only one fetched eagerly; the others crossfade in from the island.
+ */
+export const HERO_SLIDES: readonly PlaceholderSpec[] = [
+  JAPAN_TAB_BACKDROPS.home,
+  JAPAN_TAB_BACKDROPS.projects,
+  JAPAN_TAB_BACKDROPS.articles,
+  JAPAN_TAB_BACKDROPS.courses,
+  JAPAN_TAB_BACKDROPS.research,
+] as const;
+
+/**
+ * Night-sky backdrop behind the home contact banner: the full-resolution
+ * 9504×6336 original (8K+). Never append Pexels' ?w= resizing here — the
+ * banner renders it through the next/image optimizer, which serves every
+ * screen a WebP at its own width (up to 3840) from this one source.
+ */
+export const HOME_CTA_BACKDROP: PlaceholderSpec = {
+  src: "https://images.pexels.com/photos/5707110/pexels-photo-5707110.jpeg",
+  alt: "Milky Way rising over the snow-capped summit of Mount Rainier at night",
+  width: 9504,
+  height: 6336,
+};
+
+/** Thumbnails for the two action cards in the home contact banner. */
+export const HOME_CTA_CARDS = {
+  cv: JAPAN_TAB_BACKDROPS.tutorials,
+  projects: JAPAN_TAB_BACKDROPS.courses,
+} as const satisfies Record<string, PlaceholderSpec>;

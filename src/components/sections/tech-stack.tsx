@@ -20,9 +20,10 @@ export async function TechStack() {
   const leadSpansFullRow = tech.groups.length % 2 === 1;
 
   return (
-    <Section id="stack" surface="soft" labelledBy={headingId("stack")}>
+    <Section id="stack" surface="night-alt" labelledBy={headingId("stack")}>
       <Container>
         <BandHeader
+          variant="tokyo"
           id="stack"
           eyebrow={<Trans en={tech.header.eyebrow} km={km.eyebrow} />}
           heading={<Trans en={tech.header.heading} km={km.heading} />}
