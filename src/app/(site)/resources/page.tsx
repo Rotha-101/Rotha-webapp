@@ -10,16 +10,12 @@ import type { Metadata } from "next";
 import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
 import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
 import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
-import {
-  JapanScenicShowcase,
-  type JapanShowcaseSlide,
-} from "@/components/islands/japan-scenic-showcase";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { HubHeader } from "@/components/sections/hub-header";
+import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listLearningResources } from "@/lib/cms/admin-queries";
@@ -48,7 +44,9 @@ const getIcon = (cat: string) => {
   }
 };
 
-export default async function LearningResourcesPage({ searchParams }: PageProps) {
+export default async function LearningResourcesPage({
+  searchParams,
+}: PageProps) {
   const resolved = searchParams ? await searchParams : {};
   const activeType = resolved.category || "";
   const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
@@ -66,34 +64,6 @@ export default async function LearningResourcesPage({ searchParams }: PageProps)
         r.category.toLowerCase().includes(search),
     );
   }
-
-  const backdrop = JAPAN_TAB_BACKDROPS.resources;
-  const RESOURCE_SHORT_LABELS: Record<string, string> = {
-    "Pandas & NumPy Time-Series Cheatsheet": "Pandas Guide",
-    "Open Power System Data — Grid & Renewable Generation": "Power Datasets",
-    "Forecasting: Principles and Practice (Hyndman & Athanasopoulos)": "FPP3 Book",
-    "Scikit-Learn Model Evaluation & Pipeline Guide": "Sklearn Pipelines",
-  };
-
-  const showcaseSlides: JapanShowcaseSlide[] = allResources
-    .slice(0, 4)
-    .map((item, idx) => ({
-      id: item.id,
-      shortLabel:
-        RESOURCE_SHORT_LABELS[item.title] ||
-        item.title.split(" ").slice(0, 2).join(" ") ||
-        `Resource ${idx + 1}`,
-      title: item.title,
-      summary: item.description,
-      sectionHeading: `${item.category.toUpperCase()} · ${item.isFree ? "Free Open Access" : "Premium Reference"}`,
-      sectionBody:
-        "Vetted directly for applied econometric forecasting, Python data pipelines, and energy grid research workflows.",
-      footerLead: `Curated Toolkit #${idx + 1} — `,
-      footerHighlight: "Browse full library ↓",
-      ctaHref: "#directory",
-      backdropSrc: backdrop.src,
-      backdropAlt: backdrop.alt,
-    }));
 
   const CATEGORIES = [
     { label: "All Resources", slug: "", count: allResources.length },
@@ -121,34 +91,24 @@ export default async function LearningResourcesPage({ searchParams }: PageProps)
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      {showcaseSlides.length > 0 ? (
-        <JapanScenicShowcase
-          brandMark="resources."
-          ariaLabel="Curated learning resources showcase"
-          topLinks={[
-            { label: "Toolkit Index", href: "#directory" },
-            { label: "Tutorials", href: "/tutorials" },
-            { label: "Courses", href: "/courses" },
-          ]}
-          slides={showcaseSlides}
-        />
-      ) : null}
+      <TokyoPageHero
+        eyebrow="Resources"
+        title="Developer & Data Scientist Resources"
+        summary="A vetted index of high-utility cheatsheets, global energy and macro datasets, quantitative textbooks, and modeling toolkits."
+        stats={[
+          { label: "Verified resources", value: allResources.length },
+          {
+            label: "Open access",
+            value: allResources.filter((r) => r.isFree).length,
+          },
+        ]}
+        backdrop={JAPAN_TAB_BACKDROPS.resources}
+      />
 
       <section id="directory" className="scroll-mt-16">
-        <Container className="py-12 sm:py-16 flex flex-col gap-10">
-          <HubHeader
-            variant="sketch"
-            eyebrow="Resources"
-            eyebrowNote="Verified Toolkits, Open Datasets & Literature"
-            title="Developer & Data Scientist Resources"
-            description="A vetted index of high-utility cheatsheets, global energy and macro datasets, quantitative textbooks, and modeling toolkits."
-            stats={[
-              { label: "Verified resources", value: allResources.length },
-              { label: "Open access", value: allResources.filter((r) => r.isFree).length },
-            ]}
-          />
-
+        <Container className="flex flex-col gap-10 py-12 sm:py-16">
           <HubFilterBar
+            variant="tokyo"
             baseHref="/resources#directory"
             activeCategory={activeType}
             categories={CATEGORIES}
@@ -158,6 +118,7 @@ export default async function LearningResourcesPage({ searchParams }: PageProps)
 
           {resources.length === 0 ? (
             <EmptyStatePanel
+              variant="tokyo"
               title="No resources match your filter"
               description="Reset the category filter or search for Pandas, Statsmodels, or Power Data."
               resetHref="/resources#directory"
@@ -188,7 +149,9 @@ export default async function LearningResourcesPage({ searchParams }: PageProps)
                       <div className="flex flex-col gap-3">
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className={tokens.overrides["service-icon-box"]}>
+                            <span
+                              className={tokens.overrides["service-icon-box"]}
+                            >
                               <Icon icon={getIcon(item.category)} />
                             </span>
                             <Badge>{item.category}</Badge>
@@ -202,7 +165,11 @@ export default async function LearningResourcesPage({ searchParams }: PageProps)
                           {item.title}
                         </Text>
 
-                        <Text variant="body-sm" tone="muted" className="text-pretty">
+                        <Text
+                          variant="body-sm"
+                          tone="muted"
+                          className="text-pretty"
+                        >
                           {item.description}
                         </Text>
                       </div>

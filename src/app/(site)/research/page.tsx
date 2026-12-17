@@ -5,16 +5,12 @@ import NextLink from "next/link";
 import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
 import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
 import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
-import {
-  JapanScenicShowcase,
-  type JapanShowcaseSlide,
-} from "@/components/islands/japan-scenic-showcase";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { HubHeader } from "@/components/sections/hub-header";
+import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listResearchPapers } from "@/lib/cms/admin-queries";
@@ -30,12 +26,6 @@ export const metadata: Metadata = {
 interface PageProps {
   searchParams?: Promise<{ category?: string; search?: string }>;
 }
-
-const PAPER_SHORT_LABELS: Record<string, string> = {
-  "longitudinal-degradation-modeling-utility-scale-lfp-bess": "LFP BESS Study",
-  "macroeconomic-forecasting-hybrid-machine-learning-cambodia": "Inflation ML",
-  "multivariate-geospatial-crop-yield-prediction-southeast-asia": "Geospatial ML",
-};
 
 export default async function ResearchHubPage({ searchParams }: PageProps) {
   const resolved = searchParams ? await searchParams : {};
@@ -61,83 +51,62 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
   }
 
   const ordered = [...papers].sort(
-    (a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
   );
-  const backdrop = JAPAN_TAB_BACKDROPS.research;
   const showcaseOrdered = [...allPapers].sort(
-    (a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
   );
 
-  const showcaseSlides: JapanShowcaseSlide[] = showcaseOrdered
-    .slice(0, 4)
-    .map((paper, idx) => ({
-      id: paper.id,
-      shortLabel:
-        PAPER_SHORT_LABELS[paper.slug] ||
-        paper.category.split(" ").slice(0, 2).join(" ") ||
-        `Paper ${idx + 1}`,
-      title: paper.title,
-      summary: paper.abstract.slice(0, 240).trimEnd() + "...",
-      sectionHeading: paper.publicationVenue || "Technical Research Series",
-      sectionBody:
-        paper.subtitle ||
-        `Authors: ${paper.authors.join(", ")} · ${paper.affiliations.join(" · ")}`,
-      footerLead: `${paper.doi ? `DOI ${paper.doi} · ` : ""}${formatEditorialDate(paper.publishedAt)} — `,
-      footerHighlight: `Read full paper (${paper.readingTimeMinutes} min) →`,
-      ctaHref: `/research/${paper.slug}`,
-      backdropSrc: paper.coverUrl || backdrop.src,
-      backdropAlt: backdrop.alt,
-    }));
+  const top = showcaseOrdered[0];
+  const featured = top
+    ? { title: top.title, href: `/research/${top.slug}` as const }
+    : undefined;
 
   const CATEGORIES = [
     { label: "All Publications", slug: "", count: allPapers.length },
     {
       label: "Energy Storage & BESS",
       slug: "storage",
-      count: allPapers.filter((p) => p.category.toLowerCase().includes("storage")).length,
+      count: allPapers.filter((p) =>
+        p.category.toLowerCase().includes("storage"),
+      ).length,
     },
     {
       label: "Time Series & Econometrics",
       slug: "econometrics",
-      count: allPapers.filter((p) => p.category.toLowerCase().includes("econometrics")).length,
+      count: allPapers.filter((p) =>
+        p.category.toLowerCase().includes("econometrics"),
+      ).length,
     },
     {
       label: "Applied ML",
       slug: "machine learning",
-      count: allPapers.filter((p) => p.category.toLowerCase().includes("machine learning")).length,
+      count: allPapers.filter((p) =>
+        p.category.toLowerCase().includes("machine learning"),
+      ).length,
     },
   ];
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      {showcaseSlides.length > 0 ? (
-        <JapanScenicShowcase
-          brandMark="research."
-          ariaLabel="Published engineering research papers showcase"
-          topLinks={[
-            { label: "Publications", href: "#directory" },
-            { label: "Projects", href: "/projects" },
-            { label: "Articles", href: "/articles" },
-          ]}
-          slides={showcaseSlides}
-        />
-      ) : null}
+      <TokyoPageHero
+        eyebrow="Research"
+        title="Research Publications & Engineering Studies"
+        summary="Empirical investigations into high-frequency LFP battery degradation dynamics, hybrid macroeconomic forecasting, and geospatial machine learning."
+        stats={[
+          { label: "Published studies", value: allPapers.length },
+          { label: "Open preprints", value: allPapers.length },
+        ]}
+        backdrop={JAPAN_TAB_BACKDROPS.research}
+        featured={featured}
+      />
 
       <section id="directory" className="scroll-mt-16">
-        <Container className="py-12 sm:py-16 flex flex-col gap-10">
-          <HubHeader
-            variant="sketch"
-            eyebrow="Research"
-            eyebrowNote="Peer-Reviewed & Technical Working Papers"
-            title="Research Publications & Engineering Studies"
-            description="Empirical investigations into high-frequency LFP battery degradation dynamics, hybrid macroeconomic forecasting, and geospatial machine learning."
-            stats={[
-              { label: "Published studies", value: allPapers.length },
-              { label: "Open preprints", value: allPapers.length },
-            ]}
-          />
-
+        <Container className="flex flex-col gap-10 py-12 sm:py-16">
           <HubFilterBar
+            variant="tokyo"
             baseHref="/research#directory"
             activeCategory={activeCategory}
             categories={CATEGORIES}
@@ -147,6 +116,7 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
 
           {ordered.length === 0 ? (
             <EmptyStatePanel
+              variant="tokyo"
               title="No research studies match your filter"
               description="Clear the topic filter or search for BESS, SARIMAX, or Geospatial."
               resetHref="/research#directory"
@@ -167,7 +137,10 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                       "flex h-full flex-col",
                     )}
                   >
-                    <NextLink href={`/research/${paper.slug}`} className="block">
+                    <NextLink
+                      href={`/research/${paper.slug}`}
+                      className="block"
+                    >
                       <EditorialMediaFrame
                         src={media.src}
                         alt={media.alt}
@@ -181,8 +154,16 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             {paper.featured ? (
-                              <span className={tokens.overrides["project-featured-badge"]}>
-                                <span className={tokens.overrides["availability-dot"]} />
+                              <span
+                                className={
+                                  tokens.overrides["project-featured-badge"]
+                                }
+                              >
+                                <span
+                                  className={
+                                    tokens.overrides["availability-dot"]
+                                  }
+                                />
                                 Featured Study
                               </span>
                             ) : null}
@@ -203,7 +184,11 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                         </NextLink>
 
                         {paper.subtitle ? (
-                          <Text variant="body-sm" tone="muted" className="text-pretty">
+                          <Text
+                            variant="body-sm"
+                            tone="muted"
+                            className="text-pretty"
+                          >
                             {paper.subtitle}
                           </Text>
                         ) : null}
@@ -222,7 +207,9 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                           <ul role="list" className="flex flex-wrap gap-1.5">
                             {paper.keywords.slice(0, 4).map((kw) => (
                               <li key={kw}>
-                                <span className={tokens.overrides["badge-code"]}>
+                                <span
+                                  className={tokens.overrides["badge-code"]}
+                                >
                                   #{kw}
                                 </span>
                               </li>
@@ -237,7 +224,8 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
                           )}
                         >
                           <span className={tokens.overrides["card-meta"]}>
-                            {paper.authors[0]} · {formatEditorialDate(paper.publishedAt)}
+                            {paper.authors[0]} ·{" "}
+                            {formatEditorialDate(paper.publishedAt)}
                           </span>
 
                           <div className="flex items-center gap-2">

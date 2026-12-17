@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { ArticleCard } from "@/components/data-display/article-card";
 import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
-import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
+import { TokyoDetailHero } from "@/components/data-display/tokyo-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
 import { Container } from "@/components/primitives/container";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
@@ -58,7 +58,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <JapanDetailHero
+      <TokyoDetailHero
         backHref="/articles"
         backLabel="Back to Articles"
         eyebrow={`${article.categoryName || "Engineering"} · ${article.readingTimeMinutes} min read`}
@@ -118,7 +118,6 @@ export default async function ArticleDetailPage({ params }: PageProps) {
                   key={rel.id}
                   article={rel}
                   index={idx}
-                  variant="sketch"
                   sizes="(min-width: 768px) 50vw, 100vw"
                 />
               ))}

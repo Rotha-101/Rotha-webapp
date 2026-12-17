@@ -1,6 +1,5 @@
 import { BRAND_GLYPHS } from "@/components/icons/brand";
 import { Container } from "@/components/primitives/container";
-import { FooterSketchBackdrop } from "@/components/primitives/footer-sketch-backdrop";
 import { Link } from "@/components/primitives/link";
 import { SocialList } from "@/components/primitives/social-list";
 import { Text } from "@/components/primitives/text";
@@ -61,13 +60,12 @@ export async function SiteFooter() {
   return (
     <footer
       aria-label={footer.landmarkLabel}
-      className={cn(tokens.components["footer"], tokens.overrides["footer-sketch"])}
+      className={cn(tokens.components["footer"], tokens.overrides["tokyo-footer"])}
     >
-      <FooterSketchBackdrop />
-      <Container className={tokens.overrides["footer-content"]}>
+      <Container className={tokens.overrides["tokyo-footer-content"]}>
         <div className={tokens.layout["footer-grid"]}>
           <div className="flex flex-col items-start gap-4">
-            <p className={tokens.overrides["wordmark-dark"]}>
+            <p className={tokens.overrides["tokyo-footer-wordmark"]}>
               {footer.brand.wordmark}
             </p>
             <Text
@@ -80,7 +78,7 @@ export async function SiteFooter() {
             <Text variant="body-sm" tone="on-dark-soft">
               <Trans en={footer.brand.location} km={km.location} />
             </Text>
-            <p className={tokens.overrides["availability-pill-dark"]}>
+            <p className={tokens.overrides["tokyo-footer-availability"]}>
               <span
                 aria-hidden="true"
                 className={
@@ -117,7 +115,7 @@ export async function SiteFooter() {
 
             return (
               <div key={column.id} className="flex flex-col items-start gap-4">
-                <h2 className={tokens.overrides["footer-heading"]}>
+                <h2 className={tokens.overrides["tokyo-footer-heading"]}>
                   <Trans
                     en={column.heading}
                     km={FOOTER_HEADINGS_KM[column.id] ?? column.heading}

@@ -9,9 +9,12 @@ import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 
-import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
+import { TokyoDetailHero } from "@/components/data-display/tokyo-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
-import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
+import {
+  QuizIsland,
+  type QuizQuestion,
+} from "@/components/islands/quiz-island";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { Card } from "@/components/primitives/card";
@@ -29,7 +32,9 @@ interface PageProps {
   searchParams?: Promise<{ lesson?: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const data = await getCourseWithCurriculum(slug);
   if (!data) return { title: "Course Not Found" };
@@ -58,7 +63,7 @@ export default async function CourseDetailPage({
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <JapanDetailHero
+      <TokyoDetailHero
         backHref={activeLesson ? `/courses/${course.slug}` : "/courses"}
         backLabel={activeLesson ? "Back to Syllabus" : "Back to Courses"}
         eyebrow={`${course.category} · ${course.difficulty.toUpperCase()}`}
@@ -73,7 +78,7 @@ export default async function CourseDetailPage({
         backdropAlt={backdrop.alt}
       />
 
-      <Container className="py-10 sm:py-14 max-w-5xl flex flex-col gap-10">
+      <Container className="flex max-w-5xl flex-col gap-10 py-10 sm:py-14">
         {activeLesson ? (
           <div className="flex flex-col gap-8">
             <RichMarkdown content={activeLesson.content} />
@@ -119,8 +124,14 @@ export default async function CourseDetailPage({
           </div>
         ) : (
           <div className="flex flex-col gap-10">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card surface="muted" className="p-6 flex flex-col gap-4">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <Card
+                surface="muted"
+                className={cn(
+                  "flex flex-col gap-4 p-6",
+                  tokens.overrides["tokyo-panel"],
+                )}
+              >
                 <Text as="h2" variant="title-md">
                   Learning Objectives
                 </Text>
@@ -130,7 +141,7 @@ export default async function CourseDetailPage({
                       key={obj}
                       className="flex items-start gap-2.5 text-sm text-fg-muted"
                     >
-                      <span className="shrink-0 mt-0.5 text-success">
+                      <span className="mt-0.5 shrink-0 text-success">
                         <Icon icon={CheckCircleIcon} />
                       </span>
                       <span>{obj}</span>
@@ -139,7 +150,13 @@ export default async function CourseDetailPage({
                 </ul>
               </Card>
 
-              <Card surface="muted" className="p-6 flex flex-col gap-4">
+              <Card
+                surface="muted"
+                className={cn(
+                  "flex flex-col gap-4 p-6",
+                  tokens.overrides["tokyo-panel"],
+                )}
+              >
                 <Text as="h2" variant="title-md">
                   Prerequisites & Target Stack
                 </Text>
@@ -172,7 +189,10 @@ export default async function CourseDetailPage({
                   <Card
                     key={ch.id}
                     surface="outlined"
-                    className="p-6 flex flex-col gap-4"
+                    className={cn(
+                      "flex flex-col gap-4 p-6",
+                      tokens.overrides["tokyo-panel"],
+                    )}
                   >
                     <div
                       className={cn(
@@ -199,7 +219,7 @@ export default async function CourseDetailPage({
                           <NextLink
                             href={`/courses/${course.slug}?lesson=${lesson.slug}`}
                             className={cn(
-                              "flex items-center justify-between p-3.5 rounded-md border border-line",
+                              "flex items-center justify-between rounded-md border border-line p-3.5",
                               tokens.overrides["button-secondary-hover"],
                             )}
                           >

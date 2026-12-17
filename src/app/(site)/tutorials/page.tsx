@@ -5,14 +5,10 @@ import NextLink from "next/link";
 import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
 import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
 import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
-import {
-  JapanScenicShowcase,
-  type JapanShowcaseSlide,
-} from "@/components/islands/japan-scenic-showcase";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { HubHeader } from "@/components/sections/hub-header";
+import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listTutorials } from "@/lib/cms/admin-queries";
@@ -43,12 +39,6 @@ interface PageProps {
   searchParams?: Promise<{ category?: string; search?: string }>;
 }
 
-const TRACK_LABELS: Record<string, string> = {
-  "python-data-science": "Python & ML",
-  "time-series-forecasting": "Time Series",
-  "scada-bess-analytics": "SCADA & BESS",
-};
-
 export default async function TutorialsHubPage({ searchParams }: PageProps) {
   const resolved = searchParams ? await searchParams : {};
   const activeLevel = resolved.category || "";
@@ -68,21 +58,10 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
     );
   }
 
-  const backdrop = JAPAN_TAB_BACKDROPS.tutorials;
-  const showcaseSlides: JapanShowcaseSlide[] = allTutorials.map((tut, idx) => ({
-    id: tut.id,
-    shortLabel: TRACK_LABELS[tut.slug] || tut.category || `Track ${idx + 1}`,
-    title: tut.title,
-    summary: tut.description,
-    sectionHeading: `Interactive Curriculum · ${tut.difficulty.toUpperCase()}`,
-    sectionBody:
-      "Every chapter pairs concise mathematical explanations with runnable Python blocks, expected terminal outputs, and interactive comprehension quizzes.",
-    footerLead: `${tut.category} Track — `,
-    footerHighlight: "Start interactive lessons →",
-    ctaHref: `/tutorials/${tut.slug}`,
-    backdropSrc: backdrop.src,
-    backdropAlt: backdrop.alt,
-  }));
+  const top = allTutorials[0];
+  const featured = top
+    ? { title: top.title, href: `/tutorials/${top.slug}` as const }
+    : undefined;
 
   const filterTabs = [
     { label: "All Levels", slug: "", count: allTutorials.length },
@@ -105,35 +84,22 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      {showcaseSlides.length > 0 ? (
-        <JapanScenicShowcase
-          brandMark="tutorials."
-          ariaLabel="Interactive programming tutorials showcase"
-          topLinks={[
-            { label: "Tracks", href: "#directory" },
-            { label: "Courses", href: "/courses" },
-            { label: "Articles", href: "/articles" },
-          ]}
-          slides={showcaseSlides}
-        />
-      ) : null}
+      <TokyoPageHero
+        eyebrow="Tutorials"
+        title="Practical Interactive Tracks"
+        summary="Self-paced technical chapters built for applied data scientists—complete with annotated Python snippets, expected console outputs, and knowledge checks."
+        stats={[
+          { label: "learning tracks", value: allTutorials.length },
+          { label: "format", value: "Code + Quiz" },
+        ]}
+        backdrop={JAPAN_TAB_BACKDROPS.tutorials}
+        featured={featured}
+      />
 
       <section id="directory" className="scroll-mt-16">
-        <Container className="py-12 sm:py-16 flex flex-col gap-10">
-          <HubHeader
-            variant="sketch"
-            eyebrow="Tutorials"
-            eyebrowNote="Step-by-Step Interactive Curriculum."
-            title="Practical Interactive Tracks"
-            description="Self-paced technical chapters built for applied data scientists—complete with annotated Python snippets, expected console outputs, and knowledge checks."
-            stats={[
-              { label: "learning tracks", value: allTutorials.length },
-              { label: "format", value: "Code + Quiz" },
-            ]}
-          />
-
+        <Container className="flex flex-col gap-10 py-12 sm:py-16">
           <HubFilterBar
-            variant="sketch"
+            variant="tokyo"
             baseHref="/tutorials#directory"
             activeCategory={activeLevel}
             categories={filterTabs}
@@ -143,7 +109,7 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
 
           {tutorials.length === 0 ? (
             <EmptyStatePanel
-              variant="sketch"
+              variant="tokyo"
               title="No tutorials match your filter"
               description="Reset the difficulty filter or try searching for Python, Time Series, or BESS."
               resetHref="/tutorials#directory"
@@ -177,7 +143,11 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                       )}
                       aria-label={tut.title}
                     >
-                      <div className={tokens.overrides["tutorial-notebook-media-inner"]}>
+                      <div
+                        className={
+                          tokens.overrides["tutorial-notebook-media-inner"]
+                        }
+                      >
                         <EditorialMediaFrame
                           src={media.src}
                           alt={media.alt}
@@ -191,21 +161,33 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className={tokens.overrides["tutorial-notebook-track"]}>
+                            <span
+                              className={
+                                tokens.overrides["tutorial-notebook-track"]
+                              }
+                            >
                               {String(idx + 1).padStart(2, "0")}
                             </span>
                             <span className={palette.icon}>
                               <Icon
                                 icon={
-                                  tut.icon === "LineChart" ? GraphIcon : CodeIcon
+                                  tut.icon === "LineChart"
+                                    ? GraphIcon
+                                    : CodeIcon
                                 }
                               />
                             </span>
-                            <span className={tokens.overrides["article-sketch-category"]}>
+                            <span
+                              className={
+                                tokens.overrides["article-sketch-category"]
+                              }
+                            >
                               {tut.category}
                             </span>
                           </div>
-                          <span className={tokens.overrides["tutorial-sketch-live"]}>
+                          <span
+                            className={tokens.overrides["tutorial-sketch-live"]}
+                          >
                             Interactive
                           </span>
                         </div>
@@ -219,7 +201,11 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                           </Text>
                         </NextLink>
 
-                        <Text variant="body-md" tone="muted" className="text-pretty">
+                        <Text
+                          variant="body-md"
+                          tone="muted"
+                          className="text-pretty"
+                        >
                           {tut.description}
                         </Text>
                       </div>
@@ -231,7 +217,10 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                         )}
                       >
                         <span
-                          className={cn(tokens.overrides["card-meta"], "capitalize")}
+                          className={cn(
+                            tokens.overrides["card-meta"],
+                            "capitalize",
+                          )}
                         >
                           Level: {tut.difficulty}
                         </span>

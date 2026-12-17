@@ -3,7 +3,6 @@ import Image from "next/image";
 import { HeaderNav } from "@/components/islands/header-nav";
 import { LanguageSwitcher } from "@/components/islands/language-switcher";
 import { MobileNav } from "@/components/islands/mobile-nav";
-import { ThemeToggle } from "@/components/islands/theme-toggle";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
 import { Trans } from "@/components/primitives/trans";
@@ -89,7 +88,6 @@ export async function SiteHeader() {
 
           <div className={tokens.overrides["tokyo-header-actions"]}>
             <LanguageSwitcher />
-            <ThemeToggle />
 
             {/* Raw <a download>, not Link: the CV must download, not navigate,
                 and Link has no download prop. Both actions stay >= 24px tall

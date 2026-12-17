@@ -19,7 +19,7 @@ type HubFilterBarProps = {
   searchQuery?: string;
   searchPlaceholder?: string;
   showSearch?: boolean;
-  variant?: "default" | "sketch";
+  variant?: "default" | "sketch" | "tokyo";
 };
 
 export function HubFilterBar({
@@ -34,6 +34,7 @@ export function HubFilterBar({
   const [pathname, hashPart] = baseHref.split("#");
   const suffix = hashPart ? `#${hashPart}` : "";
   const isSketch = variant === "sketch";
+  const isTokyo = variant === "tokyo";
 
   const buildHref = (slug: string) => {
     const params = new URLSearchParams();
@@ -47,30 +48,49 @@ export function HubFilterBar({
     <div
       className={cn(
         "flex flex-col gap-4 pb-5 lg:flex-row lg:items-center lg:justify-between",
-        isSketch
-          ? tokens.overrides["hub-sketch-filter-bar"]
-          : tokens.overrides["hairline-bottom"],
+        isTokyo
+          ? tokens.overrides["tokyo-filter-bar"]
+          : isSketch
+            ? tokens.overrides["hub-sketch-filter-bar"]
+            : tokens.overrides["hairline-bottom"],
       )}
     >
-      <nav aria-label="Topic filters" className="flex flex-wrap items-center gap-2">
+      <nav
+        aria-label="Topic filters"
+        className={cn(
+          "flex flex-wrap items-center",
+          isTokyo ? "gap-x-6 gap-y-2" : "gap-2",
+        )}
+      >
         {categories.map((cat) => {
           const isActive = activeCategory === cat.slug;
-          const activeClass = isSketch
-            ? tokens.overrides["hub-sketch-pill-active"]
-            : tokens.overrides["hub-filter-pill-active"];
-          const idleClass = isSketch
-            ? tokens.overrides["hub-sketch-pill"]
-            : tokens.overrides["hub-filter-pill"];
+          const activeClass = isTokyo
+            ? tokens.overrides["tokyo-filter-tab-active"]
+            : isSketch
+              ? tokens.overrides["hub-sketch-pill-active"]
+              : tokens.overrides["hub-filter-pill-active"];
+          const idleClass = isTokyo
+            ? tokens.overrides["tokyo-filter-tab"]
+            : isSketch
+              ? tokens.overrides["hub-sketch-pill"]
+              : tokens.overrides["hub-filter-pill"];
 
           return (
             <NextLink
               key={cat.slug || "all"}
               href={buildHref(cat.slug)}
               className={isActive ? activeClass : idleClass}
+              aria-current={isActive ? "page" : undefined}
             >
               <span>{cat.label}</span>
               {typeof cat.count === "number" ? (
-                <span className={tokens.overrides["count-strong"]}>
+                <span
+                  className={
+                    isTokyo
+                      ? tokens.overrides["tokyo-filter-count"]
+                      : tokens.overrides["count-strong"]
+                  }
+                >
                   {cat.count}
                 </span>
               ) : null}
@@ -85,7 +105,7 @@ export function HubFilterBar({
           method="GET"
           className={cn(
             "flex w-full shrink-0 items-center gap-2",
-            isSketch ? "max-w-xs" : "max-w-sm",
+            isSketch || isTokyo ? "max-w-xs" : "max-w-sm",
           )}
         >
           {activeCategory ? (
@@ -107,15 +127,24 @@ export function HubFilterBar({
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
               className={cn(
-                isSketch
-                  ? tokens.overrides["hub-sketch-search"]
-                  : tokens.overrides.input,
+                isTokyo
+                  ? tokens.overrides["tokyo-filter-search"]
+                  : isSketch
+                    ? tokens.overrides["hub-sketch-search"]
+                    : tokens.overrides.input,
                 "pl-9",
               )}
             />
           </div>
-          {isSketch ? (
-            <button type="submit" className={tokens.overrides["hub-sketch-btn"]}>
+          {isSketch || isTokyo ? (
+            <button
+              type="submit"
+              className={
+                isTokyo
+                  ? tokens.overrides["tokyo-filter-btn"]
+                  : tokens.overrides["hub-sketch-btn"]
+              }
+            >
               Filter
             </button>
           ) : (

@@ -24,9 +24,16 @@ export default function NotFound() {
   return (
     <>
       <SiteChrome>
-        <div className={cn(overrides["band-canvas"], overrides["band-padding"])}>
-          <Container className="flex flex-col items-center text-center">
-            <Text as="h1" variant="display-md" tone="ink">
+        <div
+          className={cn(overrides["band-canvas"], overrides["tokyo-notfound"])}
+        >
+          <Container className="flex w-full flex-col items-center text-center">
+            <Text
+              as="h1"
+              variant="display-md"
+              tone="ink"
+              className={overrides["tokyo-notfound-title"]}
+            >
               <Trans en={SITE.notFound.heading} km={km.heading} />
             </Text>
             <Text

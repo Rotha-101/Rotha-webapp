@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 
-import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
+import { TokyoDetailHero } from "@/components/data-display/tokyo-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
 import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
 import { CodeBlock } from "@/components/primitives/code-block";
@@ -60,7 +60,7 @@ export default async function TutorialReaderPage({
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <JapanDetailHero
+      <TokyoDetailHero
         backHref="/tutorials"
         backLabel="Back to Tutorials"
         eyebrow={`${tutorial.category} · ${tutorial.difficulty.toUpperCase()}`}

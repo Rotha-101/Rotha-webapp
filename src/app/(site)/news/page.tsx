@@ -5,16 +5,12 @@ import NextLink from "next/link";
 import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
 import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
 import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
-import {
-  JapanScenicShowcase,
-  type JapanShowcaseSlide,
-} from "@/components/islands/japan-scenic-showcase";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { HubHeader } from "@/components/sections/hub-header";
+import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listTechNews } from "@/lib/cms/admin-queries";
@@ -30,13 +26,6 @@ export const metadata: Metadata = {
 interface PageProps {
   searchParams?: Promise<{ category?: string; search?: string }>;
 }
-
-const NEWS_SHORT_LABELS: Record<string, string> = {
-  "grid-forming-lfp-storage-asean-dispatch": "BESS Grid",
-  "conformal-prediction-foundation-time-series": "Conformal AI",
-  "postgres-18-async-io-timeseries-benchmarks": "Postgres 18",
-  "edge-python-crop-yield-agrometeorological-planning": "Edge ML",
-};
 
 export default async function TechNewsPage({ searchParams }: PageProps) {
   const resolved = searchParams ? await searchParams : {};
@@ -59,74 +48,53 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
     );
   }
 
-  const backdrop = JAPAN_TAB_BACKDROPS.news;
-  const showcaseSlides: JapanShowcaseSlide[] = allNews.slice(0, 4).map((item, idx) => ({
-    id: item.id,
-    shortLabel: NEWS_SHORT_LABELS[item.slug] || item.category.split(" ")[0] || `Brief ${idx + 1}`,
-    title: item.title,
-    summary: item.summary,
-    sectionHeading: `Industry Brief · ${item.sourceName || item.category}`,
-    sectionBody: item.content
-      .replace(/^#+\s*/gm, "")
-      .split(/\n{2,}/)
-      .map((s) => s.trim())
-      .find((s) => s.length > 40) ?? item.summary,
-    footerLead: `${item.category} · ${formatEditorialDate(item.publishedAt)} — `,
-    footerHighlight: "Read full analysis →",
-    ctaHref: `/news/${item.slug}`,
-    backdropSrc: backdrop.src,
-    backdropAlt: backdrop.alt,
-  }));
+  const top = allNews[0];
+  const featured = top
+    ? { title: top.title, href: `/news/${top.slug}` as const }
+    : undefined;
 
   const CATEGORIES = [
     { label: "All News", slug: "", count: allNews.length },
     {
       label: "AI & ML",
       slug: "intelligence",
-      count: allNews.filter((n) => n.category.toLowerCase().includes("intelligence")).length,
+      count: allNews.filter((n) =>
+        n.category.toLowerCase().includes("intelligence"),
+      ).length,
     },
     {
       label: "Battery Storage",
       slug: "storage",
-      count: allNews.filter((n) => n.category.toLowerCase().includes("storage")).length,
+      count: allNews.filter((n) => n.category.toLowerCase().includes("storage"))
+        .length,
     },
     {
       label: "Software Engineering",
       slug: "software",
-      count: allNews.filter((n) => n.category.toLowerCase().includes("software")).length,
+      count: allNews.filter((n) =>
+        n.category.toLowerCase().includes("software"),
+      ).length,
     },
   ];
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      {showcaseSlides.length > 0 ? (
-        <JapanScenicShowcase
-          brandMark="news."
-          ariaLabel="Technology news and engineering insights showcase"
-          topLinks={[
-            { label: "Briefings", href: "#directory" },
-            { label: "Articles", href: "/articles" },
-            { label: "Research", href: "/research" },
-          ]}
-          slides={showcaseSlides}
-        />
-      ) : null}
+      <TokyoPageHero
+        eyebrow="News"
+        title="Technology News & Energy Innovations"
+        summary="Curated summaries and engineering takeaways covering grid-forming energy storage, machine learning reliability, and analytical databases."
+        stats={[
+          { label: "Curated briefings", value: allNews.length },
+          { label: "Focus areas", value: 3 },
+        ]}
+        backdrop={JAPAN_TAB_BACKDROPS.news}
+        featured={featured}
+      />
 
       <section id="directory" className="scroll-mt-16">
-        <Container className="py-12 sm:py-16 flex flex-col gap-10">
-          <HubHeader
-            variant="sketch"
-            eyebrow="News"
-            eyebrowNote="Industry Intelligence & Curated Briefs"
-            title="Technology News & Energy Innovations"
-            description="Curated summaries and engineering takeaways covering grid-forming energy storage, machine learning reliability, and analytical databases."
-            stats={[
-              { label: "Curated briefings", value: allNews.length },
-              { label: "Focus areas", value: 3 },
-            ]}
-          />
-
+        <Container className="flex flex-col gap-10 py-12 sm:py-16">
           <HubFilterBar
+            variant="tokyo"
             baseHref="/news#directory"
             activeCategory={activeCategory}
             categories={CATEGORIES}
@@ -136,6 +104,7 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
 
           {news.length === 0 ? (
             <EmptyStatePanel
+              variant="tokyo"
               title="No briefings match your filter"
               description="Clear the category filter or try searching for AI, LFP, or Postgres."
               resetHref="/news#directory"
@@ -193,7 +162,7 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
                         <Text
                           variant="body-md"
                           tone="muted"
-                          className="text-pretty line-clamp-3"
+                          className="line-clamp-3 text-pretty"
                         >
                           {item.summary}
                         </Text>

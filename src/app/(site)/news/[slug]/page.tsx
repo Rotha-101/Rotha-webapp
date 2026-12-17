@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { notFound } from "next/navigation";
 
 import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
-import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
+import { TokyoDetailHero } from "@/components/data-display/tokyo-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
@@ -49,7 +49,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <JapanDetailHero
+      <TokyoDetailHero
         backHref="/news"
         backLabel="Back to News"
         eyebrow={`${item.category} · ${published}`}

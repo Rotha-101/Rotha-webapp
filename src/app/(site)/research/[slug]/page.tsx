@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 
-import { JapanDetailHero } from "@/components/data-display/japan-detail-hero";
+import { TokyoDetailHero } from "@/components/data-display/tokyo-detail-hero";
 import { RichMarkdown } from "@/components/data-display/rich-markdown";
 import { CopyButton } from "@/components/islands/copy-button";
 import { Badge } from "@/components/primitives/badge";
@@ -54,7 +54,7 @@ export default async function ResearchDetailPage({ params }: PageProps) {
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <JapanDetailHero
+      <TokyoDetailHero
         backHref="/research"
         backLabel="Back to Research"
         eyebrow={`${paper.category} · ${paper.readingTimeMinutes} min study`}
@@ -161,7 +161,13 @@ export default async function ResearchDetailPage({ params }: PageProps) {
                 copiedLabel="Copied"
               />
             </div>
-            <pre className={tokens.overrides["code-pre"]}>
+            {/* tabIndex: the BibTeX scrolls sideways, so keyboard users need to
+                reach it (axe scrollable-region-focusable). */}
+            <pre
+              tabIndex={0}
+              aria-label="BibTeX citation"
+              className={tokens.overrides["code-pre"]}
+            >
               <code>{paper.citationBibtex}</code>
             </pre>
           </Card>

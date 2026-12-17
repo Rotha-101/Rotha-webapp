@@ -21,7 +21,7 @@ const SURFACE = {
   canvas: tokens.overrides["band-canvas"],
   soft: tokens.overrides["band-soft"],
   dark: tokens.overrides["band-dark"],
-  // Home page only (inside .home-night): the reference's two navy shades,
+  // Tokyo navy (inside .site-night): the reference's two navy shades,
   // alternated so neighbouring bands stay distinguishable.
   night: tokens.overrides["band-night"],
   "night-alt": tokens.overrides["band-night-alt"],

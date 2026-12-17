@@ -1,20 +1,20 @@
-import { ArrowRightIcon, CheckCircleIcon, ClockIcon } from "@primer/octicons-react";
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  ClockIcon,
+} from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
 import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
 import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
 import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
-import {
-  JapanScenicShowcase,
-  type JapanShowcaseSlide,
-} from "@/components/islands/japan-scenic-showcase";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { HubHeader } from "@/components/sections/hub-header";
+import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listCourses } from "@/lib/cms/admin-queries";
@@ -29,11 +29,6 @@ export const metadata: Metadata = {
 interface PageProps {
   searchParams?: Promise<{ category?: string; search?: string }>;
 }
-
-const COURSE_SHORT_LABELS: Record<string, string> = {
-  "bess-analytics-ems-engineering": "BESS Engineering",
-  "hybrid-time-series-forecasting-python": "Hybrid Forecasting",
-};
 
 export default async function CoursesHubPage({ searchParams }: PageProps) {
   const resolved = searchParams ? await searchParams : {};
@@ -54,23 +49,10 @@ export default async function CoursesHubPage({ searchParams }: PageProps) {
     );
   }
 
-  const backdrop = JAPAN_TAB_BACKDROPS.courses;
-  const showcaseSlides: JapanShowcaseSlide[] = allCourses.map((c, idx) => ({
-    id: c.id,
-    shortLabel: COURSE_SHORT_LABELS[c.slug] || c.category || `Course ${idx + 1}`,
-    title: c.title,
-    summary: c.description,
-    sectionHeading: `Structured Syllabus · ${c.estimatedDuration}`,
-    sectionBody:
-      c.objectives && c.objectives.length > 0
-        ? `Key outcomes: ${c.objectives.slice(0, 2).join("; ")}.`
-        : "Modular curriculum combining mathematical theory, production code, and applied exercises.",
-    footerLead: `Instructor: ${c.instructorName} · ${c.difficulty} — `,
-    footerHighlight: "Explore syllabus →",
-    ctaHref: `/courses/${c.slug}`,
-    backdropSrc: backdrop.src,
-    backdropAlt: backdrop.alt,
-  }));
+  const top = allCourses[0];
+  const featured = top
+    ? { title: top.title, href: `/courses/${top.slug}` as const }
+    : undefined;
 
   const filterTabs = [
     { label: "All Courses", slug: "", count: allCourses.length },
@@ -88,34 +70,22 @@ export default async function CoursesHubPage({ searchParams }: PageProps) {
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      {showcaseSlides.length > 0 ? (
-        <JapanScenicShowcase
-          brandMark="courses."
-          ariaLabel="Short courses showcase"
-          topLinks={[
-            { label: "Syllabi", href: "#directory" },
-            { label: "Tutorials", href: "/tutorials" },
-            { label: "Research", href: "/research" },
-          ]}
-          slides={showcaseSlides}
-        />
-      ) : null}
+      <TokyoPageHero
+        eyebrow="Courses"
+        title="Master Specialized Engineering & Data Science"
+        summary="Curated short courses designed to bridge quantitative mathematics, battery storage operations, and production machine learning pipelines."
+        stats={[
+          { label: "Available courses", value: allCourses.length },
+          { label: "Curriculum", value: "Modules + Exercises" },
+        ]}
+        backdrop={JAPAN_TAB_BACKDROPS.courses}
+        featured={featured}
+      />
 
       <section id="directory" className="scroll-mt-16">
-        <Container className="py-12 sm:py-16 flex flex-col gap-10">
-          <HubHeader
-            variant="sketch"
-            eyebrow="Courses"
-            eyebrowNote="Structured Professional Curriculum"
-            title="Master Specialized Engineering & Data Science"
-            description="Curated short courses designed to bridge quantitative mathematics, battery storage operations, and production machine learning pipelines."
-            stats={[
-              { label: "Available courses", value: allCourses.length },
-              { label: "Curriculum", value: "Modules + Exercises" },
-            ]}
-          />
-
+        <Container className="flex flex-col gap-10 py-12 sm:py-16">
           <HubFilterBar
+            variant="tokyo"
             baseHref="/courses#directory"
             activeCategory={activeLevel}
             categories={filterTabs}
@@ -125,6 +95,7 @@ export default async function CoursesHubPage({ searchParams }: PageProps) {
 
           {courses.length === 0 ? (
             <EmptyStatePanel
+              variant="tokyo"
               title="No courses match your filter"
               description="Clear your difficulty filter or try searching for BESS or Forecasting."
               resetHref="/courses#directory"
@@ -178,7 +149,11 @@ export default async function CoursesHubPage({ searchParams }: PageProps) {
                           </Text>
                         </NextLink>
 
-                        <Text variant="body-md" tone="muted" className="text-pretty">
+                        <Text
+                          variant="body-md"
+                          tone="muted"
+                          className="text-pretty"
+                        >
                           {c.description}
                         </Text>
 
@@ -193,7 +168,7 @@ export default async function CoursesHubPage({ searchParams }: PageProps) {
                                   key={obj}
                                   className="flex items-start gap-2 text-sm text-fg-muted"
                                 >
-                                  <span className="shrink-0 mt-0.5 text-success">
+                                  <span className="mt-0.5 shrink-0 text-success">
                                     <Icon icon={CheckCircleIcon} />
                                   </span>
                                   <span>{obj}</span>
@@ -211,7 +186,10 @@ export default async function CoursesHubPage({ searchParams }: PageProps) {
                         )}
                       >
                         <span
-                          className={cn(tokens.overrides["card-meta"], "capitalize")}
+                          className={cn(
+                            tokens.overrides["card-meta"],
+                            "capitalize",
+                          )}
                         >
                           {c.instructorName} · {c.difficulty}
                         </span>

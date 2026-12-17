@@ -11,7 +11,7 @@ type EmptyStatePanelProps = {
   description: string;
   resetHref?: string;
   resetLabel?: string;
-  variant?: "default" | "sketch";
+  variant?: "default" | "sketch" | "tokyo";
 };
 
 export function EmptyStatePanel({
@@ -22,20 +22,25 @@ export function EmptyStatePanel({
   variant = "default",
 }: EmptyStatePanelProps) {
   const isSketch = variant === "sketch";
+  const isTokyo = variant === "tokyo";
 
   return (
     <div
       className={
-        isSketch
-          ? tokens.overrides["hub-sketch-empty"]
-          : tokens.overrides["empty-state-box"]
+        isTokyo
+          ? tokens.overrides["tokyo-empty"]
+          : isSketch
+            ? tokens.overrides["hub-sketch-empty"]
+            : tokens.overrides["empty-state-box"]
       }
     >
       <span
         className={
-          isSketch
-            ? tokens.overrides["service-icon-sky"]
-            : tokens.overrides["service-icon-box"]
+          isTokyo
+            ? tokens.overrides["tokyo-empty-icon"]
+            : isSketch
+              ? tokens.overrides["service-icon-sky"]
+              : tokens.overrides["service-icon-box"]
         }
       >
         <Icon icon={InboxIcon} />
@@ -47,8 +52,15 @@ export function EmptyStatePanel({
         {description}
       </Text>
       {resetHref ? (
-        isSketch ? (
-          <NextLink href={resetHref} className={tokens.overrides["hub-sketch-btn"]}>
+        isSketch || isTokyo ? (
+          <NextLink
+            href={resetHref}
+            className={
+              isTokyo
+                ? tokens.overrides["tokyo-more-link"]
+                : tokens.overrides["hub-sketch-btn"]
+            }
+          >
             {resetLabel}
           </NextLink>
         ) : (

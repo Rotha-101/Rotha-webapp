@@ -633,460 +633,6 @@ body:has(dialog[open]) {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Japan-style full-bleed scenic showcase & editorial atmospheric hero         */
-/* -------------------------------------------------------------------------- */
-:root {
-  --japan-crimson: #d91920;
-  --japan-crimson-bright: #ef233c;
-  --japan-ink: #ffffff;
-  --japan-ink-soft: rgba(255, 255, 255, 0.88);
-  --japan-ink-muted: rgba(255, 255, 255, 0.72);
-}
-
-.japan-stage {
-  position: relative;
-  min-height: calc(100vh - 4rem);
-  width: 100%;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: #0b1b22;
-  color: var(--japan-ink);
-}
-
-.japan-detail-hero {
-  position: relative;
-  min-height: 24rem;
-  width: 100%;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: #0b1b22;
-  color: var(--japan-ink);
-}
-
-.japan-stage-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  animation: japan-stage-fade-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes japan-stage-fade-in {
-  from {
-    opacity: 0.72;
-    transform: scale(1.015);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes japan-stage-content-enter {
-  from {
-    opacity: 0.75;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.japan-stage>.relative.z-20 {
-  animation: japan-stage-content-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.japan-stage-scrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(95deg,
-      rgba(8, 22, 30, 0.62) 0%,
-      rgba(10, 26, 34, 0.36) 44%,
-      rgba(10, 26, 34, 0.08) 74%,
-      rgba(8, 20, 28, 0.36) 100%),
-    linear-gradient(180deg,
-      rgba(6, 16, 22, 0.38) 0%,
-      transparent 22%,
-      transparent 72%,
-      rgba(6, 12, 16, 0.72) 100%);
-}
-
-.japan-detail-hero .japan-stage-scrim {
-  background:
-    linear-gradient(95deg,
-      rgba(8, 20, 28, 0.78) 0%,
-      rgba(10, 24, 32, 0.54) 55%,
-      rgba(10, 24, 32, 0.25) 100%),
-    linear-gradient(180deg,
-      rgba(6, 14, 20, 0.45) 0%,
-      transparent 35%,
-      rgba(6, 12, 16, 0.65) 100%);
-}
-
-@media (max-width: 767px) {
-  .japan-stage-scrim {
-    background:
-      linear-gradient(180deg,
-        rgba(8, 22, 30, 0.72) 0%,
-        rgba(10, 26, 34, 0.54) 58%,
-        rgba(6, 12, 16, 0.82) 100%);
-  }
-}
-
-/* Vertical Japanese (tategaki) developer craft quote along the right rail:
-   white brush calligraphy over a red ink splatter (sumi-e poster style). */
-.japan-vertical-quote {
-  position: absolute;
-  right: clamp(5.5rem, 8vw, 8.5rem);
-  top: 46%;
-  transform: translateY(-50%);
-  z-index: 15;
-  isolation: isolate;
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: flex-start;
-  gap: 1.1rem;
-  padding: 1.5rem 0.75rem;
-  pointer-events: none;
-  user-select: none;
-  /* Brush face first; system Minchos are the fallback, never a Gothic. */
-  font-family:
-    var(--font-japan-brush),
-    "Yu Mincho",
-    "Hiragino Mincho ProN",
-    "Noto Serif JP",
-    serif;
-}
-
-/* The splatter sits behind both columns and bleeds past them so the text
-   reads as painted onto it. Decorative only: the aside carries the label. */
-.japan-vertical-quote::before {
-  content: "";
-  position: absolute;
-  inset: -2.5rem -3rem;
-  z-index: -1;
-  background: url("/images/japan-ink-splatter-red.svg") center / contain no-repeat;
-  opacity: 0.92;
-}
-
-.japan-vertical-quote-col,
-.japan-vertical-quote-col-secondary {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  line-height: 1.25;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.98);
-  /* Yuji Boku ships one weight: never let the browser fake a bold. */
-  font-synthesis: none;
-  /* Tight dark edge keeps the white strokes crisp on bright red; the deep red
-     bloom ties the letters into the splatter. */
-  text-shadow:
-    0 1px 1px rgba(20, 0, 4, 0.85),
-    2px 3px 0 rgba(90, 4, 14, 0.75),
-    0 0 22px rgba(150, 8, 22, 0.55);
-}
-
-.japan-vertical-quote-col {
-  font-size: clamp(1.5rem, 2vw, 2.25rem);
-  letter-spacing: 0.06em;
-}
-
-.japan-vertical-quote-col-secondary {
-  padding-top: 4.5rem;
-  font-size: clamp(1.125rem, 1.4vw, 1.5rem);
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-@media (max-width: 1023px) {
-  .japan-vertical-quote {
-    display: none;
-  }
-}
-
-.japan-accent-rule {
-  display: inline-block;
-  width: 1.75rem;
-  height: 2px;
-  background-color: var(--japan-crimson-bright);
-  flex-shrink: 0;
-}
-
-.japan-avatar-frame {
-  position: relative;
-  width: 3.25rem;
-  height: 3.25rem;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 9999px;
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-}
-
-.japan-wordmark {
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--japan-ink);
-}
-
-.japan-top-link {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--japan-ink-soft);
-  transition: color 150ms ease;
-}
-
-.japan-top-link:hover {
-  color: var(--japan-ink);
-}
-
-.japan-title {
-  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--japan-ink);
-}
-
-.japan-subhead {
-  font-size: clamp(1rem, 1.35vw, 1.25rem);
-  font-weight: 300;
-  line-height: 1.4;
-  color: var(--japan-ink);
-}
-
-.japan-body {
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--japan-ink-soft);
-}
-
-.japan-body-muted {
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--japan-ink-muted);
-}
-
-.japan-cta-link {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--japan-ink);
-  transition: opacity 150ms ease;
-}
-
-.japan-cta-link:hover {
-  opacity: 0.85;
-}
-
-.japan-cta-underline {
-  display: inline-block;
-  border-bottom: 1.5px solid var(--japan-ink);
-  padding-bottom: 0.2rem;
-}
-
-.japan-nav-link,
-.japan-nav-active {
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  background: transparent;
-  border: 0;
-  padding: 0.25rem 0.125rem;
-  cursor: pointer;
-  transition: color 150ms ease;
-}
-
-.japan-nav-link {
-  font-weight: 500;
-  color: var(--japan-ink-soft);
-}
-
-.japan-nav-link:hover {
-  color: var(--japan-ink);
-}
-
-.japan-nav-active {
-  font-weight: 600;
-  color: var(--japan-crimson-bright);
-}
-
-.japan-nav-sep {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--japan-ink-muted);
-  user-select: none;
-}
-
-@media (max-width: 639px) {
-  .japan-nav-sep {
-    display: none;
-  }
-}
-
-.japan-chevron-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--japan-ink-soft);
-  background: transparent;
-  border: 0;
-  min-width: 2.25rem;
-  min-height: 2.25rem;
-  padding: 0.35rem 0.5rem;
-  text-shadow: 0 2px 10px rgba(4, 10, 15, 0.75);
-  cursor: pointer;
-  transition: color 150ms ease, transform 150ms ease;
-}
-
-.japan-chevron-btn:hover {
-  color: var(--japan-ink);
-}
-
-.japan-edge-nav-btn {
-  position: absolute;
-  top: 52%;
-  transform: translateY(-50%);
-  z-index: 25;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(8, 18, 26, 0.48);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  cursor: pointer;
-  transition:
-    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.japan-edge-nav-prev {
-  left: 1.5rem;
-}
-
-.japan-edge-nav-next {
-  right: 1.5rem;
-}
-
-.japan-edge-nav-icon {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.japan-edge-nav-label {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(-4px);
-  padding: 0.25rem 0.6rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(8, 18, 26, 0.78);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
-  transition:
-    opacity 200ms ease,
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.japan-edge-nav-prev .japan-edge-nav-label {
-  left: 0;
-}
-
-.japan-edge-nav-next .japan-edge-nav-label {
-  right: 0;
-}
-
-.japan-edge-nav-btn:hover,
-.japan-edge-nav-btn:focus-visible {
-  background: rgba(12, 24, 34, 0.82);
-  border-color: rgba(255, 255, 255, 0.58);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44);
-  color: #ffffff;
-  transform: translateY(-50%) scale(1.06);
-}
-
-.japan-edge-nav-btn:active {
-  transform: translateY(-50%) scale(0.95);
-}
-
-.japan-edge-nav-btn[data-pending="true"] {
-  border-color: rgba(239, 35, 60, 0.75);
-  background: rgba(12, 24, 34, 0.85);
-}
-
-.japan-edge-nav-prev:hover .japan-edge-nav-icon,
-.japan-edge-nav-prev:focus-visible .japan-edge-nav-icon {
-  transform: translateX(-2px);
-}
-
-.japan-edge-nav-next:hover .japan-edge-nav-icon,
-.japan-edge-nav-next:focus-visible .japan-edge-nav-icon {
-  transform: translateX(2px);
-}
-
-.japan-edge-nav-btn:hover .japan-edge-nav-label,
-.japan-edge-nav-btn:focus-visible .japan-edge-nav-label {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (max-width: 639px) {
-  .japan-edge-nav-btn {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .japan-stage-bg,
-  .japan-stage>.relative.z-20 {
-    animation: none;
-  }
-
-  .japan-edge-nav-btn,
-  .japan-edge-nav-icon,
-  .japan-edge-nav-label {
-    transition: none;
-  }
-}
-
 /* Career Journey Roadmap Map: subtle dot/grid cartographic surface */
 .career-map-grid {
   background-image:
@@ -1190,397 +736,6 @@ body:has(dialog[open]) {
   }
 }
 
-.japan-stage :is(a, button):focus-visible,
-.japan-detail-hero :is(a, button):focus-visible {
-  outline: 2px solid var(--japan-ink);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* ========================================================================== */
-/* SAMURAI JAPAN QUOTE RAIL (#about right column — light & dark parity)       */
-/* ========================================================================== */
-:root,
-[data-theme="light"] {
-  --samurai-surface: #f6f8fa;
-  --samurai-border: #d0d7de;
-  --samurai-border-accent: #e5b8bb;
-  --samurai-ink: #1f2328;
-  --samurai-muted: #59636e;
-  --samurai-crimson: #c82333;
-  --samurai-sun-wash: #fbe9eb;
-  --samurai-blade: #6e7781;
-  --samurai-gold: #b08800;
-}
-
-.dark,
-[data-theme="dark"] {
-  --samurai-surface: #0f141b;
-  --samurai-border: #2a313c;
-  --samurai-border-accent: #5d2329;
-  --samurai-ink: #f0f6fc;
-  --samurai-muted: #8b949e;
-  --samurai-crimson: #ef4444;
-  --samurai-sun-wash: #2b1318;
-  --samurai-blade: #9ca3af;
-  --samurai-gold: #e3b341;
-}
-
-.samurai-quote-rail {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  width: 100%;
-  padding: 1.35rem 1.25rem;
-  border-radius: 14px 5px 12px 6px / 6px 12px 5px 14px;
-  border: 2px solid var(--sketch-ink);
-  background-color: var(--sketch-paper);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--sketch-outline) 26%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 14px 14px;
-  color: var(--sketch-ink);
-  box-shadow: 5px 5px 0 var(--sketch-teal);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
-}
-
-/* Washi masking tape strip holding the vertical scroll sketch */
-.samurai-quote-rail::before {
-  content: "";
-  position: absolute;
-  top: -0.62rem;
-  left: 50%;
-  width: 4.5rem;
-  height: 1.2rem;
-  transform: translateX(-50%) rotate(2deg);
-  background-color: color-mix(in srgb, var(--sketch-gold) 45%, transparent);
-  border: 1.5px dashed var(--sketch-outline);
-  border-radius: 2px 4px 3px 2px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.samurai-quote-rail:hover {
-  transform: translate(-1px, -1px);
-  border-color: var(--samurai-crimson);
-  box-shadow: 6px 6px 0 var(--samurai-crimson);
-}
-
-.samurai-crest-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  flex-shrink: 0;
-}
-
-.samurai-crest-svg {
-  width: 4.75rem;
-  height: 4.75rem;
-  display: block;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.samurai-quote-rail:hover .samurai-crest-svg {
-  transform: scale(1.05);
-}
-
-@keyframes samurai-sun-breathe {
-  0%, 100% {
-    opacity: 0.8;
-    filter: drop-shadow(0 0 0 transparent);
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--samurai-crimson) 30%, transparent));
-  }
-}
-
-@keyframes samurai-blade-shimmer {
-  0%, 100% {
-    opacity: 0.76;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.samurai-sun-disc {
-  animation: samurai-sun-breathe 5.5s ease-in-out infinite;
-}
-
-.samurai-katana-blade {
-  animation: samurai-blade-shimmer 4.5s ease-in-out infinite;
-}
-
-.samurai-hairline {
-  width: 4.5rem;
-  height: 0.5rem;
-  display: block;
-  color: var(--sketch-outline);
-  flex-shrink: 0;
-}
-
-.samurai-vertical-cols {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  /* Pen-scribbled handwriting to match the scroll's hand-drawn outlines. */
-  font-family:
-    var(--font-japan-sketch),
-    "Yu Mincho",
-    "Hiragino Mincho ProN",
-    "Noto Serif JP",
-    serif;
-}
-
-.samurai-vertical-main,
-.samurai-vertical-sub {
-  margin: 0;
-  line-height: 1.6;
-  letter-spacing: 0.1em;
-  font-synthesis: none;
-}
-
-.samurai-vertical-main {
-  font-size: 1.0625rem;
-  font-weight: 400;
-  color: var(--samurai-ink);
-  /* Re-inks the single-weight pen strokes so the main column out-weighs the
-     sub column, the way a second pass of the pen would. */
-  -webkit-text-stroke: 0.4px currentColor;
-}
-
-.samurai-vertical-sub {
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--samurai-muted);
-}
-
-.samurai-footer-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.samurai-hanko {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1.8px solid var(--samurai-crimson);
-  border-radius: 5px 3px 6px 4px;
-  outline: 1.2px dashed color-mix(in srgb, var(--samurai-crimson) 58%, transparent);
-  outline-offset: 2px;
-  color: var(--samurai-crimson);
-  background-color: var(--samurai-sun-wash);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--samurai-crimson) 45%, transparent);
-  transform: rotate(-3deg);
-  font-family:
-    var(--font-japan-sketch),
-    "Yu Mincho",
-    "Hiragino Mincho ProN",
-    "Noto Serif JP",
-    serif;
-  font-size: 0.6875rem;
-  font-weight: 400;
-  font-synthesis: none;
-  -webkit-text-stroke: 0.35px currentColor;
-  line-height: 1.1;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  user-select: none;
-}
-
-.samurai-translation {
-  margin: 0;
-  font-family: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", sans-serif;
-  font-size: 0.6875rem;
-  line-height: 1.45;
-  color: var(--sketch-muted);
-}
-
-/* Desktop: the rail stands as a tall vertical scroll. Never the banner. */
-@media (min-width: 1024px) {
-  .samurai-quote-rail:not(.samurai-quote-banner) {
-    flex-direction: column;
-    justify-content: space-between;
-    width: 11.75rem;
-    min-height: 100%;
-    padding: 1.85rem 1.05rem 1.65rem;
-    gap: 1.15rem;
-    flex-shrink: 0;
-  }
-
-  .samurai-quote-rail:not(.samurai-quote-banner) .samurai-crest-svg {
-    width: 6.75rem;
-    height: 6.75rem;
-  }
-
-  .samurai-quote-rail:not(.samurai-quote-banner) .samurai-vertical-cols {
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.35rem 0;
-  }
-
-  .samurai-quote-rail:not(.samurai-quote-banner) .samurai-vertical-main,
-  .samurai-quote-rail:not(.samurai-quote-banner) .samurai-vertical-sub {
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    letter-spacing: 0.3em;
-    line-height: 1.75;
-  }
-
-  .samurai-quote-rail:not(.samurai-quote-banner) .samurai-vertical-main {
-    font-size: 1.2rem;
-    padding: 0.3rem 0.22rem;
-    border-left: 1px dashed color-mix(in srgb, var(--sketch-outline) 42%, transparent);
-    border-right: 1px dashed color-mix(in srgb, var(--sketch-outline) 42%, transparent);
-  }
-
-  .samurai-quote-rail:not(.samurai-quote-banner) .samurai-vertical-sub {
-    font-size: 0.9375rem;
-    padding-top: 1.65rem;
-  }
-
-  .samurai-quote-rail:not(.samurai-quote-banner) .samurai-hanko {
-    width: 2.35rem;
-    height: 2.35rem;
-    font-size: 0.8125rem;
-  }
-
-  .samurai-quote-rail:not(.samurai-quote-banner) .samurai-translation {
-    font-size: 0.75rem;
-  }
-}
-
-@media (max-width: 639px) {
-  .samurai-quote-rail {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .samurai-footer-meta {
-    flex-direction: row;
-    align-items: center;
-    text-align: left;
-  }
-}
-
-/* Banner: the quote as a quiet full-width strip between two hairlines
-   (About section). No card, tape, dots or offset shadow. */
-.samurai-quote-rail.samurai-quote-banner {
-  margin-top: 4rem;
-  gap: 2rem;
-  padding: 1.75rem 0.25rem;
-  border: 0;
-  border-top: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.samurai-quote-rail.samurai-quote-banner::before {
-  display: none;
-}
-
-.samurai-quote-rail.samurai-quote-banner:hover {
-  transform: none;
-  border-color: var(--border-default);
-  box-shadow: none;
-}
-
-.samurai-quote-banner .samurai-crest-svg {
-  width: 3.75rem;
-  height: 3.75rem;
-}
-
-.samurai-quote-banner .samurai-hairline {
-  display: none;
-}
-
-.samurai-quote-banner .samurai-vertical-cols {
-  flex: 1;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 1.75rem;
-  row-gap: 0.4rem;
-  text-align: center;
-}
-
-.samurai-quote-banner .samurai-vertical-main {
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  letter-spacing: 0.14em;
-  color: var(--fg-default);
-}
-
-.samurai-quote-banner .samurai-vertical-sub {
-  flex-basis: 100%;
-  font-size: 0.875rem;
-  letter-spacing: 0.24em;
-  color: var(--fg-muted);
-}
-
-.samurai-quote-banner .samurai-hanko {
-  width: 2rem;
-  height: 2rem;
-  font-size: 0.6875rem;
-  box-shadow: none;
-  outline: 0;
-}
-
-.samurai-quote-banner .samurai-translation {
-  font-family: inherit;
-  font-size: 0.75rem;
-  color: var(--fg-muted);
-}
-
-@media (max-width: 639px) {
-  .samurai-quote-rail.samurai-quote-banner {
-    align-items: center;
-    padding: 1.4rem 1.1rem;
-    gap: 1rem;
-  }
-
-  .samurai-quote-banner .samurai-vertical-cols {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .samurai-quote-banner .samurai-footer-meta {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .samurai-quote-rail,
-  .samurai-crest-svg {
-    transition: none;
-  }
-
-  .samurai-quote-rail:hover {
-    transform: none;
-  }
-
-  .samurai-sun-disc,
-  .samurai-katana-blade {
-    animation: none;
-  }
-}
-
 /* ========================================================================== */
 /* JAPANESE SEIGAIHA (青海波) WAVE BACKDROP (Light + Dark mode parity)        */
 /* Seamless 120x60 concentric scallop scale tile + soft radial ambient glow.   */
@@ -1660,14 +815,6 @@ body:has(dialog[open]) {
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 1.2px var(--sketch-title-stroke);
-}
-
-.sketch-section-eyebrow-text {
-  display: inline;
-}
-
-.sketch-section-eyebrow-dot {
-  display: none;
 }
 
 .sketch-section-heading {
@@ -1781,266 +928,8 @@ html[lang="km"] .sketch-section-eyebrow {
   }
 }
 
-/* ========================================================================== */
-/* FOOTER ARCHITECTURAL SKETCH BACKDROP (Light + Dark mode parity)            */
-/* Hand-drawn perspective skyscrapers, doodle clouds & rising trajectory arcs */
-/* ========================================================================== */
-:root,
-[data-theme="light"] {
-  --footer-sketch-paper: #f6f6f6;
-  --footer-sketch-ink: rgba(24, 24, 24, 0.36);
-  --footer-sketch-distant: rgba(48, 48, 48, 0.14);
-  --footer-sketch-cloud: rgba(36, 36, 36, 0.28);
-  --footer-sketch-arrow: rgba(28, 28, 28, 0.26);
-  --footer-sketch-veil:
-    linear-gradient(
-      to bottom,
-      rgba(246, 246, 246, 0.92) 0%,
-      rgba(246, 246, 246, 0.72) 28%,
-      rgba(246, 246, 246, 0.18) 44%,
-      transparent 54%
-    );
-  --footer-bldg-paper-wash: rgba(255, 255, 255, 0.94);
-  --footer-bldg-paper-flank: rgba(212, 212, 212, 0.46);
-  --footer-bldg-paper-stroke: rgba(24, 24, 24, 0.42);
-  --footer-bldg-mist-wash: rgba(229, 229, 229, 0.65);
-  --footer-bldg-mist-flank: rgba(176, 176, 176, 0.48);
-  --footer-bldg-mist-stroke: rgba(28, 28, 28, 0.46);
-  --footer-bldg-ash-wash: rgba(192, 192, 192, 0.42);
-  --footer-bldg-ash-flank: rgba(132, 132, 132, 0.44);
-  --footer-bldg-ash-stroke: rgba(22, 22, 22, 0.48);
-  --footer-bldg-graphite-wash: rgba(138, 138, 138, 0.34);
-  --footer-bldg-graphite-flank: rgba(84, 84, 84, 0.40);
-  --footer-bldg-graphite-stroke: rgba(18, 18, 18, 0.52);
-  --footer-bldg-charcoal-wash: rgba(78, 78, 78, 0.28);
-  --footer-bldg-charcoal-flank: rgba(34, 34, 34, 0.36);
-  --footer-bldg-charcoal-stroke: rgba(12, 12, 12, 0.58);
-  --footer-japan-sun: #d9262e;
-  --footer-sakura-petal: #fbcfe8;
-  --footer-sakura-blush: #f472b6;
-  --footer-sakura-stroke: #9d174d;
-  --footer-sakura-branch: rgba(34, 34, 34, 0.34);
-}
-
-.dark,
-[data-theme="dark"] {
-  --footer-sketch-paper: #121212;
-  --footer-sketch-ink: rgba(228, 228, 228, 0.28);
-  --footer-sketch-distant: rgba(176, 176, 176, 0.13);
-  --footer-sketch-cloud: rgba(208, 208, 208, 0.24);
-  --footer-sketch-arrow: rgba(208, 208, 208, 0.24);
-  --footer-sketch-veil:
-    linear-gradient(
-      to bottom,
-      rgba(18, 18, 18, 0.88) 0%,
-      rgba(18, 18, 18, 0.62) 28%,
-      rgba(18, 18, 18, 0.14) 44%,
-      transparent 54%
-    );
-  --footer-bldg-paper-wash: rgba(242, 242, 242, 0.18);
-  --footer-bldg-paper-flank: rgba(212, 212, 212, 0.26);
-  --footer-bldg-paper-stroke: rgba(245, 245, 245, 0.42);
-  --footer-bldg-mist-wash: rgba(186, 186, 186, 0.16);
-  --footer-bldg-mist-flank: rgba(144, 144, 144, 0.24);
-  --footer-bldg-mist-stroke: rgba(224, 224, 224, 0.38);
-  --footer-bldg-ash-wash: rgba(138, 138, 138, 0.16);
-  --footer-bldg-ash-flank: rgba(96, 96, 96, 0.24);
-  --footer-bldg-ash-stroke: rgba(204, 204, 204, 0.35);
-  --footer-bldg-graphite-wash: rgba(88, 88, 88, 0.20);
-  --footer-bldg-graphite-flank: rgba(56, 56, 56, 0.30);
-  --footer-bldg-graphite-stroke: rgba(184, 184, 184, 0.34);
-  --footer-bldg-charcoal-wash: rgba(36, 36, 36, 0.42);
-  --footer-bldg-charcoal-flank: rgba(12, 12, 12, 0.52);
-  --footer-bldg-charcoal-stroke: rgba(214, 214, 214, 0.36);
-  --footer-japan-sun: #c81e28;
-  --footer-sakura-petal: #f9a8d4;
-  --footer-sakura-blush: #f472b6;
-  --footer-sakura-stroke: #fdf2f8;
-  --footer-sakura-branch: rgba(228, 228, 228, 0.28);
-}
-
-.footer-sketch-surface {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--footer-sketch-paper);
-  padding-top: 2.75rem;
-  padding-bottom: 12rem;
-}
-
-@media (min-width: 768px) {
-  .footer-sketch-surface {
-    padding-top: 2.75rem;
-    padding-bottom: 19rem;
-  }
-}
-
-.footer-sketch-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.footer-sketch-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  color: var(--footer-sketch-ink);
-}
-
-.footer-bldg-paper {
-  color: var(--footer-bldg-paper-stroke);
-  --bldg-wash: var(--footer-bldg-paper-wash);
-  --bldg-flank: var(--footer-bldg-paper-flank);
-}
-
-.footer-bldg-mist {
-  color: var(--footer-bldg-mist-stroke);
-  --bldg-wash: var(--footer-bldg-mist-wash);
-  --bldg-flank: var(--footer-bldg-mist-flank);
-}
-
-.footer-bldg-ash {
-  color: var(--footer-bldg-ash-stroke);
-  --bldg-wash: var(--footer-bldg-ash-wash);
-  --bldg-flank: var(--footer-bldg-ash-flank);
-}
-
-.footer-bldg-graphite {
-  color: var(--footer-bldg-graphite-stroke);
-  --bldg-wash: var(--footer-bldg-graphite-wash);
-  --bldg-flank: var(--footer-bldg-graphite-flank);
-}
-
-.footer-bldg-charcoal {
-  color: var(--footer-bldg-charcoal-stroke);
-  --bldg-wash: var(--footer-bldg-charcoal-wash);
-  --bldg-flank: var(--footer-bldg-charcoal-flank);
-}
-
-.bldg-wash {
-  fill: var(--bldg-wash);
-}
-
-.bldg-flank {
-  fill: var(--bldg-flank);
-}
-
-.footer-sketch-distant {
-  color: var(--footer-sketch-distant);
-}
-
-.footer-sketch-clouds {
-  color: var(--footer-sketch-cloud);
-}
-
-.footer-sketch-arrows {
-  color: var(--footer-sketch-arrow);
-}
-
-.footer-sketch-buildings {
-  color: var(--footer-sketch-ink);
-}
-
-.footer-sketch-wireframe {
-  opacity: 0.9;
-}
-
-.footer-japan-sun {
-  fill: var(--footer-japan-sun);
-  opacity: 0.84;
-}
-
-.dark .footer-japan-sun,
-[data-theme="dark"] .footer-japan-sun {
-  opacity: 0.68;
-}
-
-.footer-sakura-branch {
-  color: var(--footer-sakura-branch);
-}
-
-@keyframes footer-sakura-sway-a {
-  0%, 100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(-6px, 5px) rotate(8deg);
-  }
-}
-
-@keyframes footer-sakura-sway-b {
-  0%, 100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(7px, 4px) rotate(-10deg);
-  }
-}
-
-.footer-sakura-drift-a {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: footer-sakura-sway-a 6.5s ease-in-out infinite;
-}
-
-.footer-sakura-drift-b {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: footer-sakura-sway-b 7.8s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-sakura-drift-a,
-  .footer-sakura-drift-b {
-    animation: none;
-  }
-}
-
-.footer-sketch-veil {
-  position: absolute;
-  inset: 0;
-  background: var(--footer-sketch-veil);
-}
-
-@media (max-width: 767px) {
-  .footer-sketch-veil {
-    background: linear-gradient(
-      to bottom,
-      var(--footer-sketch-paper) 0%,
-      color-mix(in srgb, var(--footer-sketch-paper) 92%, transparent) 68%,
-      color-mix(in srgb, var(--footer-sketch-paper) 74%, transparent) 80%,
-      transparent 96%
-    );
-  }
-}
-
-.footer-photo-bg {
-  object-fit: cover;
-  object-position: center bottom;
-}
-
-.footer-photo-light {
-  display: block;
-}
-
-.footer-photo-dark {
-  display: none;
-}
-
-.dark .footer-photo-light,
-[data-theme="dark"] .footer-photo-light {
-  display: none;
-}
-
-.dark .footer-photo-dark,
-[data-theme="dark"] .footer-photo-dark {
-  display: block;
-}
-
+/* Footer content layer (the sketch backdrop it sat above is gone; the
+   Tokyo footer styles live in TOKYO SITE-WIDE SURFACES). */
 .footer-sketch-content {
   position: relative;
   z-index: 2;
@@ -2154,39 +1043,6 @@ html[lang="km"] .sketch-section-eyebrow {
 /* ========================================================================== */
 /* ARTICLES HUB & EDITORIAL READER SKETCHBOOK UI (Light + Dark mode parity) */
 /* ========================================================================== */
-.hub-sketch-kicker {
-  display: inline-flex;
-  align-items: center;
-  height: 1.65rem;
-  padding: 0 0.65rem;
-  background-color: var(--sketch-paper);
-  border: 1.5px solid var(--sketch-ink);
-  border-radius: 8px 3px 9px 4px;
-  box-shadow: 2px 2px 0 var(--sketch-teal);
-  color: var(--sketch-ink);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  transform: rotate(-1.5deg);
-}
-
-.hub-sketch-stat {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8125rem;
-  color: var(--fg-muted);
-}
-
-.hub-sketch-stat::before {
-  content: "";
-  width: 0.375rem;
-  height: 0.375rem;
-  flex-shrink: 0;
-  background-color: var(--sketch-teal);
-  border: 1px solid var(--sketch-ink);
-  transform: rotate(45deg);
-}
 
 .hub-sketch-filter-bar {
   border-bottom: 1.5px dashed var(--sketch-outline);
@@ -3175,9 +2031,9 @@ html[lang="km"] .sketch-section-eyebrow {
   }
 }
 /* ========================================================================== */
-/* TOKYO EDITORIAL — site header + home page (reference "Visit Tokyo" layout) */
-/* Navy surfaces, white condensed caps, one rust accent. Home is dark-scoped */
-/* (.home-night) whatever the theme toggle says; the header always is.       */
+/* TOKYO EDITORIAL — the whole public site (reference "Visit Tokyo" layout)  */
+/* Navy surfaces, white condensed caps, one rust accent. SiteChrome dark-    */
+/* scopes every public page (.site-night); there is no public theme toggle.  */
 /* Contrast: white on --tokyo-accent 5.3:1, on --tokyo-accent-hover 4.7:1   */
 /* (both carry button text — never lighten them past 4.5:1; #c9532c was     */
 /* 4.4:1 and failed axe). --tokyo-accent-bright is for text/icons ON navy   */
@@ -3199,9 +2055,9 @@ html[lang="km"] .sketch-section-eyebrow {
 }
 
 /* Primer's green primary button reads as off-brand on navy: inside the header
-   (incl. the mobile menu dialog) and the home page it takes the rust accent. */
+   (incl. the mobile menu dialog) and every public page it takes the rust accent. */
 .site-header,
-.home-night {
+.site-night {
   --btn-primary-bg: var(--tokyo-accent);
   --btn-primary-bg-hover: var(--tokyo-accent-hover);
   --btn-primary-bg-active: var(--tokyo-accent-hover);
@@ -3237,7 +2093,7 @@ html[lang="km"] .sketch-section-eyebrow {
 }
 
 .site-header[data-scrolled="true"],
-body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
+body:not(:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero)) .site-header {
   background-color: rgba(22, 29, 39, 0.88);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
@@ -3246,7 +2102,7 @@ body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
 
 /* No photo hero (404, an empty hub): nothing to overlay, so stop pulling the
    page up under the bar. */
-body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
+body:not(:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero)) .site-header {
   margin-bottom: 0;
 }
 
@@ -3407,20 +2263,21 @@ body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
   }
 }
 
-/* Every other page's photo hero clears the overlaid header. */
-.japan-stage,
-.japan-detail-hero {
-  padding-top: 4rem;
+/* ---- Site scope --------------------------------------------------------- */
+/* SiteChrome's wrapper carries data-theme="dark"; these come later in the
+   cascade than primer.css, so the navy wins over the stock dark canvases. It
+   also takes over the body's column layout (footer pinned to the bottom). */
+/* Overscroll / rubber-band areas and the scrollbar track: navy, whatever
+   theme the shared root script applied to <html> (the admin still uses it). */
+html:has(.site-night) {
+  background-color: var(--tokyo-night);
+  color-scheme: dark;
 }
 
-.japan-stage {
+.site-night {
+  display: flex;
   min-height: 100svh;
-}
-
-/* ---- Home scope --------------------------------------------------------- */
-/* Same element carries data-theme="dark"; these come later in the cascade
-   than primer.css, so the navy wins over the stock dark canvases. */
-.home-night {
+  flex-direction: column;
   color-scheme: dark;
   --bg-canvas: var(--tokyo-night);
   --bg-canvas-subtle: var(--tokyo-night-alt);
@@ -3598,7 +2455,7 @@ html[lang="km"] .tokyo-trust-label {
 }
 
 /* Flatter cards on navy: hairline border, a rust top edge, no offset shadow. */
-.home-night :is(.service-card-teal, .service-card-sky, .service-card-gold) {
+.site-night :is(.service-card-teal, .service-card-sky, .service-card-gold) {
   border: 1px solid var(--tokyo-line-faint);
   border-top: 2px solid var(--tokyo-accent);
   border-radius: 4px;
@@ -3606,16 +2463,16 @@ html[lang="km"] .tokyo-trust-label {
   box-shadow: none;
 }
 
-.home-night :is(.service-card-teal, .service-card-sky, .service-card-gold):hover {
+.site-night :is(.service-card-teal, .service-card-sky, .service-card-gold):hover {
   border-color: var(--tokyo-line);
   border-top-color: var(--tokyo-accent-bright);
   box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }
 
 /* ---- Testimonials on navy ------------------------------------------------ */
-/* Same family as the service cards above. Scoped to .home-night so the admin */
+/* Same family as the service cards above. Scoped to .site-night so the admin */
 /* preview of TestimonialCard keeps the sketchbook look.                      */
-.home-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) {
+.site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) {
   border: 1px solid var(--tokyo-line-faint);
   border-top: 2px solid var(--tokyo-accent);
   border-radius: 4px;
@@ -3624,7 +2481,7 @@ html[lang="km"] .tokyo-trust-label {
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
-.home-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold):hover {
+.site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold):hover {
   border-color: var(--tokyo-line);
   border-top-color: var(--tokyo-accent-bright);
   box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
@@ -3632,7 +2489,7 @@ html[lang="km"] .tokyo-trust-label {
 }
 
 /* Unboxed rust quote mark (aria-hidden, decorative). */
-.home-night .testimonial-sketch-quote-stamp {
+.site-night .testimonial-sketch-quote-stamp {
   display: block;
   width: auto;
   height: 2.25rem;
@@ -3649,32 +2506,32 @@ html[lang="km"] .tokyo-trust-label {
   line-height: 0.8;
 }
 
-.home-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) blockquote {
+.site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) blockquote {
   font-size: 1rem;
   line-height: 1.75;
   color: var(--tokyo-ink-soft);
 }
 
-.home-night .testimonial-sketch-divider {
+.site-night .testimonial-sketch-divider {
   border-top: 1px solid var(--tokyo-line-faint);
 }
 
-.home-night .testimonial-sketch-avatar {
+.site-night .testimonial-sketch-avatar {
   padding: 0;
   border: 1px solid var(--tokyo-line);
   background: none;
   box-shadow: none;
 }
 
-.home-night .testimonial-sketch-divider > span:last-child > span:first-child {
+.site-night .testimonial-sketch-divider > span:last-child > span:first-child {
   color: var(--tokyo-ink);
 }
 
-.home-night .testimonial-sketch-divider > span:last-child > span:last-child {
+.site-night .testimonial-sketch-divider > span:last-child > span:last-child {
   color: var(--tokyo-ink-muted);
 }
 
-html[lang="km"] .home-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) blockquote {
+html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) blockquote {
   line-height: 1.85;
 }
 
@@ -4572,8 +3429,6 @@ html[lang="km"] h1.tokyo-hero-title {
   border-top: 1px solid var(--tokyo-line);
 }
 
-
-
 .tokyo-about-facts-title {
   margin-bottom: 0.5rem;
   font-size: 0.6875rem;
@@ -4727,4 +3582,722 @@ html[lang="km"] .tokyo-about-closing-text {
   .vibe-marquee-clone {
     display: none;
   }
+}
+
+/* ========================================================================== */
+/* TOKYO PAGE HEROES — hub pages (~70svh) and detail pages (~56svh)            */
+/* Same photo + .tokyo-hero-scrim as the home hero; the site header overlays  */
+/* both (listed in its "has a photo hero" :has()), so content pads by 4rem.   */
+/* ========================================================================== */
+.tokyo-page-hero,
+.tokyo-detail-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 4rem;
+  background-color: var(--tokyo-night-deep);
+  color: var(--tokyo-ink);
+}
+
+.tokyo-page-hero {
+  min-height: 70svh;
+}
+
+.tokyo-detail-hero {
+  min-height: 56svh;
+}
+
+.tokyo-page-hero-image {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.tokyo-page-hero .tokyo-hero-scrim,
+.tokyo-detail-hero .tokyo-hero-scrim {
+  z-index: -1;
+}
+
+.tokyo-page-hero-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  padding-block: 3rem 2.5rem;
+}
+
+.tokyo-page-hero-title {
+  max-width: 18ch;
+  font-family: var(--tokyo-display);
+  font-size: clamp(2.5rem, 6.2vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--tokyo-ink);
+  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.25);
+}
+
+.tokyo-page-hero-summary {
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--tokyo-ink-soft);
+  text-wrap: pretty;
+}
+
+.tokyo-page-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-top: 0.75rem;
+}
+
+.tokyo-page-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 0;
+}
+
+/* Number above label: <dt> stays first in the DOM (valid <dl>), shown below. */
+.tokyo-page-hero-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+  padding-inline: 1.5rem;
+  border-left: 1px solid var(--tokyo-line);
+}
+
+.tokyo-page-hero-stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.tokyo-page-hero-stat dd {
+  font-family: var(--tokyo-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-page-hero-stat dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-page-hero-featured {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  max-width: 26rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: rgba(16, 22, 30, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--tokyo-ink);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.tokyo-page-hero-featured:hover {
+  border-color: var(--tokyo-line);
+  border-top-color: var(--tokyo-accent-bright);
+  background-color: rgba(16, 22, 30, 0.7);
+}
+
+.tokyo-page-hero-featured .tokyo-cta-card-arrow {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+.tokyo-page-hero-featured:hover .tokyo-cta-card-arrow {
+  color: var(--tokyo-accent-bright);
+  transform: translateX(3px);
+}
+
+.tokyo-page-hero-featured-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-page-hero-featured-title {
+  font-family: var(--tokyo-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---- Detail hero ------------------------------------------------------- */
+.tokyo-detail-hero-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 1.5rem 2.75rem;
+}
+
+.tokyo-detail-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--tokyo-line);
+}
+
+.tokyo-detail-hero-back,
+.tokyo-detail-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tokyo-detail-hero-back {
+  color: var(--tokyo-ink-soft);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.35em;
+  transition:
+    color 200ms ease,
+    text-decoration-color 200ms ease;
+}
+
+.tokyo-detail-hero-back:hover {
+  color: var(--tokyo-ink);
+  text-decoration-color: var(--tokyo-accent-bright);
+}
+
+.tokyo-detail-hero-eyebrow {
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-detail-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 56rem;
+  margin-top: auto;
+}
+
+.tokyo-detail-hero-title {
+  font-family: var(--tokyo-display);
+  font-size: clamp(2.125rem, 4.6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--tokyo-ink);
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.25);
+}
+
+.tokyo-detail-hero-summary {
+  max-width: 64ch;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--tokyo-accent);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--tokyo-ink-soft);
+  text-wrap: pretty;
+}
+
+.tokyo-detail-hero-meta {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--tokyo-ink-muted);
+}
+
+/* Hub/detail titles are CMS English in both languages, so they keep Oswald
+   caps in km mode; only the fixed caps labels drop tracking. */
+html[lang="km"] :is(
+  .tokyo-page-hero-stat dt,
+  .tokyo-page-hero-featured-label,
+  .tokyo-detail-hero-back,
+  .tokyo-detail-hero-eyebrow) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tokyo-page-hero-featured,
+  .tokyo-detail-hero-back {
+    transition: none;
+  }
+
+  .tokyo-page-hero-featured:hover .tokyo-cta-card-arrow {
+    transform: none;
+  }
+}
+
+/* ========================================================================== */
+/* TOKYO SITE-WIDE SURFACES — hub directories, detail bodies, footer          */
+/* One flat-card recipe everywhere (same as the home Services/References     */
+/* cards): hairline, rust top edge, 4px corners, faint white fill, no offset  */
+/* shadow, no hover jump. Scoped to .site-night, so the admin (which never    */
+/* renders SiteChrome) keeps its own look.                                    */
+/* ========================================================================== */
+.site-night :is(
+  .project-card-shell,
+  .tokyo-panel,
+  .article-lead-card,
+  .tutorial-notebook-teal,
+  .tutorial-notebook-sky,
+  .tutorial-notebook-coral,
+  .article-sketch-teal,
+  .article-sketch-sky,
+  .article-sketch-gold) {
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.site-night :is(
+  .project-card-shell,
+  .tokyo-panel,
+  .article-lead-card,
+  .tutorial-notebook-teal,
+  .tutorial-notebook-sky,
+  .tutorial-notebook-coral,
+  .article-sketch-teal,
+  .article-sketch-sky,
+  .article-sketch-gold):hover {
+  border-color: var(--tokyo-line);
+  border-top-color: var(--tokyo-accent-bright);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  transform: none;
+}
+
+/* Media inside cards: flush, square-ish, no tape strips or sketch frames. */
+.site-night :is(.tutorial-notebook-media, .article-sketch-media-frame, .article-sketch-media-wrap) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.site-night :is(.tutorial-notebook-media, .editorial-sketch-hero-frame)::before {
+  display: none;
+}
+
+/* Small labels: hairline caps pills instead of tilted sketch stickers. */
+.site-night :is(
+  .article-sketch-category,
+  .tutorial-notebook-track,
+  .tutorial-sketch-live,
+  .article-sketch-tag) {
+  height: 1.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-soft);
+}
+
+.site-night .tutorial-sketch-live {
+  border-color: var(--tokyo-accent);
+  color: var(--tokyo-accent-bright);
+}
+
+.site-night .article-sketch-divider {
+  border-top: 1px solid var(--tokyo-line-faint);
+}
+
+/* Card CTAs: the rust primary look, flat. */
+.site-night :is(.tutorial-notebook-cta, .hub-sketch-btn) {
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--tokyo-accent);
+  border-radius: 2px;
+  background-color: var(--tokyo-accent);
+  box-shadow: none;
+  transform: none;
+  color: var(--tokyo-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-night :is(.tutorial-notebook-cta, .hub-sketch-btn):hover {
+  border-color: var(--tokyo-accent-hover);
+  background-color: var(--tokyo-accent-hover);
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---- Filter bar (HubFilterBar variant="tokyo") -------------------------- */
+.tokyo-filter-bar {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--tokyo-line);
+}
+
+.tokyo-filter-tab,
+.tokyo-filter-tab-active {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-block: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 200ms ease;
+}
+
+.tokyo-filter-tab {
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-filter-tab:hover {
+  color: var(--tokyo-ink);
+}
+
+.tokyo-filter-tab-active {
+  color: var(--tokyo-ink);
+}
+
+/* Active tab: the header nav's 2px rust underline. */
+.tokyo-filter-tab-active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.1rem;
+  left: 0;
+  height: 2px;
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-filter-count {
+  font-family: var(--tokyo-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-filter-tab-active .tokyo-filter-count {
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-filter-search {
+  width: 100%;
+  height: 2.5rem;
+  padding-right: 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--tokyo-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tokyo-ink);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 200ms ease;
+}
+
+.tokyo-filter-search::placeholder {
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-filter-search:focus-visible {
+  border-bottom-color: var(--tokyo-accent-bright);
+  box-shadow: 0 1px 0 0 var(--tokyo-accent-bright);
+}
+
+.tokyo-filter-btn {
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--tokyo-accent);
+  border-radius: 2px;
+  background-color: var(--tokyo-accent);
+  color: var(--tokyo-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.tokyo-filter-btn:hover {
+  background-color: var(--tokyo-accent-hover);
+}
+
+.tokyo-filter-btn:focus-visible {
+  outline: 2px solid var(--tokyo-accent-bright);
+  outline-offset: 2px;
+}
+
+/* ---- Empty state (EmptyStatePanel variant="tokyo") ---------------------- */
+.tokyo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 3rem 1.5rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+.tokyo-empty-icon {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  color: var(--tokyo-accent-bright);
+}
+
+/* ---- Detail bodies: prose, figures, quotes, code ------------------------ */
+.site-night .editorial-sketch-hero-frame {
+  padding: 0;
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 4px;
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.site-night .editorial-sketch-hero-caption {
+  margin-top: 0;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--tokyo-line-faint);
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--tokyo-ink-muted);
+}
+
+.site-night .article-sketch-quote {
+  border: 0;
+  border-left: 2px solid var(--tokyo-accent);
+  border-radius: 0;
+  background-color: rgba(255, 255, 255, 0.03);
+  box-shadow: none;
+  color: var(--tokyo-ink-soft);
+}
+
+.site-night .article-sketch-code-box {
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 4px;
+  background-color: var(--tokyo-night-deep);
+  box-shadow: none;
+}
+
+.site-night .article-sketch-code-header {
+  border-bottom: 1px solid var(--tokyo-line-faint);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--tokyo-ink-muted);
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+.tokyo-footer {
+  position: relative;
+  border-top: 1px solid var(--tokyo-line-faint);
+  background-color: var(--tokyo-night-deep);
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-footer-content {
+  padding-block: clamp(3.5rem, 6vw, 5rem) 2.5rem;
+}
+
+.tokyo-footer-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--tokyo-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-footer-wordmark::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-footer-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-footer-heading::before {
+  content: "";
+  width: 1.25rem;
+  height: 1px;
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-footer :is(ul a, .footer-link) {
+  color: var(--tokyo-ink-soft);
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition:
+    color 200ms ease,
+    text-decoration-color 200ms ease;
+}
+
+.tokyo-footer :is(ul a, .footer-link):hover {
+  color: var(--tokyo-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--tokyo-accent-bright);
+}
+
+.tokyo-footer-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  background: none;
+}
+
+.tokyo-footer .footer-divider,
+.tokyo-footer [class*="border-line-muted"] {
+  border-color: var(--tokyo-line-faint);
+}
+
+html[lang="km"] :is(
+  .tokyo-filter-tab,
+  .tokyo-filter-tab-active,
+  .tokyo-footer-heading,
+  .tokyo-filter-btn) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tokyo-filter-tab,
+  .tokyo-filter-tab-active,
+  .tokyo-filter-search,
+  .tokyo-filter-btn,
+  .tokyo-footer :is(ul a, .footer-link) {
+    transition: none;
+  }
+}
+
+/* Section headings inside detail bodies ("Related Technical Reads"): the
+   hatched slab-serif sketch title becomes the Tokyo Oswald caps heading. */
+.site-night .sketch-section-eyebrow {
+  font-family: var(--tokyo-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--tokyo-ink);
+  -webkit-text-stroke: 0;
+}
+
+/* Hub/detail titles and body headings are CMS text, English in both
+   languages: in Khmer mode they stay Oswald (outranking the global
+   html[lang="km"] h1/h2 Kantumruy rule), and any Khmer glyph falls back to
+   Kantumruy per character because Oswald has none. */
+html[lang="km"] .site-night :is(h1.tokyo-page-hero-title, h1.tokyo-detail-hero-title, h2.sketch-section-eyebrow) {
+  font-family: var(--tokyo-display), var(--font-kantumruy), "Noto Sans Khmer", sans-serif;
+  line-height: 1.05;
+}
+
+/* The detail-hero eyebrow sits over the brightest part of the photo, where
+   rust text loses contrast: white-soft text with a rust lead dot instead. */
+.site-night .tokyo-detail-hero-eyebrow {
+  color: var(--tokyo-ink-soft);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.site-night .tokyo-detail-hero-eyebrow::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background-color: var(--tokyo-accent-bright);
+}
+
+/* 404: fill the space between header and footer (no lighter strip of the
+   main background under a short page) and use the Tokyo display heading. */
+.site-night main:has(> .tokyo-notfound) {
+  display: flex;
+  flex-direction: column;
+}
+
+.tokyo-notfound {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  padding-top: 6rem;
+  padding-bottom: 5rem;
+}
+
+.site-night .tokyo-notfound-title {
+  font-family: var(--tokyo-display);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink);
+}
+
+html[lang="km"] .site-night .tokyo-notfound-title {
+  font-family: var(--font-kantumruy), var(--tokyo-display), sans-serif;
+  text-transform: none;
 }

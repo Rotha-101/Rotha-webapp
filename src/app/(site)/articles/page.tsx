@@ -3,57 +3,22 @@ import type { Metadata } from "next";
 import { ArticleCard } from "@/components/data-display/article-card";
 import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
 import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
-import {
-  JapanScenicShowcase,
-  type JapanShowcaseSlide,
-} from "@/components/islands/japan-scenic-showcase";
 import { Container } from "@/components/primitives/container";
-import { HubHeader } from "@/components/sections/hub-header";
+import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listArticleCategories, listArticles } from "@/lib/cms/admin-queries";
-import { formatEditorialDate } from "@/lib/cms/format";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
-  title: "Knowledge Hub — Technical Articles & Engineering Research | Chea Rotha",
+  title:
+    "Knowledge Hub — Technical Articles & Engineering Research | Chea Rotha",
   description:
     "Long-form technical articles, time-series forecasting benchmarks, battery energy storage analytics, and machine learning pipelines by Chea Rotha.",
 };
 
 interface PageProps {
   searchParams?: Promise<{ category?: string; search?: string }>;
-}
-
-const SHORT_LABELS: Record<string, string> = {
-  "longitudinal-bess-scada-telemetry-analytics": "BESS Telemetry",
-  "hybrid-xgboost-lstm-sarimax-inflation-forecasting": "Econometrics",
-  "production-feature-engineering-hydro-wind-forecasting": "ML Pipelines",
-  "designing-high-throughput-postgres-timeseries-schemas": "Data Systems",
-};
-
-function extractInsightExcerpt(content: string): {
-  heading: string;
-  paragraph: string;
-} {
-  const withoutCode = content.replace(/```[\s\S]*?```/g, "").replace(/\$\$[\s\S]*?\$\$/g, "");
-  const h2Match = withoutCode.match(/^##\s+(.+)$/m);
-  const heading = h2Match ? h2Match[1].trim() : "Key Focus & Architecture";
-
-  const blocks = withoutCode
-    .split(/\n{2,}/)
-    .map((b) => b.trim())
-    .filter(
-      (b) =>
-        b.length > 40 &&
-        !b.startsWith("#") &&
-        !b.startsWith(">") &&
-        !b.startsWith("-") &&
-        !b.startsWith("1."),
-    );
-
-  const secondary = blocks[1] || blocks[0] || "Engineering field notes, reproducible benchmarks, and production code.";
-  return { heading, paragraph: secondary.replace(/\*\*/g, "") };
 }
 
 export default async function ArticlesHubPage({ searchParams }: PageProps) {
@@ -80,35 +45,14 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
   }
 
   const orderedForShowcase = [...allArticles].sort(
-    (a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
   );
 
-  const showcaseSlides: JapanShowcaseSlide[] = orderedForShowcase
-    .slice(0, 4)
-    .map((art, idx) => {
-      const backdrop = JAPAN_TAB_BACKDROPS.articles;
-      const insight = extractInsightExcerpt(art.content);
-      const published = formatEditorialDate(art.publishedAt ?? art.createdAt);
-      const shortLabel =
-        SHORT_LABELS[art.slug] ||
-        art.tags[0] ||
-        art.categoryName?.split(" ")[0] ||
-        `Article ${idx + 1}`;
-
-      return {
-        id: art.id,
-        shortLabel,
-        title: art.title,
-        summary: art.summary,
-        sectionHeading: insight.heading,
-        sectionBody: insight.paragraph,
-        footerLead: `${art.categoryName || "Engineering"} · ${published} — `,
-        footerHighlight: `Read full article (${art.readingTimeMinutes} min)`,
-        ctaHref: `/articles/${art.slug}`,
-        backdropSrc: art.coverUrl || backdrop.src,
-        backdropAlt: backdrop.alt,
-      };
-    });
+  const top = orderedForShowcase[0];
+  const featured = top
+    ? { title: top.title, href: `/articles/${top.slug}` as const }
+    : undefined;
 
   const filterTabs = [
     { label: "All Topics", slug: "", count: allArticles.length },
@@ -121,35 +65,22 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      {showcaseSlides.length > 0 ? (
-        <JapanScenicShowcase
-          brandMark="articles."
-          ariaLabel="Featured technical articles showcase"
-          topLinks={[
-            { label: "Archive", href: "#directory" },
-            { label: "Tutorials", href: "/tutorials" },
-            { label: "Research", href: "/research" },
-          ]}
-          slides={showcaseSlides}
-        />
-      ) : null}
+      <TokyoPageHero
+        eyebrow="Articles"
+        title="Knowledge Hub & Field Notes"
+        summary="Browse and filter field notes across utility battery telemetry, econometric forecasting, machine learning, and data architecture."
+        stats={[
+          { label: "published articles", value: allArticles.length },
+          { label: "topics covered", value: categories.length },
+        ]}
+        backdrop={JAPAN_TAB_BACKDROPS.articles}
+        featured={featured}
+      />
 
       <section id="directory" className="scroll-mt-16">
-        <Container className="py-12 sm:py-16 flex flex-col gap-10">
-          <HubHeader
-            variant="sketch"
-            eyebrow="Articles"
-            eyebrowNote="Applied Data Science & Systems Engineering."
-            title="Knowledge Hub & Field Notes"
-            description="Browse and filter field notes across utility battery telemetry, econometric forecasting, machine learning, and data architecture."
-            stats={[
-              { label: "published articles", value: allArticles.length },
-              { label: "topics covered", value: categories.length },
-            ]}
-          />
-
+        <Container className="flex flex-col gap-10 py-12 sm:py-16">
           <HubFilterBar
-            variant="sketch"
+            variant="tokyo"
             baseHref="/articles#directory"
             activeCategory={activeCategory}
             categories={filterTabs}
@@ -159,7 +90,7 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
 
           {articles.length === 0 ? (
             <EmptyStatePanel
-              variant="sketch"
+              variant="tokyo"
               title="No articles match your filter"
               description="Try clearing the topic filter or searching for another keyword such as BESS, forecasting, or Postgres."
               resetHref="/articles#directory"
@@ -178,7 +109,6 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
                   key={art.id}
                   article={art}
                   index={idx}
-                  variant="sketch"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
               ))}
