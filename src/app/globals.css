@@ -3483,6 +3483,120 @@ body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
   border-bottom: 1px solid var(--tokyo-line-faint);
 }
 
+/* Eyebrow: rust caps with a short leading rule, like the CTA eyebrow. */
+.tokyo-trust-label {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-trust-label::before {
+  content: "";
+  flex-shrink: 0;
+  width: 2rem;
+  height: 1px;
+  background-color: var(--tokyo-accent);
+}
+
+@media (min-width: 1024px) {
+  .tokyo-trust-label {
+    max-width: 21rem;
+    padding-right: 2rem;
+    border-right: 1px solid var(--tokyo-line-faint);
+  }
+}
+
+.tokyo-trust-viewport {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 2.5rem, black calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, black 2.5rem, black calc(100% - 2.5rem), transparent);
+}
+
+.tokyo-trust-track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee-scroll 60s linear infinite;
+  will-change: transform;
+}
+
+.tokyo-trust-viewport:hover .tokyo-trust-track,
+.tokyo-trust-viewport:focus-within .tokyo-trust-track {
+  animation-play-state: paused;
+}
+
+.tokyo-trust-list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* Every mark is followed by a rust dot, the last one too, so the seam between
+   the two copies is spaced exactly like the rest of the line. */
+.tokyo-trust-list > li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.tokyo-trust-list > li::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-inline: 1.75rem;
+  border-radius: 999px;
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-trust-list :is(span, a) {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--tokyo-ink-soft);
+  transition: color 200ms ease;
+}
+
+.tokyo-trust-list a:hover,
+.tokyo-trust-list a:hover span {
+  color: var(--tokyo-ink);
+}
+
+html[lang="km"] .tokyo-trust-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tokyo-trust-viewport {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .tokyo-trust-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .tokyo-trust-list {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .tokyo-trust-clone {
+    display: none;
+  }
+}
+
 /* Flatter cards on navy: hairline border, a rust top edge, no offset shadow. */
 .home-night :is(.service-card-teal, .service-card-sky, .service-card-gold) {
   border: 1px solid var(--tokyo-line-faint);
@@ -3496,6 +3610,72 @@ body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
   border-color: var(--tokyo-line);
   border-top-color: var(--tokyo-accent-bright);
   box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- Testimonials on navy ------------------------------------------------ */
+/* Same family as the service cards above. Scoped to .home-night so the admin */
+/* preview of TestimonialCard keeps the sketchbook look.                      */
+.home-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) {
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.03);
+  box-shadow: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.home-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold):hover {
+  border-color: var(--tokyo-line);
+  border-top-color: var(--tokyo-accent-bright);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  transform: none;
+}
+
+/* Unboxed rust quote mark (aria-hidden, decorative). */
+.home-night .testimonial-sketch-quote-stamp {
+  display: block;
+  width: auto;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  color: var(--tokyo-accent-bright);
+  font-family: var(--tokyo-display);
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 0.8;
+}
+
+.home-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) blockquote {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--tokyo-ink-soft);
+}
+
+.home-night .testimonial-sketch-divider {
+  border-top: 1px solid var(--tokyo-line-faint);
+}
+
+.home-night .testimonial-sketch-avatar {
+  padding: 0;
+  border: 1px solid var(--tokyo-line);
+  background: none;
+  box-shadow: none;
+}
+
+.home-night .testimonial-sketch-divider > span:last-child > span:first-child {
+  color: var(--tokyo-ink);
+}
+
+.home-night .testimonial-sketch-divider > span:last-child > span:last-child {
+  color: var(--tokyo-ink-muted);
+}
+
+html[lang="km"] .home-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) blockquote {
+  line-height: 1.85;
 }
 
 /* ---- Hero --------------------------------------------------------------- */
@@ -4119,8 +4299,16 @@ body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
 
 .tokyo-cta-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+/* Side by side once each card has room for icon + label + arrow. */
+@media (min-width: 640px) {
+  .tokyo-cta-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -4130,63 +4318,86 @@ body:not(:has(.japan-stage, .japan-detail-hero, .tokyo-hero)) .site-header {
 }
 
 .tokyo-cta-card {
-  position: relative;
-  isolation: isolate;
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 2px;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: rgba(16, 22, 30, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: var(--tokyo-ink);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
-.tokyo-cta-card-image {
-  object-fit: cover;
-  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tokyo-cta-card:hover .tokyo-cta-card-image {
-  transform: scale(1.06);
-}
-
-.tokyo-cta-card-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(16, 22, 30, 0.15) 0%, rgba(16, 22, 30, 0.7) 100%);
+.tokyo-cta-card:hover {
+  border-color: var(--tokyo-line);
+  border-top-color: var(--tokyo-accent-bright);
+  background-color: rgba(16, 22, 30, 0.7);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }
 
 .tokyo-cta-card-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
   display: inline-flex;
-  width: 2.75rem;
-  height: 2.75rem;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid var(--tokyo-ink);
+  border: 1px solid var(--tokyo-line);
   border-radius: 999px;
-  background-color: rgba(16, 22, 30, 0.25);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  transform: translate(-50%, -50%);
+  color: var(--tokyo-accent-bright);
   transition:
     background-color 200ms ease,
-    border-color 200ms ease;
+    border-color 200ms ease,
+    color 200ms ease;
 }
 
 .tokyo-cta-card:hover .tokyo-cta-card-btn {
   border-color: var(--tokyo-accent);
   background-color: var(--tokyo-accent);
+  color: var(--tokyo-ink);
+}
+
+.tokyo-cta-card-text {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .tokyo-cta-card-label {
-  position: absolute;
-  bottom: 0.7rem;
-  left: 0.85rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-family: var(--tokyo-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.tokyo-cta-card-caption {
+  font-size: 0.75rem;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-cta-card-arrow {
+  flex-shrink: 0;
+  color: var(--tokyo-ink-muted);
+  transition:
+    transform 200ms ease,
+    color 200ms ease;
+}
+
+.tokyo-cta-card:hover .tokyo-cta-card-arrow {
+  color: var(--tokyo-accent-bright);
+  transform: translateX(3px);
 }
 
 /* ---- Khmer: no tracking or caps on Khmer script ------------------------ */
@@ -4237,7 +4448,9 @@ html[lang="km"] h1.tokyo-hero-title {
   .tokyo-pager-num,
   .tokyo-pager-line,
   .tokyo-card-image,
-  .tokyo-cta-card-image,
+  .tokyo-cta-card,
+  .tokyo-cta-card-btn,
+  .tokyo-cta-card-arrow,
   .tokyo-cta-play-ring {
     transition: none;
   }
@@ -4245,7 +4458,7 @@ html[lang="km"] h1.tokyo-hero-title {
   .tokyo-hero-slide-image,
   .tokyo-hero-slide[data-active="true"] .tokyo-hero-slide-image,
   .tokyo-card:hover .tokyo-card-image,
-  .tokyo-cta-card:hover .tokyo-cta-card-image,
+  .tokyo-cta-card:hover .tokyo-cta-card-arrow,
   .tokyo-cta-play:hover .tokyo-cta-play-ring {
     transform: none;
   }

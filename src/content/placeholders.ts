@@ -303,9 +303,3 @@ export const HOME_CTA_BACKDROP: PlaceholderSpec = {
   width: 9504,
   height: 6336,
 };
-
-/** Thumbnails for the two action cards in the home contact banner. */
-export const HOME_CTA_CARDS = {
-  cv: JAPAN_TAB_BACKDROPS.tutorials,
-  projects: JAPAN_TAB_BACKDROPS.courses,
-} as const satisfies Record<string, PlaceholderSpec>;

@@ -13,7 +13,7 @@ import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Link } from "@/components/primitives/link";
 import { Trans } from "@/components/primitives/trans";
-import { HOME_CTA_BACKDROP, HOME_CTA_CARDS } from "@/content/placeholders";
+import { HOME_CTA_BACKDROP } from "@/content/placeholders";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
@@ -54,15 +54,24 @@ export async function CtaBand() {
           <p className={tokens.overrides["tokyo-cta-eyebrow"]}>
             <Trans en={cta.eyebrow} km={km.eyebrow} />
           </p>
-          <h2 id={headingId("contact")} className={tokens.overrides["tokyo-cta-heading"]}>
+          <h2
+            id={headingId("contact")}
+            className={tokens.overrides["tokyo-cta-heading"]}
+          >
             <Trans en={cta.heading} km={km.heading} />
           </h2>
 
           <a
             href={cta.primary.href}
-            className={cn(tokens.overrides["tokyo-cta-play"], tokens.overrides["focus-ring"])}
+            className={cn(
+              tokens.overrides["tokyo-cta-play"],
+              tokens.overrides["focus-ring"],
+            )}
           >
-            <span aria-hidden="true" className={tokens.overrides["tokyo-cta-play-ring"]}>
+            <span
+              aria-hidden="true"
+              className={tokens.overrides["tokyo-cta-play-ring"]}
+            >
               <MailIcon size={18} />
             </span>
             <span className={tokens.overrides["tokyo-cta-play-label"]}>
@@ -81,7 +90,10 @@ export async function CtaBand() {
                 drops list semantics without it. */}
             <ul role="list" className={tokens.overrides["tokyo-cta-contacts"]}>
               {cta.contacts.map((row) => (
-                <li key={row.id} className={tokens.overrides["tokyo-cta-contact"]}>
+                <li
+                  key={row.id}
+                  className={tokens.overrides["tokyo-cta-contact"]}
+                >
                   <Icon icon={ROW_ICONS[row.id as keyof typeof ROW_ICONS]} />
                   <a
                     href={row.href}
@@ -126,28 +138,38 @@ export async function CtaBand() {
             </ul>
           </div>
 
+          {/* Flat glass cards in the same family as the Services / References
+              cards: hairline, rust top edge, icon ring, caps label + caption. */}
           <ul role="list" className={tokens.overrides["tokyo-cta-cards"]}>
             <li>
               {/* Raw <a download>: the CV must download, and Link has no download prop. */}
               <a
                 href={cta.secondary.href}
                 download
-                className={cn(tokens.overrides["tokyo-cta-card"], tokens.overrides["focus-ring"])}
+                className={cn(
+                  tokens.overrides["tokyo-cta-card"],
+                  tokens.overrides["focus-ring"],
+                )}
               >
-                <Image
-                  src={HOME_CTA_CARDS.cv.src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 18rem, 45vw"
-                  unoptimized
-                  className={tokens.overrides["tokyo-cta-card-image"]}
-                />
-                <span aria-hidden="true" className={tokens.overrides["tokyo-cta-card-scrim"]} />
-                <span aria-hidden="true" className={tokens.overrides["tokyo-cta-card-btn"]}>
+                <span
+                  aria-hidden="true"
+                  className={tokens.overrides["tokyo-cta-card-btn"]}
+                >
                   <DownloadIcon size={16} />
                 </span>
-                <span className={tokens.overrides["tokyo-cta-card-label"]}>
-                  <Trans en={cta.secondary.label} km={km.secondary} />
+                <span className={tokens.overrides["tokyo-cta-card-text"]}>
+                  <span className={tokens.overrides["tokyo-cta-card-label"]}>
+                    <Trans en={cta.secondary.label} km={km.secondary} />
+                  </span>
+                  <span className={tokens.overrides["tokyo-cta-card-caption"]}>
+                    <Trans en="PDF résumé" km="ប្រវត្តិរូបសង្ខេប PDF" />
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={tokens.overrides["tokyo-cta-card-arrow"]}
+                >
+                  →
                 </span>
               </a>
             </li>
@@ -155,22 +177,33 @@ export async function CtaBand() {
               <Link
                 href="/projects"
                 variant="unstyled"
-                className={tokens.overrides["tokyo-cta-card"]}
+                className={cn(
+                  tokens.overrides["tokyo-cta-card"],
+                  tokens.overrides["focus-ring"],
+                )}
               >
-                <Image
-                  src={HOME_CTA_CARDS.projects.src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 18rem, 45vw"
-                  unoptimized
-                  className={tokens.overrides["tokyo-cta-card-image"]}
-                />
-                <span aria-hidden="true" className={tokens.overrides["tokyo-cta-card-scrim"]} />
-                <span aria-hidden="true" className={tokens.overrides["tokyo-cta-card-btn"]}>
+                <span
+                  aria-hidden="true"
+                  className={tokens.overrides["tokyo-cta-card-btn"]}
+                >
                   <ArrowRightIcon size={16} />
                 </span>
-                <span className={tokens.overrides["tokyo-cta-card-label"]}>
-                  <Trans en="View projects" km={TRANSLATIONS.km.hero.secondary} />
+                <span className={tokens.overrides["tokyo-cta-card-text"]}>
+                  <span className={tokens.overrides["tokyo-cta-card-label"]}>
+                    <Trans
+                      en="View projects"
+                      km={TRANSLATIONS.km.hero.secondary}
+                    />
+                  </span>
+                  <span className={tokens.overrides["tokyo-cta-card-caption"]}>
+                    <Trans en="Case studies & code" km="ករណីសិក្សា និងកូដ" />
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={tokens.overrides["tokyo-cta-card-arrow"]}
+                >
+                  →
                 </span>
               </Link>
             </li>
