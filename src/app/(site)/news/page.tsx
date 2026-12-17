@@ -115,7 +115,8 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
       <section id="directory" className="scroll-mt-16">
         <Container className="py-12 sm:py-16 flex flex-col gap-10">
           <HubHeader
-            eyebrow="Tech Insights"
+            variant="sketch"
+            eyebrow="News"
             eyebrowNote="Industry Intelligence & Curated Briefs"
             title="Technology News & Energy Innovations"
             description="Curated summaries and engineering takeaways covering grid-forming energy storage, machine learning reliability, and analytical databases."

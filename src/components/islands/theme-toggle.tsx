@@ -33,7 +33,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       title={ariaLabel}
       onClick={toggleTheme}
       className={cn(
-        "inline-flex size-8 items-center justify-center rounded-md border border-transparent bg-transparent text-fg-muted hover:bg-hover hover:text-fg transition-colors cursor-pointer",
+        "inline-flex size-6 items-center justify-center rounded-md border border-transparent bg-transparent text-fg-muted hover:bg-hover hover:text-fg transition-colors cursor-pointer",
         tokens.overrides["focus-ring"],
         className,
       )}

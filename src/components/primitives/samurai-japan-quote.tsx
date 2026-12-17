@@ -1,5 +1,12 @@
 import { Trans } from "@/components/primitives/trans";
 import * as tokens from "@/design/tokens";
+import { cn } from "@/lib/cn";
+
+type SamuraiJapanQuoteProps = {
+  /** "rail": tall vertical scroll beside content (lg+). "banner": full-width
+   *  horizontal strip at every breakpoint. */
+  readonly layout?: "rail" | "banner";
+};
 
 /**
  * Vertical Japanese (tategaki) Samurai discipline quote rail alongside `#about`
@@ -7,7 +14,7 @@ import * as tokens from "@/design/tokens";
  * narrower screens. Styled as a hand-inked manuscript sketch scroll with
  * Light + Dark theme parity.
  */
-export function SamuraiJapanQuote() {
+export function SamuraiJapanQuote({ layout = "rail" }: SamuraiJapanQuoteProps) {
   const fullTranslationEn =
     "A thousand days of training is discipline; ten thousand days is mastery. Calm blade, unwavering path. — Miyamoto Musashi";
 
@@ -15,7 +22,10 @@ export function SamuraiJapanQuote() {
     <aside
       aria-label={fullTranslationEn}
       title={fullTranslationEn}
-      className={tokens.overrides["samurai-quote-rail"]}
+      className={cn(
+        tokens.overrides["samurai-quote-rail"],
+        layout === "banner" && tokens.overrides["samurai-quote-banner"],
+      )}
     >
       {/* Hand-inked sketchbook Samurai warrior + Kabuto helmet + Katana emblem */}
       <div className={tokens.overrides["samurai-crest-wrap"]}>

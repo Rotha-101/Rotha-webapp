@@ -120,6 +120,9 @@ export const overrides = {
   "focus-ring-inline":
     "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
   "control-radius": "rounded-md",
+  // Header CTA buttons (Download CV, Let's talk): one step below Button's
+  // "small" (h-7). 24px is exactly the WCAG 2.5.8 AA minimum — do not go lower.
+  "header-action": "h-6 px-2 gap-1 text-caption",
   "button-primary-press": "",
   "button-primary-hover": "",
   "button-secondary-hover": "transition-colors hover:bg-btn-hover",
@@ -129,12 +132,15 @@ export const overrides = {
   "category-tab-inactive": "font-normal text-fg-muted hover:text-fg",
   "category-tab-pill":
     "absolute top-0.5 bottom-0.5 rounded-md bg-hover pointer-events-none transition-all duration-200 ease-out motion-reduce:transition-none",
+  // Compact header control: 24px tall, matching header-action. The two 22px
+  // segments pass WCAG 2.5.8 via its spacing exception (each ~30px wide, so a
+  // 24px circle on one never reaches the other).
   "lang-switcher-group":
-    "inline-flex h-8 items-center p-0.5 rounded-md border border-btn-border bg-canvas-subtle",
+    "inline-flex h-6 items-center p-0 rounded-md border border-btn-border bg-canvas-subtle",
   "lang-switcher-active":
-    "inline-flex h-full items-center justify-center rounded-sm px-2.5 text-caption font-semibold bg-canvas text-fg shadow-xs transition-colors",
+    "inline-flex h-full items-center justify-center rounded-sm px-2 text-caption font-semibold bg-canvas text-fg shadow-xs transition-colors",
   "lang-switcher-inactive":
-    "inline-flex h-full items-center justify-center rounded-sm px-2.5 text-caption font-medium text-fg-muted hover:text-fg transition-colors",
+    "inline-flex h-full items-center justify-center rounded-sm px-2 text-caption font-medium text-fg-muted hover:text-fg transition-colors",
   "footer-link-hover":
     "transition-colors hover:text-accent hover:underline underline-offset-2",
   "wordmark-hover": "transition-opacity hover:opacity-80",
@@ -446,18 +452,16 @@ export const overrides = {
   "samurai-footer-meta": "samurai-footer-meta",
   "samurai-hanko": "samurai-hanko",
   "samurai-translation": "samurai-translation",
-  "about-sketch-photo": "about-sketch-photo",
-  "about-sketch-photo-inner": "aspect-4/5 w-full overflow-hidden about-sketch-photo-inner",
-  "about-sketch-caption": "about-sketch-caption",
-  "about-sketch-hand": "about-sketch-hand",
-  "about-sketch-badge": "about-sketch-badge",
-  "about-sketch-bio": "about-sketch-bio",
-  "about-sketch-lead": "about-sketch-lead",
-  "about-sketch-body": "about-sketch-body",
-  "about-sketch-quickbits": "about-sketch-quickbits",
-  "about-sketch-quickbits-title": "about-sketch-quickbits-title",
-  "about-sketch-bit-text": "about-sketch-bit-text",
-  "about-sketch-dot": "about-sketch-dot",
+  "samurai-quote-banner": "samurai-quote-banner",
+  // About: clean portrait + open bio + hairline fact list; two Japanese
+  // accents only (hanko seal, kanji numerals).
+  "about-portrait": "about-portrait",
+  "about-portrait-photo": "aspect-4/5 w-full overflow-hidden about-portrait-photo",
+  "about-portrait-caption": "about-portrait-caption",
+  "about-portrait-name": "about-portrait-name",
+  "about-hanko-seal": "about-hanko-seal",
+  "about-lead": "about-lead",
+  "about-body": "about-body",
   "sketch-section-eyebrow": "sketch-section-eyebrow",
   "sketch-section-eyebrow-text": "sketch-section-eyebrow-text",
   "sketch-section-eyebrow-dot": "sketch-section-eyebrow-dot",

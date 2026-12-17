@@ -60,7 +60,8 @@ export default async function ProjectsHubPage() {
       <section id="directory" className="scroll-mt-16">
         <Container className="py-12 sm:py-16 flex flex-col gap-10">
           <HubHeader
-            eyebrow={work.header.eyebrow}
+            variant="sketch"
+            eyebrow="Projects"
             eyebrowNote="Applied Systems & Production Engineering"
             title={work.header.heading}
             description={

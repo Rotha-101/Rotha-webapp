@@ -32,7 +32,7 @@ function RichParagraph({
     <Text
       variant="body-md"
       className={cn(
-        lead ? tokens.overrides["about-sketch-lead"] : tokens.overrides["about-sketch-body"],
+        lead ? tokens.overrides["about-lead"] : tokens.overrides["about-body"],
         "text-pretty",
       )}
     >
@@ -54,6 +54,10 @@ export async function About() {
   const { about } = await getSiteData();
   const km = TRANSLATIONS.km.about;
 
+  const kmParagraphs = [km.paragraph1, km.paragraph2, km.paragraph3, km.paragraph4].filter(
+    (paragraph): paragraph is string => Boolean(paragraph),
+  );
+
   return (
     <Section id="about" surface="canvas" labelledBy={headingId("about")}>
       <Container>
@@ -64,39 +68,41 @@ export async function About() {
           heading={<Trans en={about.header.heading} km={km.heading} />}
         />
 
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-5">
-            {/* No fill prop: fill throws away the image's own width/height,
-                leaving only the CSS aspect box to reserve space. With a plain
-                static import both reserve it, so the layout cannot shift even
-                if one breaks. */}
-            <figure className={tokens.overrides["about-sketch-photo"]}>
-              <div className={tokens.overrides["about-sketch-photo-inner"]}>
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
+          {/* Sticky from md up: the portrait stays in view beside the longer bio. */}
+          <div className="md:sticky md:top-24 md:col-span-4">
+            <figure className={tokens.overrides["about-portrait"]}>
+              {/* No fill prop: fill throws away the image's own width/height,
+                  leaving only the CSS aspect box to reserve space. With a plain
+                  static import both reserve it, so the layout cannot shift even
+                  if one breaks. */}
+              <div className={tokens.overrides["about-portrait-photo"]}>
                 <Image
                   src={about.photo.src}
                   alt={about.photo.alt}
-                  sizes="(min-width: 768px) 45vw, 100vw"
+                  sizes="(min-width: 768px) 30vw, 100vw"
                   placeholder="blur"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
-              <figcaption className={tokens.overrides["about-sketch-caption"]}>
-                <span className={tokens.overrides["about-sketch-hand"]}>
+
+              <figcaption className={tokens.overrides["about-portrait-caption"]}>
+                <span className={tokens.overrides["about-portrait-name"]}>
                   <Trans
-                    en="Chea Rotha · Phnom Penh"
-                    km="ជា រដ្ឋា · រាជធានីភ្នំពេញ"
+                    en="Chea Rotha · Phnom Penh · ITC"
+                    km="ជា រដ្ឋា · រាជធានីភ្នំពេញ · ITC"
                   />
                 </span>
-                <span className={tokens.overrides["about-sketch-badge"]}>
-                  ITC
+                {/* 誠 (makoto) = sincerity, a bushidō virtue. Decorative seal. */}
+                <span aria-hidden="true" lang="ja" className={tokens.overrides["about-hanko-seal"]}>
+                  誠
                 </span>
               </figcaption>
             </figure>
           </div>
 
-          <div className="flex flex-col gap-8 md:col-span-7 lg:flex-row lg:items-stretch lg:justify-between lg:gap-5">
-            <div className={cn(tokens.overrides["about-sketch-bio"], "flex min-w-0 max-w-prose flex-1 flex-col gap-3")}>
-              <div className="lang-en flex flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-10 md:col-span-8">
+            <div className="lang-en flex max-w-prose flex-col gap-4">
               {about.paragraphs.map((segments, idx) => (
                 <RichParagraph
                   key={paragraphKey(segments)}
@@ -104,93 +110,33 @@ export async function About() {
                   lead={idx === 0}
                 />
               ))}
+            </div>
 
-              <div className={tokens.overrides["about-sketch-quickbits"]}>
-                {/* as="p" matters: title-sm renders a heading by default, and a
-                    lead-in must not join the page's heading outline. */}
+            <div className="lang-km flex max-w-prose flex-col gap-4">
+              {kmParagraphs.map((paragraph, idx) => (
                 <Text
-                  as="p"
-                  variant="title-sm"
-                  className={tokens.overrides["about-sketch-quickbits-title"]}
+                  key={paragraph}
+                  variant="body-md"
+                  className={cn(
+                    idx === 0 ? tokens.overrides["about-lead"] : tokens.overrides["about-body"],
+                    "text-pretty",
+                  )}
                 >
-                  {about.quickBitsLead}
+                  {paragraph}
                 </Text>
-
-                <ul
-                  role="list"
-                  className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2"
-                >
-                  {about.quickBits.map((bit) => (
-                    <li key={bit} className="flex items-start gap-2">
-                      <span
-                        aria-hidden="true"
-                        className={tokens.overrides["about-sketch-dot"]}
-                      />
-                      <Text as="span" variant="body-md" className={tokens.overrides["about-sketch-bit-text"]}>
-                        {bit}
-                      </Text>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
-                {about.closing}
-              </Text>
+              ))}
             </div>
 
-            <div className="lang-km flex flex-col gap-3">
-              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-lead"], "text-pretty")}>
-                {km.paragraph1}
-              </Text>
-              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
-                {km.paragraph2}
-              </Text>
-              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
-                {km.paragraph3}
-              </Text>
-              {km.paragraph4 ? (
-                <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
-                  {km.paragraph4}
-                </Text>
-              ) : null}
-
-              <div className={tokens.overrides["about-sketch-quickbits"]}>
-                <Text
-                  as="p"
-                  variant="title-sm"
-                  className={tokens.overrides["about-sketch-quickbits-title"]}
-                >
-                  {km.quickBitsLead}
-                </Text>
-
-                <ul
-                  role="list"
-                  className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2"
-                >
-                  {km.quickBits.map((bit) => (
-                    <li key={bit} className="flex items-start gap-2">
-                      <span
-                        aria-hidden="true"
-                        className={tokens.overrides["about-sketch-dot"]}
-                      />
-                      <Text as="span" variant="body-md" className={tokens.overrides["about-sketch-bit-text"]}>
-                        {bit}
-                      </Text>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <Text variant="body-md" className={cn(tokens.overrides["about-sketch-body"], "text-pretty")}>
-                {km.closing}
-              </Text>
-            </div>
-            </div>
-
-            <SamuraiJapanQuote />
+            <Text variant="body-md" className={cn("lang-en max-w-prose text-pretty", tokens.overrides["about-body"])}>
+              {about.closing}
+            </Text>
+            <Text variant="body-md" className={cn("lang-km max-w-prose text-pretty", tokens.overrides["about-body"])}>
+              {km.closing}
+            </Text>
           </div>
         </div>
+
+        <SamuraiJapanQuote layout="banner" />
 
         <AboutVibeSketch />
       </Container>

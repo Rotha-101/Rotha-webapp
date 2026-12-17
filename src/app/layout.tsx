@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { SITE } from "@/content/site";
 import { getSiteData } from "@/lib/cms/public";
 
-import { fontKhmer } from "./fonts";
+import { fontJapanBrush, fontJapanSketch, fontKhmer } from "./fonts";
 import "./globals.css";
 
 // The shared document for both trees: the public site (app/(site)) and the
@@ -87,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontKhmer.variable} h-full antialiased`}
+      className={`${fontKhmer.variable} ${fontJapanBrush.variable} ${fontJapanSketch.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

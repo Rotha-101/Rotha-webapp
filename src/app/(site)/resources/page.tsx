@@ -137,7 +137,8 @@ export default async function LearningResourcesPage({ searchParams }: PageProps)
       <section id="directory" className="scroll-mt-16">
         <Container className="py-12 sm:py-16 flex flex-col gap-10">
           <HubHeader
-            eyebrow="Curated Repository"
+            variant="sketch"
+            eyebrow="Resources"
             eyebrowNote="Verified Toolkits, Open Datasets & Literature"
             title="Developer & Data Scientist Resources"
             description="A vetted index of high-utility cheatsheets, global energy and macro datasets, quantitative textbooks, and modeling toolkits."

@@ -126,7 +126,8 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
       <section id="directory" className="scroll-mt-16">
         <Container className="py-12 sm:py-16 flex flex-col gap-10">
           <HubHeader
-            eyebrow="Scientific Research"
+            variant="sketch"
+            eyebrow="Research"
             eyebrowNote="Peer-Reviewed & Technical Working Papers"
             title="Research Publications & Engineering Studies"
             description="Empirical investigations into high-frequency LFP battery degradation dynamics, hybrid macroeconomic forecasting, and geospatial machine learning."

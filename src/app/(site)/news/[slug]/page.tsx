@@ -109,9 +109,9 @@ export default async function NewsDetailPage({ params }: PageProps) {
               tokens.overrides["hairline-top"],
             )}
           >
-            <Text as="h2" variant="title-lg">
+            <h2 className={tokens.overrides["sketch-section-eyebrow"]}>
               More Industry Briefs
-            </Text>
+            </h2>
             <div className={tokens.layout["feature-grid-2"]}>
               {related.map((rel) => (
                 <Card

@@ -104,7 +104,8 @@ export default async function CoursesHubPage({ searchParams }: PageProps) {
       <section id="directory" className="scroll-mt-16">
         <Container className="py-12 sm:py-16 flex flex-col gap-10">
           <HubHeader
-            eyebrow="Mini LMS"
+            variant="sketch"
+            eyebrow="Courses"
             eyebrowNote="Structured Professional Curriculum"
             title="Master Specialized Engineering & Data Science"
             description="Curated short courses designed to bridge quantitative mathematics, battery storage operations, and production machine learning pipelines."

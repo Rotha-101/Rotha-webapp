@@ -99,12 +99,20 @@ export async function SiteHeader() {
 
           {/* Raw <a download>, not Link: the CV must download, not navigate,
               and Link has no download prop. */}
-          <Button variant="secondary" asChild className="hidden lg:inline-flex">
+          <Button
+            variant="secondary"
+            asChild
+            className={cn("hidden lg:inline-flex", tokens.overrides["header-action"])}
+          >
             <a href={NAV.cv.href} download>
               {bilingualCv.label}
             </a>
           </Button>
-          <Button variant="primary" size="small" asChild className="hidden md:inline-flex">
+          <Button
+            variant="primary"
+            asChild
+            className={cn("hidden md:inline-flex", tokens.overrides["header-action"])}
+          >
             <a href={NAV.cta.href}>{bilingualCta.label}</a>
           </Button>
           <MobileNav
