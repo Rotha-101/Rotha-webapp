@@ -16,7 +16,9 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return { title: "Article Not Found" };
@@ -44,7 +46,8 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
   const allArticles = await listArticles({ status: "published", limit: 4 });
   const ordered = [...allArticles].sort(
-    (a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
   );
   const related = ordered.filter((a) => a.id !== article.id).slice(0, 2);
   const backdrop = JAPAN_TAB_BACKDROPS.articles;
@@ -60,7 +63,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoDetailHero
         backHref="/articles"
-        backLabel="Back to Articles"
+        back="articles"
         eyebrow={`${article.categoryName || "Engineering"} · ${article.readingTimeMinutes} min read`}
         title={article.title}
         summary={article.summary}
@@ -69,7 +72,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         backdropAlt={backdrop.alt}
       />
 
-      <Container className="py-10 sm:py-14 max-w-4xl flex flex-col gap-8">
+      <Container className="flex max-w-4xl flex-col gap-8 py-10 sm:py-14">
         <EditorialMediaFrame
           src={media.src}
           alt={media.alt}
@@ -94,7 +97,10 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           >
             <span className={tokens.overrides["card-meta"]}>Tags:</span>
             {article.tags.map((tag) => (
-              <span key={tag} className={tokens.overrides["article-sketch-tag"]}>
+              <span
+                key={tag}
+                className={tokens.overrides["article-sketch-tag"]}
+              >
                 #{tag}
               </span>
             ))}
@@ -105,7 +111,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           <section
             aria-label="Related Technical Reads"
             className={cn(
-              "flex flex-col gap-6 mt-4 pt-8",
+              "mt-4 flex flex-col gap-6 pt-8",
               tokens.overrides["article-sketch-divider"],
             )}
           >

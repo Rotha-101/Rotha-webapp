@@ -56,7 +56,7 @@ export default async function ResearchDetailPage({ params }: PageProps) {
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoDetailHero
         backHref="/research"
-        backLabel="Back to Research"
+        back="research"
         eyebrow={`${paper.category} · ${paper.readingTimeMinutes} min study`}
         title={paper.title}
         summary={

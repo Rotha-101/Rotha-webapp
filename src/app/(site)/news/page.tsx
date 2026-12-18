@@ -84,8 +84,8 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
         title="Technology News & Energy Innovations"
         summary="Curated summaries and engineering takeaways covering grid-forming energy storage, machine learning reliability, and analytical databases."
         stats={[
-          { label: "Curated briefings", value: allNews.length },
-          { label: "Focus areas", value: 3 },
+          { label: "curatedBriefings", value: allNews.length },
+          { label: "focusAreas", value: 3 },
         ]}
         backdrop={JAPAN_TAB_BACKDROPS.news}
         featured={featured}

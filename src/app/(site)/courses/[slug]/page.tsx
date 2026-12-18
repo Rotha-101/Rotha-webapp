@@ -65,7 +65,7 @@ export default async function CourseDetailPage({
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoDetailHero
         backHref={activeLesson ? `/courses/${course.slug}` : "/courses"}
-        backLabel={activeLesson ? "Back to Syllabus" : "Back to Courses"}
+        back={activeLesson ? "syllabus" : "courses"}
         eyebrow={`${course.category} · ${course.difficulty.toUpperCase()}`}
         title={activeLesson ? activeLesson.title : course.title}
         summary={

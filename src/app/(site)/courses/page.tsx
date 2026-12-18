@@ -75,8 +75,8 @@ export default async function CoursesHubPage({ searchParams }: PageProps) {
         title="Master Specialized Engineering & Data Science"
         summary="Curated short courses designed to bridge quantitative mathematics, battery storage operations, and production machine learning pipelines."
         stats={[
-          { label: "Available courses", value: allCourses.length },
-          { label: "Curriculum", value: "Modules + Exercises" },
+          { label: "availableCourses", value: allCourses.length },
+          { label: "curriculum", value: "curriculumValue" },
         ]}
         backdrop={JAPAN_TAB_BACKDROPS.courses}
         featured={featured}

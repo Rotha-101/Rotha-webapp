@@ -62,7 +62,7 @@ export default async function TutorialReaderPage({
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoDetailHero
         backHref="/tutorials"
-        backLabel="Back to Tutorials"
+        back="tutorials"
         eyebrow={`${tutorial.category} · ${tutorial.difficulty.toUpperCase()}`}
         title={tutorial.title}
         summary={tutorial.description}

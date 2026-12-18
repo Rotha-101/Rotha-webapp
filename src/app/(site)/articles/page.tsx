@@ -70,8 +70,8 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
         title="Knowledge Hub & Field Notes"
         summary="Browse and filter field notes across utility battery telemetry, econometric forecasting, machine learning, and data architecture."
         stats={[
-          { label: "published articles", value: allArticles.length },
-          { label: "topics covered", value: categories.length },
+          { label: "publishedArticles", value: allArticles.length },
+          { label: "topicsCovered", value: categories.length },
         ]}
         backdrop={JAPAN_TAB_BACKDROPS.articles}
         featured={featured}

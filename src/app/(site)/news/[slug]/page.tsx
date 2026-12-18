@@ -51,7 +51,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoDetailHero
         backHref="/news"
-        backLabel="Back to News"
+        back="news"
         eyebrow={`${item.category} · ${published}`}
         title={item.title}
         summary={item.summary}

@@ -89,8 +89,8 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
         title="Practical Interactive Tracks"
         summary="Self-paced technical chapters built for applied data scientists—complete with annotated Python snippets, expected console outputs, and knowledge checks."
         stats={[
-          { label: "learning tracks", value: allTutorials.length },
-          { label: "format", value: "Code + Quiz" },
+          { label: "learningTracks", value: allTutorials.length },
+          { label: "format", value: "formatValue" },
         ]}
         backdrop={JAPAN_TAB_BACKDROPS.tutorials}
         featured={featured}

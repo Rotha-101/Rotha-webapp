@@ -96,8 +96,8 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
         title="Research Publications & Engineering Studies"
         summary="Empirical investigations into high-frequency LFP battery degradation dynamics, hybrid macroeconomic forecasting, and geospatial machine learning."
         stats={[
-          { label: "Published studies", value: allPapers.length },
-          { label: "Open preprints", value: allPapers.length },
+          { label: "publishedStudies", value: allPapers.length },
+          { label: "openPreprints", value: allPapers.length },
         ]}
         backdrop={JAPAN_TAB_BACKDROPS.research}
         featured={featured}

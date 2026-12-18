@@ -186,12 +186,42 @@ export interface Translations {
     readonly retryLabel: string;
     readonly link: string;
   };
+  readonly hubs: {
+    readonly featured: string;
+    readonly back: {
+      readonly articles: string;
+      readonly tutorials: string;
+      readonly courses: string;
+      readonly syllabus: string;
+      readonly news: string;
+      readonly research: string;
+    };
+    readonly stats: {
+      readonly publishedArticles: string;
+      readonly topicsCovered: string;
+      readonly learningTracks: string;
+      readonly format: string;
+      readonly formatValue: string;
+      readonly availableCourses: string;
+      readonly curriculum: string;
+      readonly curriculumValue: string;
+      readonly curatedBriefings: string;
+      readonly focusAreas: string;
+      readonly verifiedResources: string;
+      readonly openAccess: string;
+      readonly shippedProjects: string;
+      readonly technologies: string;
+      readonly publishedStudies: string;
+      readonly openPreprints: string;
+    };
+  };
 }
 
 export const TRANSLATIONS: Record<Locale, Translations> = {
   en: {
     meta: {
-      title: "Chea Rotha — Data Scientist & Machine Learning Engineer in Phnom Penh, Cambodia",
+      title:
+        "Chea Rotha — Data Scientist & Machine Learning Engineer in Phnom Penh, Cambodia",
       description:
         "Data Scientist and ML Engineer from the Institute of Technology of Cambodia (Applied Mathematics & Statistics). Specialized in BESS time-series data analysis, hybrid economic forecasting, and predictive ML systems.",
       keywords: [
@@ -232,7 +262,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       menuTitle: "Navigation menu",
     },
     hero: {
-      eyebrow: "Data Scientist & ML Engineer · Applied Mathematics & Statistics",
+      eyebrow:
+        "Data Scientist & ML Engineer · Applied Mathematics & Statistics",
       headlineLead: "Hi, I'm Rotha",
       headlineClaim: "I build predictive systems with data & ML.",
       subhead:
@@ -371,15 +402,18 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         },
         "ml-ai": {
           title: "Machine learning & AI",
-          descriptor: "Predictive algorithms, deep learning, and statistical modeling.",
+          descriptor:
+            "Predictive algorithms, deep learning, and statistical modeling.",
         },
         "data-bi": {
           title: "Data & visualization",
-          descriptor: "Data processing, relational stores, and interactive dashboards.",
+          descriptor:
+            "Data processing, relational stores, and interactive dashboards.",
         },
         "analytics-infra": {
           title: "Analytics & deployment",
-          descriptor: "Scientific computation, containerization, and data reproducibility.",
+          descriptor:
+            "Scientific computation, containerization, and data reproducibility.",
         },
       },
     },
@@ -423,12 +457,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         "From faculty leadership and instructors at the Institute of Technology of Cambodia.",
       items: {
         "phauk-sokkhey": {
-          title: "Deputy Head of AMS & Head of Master Program in Data Science, ITC",
+          title:
+            "Deputy Head of AMS & Head of Master Program in Data Science, ITC",
           quote:
             "Rotha combines rigorous mathematical thinking with practical data science execution. His engineering research in hybrid time-series forecasting demonstrates exceptional analytical and predictive modeling depth.",
         },
         "pakrina-long": {
-          title: "IT Lecturer in Data Science, Institute of Technology of Cambodia",
+          title:
+            "IT Lecturer in Data Science, Institute of Technology of Cambodia",
           quote:
             "A highly capable Data Scientist and ML Engineer with proven expertise across end-to-end predictive systems, relational database architecture, and complex analytical workflows.",
         },
@@ -437,7 +473,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     faq: {
       eyebrow: "FAQ",
       heading: "Questions employers ask.",
-      subhead: "Direct answers based on my background and experience. Anything else, send an email.",
+      subhead:
+        "Direct answers based on my background and experience. Anything else, send an email.",
       items: {
         roles: {
           question: "What kind of role are you looking for?",
@@ -450,7 +487,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
             "I hold an Engineering Degree in Data Science from the Institute of Technology of Cambodia (ITC, 2020–2025), majoring in Applied Mathematics and Statistics. My engineering thesis centered on the analysis and forecasting of inflation in Cambodia.",
         },
         "bess-experience": {
-          question: "What experience do you have with BESS and time-series data?",
+          question:
+            "What experience do you have with BESS and time-series data?",
           answer:
             "At SchniecTech Group, I analyze high-frequency telemetry (Active Power, Grid Frequency, SOC, Voltage) from EMS and SCADA platforms, detecting grid instability patterns, optimizing battery cycling, and building real-time operational dashboards.",
         },
@@ -492,7 +530,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     footer: {
       landmarkLabel: "Site footer",
-      tagline: "Data Scientist & ML Engineer — predictive systems and time-series analytics.",
+      tagline:
+        "Data Scientist & ML Engineer — predictive systems and time-series analytics.",
       location: "Toul Kork, Phnom Penh, Cambodia · ICT (UTC+7)",
       sectionsHeading: "Sections",
       connectHeading: "Connect",
@@ -529,10 +568,40 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       retryLabel: "Try again",
       link: "Back to the homepage",
     },
+    hubs: {
+      featured: "Featured",
+      back: {
+        articles: "Back to Articles",
+        tutorials: "Back to Tutorials",
+        courses: "Back to Courses",
+        syllabus: "Back to Syllabus",
+        news: "Back to News",
+        research: "Back to Research",
+      },
+      stats: {
+        publishedArticles: "Published articles",
+        topicsCovered: "Topics covered",
+        learningTracks: "Learning tracks",
+        format: "Format",
+        formatValue: "Code + Quiz",
+        availableCourses: "Available courses",
+        curriculum: "Curriculum",
+        curriculumValue: "Modules + Exercises",
+        curatedBriefings: "Curated briefings",
+        focusAreas: "Focus areas",
+        verifiedResources: "Verified resources",
+        openAccess: "Open access",
+        shippedProjects: "Shipped projects",
+        technologies: "Technologies",
+        publishedStudies: "Published studies",
+        openPreprints: "Open preprints",
+      },
+    },
   },
   km: {
     meta: {
-      title: "ជា រដ្ឋា — វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning នៅរាជធានីភ្នំពេញ កម្ពុជា",
+      title:
+        "ជា រដ្ឋា — វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning នៅរាជធានីភ្នំពេញ កម្ពុជា",
       description:
         "វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning បញ្ចប់ការសិក្សាពីវិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា (ITC) ឯកទេសគណិតវិទ្យាអនុវត្ត និងស្ថិតិ។ ជំនាញវិភាគទិន្នន័យប្រព័ន្ធ BESS ការព្យាករណ៍សេដ្ឋកិច្ច និងប្រព័ន្ធ ML។",
       keywords: [
@@ -571,7 +640,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       menuTitle: "បញ្ជីរុករក",
     },
     hero: {
-      eyebrow: "វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ & ML · គណិតវិទ្យាអនុវត្ត និងស្ថិតិ",
+      eyebrow:
+        "វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ & ML · គណិតវិទ្យាអនុវត្ត និងស្ថិតិ",
       headlineLead: "សួស្តី ខ្ញុំបាទ ជា រដ្ឋា",
       headlineClaim: "ខ្ញុំកសាងប្រព័ន្ធទស្សន៍ទាយតាមរយៈទិន្នន័យ និង ML។",
       subhead:
@@ -580,7 +650,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       secondary: "មើលគម្រោងការងារ",
       location: "ទួលគោក, រាជធានីភ្នំពេញ, កម្ពុជា",
       availability: "បើកទទួលឱកាសការងារ Data Science & ML",
-      portraitAlt: "ជា រដ្ឋា — វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning។",
+      portraitAlt:
+        "ជា រដ្ឋា — វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning។",
       terminal: {
         title: "rotha@dev",
         statusValue: "BESS Data Analysis @ SchniecTech",
@@ -665,7 +736,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     about: {
       eyebrow: "អំពីខ្ញុំ",
       heading: "ពីគណិតវិទ្យាអនុវត្ត ទៅកាន់ប្រព័ន្ធ ML ជាក់ស្តែង។",
-      photoAlt: "ជា រដ្ឋា — វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning បញ្ចប់ការសិក្សាពី ITC។",
+      photoAlt:
+        "ជា រដ្ឋា — វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning បញ្ចប់ការសិក្សាពី ITC។",
       paragraph1:
         "ខ្ញុំជាវិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង Machine Learning ដែលមានបទពិសោធន៍ជាង ២ ឆ្នាំ និងមានមូលដ្ឋានគ្រឹះរឹងមាំផ្នែកគណិតវិទ្យាអនុវត្ត និងស្ថិតិ។ ខ្ញុំបានបញ្ចប់សញ្ញាបត្រវិស្វករផ្នែកវិទ្យាសាស្ត្រទិន្នន័យពីវិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា (ITC) ក្នុងឆ្នាំ ២០២៥ ដែលសារណាបញ្ចប់ការសិក្សារបស់ខ្ញុំផ្តោតលើការវិភាគ និងការព្យាករណ៍អតិផរណានៅកម្ពុជា។",
       paragraph2:
@@ -713,11 +785,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         },
         "data-bi": {
           title: "ទិន្នន័យ & ការបង្ហាញទិន្នន័យ",
-          descriptor: "ការដំណើរការទិន្នន័យ មូលដ្ឋានទិន្នន័យ Relational និង Dashboards។",
+          descriptor:
+            "ការដំណើរការទិន្នន័យ មូលដ្ឋានទិន្នន័យ Relational និង Dashboards។",
         },
         "analytics-infra": {
           title: "ការវិភាគ & ការដាក់ឱ្យដំណើរការ",
-          descriptor: "ការគណនាបែបវិទ្យាសាស្ត្រ Containerization និងភាពអាចផ្ទៀងផ្ទាត់បាន។",
+          descriptor:
+            "ការគណនាបែបវិទ្យាសាស្ត្រ Containerization និងភាពអាចផ្ទៀងផ្ទាត់បាន។",
         },
       },
     },
@@ -757,15 +831,18 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     testimonials: {
       eyebrow: "ឯកសារយោង និងការវាយតម្លៃ",
       heading: "ការទទួលស្គាល់ផ្នែកសិក្សាធិការ និងបច្ចេកទេស។",
-      subhead: "ពីថ្នាក់ដឹកនាំដេប៉ាតឺម៉ង់ និងសាស្ត្រាចារ្យនៅវិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា។",
+      subhead:
+        "ពីថ្នាក់ដឹកនាំដេប៉ាតឺម៉ង់ និងសាស្ត្រាចារ្យនៅវិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា។",
       items: {
         "phauk-sokkhey": {
-          title: "អនុប្រធានដេប៉ាតឺម៉ង់ AMS និងប្រធានកម្មវិធីថ្នាក់អនុបណ្ឌិត Data Science, ITC",
+          title:
+            "អនុប្រធានដេប៉ាតឺម៉ង់ AMS និងប្រធានកម្មវិធីថ្នាក់អនុបណ្ឌិត Data Science, ITC",
           quote:
             "រដ្ឋា រួមបញ្ចូលគ្នានូវការគិតគូរគណិតវិទ្យាយ៉ាងម៉ត់ចត់ជាមួយនឹងការអនុវត្តជាក់ស្តែងលើវិទ្យាសាស្ត្រទិន្នន័យ។ ការស្រាវជ្រាវវិស្វកម្មរបស់គាត់លើការព្យាករណ៍ស៊េរីពេលវេលាកូនកាត់បង្ហាញពីជម្រៅនៃការវិភាគដ៏លេចធ្លោ។",
         },
         "pakrina-long": {
-          title: "សាស្ត្រាចារ្យ IT ផ្នែក Data Science, វិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា",
+          title:
+            "សាស្ត្រាចារ្យ IT ផ្នែក Data Science, វិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា",
           quote:
             "វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង ML ដែលមានសមត្ថភាពខ្ពស់ និងជំនាញច្បាស់លាស់លើការអភិវឌ្ឍប្រព័ន្ធទស្សន៍ទាយ ស្ថាបត្យកម្មមូលដ្ឋានទិន្នន័យ និងដំណើរការការងារវិភាគស្មុគស្មាញ។",
         },
@@ -797,7 +874,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
             "Python ជាភាសាចម្បង អមដោយ Scikit-Learn, TensorFlow, XGBoost និង SVR សម្រាប់ម៉ូដែលទស្សន៍ទាយ; ARIMA, SARIMA, Prophet និង LSTM សម្រាប់ Time Series; និង Pandas, NumPy, Matplotlib, Power BI សម្រាប់ការវិភាគទិន្នន័យ។",
         },
         databases: {
-          question: "តើលោកអ្នកអាចរចនាមូលដ្ឋានទិន្នន័យ និង Data Pipelines បានទេ?",
+          question:
+            "តើលោកអ្នកអាចរចនាមូលដ្ឋានទិន្នន័យ និង Data Pipelines បានទេ?",
           answer:
             "បាទ/ចាស បាន។ ខ្ញុំមានបទពិសោធន៍ច្បាស់លាស់ក្នុងការរចនាមូលដ្ឋានទិន្នន័យ Normalized Relational Databases (MySQL, PostgreSQL, SQLite) ជាមួយ ERD និងការបង្កើត Data Pipelines សម្អាតទិន្នន័យ និងធ្វើតេស្តស្ថិតិ។",
         },
@@ -829,7 +907,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     footer: {
       landmarkLabel: "ផ្នែកបាតគេហទំព័រ",
-      tagline: "វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង ML — ប្រព័ន្ធទស្សន៍ទាយ និងការវិភាគស៊េរីពេលវេលា។",
+      tagline:
+        "វិស្វករវិទ្យាសាស្ត្រទិន្នន័យ និង ML — ប្រព័ន្ធទស្សន៍ទាយ និងការវិភាគស៊េរីពេលវេលា។",
       location: "ទួលគោក, រាជធានីភ្នំពេញ, កម្ពុជា · ICT (UTC+7)",
       sectionsHeading: "ផ្នែកគេហទំព័រ",
       connectHeading: "ទំនាក់ទំនង",
@@ -865,6 +944,35 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       body: "កំហុសដែលមិនរំពឹងទុកបានរារាំងទំព័រនេះមិនឱ្យបង្ហាញ។ ការព្យាយាមម្តងទៀតជាធម្មតានឹងដោះស្រាយបាន។ ប្រសិនបើនៅតែកើតមាន សូមផ្ញើអ៊ីមែលទៅកាន់ chearotha.itc.edu@gmail.com។",
       retryLabel: "ព្យាយាមម្តងទៀត",
       link: "ត្រឡប់ទៅទំព័រដើម",
+    },
+    hubs: {
+      featured: "ពិសេស",
+      back: {
+        articles: "ត្រឡប់ទៅអត្ថបទ",
+        tutorials: "ត្រឡប់ទៅមេរៀន",
+        courses: "ត្រឡប់ទៅវគ្គសិក្សា",
+        syllabus: "ត្រឡប់ទៅកម្មវិធីសិក្សា",
+        news: "ត្រឡប់ទៅព័ត៌មាន",
+        research: "ត្រឡប់ទៅការស្រាវជ្រាវ",
+      },
+      stats: {
+        publishedArticles: "អត្ថបទបានចុះផ្សាយ",
+        topicsCovered: "ប្រធានបទ",
+        learningTracks: "ផ្លូវសិក្សា",
+        format: "ទម្រង់",
+        formatValue: "កូដ + កម្រងសំណួរ",
+        availableCourses: "វគ្គសិក្សាដែលមាន",
+        curriculum: "កម្មវិធីសិក្សា",
+        curriculumValue: "ម៉ូឌុល + លំហាត់",
+        curatedBriefings: "ព័ត៌មានសង្ខេបជ្រើសរើស",
+        focusAreas: "វិស័យផ្តោតសំខាន់",
+        verifiedResources: "ឯកសារបានផ្ទៀងផ្ទាត់",
+        openAccess: "ចូលប្រើដោយឥតគិតថ្លៃ",
+        shippedProjects: "គម្រោងបានបញ្ចប់",
+        technologies: "បច្ចេកវិទ្យា",
+        publishedStudies: "ការសិក្សាបានបោះពុម្ព",
+        openPreprints: "អត្ថបទមុនបោះពុម្ពបើកចំហ",
+      },
     },
   },
 };

@@ -36,8 +36,8 @@ export default async function ProjectsHubPage() {
           "Selected engineering case studies spanning energy storage telemetry, forecasting models, and analytics platforms."
         }
         stats={[
-          { label: "Shipped projects", value: work.projects.length },
-          { label: "Technologies", value: technologies },
+          { label: "shippedProjects", value: work.projects.length },
+          { label: "technologies", value: technologies },
         ]}
         backdrop={JAPAN_TAB_BACKDROPS.projects}
         featured={featured}

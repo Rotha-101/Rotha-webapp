@@ -96,9 +96,9 @@ export default async function LearningResourcesPage({
         title="Developer & Data Scientist Resources"
         summary="A vetted index of high-utility cheatsheets, global energy and macro datasets, quantitative textbooks, and modeling toolkits."
         stats={[
-          { label: "Verified resources", value: allResources.length },
+          { label: "verifiedResources", value: allResources.length },
           {
-            label: "Open access",
+            label: "openAccess",
             value: allResources.filter((r) => r.isFree).length,
           },
         ]}
