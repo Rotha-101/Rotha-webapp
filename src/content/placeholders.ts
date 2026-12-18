@@ -292,14 +292,12 @@ export const HERO_SLIDES: readonly PlaceholderSpec[] = [
 ] as const;
 
 /**
- * Night-sky backdrop behind the home contact banner: the full-resolution
- * 9504×6336 original (8K+). Never append Pexels' ?w= resizing here — the
- * banner renders it through the next/image optimizer, which serves every
- * screen a WebP at its own width (up to 3840) from this one source.
+ * Highland landscape backdrop behind the home contact banner. Served from
+ * `public/images/contact-backdrop.jpg` and resized per viewport by next/image.
  */
 export const HOME_CTA_BACKDROP: PlaceholderSpec = {
-  src: "https://images.pexels.com/photos/5707110/pexels-photo-5707110.jpeg",
-  alt: "Milky Way rising over the snow-capped summit of Mount Rainier at night",
-  width: 9504,
-  height: 6336,
+  src: "/images/contact-backdrop.jpg",
+  alt: "Green mountain meadow with wildflowers overlooking misty ridges at sunrise",
+  width: 2048,
+  height: 1215,
 };

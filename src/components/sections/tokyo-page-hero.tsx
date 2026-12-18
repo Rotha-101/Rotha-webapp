@@ -3,14 +3,22 @@ import Image from "next/image";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
 import { Trans } from "@/components/primitives/trans";
+import { TRANSLATIONS, type Translations } from "@/content/translations";
 import type { Href } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
+type HubStatKey = keyof Translations["hubs"]["stats"];
+
+// Labels and text values are translation keys, so every stat renders in both
+// languages from src/content/translations.ts; numbers render as they are.
 type HeroStat = {
-  readonly label: string;
-  readonly value: string | number;
+  readonly label: HubStatKey;
+  readonly value: number | HubStatKey;
 };
+
+const EN = TRANSLATIONS.en.hubs;
+const KM = TRANSLATIONS.km.hubs;
 
 type TokyoPageHeroProps = {
   /** Short caps label above the title, e.g. "Articles". */
@@ -24,7 +32,7 @@ type TokyoPageHeroProps = {
   readonly featured?: { readonly title: string; readonly href: Href };
 };
 
-// Hub-page hero in the home page's Tokyo language, about 70% of the viewport:
+// Hub-page hero in the home page's full-viewport (100svh) Tokyo language:
 // photo + the home hero's scrim, a rust-ruled eyebrow, a giant Oswald caps
 // title, one summary line, hairline-separated stats, and a featured teaser.
 // The site header overlays it (`.tokyo-page-hero` is in the header's
@@ -76,8 +84,22 @@ export function TokyoPageHero({
                   key={stat.label}
                   className={tokens.overrides["tokyo-page-hero-stat"]}
                 >
-                  <dt>{stat.label}</dt>
-                  <dd>{stat.value}</dd>
+                  <dt>
+                    <Trans
+                      en={EN.stats[stat.label]}
+                      km={KM.stats[stat.label]}
+                    />
+                  </dt>
+                  <dd>
+                    {typeof stat.value === "number" ? (
+                      stat.value
+                    ) : (
+                      <Trans
+                        en={EN.stats[stat.value]}
+                        km={KM.stats[stat.value]}
+                      />
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -95,7 +117,7 @@ export function TokyoPageHero({
               <span
                 className={tokens.overrides["tokyo-page-hero-featured-label"]}
               >
-                <Trans en="Featured" km="ពិសេស" />
+                <Trans en={EN.featured} km={KM.featured} />
               </span>
               <span
                 className={tokens.overrides["tokyo-page-hero-featured-title"]}

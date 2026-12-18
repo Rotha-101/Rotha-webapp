@@ -6,7 +6,6 @@ import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
 import { TechStack } from "@/components/sections/tech-stack";
 import { Testimonials } from "@/components/sections/testimonials";
-import { TrustBar } from "@/components/sections/trust-bar";
 
 // Prerendered from the CMS and regenerated on every admin save (tag
 // revalidation). The daily revalidate only keeps the computed values that age
@@ -21,7 +20,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustBar />
       <FeaturedProjects />
       <Services />
       <About />

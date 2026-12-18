@@ -37,9 +37,8 @@ export async function CtaBand() {
       aria-labelledby={headingId("contact")}
       className={tokens.overrides["tokyo-cta"]}
     >
-      {/* Decorative: the heading carries the meaning. Optimized (no
-          `unoptimized`): the source is an 8K+ original, and next/image hands
-          each screen a resized WebP instead of the full ~8 MB file. */}
+      {/* Decorative: the heading carries the meaning. Optimized via next/image
+          so each screen receives a resized WebP from the local asset. */}
       <Image
         src={HOME_CTA_BACKDROP.src}
         alt=""

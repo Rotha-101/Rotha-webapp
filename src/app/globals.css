@@ -772,6 +772,8 @@ body:has(dialog[open]) {
   );
   --seigaiha-tile-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='sc' stroke='%239aa4c4' stroke-opacity='0.14' stroke-width='0.9'%3E%3Ccircle r='60' fill='%230d1117'/%3E%3Ccircle r='48' fill='none'/%3E%3Ccircle r='36' fill='none'/%3E%3Ccircle r='24' fill='none'/%3E%3Ccircle r='12' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23sc' x='0' y='-30'/%3E%3Cuse href='%23sc' x='120' y='-30'/%3E%3Cuse href='%23sc' x='60' y='0'/%3E%3Cuse href='%23sc' x='0' y='30'/%3E%3Cuse href='%23sc' x='120' y='30'/%3E%3Cuse href='%23sc' x='60' y='60'/%3E%3Cuse href='%23sc' x='0' y='90'/%3E%3Cuse href='%23sc' x='120' y='90'/%3E%3C/svg%3E");
   --seigaiha-tile-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='ss' stroke='%23a4aecf' stroke-opacity='0.18' stroke-width='0.95'%3E%3Ccircle r='60' fill='%23151b23'/%3E%3Ccircle r='48' fill='none'/%3E%3Ccircle r='36' fill='none'/%3E%3Ccircle r='24' fill='none'/%3E%3Ccircle r='12' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23ss' x='0' y='-30'/%3E%3Cuse href='%23ss' x='120' y='-30'/%3E%3Cuse href='%23ss' x='60' y='0'/%3E%3Cuse href='%23ss' x='0' y='30'/%3E%3Cuse href='%23ss' x='120' y='30'/%3E%3Cuse href='%23ss' x='60' y='60'/%3E%3Cuse href='%23ss' x='0' y='90'/%3E%3Cuse href='%23ss' x='120' y='90'/%3E%3C/svg%3E");
+  --seigaiha-tile-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='sn' stroke='%239aa4c4' stroke-opacity='0.14' stroke-width='0.9'%3E%3Ccircle r='60' fill='%231b232e'/%3E%3Ccircle r='48' fill='none'/%3E%3Ccircle r='36' fill='none'/%3E%3Ccircle r='24' fill='none'/%3E%3Ccircle r='12' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23sn' x='0' y='-30'/%3E%3Cuse href='%23sn' x='120' y='-30'/%3E%3Cuse href='%23sn' x='60' y='0'/%3E%3Cuse href='%23sn' x='0' y='30'/%3E%3Cuse href='%23sn' x='120' y='30'/%3E%3Cuse href='%23sn' x='60' y='60'/%3E%3Cuse href='%23sn' x='0' y='90'/%3E%3Cuse href='%23sn' x='120' y='90'/%3E%3C/svg%3E");
+  --seigaiha-tile-night-alt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='sna' stroke='%23a4aecf' stroke-opacity='0.12' stroke-width='0.9'%3E%3Ccircle r='60' fill='%23161d27'/%3E%3Ccircle r='48' fill='none'/%3E%3Ccircle r='36' fill='none'/%3E%3Ccircle r='24' fill='none'/%3E%3Ccircle r='12' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23sna' x='0' y='-30'/%3E%3Cuse href='%23sna' x='120' y='-30'/%3E%3Cuse href='%23sna' x='60' y='0'/%3E%3Cuse href='%23sna' x='0' y='30'/%3E%3Cuse href='%23sna' x='120' y='30'/%3E%3Cuse href='%23sna' x='60' y='60'/%3E%3Cuse href='%23sna' x='0' y='90'/%3E%3Cuse href='%23sna' x='120' y='90'/%3E%3C/svg%3E");
 }
 
 .band-seigaiha-canvas {
@@ -2295,10 +2297,16 @@ html:has(.site-night) {
 
 .band-night {
   background-color: var(--tokyo-night);
+  background-image: var(--seigaiha-glow-canvas), var(--seigaiha-tile-night);
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 120px 60px;
 }
 
 .band-night-alt {
   background-color: var(--tokyo-night-alt);
+  background-image: var(--seigaiha-glow-soft), var(--seigaiha-tile-night-alt);
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 120px 60px;
 }
 
 .tokyo-band-header {
@@ -2336,7 +2344,8 @@ html:has(.site-night) {
 }
 
 .tokyo-trust-strip {
-  background-color: var(--tokyo-night);
+  position: relative;
+  z-index: 10;
   border-bottom: 1px solid var(--tokyo-line-faint);
 }
 
@@ -2588,8 +2597,9 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
     linear-gradient(180deg,
       rgba(16, 22, 30, 0.6) 0%,
       rgba(16, 22, 30, 0) 22%,
-      rgba(16, 22, 30, 0) 52%,
-      rgba(27, 35, 46, 0.96) 100%);
+      rgba(16, 22, 30, 0) 48%,
+      rgba(16, 22, 30, 0.35) 75%,
+      rgba(27, 35, 46, 0.78) 100%);
 }
 
 .tokyo-hero-content {
@@ -2601,7 +2611,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   justify-content: space-between;
   gap: 3rem;
   padding-top: calc(4rem + clamp(2.5rem, 11vh, 7rem));
-  padding-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
 }
 
 .tokyo-hero-main {
@@ -2993,15 +3003,16 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   color: var(--tokyo-ink);
 }
 
-/* Rainier's summit sits low-right and the Milky Way upper-left: anchor the
-   crop toward the bottom so the snowfield stays in frame on wide screens. */
+/* Keep the mountain ridge horizon and foreground wildflower meadow balanced
+   inside the wide banner crop. */
 .tokyo-cta-bg {
   z-index: -2;
   object-fit: cover;
-  object-position: center 70%;
+  object-position: center 45%;
 }
 
-/* Starts at the band above's navy so the photo rises out of it. */
+/* Starts at the band above's navy so the photo rises out of it, with a
+   left/top tint that keeps white display text readable over the bright sky. */
 .tokyo-cta-scrim {
   position: absolute;
   inset: 0;
@@ -3009,10 +3020,10 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   background:
     linear-gradient(180deg,
       var(--tokyo-night-alt) 0%,
-      rgba(22, 29, 39, 0.35) 20%,
-      rgba(16, 22, 30, 0.1) 48%,
+      rgba(22, 29, 39, 0.55) 24%,
+      rgba(16, 22, 30, 0.25) 52%,
       rgba(16, 22, 30, 0.78) 100%),
-    linear-gradient(90deg, rgba(16, 22, 30, 0.5) 0%, rgba(16, 22, 30, 0) 60%);
+    linear-gradient(90deg, rgba(16, 22, 30, 0.6) 0%, rgba(16, 22, 30, 0) 62%);
 }
 
 .tokyo-cta-inner {
@@ -3257,6 +3268,412 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   transform: translateX(3px);
 }
 
+/* ---- Career roadmap detail panel (Tokyo UI) ---------------------------- */
+.tokyo-roadmap-shell {
+  overflow: hidden;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: rgba(22, 29, 39, 0.55);
+}
+
+.tokyo-roadmap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--tokyo-line-faint);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+@media (min-width: 640px) {
+  .tokyo-roadmap-toolbar {
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+.tokyo-roadmap-toolbar-title {
+  font-family: var(--tokyo-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-roadmap-toolbar-hint {
+  font-size: 0.75rem;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-roadmap-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 2px;
+  background-color: var(--tokyo-night-deep);
+}
+
+.tokyo-roadmap-toggle-btn {
+  display: inline-flex;
+  height: 1.75rem;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-muted);
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.tokyo-roadmap-toggle-btn:hover {
+  color: var(--tokyo-ink);
+}
+
+.tokyo-roadmap-toggle-btn:focus-visible,
+.tokyo-roadmap-tab:focus-visible,
+.tokyo-roadmap-timeline-node:focus-visible {
+  outline: 2px solid var(--tokyo-accent-bright);
+  outline-offset: 2px;
+}
+
+.tokyo-roadmap-toggle-btn[aria-pressed="true"] {
+  border-color: var(--tokyo-accent);
+  background-color: var(--tokyo-accent);
+  color: var(--tokyo-ink);
+}
+
+.tokyo-roadmap-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem 1rem;
+  border-top: 1px solid var(--tokyo-line-faint);
+  background-color: rgba(22, 29, 39, 0.55);
+}
+
+@media (min-width: 640px) {
+  .tokyo-roadmap-drawer {
+    padding: 1.5rem;
+  }
+}
+
+.tokyo-roadmap-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.tokyo-roadmap-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tokyo-roadmap-tab {
+  position: relative;
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.02);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--tokyo-ink-muted);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.tokyo-roadmap-tab:hover {
+  border-color: var(--tokyo-line);
+  color: var(--tokyo-ink);
+}
+
+.tokyo-roadmap-tab[aria-selected="true"] {
+  border-color: var(--tokyo-line);
+  border-top: 2px solid var(--tokyo-accent);
+  background-color: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-roadmap-tab-num {
+  font-family: var(--tokyo-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tokyo-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tokyo-roadmap-tab[aria-selected="true"] .tokyo-roadmap-tab-num {
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-roadmap-period {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tokyo-roadmap-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  padding: 1.25rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+@media (min-width: 640px) {
+  .tokyo-roadmap-card {
+    padding: 1.5rem 1.75rem;
+  }
+}
+
+.tokyo-roadmap-card:hover {
+  border-color: var(--tokyo-line);
+  border-top-color: var(--tokyo-accent-bright);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+
+.tokyo-roadmap-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem 1rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--tokyo-line-faint);
+}
+
+.tokyo-roadmap-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-roadmap-eyebrow::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-roadmap-active-badge {
+  display: inline-flex;
+  height: 1.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--tokyo-accent);
+  border-radius: 999px;
+  background-color: rgba(184, 72, 31, 0.12);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-roadmap-active-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background-color: var(--tokyo-accent-bright);
+}
+
+.tokyo-roadmap-title {
+  font-family: var(--tokyo-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-roadmap-org {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-roadmap-insights {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .tokyo-roadmap-insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tokyo-roadmap-insight {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-left: 2px solid var(--tokyo-accent);
+  border-radius: 2px;
+  background-color: rgba(16, 22, 30, 0.45);
+}
+
+.tokyo-roadmap-insight-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-roadmap-insight-copy {
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-roadmap-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tokyo-roadmap-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-roadmap-bullet-dot {
+  flex-shrink: 0;
+  width: 0.3125rem;
+  height: 0.3125rem;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background-color: var(--tokyo-accent-bright);
+}
+
+.tokyo-roadmap-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--tokyo-line-faint);
+}
+
+.tokyo-roadmap-tag {
+  display: inline-flex;
+  height: 1.5rem;
+  align-items: center;
+  padding: 0 0.65rem;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.02);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-roadmap-timeline {
+  padding: 1.5rem 1rem;
+  background-color: rgba(22, 29, 39, 0.55);
+}
+
+@media (min-width: 640px) {
+  .tokyo-roadmap-timeline {
+    padding: 2rem;
+  }
+}
+
+.tokyo-roadmap-timeline-rail {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 0.9375rem;
+  width: 1px;
+  background-color: var(--tokyo-line);
+}
+
+.tokyo-roadmap-timeline-node {
+  position: absolute;
+  top: 1.5rem;
+  left: -2rem;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  background-color: var(--tokyo-night-deep);
+  font-family: var(--tokyo-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tokyo-ink-soft);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+@media (min-width: 640px) {
+  .tokyo-roadmap-timeline-node {
+    left: -2.5rem;
+  }
+}
+
+.tokyo-roadmap-timeline-node[data-active="true"] {
+  border-color: var(--tokyo-accent);
+  background-color: rgba(184, 72, 31, 0.16);
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-roadmap-timeline-node[data-selected="true"] {
+  transform: scale(1.08);
+}
+
 /* ---- Khmer: no tracking or caps on Khmer script ------------------------ */
 html[lang="km"] :is(
   .tokyo-nav-link,
@@ -3308,7 +3725,11 @@ html[lang="km"] h1.tokyo-hero-title {
   .tokyo-cta-card,
   .tokyo-cta-card-btn,
   .tokyo-cta-card-arrow,
-  .tokyo-cta-play-ring {
+  .tokyo-cta-play-ring,
+  .tokyo-roadmap-toggle-btn,
+  .tokyo-roadmap-tab,
+  .tokyo-roadmap-card,
+  .tokyo-roadmap-timeline-node {
     transition: none;
   }
 
@@ -3316,7 +3737,8 @@ html[lang="km"] h1.tokyo-hero-title {
   .tokyo-hero-slide[data-active="true"] .tokyo-hero-slide-image,
   .tokyo-card:hover .tokyo-card-image,
   .tokyo-cta-card:hover .tokyo-cta-card-arrow,
-  .tokyo-cta-play:hover .tokyo-cta-play-ring {
+  .tokyo-cta-play:hover .tokyo-cta-play-ring,
+  .tokyo-roadmap-timeline-node[data-selected="true"] {
     transform: none;
   }
 }
@@ -3585,7 +4007,7 @@ html[lang="km"] .tokyo-about-closing-text {
 }
 
 /* ========================================================================== */
-/* TOKYO PAGE HEROES — hub pages (~70svh) and detail pages (~56svh)            */
+/* TOKYO PAGE HEROES — full-viewport (100svh) hub and detail pages            */
 /* Same photo + .tokyo-hero-scrim as the home hero; the site header overlays  */
 /* both (listed in its "has a photo hero" :has()), so content pads by 4rem.   */
 /* ========================================================================== */
@@ -3594,6 +4016,7 @@ html[lang="km"] .tokyo-about-closing-text {
   position: relative;
   isolation: isolate;
   display: flex;
+  min-height: 100svh;
   flex-direction: column;
   overflow: hidden;
   padding-top: 4rem;
@@ -3601,17 +4024,10 @@ html[lang="km"] .tokyo-about-closing-text {
   color: var(--tokyo-ink);
 }
 
-.tokyo-page-hero {
-  min-height: 70svh;
-}
-
-.tokyo-detail-hero {
-  min-height: 56svh;
-}
-
 .tokyo-page-hero-image {
   z-index: -2;
   object-fit: cover;
+  object-position: center;
 }
 
 .tokyo-page-hero .tokyo-hero-scrim,
@@ -3839,6 +4255,28 @@ html[lang="km"] :is(
   .tokyo-detail-hero-eyebrow) {
   letter-spacing: 0;
   text-transform: none;
+}
+
+/* Khmer stat labels and back links: the 11px caps size is unreadable for
+   Khmer's stacked subscripts, so they go up a step. Text stat values
+   ("កូដ + កម្រងសំណួរ") fall back from Oswald to Kantumruy per glyph. */
+html[lang="km"] :is(
+  .tokyo-page-hero-stat dt,
+  .tokyo-page-hero-featured-label,
+  .tokyo-detail-hero-back) {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+html[lang="km"] .tokyo-page-hero-stat dd {
+  font-family: var(--tokyo-display), var(--font-kantumruy), sans-serif;
+}
+
+/* A translated text value (not a number) would tower over its neighbour's
+   numeral at the 1.75rem Oswald size: one step down, Khmer line height. */
+html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
 
 @media (prefers-reduced-motion: reduce) {

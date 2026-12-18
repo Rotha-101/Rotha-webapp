@@ -97,8 +97,45 @@ const STATIONS: readonly CareerStation[] = [
   },
 ];
 
-function joinClasses(...parts: (string | false | null | undefined)[]) {
-  return parts.filter(Boolean).join(" ");
+function StationDetailsBody({ station }: { station: CareerStation }) {
+  return (
+    <>
+      <div className="flex flex-col gap-1">
+        <h3 className="tokyo-roadmap-title">{station.title}</h3>
+        <p className="tokyo-roadmap-org">{station.organization}</p>
+      </div>
+
+      <div className="tokyo-roadmap-insights">
+        <div className="tokyo-roadmap-insight">
+          <div className="tokyo-roadmap-insight-label">What I Learned</div>
+          <p className="tokyo-roadmap-insight-copy">{station.learned}</p>
+        </div>
+        <div className="tokyo-roadmap-insight">
+          <div className="tokyo-roadmap-insight-label">
+            Key Achieved Outcome
+          </div>
+          <p className="tokyo-roadmap-insight-copy">{station.achieved}</p>
+        </div>
+      </div>
+
+      <ul role="list" className="tokyo-roadmap-bullets">
+        {station.bullets.map((bullet) => (
+          <li key={bullet} className="tokyo-roadmap-bullet">
+            <span aria-hidden="true" className="tokyo-roadmap-bullet-dot" />
+            <span>{bullet}</span>
+          </li>
+        ))}
+      </ul>
+
+      <ul role="list" className="tokyo-roadmap-tags">
+        {station.tags.map((tag) => (
+          <li key={tag}>
+            <span className="tokyo-roadmap-tag">{tag}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }
 
 export function CareerRoadmapMap() {
@@ -111,14 +148,14 @@ export function CareerRoadmapMap() {
     STATIONS.find((s) => s.id === focusedId) ?? STATIONS[STATIONS.length - 1];
 
   return (
-    <div className="rounded-lg border border-line bg-canvas overflow-hidden shadow-xs">
+    <div className="tokyo-roadmap-shell">
       {/* Subtle Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-canvas-subtle px-4 py-2.5 sm:px-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold text-fg">
+      <div className="tokyo-roadmap-toolbar">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="tokyo-roadmap-toolbar-title">
             Career Strategy &amp; Milestone Flow
           </span>
-          <span className="hidden sm:inline text-caption text-fg-muted">
+          <span className="hidden sm:inline tokyo-roadmap-toolbar-hint">
             · Click any stage or milestone stamp to inspect experience details
           </span>
         </div>
@@ -126,18 +163,13 @@ export function CareerRoadmapMap() {
         <div
           role="group"
           aria-label="Experience view mode"
-          className="inline-flex items-center rounded-md border border-line bg-canvas p-0.5 gap-0.5"
+          className="tokyo-roadmap-toggle"
         >
           <button
             type="button"
             onClick={() => setViewMode("sketch")}
             aria-pressed={viewMode === "sketch"}
-            className={joinClasses(
-              "inline-flex h-7 items-center rounded-sm px-3 text-caption font-medium transition-colors cursor-pointer",
-              viewMode === "sketch"
-                ? "bg-canvas-subtle text-fg border border-line-muted font-semibold"
-                : "text-fg-muted hover:text-fg",
-            )}
+            className="tokyo-roadmap-toggle-btn"
           >
             Sketch Flowchart
           </button>
@@ -145,12 +177,7 @@ export function CareerRoadmapMap() {
             type="button"
             onClick={() => setViewMode("timeline")}
             aria-pressed={viewMode === "timeline"}
-            className={joinClasses(
-              "inline-flex h-7 items-center rounded-sm px-3 text-caption font-medium transition-colors cursor-pointer",
-              viewMode === "timeline"
-                ? "bg-canvas-subtle text-fg border border-line-muted font-semibold"
-                : "text-fg-muted hover:text-fg",
-            )}
+            className="tokyo-roadmap-toggle-btn"
           >
             Timeline Cards
           </button>
@@ -1274,12 +1301,12 @@ export function CareerRoadmapMap() {
           </div>
 
           {/* Synchronized Career Station Selector & Focused Card Details */}
-          <div className="border-t border-line bg-canvas-subtle p-4 sm:p-6 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="tokyo-roadmap-drawer">
+            <div className="tokyo-roadmap-tabs-row">
               <div
                 role="tablist"
                 aria-label="Career journey stations"
-                className="flex flex-wrap items-center gap-2"
+                className="tokyo-roadmap-tabs"
               >
                 {STATIONS.map((station) => {
                   const isCurrent = focusedStation.id === station.id;
@@ -1290,94 +1317,39 @@ export function CareerRoadmapMap() {
                       role="tab"
                       aria-selected={isCurrent}
                       onClick={() => setSelectedId(station.id)}
-                      className={joinClasses(
-                        "inline-flex h-8 items-center gap-2 rounded-md border px-3 text-caption font-medium transition-colors cursor-pointer",
-                        isCurrent
-                          ? "border-accent-emphasis bg-accent-subtle text-accent font-semibold"
-                          : "border-line bg-canvas text-fg-muted hover:border-line-strong hover:text-fg",
-                      )}
+                      className="tokyo-roadmap-tab"
                     >
-                      <span className="font-mono">{station.number}</span>
+                      <span className="tokyo-roadmap-tab-num">
+                        {station.number}
+                      </span>
                       <span>{station.organization.split("·")[0].trim()}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <span className="text-caption font-mono text-fg-muted">
+              <span className="tokyo-roadmap-period">
                 {focusedStation.period}
               </span>
             </div>
 
-            <div className="rounded-lg border border-line bg-canvas p-5 flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
-                    {focusedStation.stageTag}
-                  </span>
-                  {focusedStation.active ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-success-muted bg-success-subtle px-2.5 py-0.5 text-caption font-semibold text-success">
-                      <span className="size-2 rounded-full bg-success" />
-                      Active Role
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-0.5">
-                <h3 className="text-title-md font-semibold text-fg">
-                  {focusedStation.title}
-                </h3>
-                <p className="text-body text-fg-muted">
-                  {focusedStation.organization}
-                </p>
-              </div>
-
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <div className="rounded-md border border-line-muted bg-canvas-subtle px-3.5 py-2.5">
-                  <div className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
-                    What I Learned
-                  </div>
-                  <p className="mt-1 text-caption text-fg leading-relaxed">
-                    {focusedStation.learned}
-                  </p>
-                </div>
-                <div className="rounded-md border border-line-muted bg-canvas-subtle px-3.5 py-2.5">
-                  <div className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
-                    Key Achieved Outcome
-                  </div>
-                  <p className="mt-1 text-caption text-fg leading-relaxed">
-                    {focusedStation.achieved}
-                  </p>
-                </div>
-              </div>
-
-              <ul role="list" className="flex flex-col gap-1.5 pt-1">
-                {focusedStation.bullets.map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5">
+            <div className="tokyo-roadmap-card">
+              <div className="tokyo-roadmap-card-head">
+                <span className="tokyo-roadmap-eyebrow">
+                  {focusedStation.stageTag}
+                </span>
+                {focusedStation.active ? (
+                  <span className="tokyo-roadmap-active-badge">
                     <span
                       aria-hidden="true"
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-accent-emphasis"
+                      className="tokyo-roadmap-active-dot"
                     />
-                    <span className="text-body text-fg leading-relaxed">
-                      {bullet}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                    Active Role
+                  </span>
+                ) : null}
+              </div>
 
-              <ul
-                role="list"
-                className="flex flex-wrap gap-1.5 pt-3 border-t border-line-muted"
-              >
-                {focusedStation.tags.map((tag) => (
-                  <li key={tag}>
-                    <span className="inline-flex items-center h-6 px-2.5 rounded-md border border-line bg-canvas-subtle font-mono text-caption font-medium text-fg-muted">
-                      {tag}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <StationDetailsBody station={focusedStation} />
             </div>
           </div>
         </div>
@@ -1387,14 +1359,14 @@ export function CareerRoadmapMap() {
       {/* TIMELINE VIEW (Full Stacked Milestones)                           */}
       {/* ================================================================= */}
       {viewMode === "timeline" ? (
-        <div className="p-4 sm:p-8 bg-canvas-subtle">
+        <div className="tokyo-roadmap-timeline">
           <ol
             role="list"
             className="relative mx-auto max-w-4xl flex flex-col gap-6 pl-8 sm:pl-10"
           >
             <div
               aria-hidden="true"
-              className="absolute left-3.5 sm:left-4 top-6 bottom-6 w-0.5 bg-line-strong"
+              className="tokyo-roadmap-timeline-rail"
             />
             {STATIONS.map((station) => {
               const isSelected = selectedId === station.id;
@@ -1404,70 +1376,24 @@ export function CareerRoadmapMap() {
                     type="button"
                     aria-label={`Select station ${station.number}: ${station.title}`}
                     onClick={() => setSelectedId(station.id)}
-                    className={joinClasses(
-                      "absolute -left-8 sm:-left-10 top-6 flex size-7 sm:size-8 items-center justify-center rounded-full border text-caption font-bold transition-transform cursor-pointer",
-                      station.active
-                        ? "bg-success-subtle border-success-muted text-success"
-                        : "bg-canvas border-line-strong text-fg",
-                      isSelected ? "scale-110" : "",
-                    )}
+                    data-active={station.active ? "true" : undefined}
+                    data-selected={isSelected ? "true" : undefined}
+                    className="tokyo-roadmap-timeline-node"
                   >
                     {station.number}
                   </button>
 
-                  <article className="flex flex-col gap-3 rounded-lg border border-line bg-canvas p-5 sm:p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-line-muted">
-                      <span className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
+                  <article className="tokyo-roadmap-card">
+                    <div className="tokyo-roadmap-card-head">
+                      <span className="tokyo-roadmap-eyebrow">
                         {station.stageTag}
                       </span>
-                      <span className="text-caption font-mono text-fg-muted">
+                      <span className="tokyo-roadmap-period">
                         {station.period}
                       </span>
                     </div>
-                    <h3 className="text-title-md font-semibold text-fg">
-                      {station.title}
-                    </h3>
-                    <p className="text-body text-fg-muted">
-                      {station.organization}
-                    </p>
-                    <div className="grid gap-2.5 sm:grid-cols-2 pt-1">
-                      <div className="rounded-md border border-line-muted bg-canvas-subtle px-3 py-2">
-                        <div className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
-                          What I Learned
-                        </div>
-                        <p className="mt-0.5 text-caption text-fg leading-relaxed">
-                          {station.learned}
-                        </p>
-                      </div>
-                      <div className="rounded-md border border-line-muted bg-canvas-subtle px-3 py-2">
-                        <div className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
-                          Key Achieved Outcome
-                        </div>
-                        <p className="mt-0.5 text-caption text-fg leading-relaxed">
-                          {station.achieved}
-                        </p>
-                      </div>
-                    </div>
-                    <ul role="list" className="flex flex-col gap-1.5 pt-1">
-                      {station.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2.5">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 size-1.5 shrink-0 rounded-full bg-fg-subtle"
-                          />
-                          <span className="text-body text-fg">{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <ul role="list" className="flex flex-wrap gap-1.5 pt-3 border-t border-line-muted">
-                      {station.tags.map((tag) => (
-                        <li key={tag}>
-                          <span className="inline-flex items-center h-6 px-2.5 rounded-md border border-line bg-canvas-subtle font-mono text-caption text-fg-muted">
-                            {tag}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+
+                    <StationDetailsBody station={station} />
                   </article>
                 </li>
               );

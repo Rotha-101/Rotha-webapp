@@ -2,6 +2,7 @@ import { HeroSlideshow } from "@/components/islands/hero-slideshow";
 import { headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
 import { Trans } from "@/components/primitives/trans";
+import { TrustBar } from "@/components/sections/trust-bar";
 import { CAPABILITIES } from "@/content/capabilities";
 import { HERO_SLIDES } from "@/content/placeholders";
 import { TRANSLATIONS } from "@/content/translations";
@@ -79,6 +80,8 @@ export async function Hero() {
           </div>
         </div>
       </Container>
+
+      <TrustBar />
     </section>
   );
 }
