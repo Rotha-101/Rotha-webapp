@@ -755,6 +755,8 @@ body:has(dialog[open]) {
   );
   --seigaiha-tile-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='sc' stroke='%23475569' stroke-opacity='0.075' stroke-width='0.9'%3E%3Ccircle r='60' fill='%23ffffff'/%3E%3Ccircle r='48' fill='none'/%3E%3Ccircle r='36' fill='none'/%3E%3Ccircle r='24' fill='none'/%3E%3Ccircle r='12' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23sc' x='0' y='-30'/%3E%3Cuse href='%23sc' x='120' y='-30'/%3E%3Cuse href='%23sc' x='60' y='0'/%3E%3Cuse href='%23sc' x='0' y='30'/%3E%3Cuse href='%23sc' x='120' y='30'/%3E%3Cuse href='%23sc' x='60' y='60'/%3E%3Cuse href='%23sc' x='0' y='90'/%3E%3Cuse href='%23sc' x='120' y='90'/%3E%3C/svg%3E");
   --seigaiha-tile-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='ss' stroke='%23475569' stroke-opacity='0.10' stroke-width='0.95'%3E%3Ccircle r='60' fill='%23f6f8fa'/%3E%3Ccircle r='48' fill='none'/%3E%3Ccircle r='36' fill='none'/%3E%3Ccircle r='24' fill='none'/%3E%3Ccircle r='12' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23ss' x='0' y='-30'/%3E%3Cuse href='%23ss' x='120' y='-30'/%3E%3Cuse href='%23ss' x='60' y='0'/%3E%3Cuse href='%23ss' x='0' y='30'/%3E%3Cuse href='%23ss' x='120' y='30'/%3E%3Cuse href='%23ss' x='60' y='60'/%3E%3Cuse href='%23ss' x='0' y='90'/%3E%3Cuse href='%23ss' x='120' y='90'/%3E%3C/svg%3E");
+  --seigaiha-tile-day: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='sd' stroke='%23475569' stroke-opacity='0.085' stroke-width='0.9'%3E%3Ccircle r='60' fill='%23f8f9fb'/%3E%3Ccircle r='48' fill='none'/%3E%3Ccircle r='36' fill='none'/%3E%3Ccircle r='24' fill='none'/%3E%3Ccircle r='12' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23sd' x='0' y='-30'/%3E%3Cuse href='%23sd' x='120' y='-30'/%3E%3Cuse href='%23sd' x='60' y='0'/%3E%3Cuse href='%23sd' x='0' y='30'/%3E%3Cuse href='%23sd' x='120' y='30'/%3E%3Cuse href='%23sd' x='60' y='60'/%3E%3Cuse href='%23sd' x='0' y='90'/%3E%3Cuse href='%23sd' x='120' y='90'/%3E%3C/svg%3E");
+  --seigaiha-tile-day-alt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='sda' stroke='%23475569' stroke-opacity='0.105' stroke-width='0.9'%3E%3Ccircle r='60' fill='%23f0f2f6'/%3E%3Ccircle r='48' fill='none'/%3E%3Ccircle r='36' fill='none'/%3E%3Ccircle r='24' fill='none'/%3E%3Ccircle r='12' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23sda' x='0' y='-30'/%3E%3Cuse href='%23sda' x='120' y='-30'/%3E%3Cuse href='%23sda' x='60' y='0'/%3E%3Cuse href='%23sda' x='0' y='30'/%3E%3Cuse href='%23sda' x='120' y='30'/%3E%3Cuse href='%23sda' x='60' y='60'/%3E%3Cuse href='%23sda' x='0' y='90'/%3E%3Cuse href='%23sda' x='120' y='90'/%3E%3C/svg%3E");
 }
 
 .dark,
@@ -2033,27 +2035,107 @@ html[lang="km"] .sketch-section-eyebrow {
   }
 }
 /* ========================================================================== */
-/* TOKYO EDITORIAL — the whole public site (reference "Visit Tokyo" layout)  */
-/* Navy surfaces, white condensed caps, one rust accent. SiteChrome dark-    */
-/* scopes every public page (.site-night); there is no public theme toggle.  */
-/* Contrast: white on --tokyo-accent 5.3:1, on --tokyo-accent-hover 4.7:1   */
-/* (both carry button text — never lighten them past 4.5:1; #c9532c was     */
-/* 4.4:1 and failed axe). --tokyo-accent-bright is for text/icons ON navy   */
-/* only (5.0:1 on #1b232e), never as a background behind white text.        */
+/* TOKYO EDITORIAL — dual-mode public site (light paper + dark navy)          */
+/* Contrast: white on --tokyo-accent 5.3:1, on --tokyo-accent-hover 4.7:1.    */
+/* --tokyo-accent-bright: #a33b15 on light #f8f9fb (≥5.2:1); #e2703f on dark  */
+/* #1b232e (5.0:1). Full-bleed photo heroes & contact banners keep white ink  */
+/* over dark scrims via --tokyo-hero-* in both modes.                        */
 /* ========================================================================== */
 :root {
+  --tokyo-accent: #b8481f;
+  --tokyo-accent-hover: #c24f22;
+  --tokyo-display: var(--font-tokyo-display), "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+
+  /* Invariant photo-overlay tokens (white text over photographic scrims). */
+  --tokyo-hero-bg: #10161e;
+  --tokyo-hero-ink: #ffffff;
+  --tokyo-hero-ink-soft: rgba(255, 255, 255, 0.84);
+  --tokyo-hero-ink-muted: rgba(255, 255, 255, 0.72);
+  --tokyo-hero-line: rgba(255, 255, 255, 0.24);
+  --tokyo-hero-line-faint: rgba(255, 255, 255, 0.14);
+  --tokyo-hero-accent-text: #f08456;
+  --tokyo-hero-card-bg: rgba(16, 22, 30, 0.58);
+  --tokyo-hero-card-bg-hover: rgba(16, 22, 30, 0.74);
+  --tokyo-hero-ring-border: rgba(255, 255, 255, 0.78);
+}
+
+:root,
+[data-theme="light"] {
+  --tokyo-night: #f8f9fb;
+  --tokyo-night-alt: #f0f2f6;
+  --tokyo-night-deep: #e6eaf0;
+  --tokyo-accent-bright: #a33b15;
+  --tokyo-ink: #161d27;
+  --tokyo-ink-soft: rgba(22, 29, 39, 0.84);
+  --tokyo-ink-muted: rgba(22, 29, 39, 0.64);
+  --tokyo-line: rgba(22, 29, 39, 0.16);
+  --tokyo-line-faint: rgba(22, 29, 39, 0.08);
+  --tokyo-card-bg: rgba(255, 255, 255, 0.78);
+  --tokyo-card-shadow: 0 18px 40px -24px rgba(22, 29, 39, 0.2);
+  --tokyo-panel-bg: rgba(255, 255, 255, 0.72);
+  --tokyo-panel-inset: rgba(240, 242, 246, 0.88);
+  --tokyo-roadmap-tint: rgba(22, 29, 39, 0.03);
+  --tokyo-roadmap-tab-active-bg: rgba(255, 255, 255, 0.96);
+  --tokyo-badge-active-bg: rgba(184, 72, 31, 0.1);
+  --tokyo-code-header-bg: rgba(22, 29, 39, 0.05);
+  --tokyo-header-scrolled-bg: rgba(248, 249, 251, 0.9);
+  --tokyo-header-scrolled-shadow: 0 12px 32px -20px rgba(22, 29, 39, 0.22);
+  --tokyo-header-link-inactive: rgba(22, 29, 39, 0.74);
+  --tokyo-header-action-border: rgba(22, 29, 39, 0.34);
+  --tokyo-header-action-hover-bg: rgba(22, 29, 39, 0.06);
+  --tokyo-band-night-bg: var(--seigaiha-glow-canvas), var(--seigaiha-tile-day);
+  --tokyo-band-night-alt-bg: var(--seigaiha-glow-soft), var(--seigaiha-tile-day-alt);
+  --tokyo-cta-scrim-top: rgba(16, 22, 30, 0.72);
+  --tokyo-hero-scrim-bottom: rgba(16, 22, 30, 0.82);
+}
+
+.dark,
+[data-theme="dark"] {
   --tokyo-night: #1b232e;
   --tokyo-night-alt: #161d27;
   --tokyo-night-deep: #10161e;
-  --tokyo-accent: #b8481f;
-  --tokyo-accent-hover: #c24f22;
   --tokyo-accent-bright: #e2703f;
   --tokyo-ink: #ffffff;
   --tokyo-ink-soft: rgba(255, 255, 255, 0.82);
   --tokyo-ink-muted: rgba(255, 255, 255, 0.62);
   --tokyo-line: rgba(255, 255, 255, 0.2);
   --tokyo-line-faint: rgba(255, 255, 255, 0.08);
-  --tokyo-display: var(--font-tokyo-display), "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --tokyo-card-bg: rgba(255, 255, 255, 0.03);
+  --tokyo-card-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  --tokyo-panel-bg: rgba(22, 29, 39, 0.55);
+  --tokyo-panel-inset: rgba(16, 22, 30, 0.45);
+  --tokyo-roadmap-tint: rgba(255, 255, 255, 0.02);
+  --tokyo-roadmap-tab-active-bg: rgba(255, 255, 255, 0.05);
+  --tokyo-badge-active-bg: rgba(184, 72, 31, 0.12);
+  --tokyo-code-header-bg: rgba(255, 255, 255, 0.04);
+  --tokyo-header-scrolled-bg: rgba(22, 29, 39, 0.88);
+  --tokyo-header-scrolled-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.7);
+  --tokyo-header-link-inactive: rgba(255, 255, 255, 0.72);
+  --tokyo-header-action-border: rgba(255, 255, 255, 0.5);
+  --tokyo-header-action-hover-bg: rgba(255, 255, 255, 0.1);
+  --tokyo-band-night-bg: var(--seigaiha-glow-canvas), var(--seigaiha-tile-night);
+  --tokyo-band-night-alt-bg: var(--seigaiha-glow-soft), var(--seigaiha-tile-night-alt);
+  --tokyo-cta-scrim-top: var(--tokyo-night-alt);
+  --tokyo-hero-scrim-bottom: rgba(27, 35, 46, 0.78);
+}
+
+/* Re-pin photo-backed regions to light-on-dark-scrim tokens in both modes. */
+.tokyo-hero,
+.tokyo-page-hero,
+.tokyo-detail-hero,
+.tokyo-cta,
+.tokyo-card,
+.tokyo-about-portrait,
+body:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero) .site-header:not([data-scrolled="true"]) {
+  --tokyo-ink: var(--tokyo-hero-ink);
+  --tokyo-ink-soft: var(--tokyo-hero-ink-soft);
+  --tokyo-ink-muted: var(--tokyo-hero-ink-muted);
+  --tokyo-line: var(--tokyo-hero-line);
+  --tokyo-line-faint: var(--tokyo-hero-line-faint);
+  --tokyo-accent-bright: var(--tokyo-hero-accent-text);
+  --tokyo-header-link-inactive: rgba(255, 255, 255, 0.78);
+  --tokyo-header-action-border: rgba(255, 255, 255, 0.5);
+  --tokyo-header-action-hover-bg: rgba(255, 255, 255, 0.12);
 }
 
 /* Primer's green primary button reads as off-brand on navy: inside the header
@@ -2096,10 +2178,10 @@ html[lang="km"] .sketch-section-eyebrow {
 
 .site-header[data-scrolled="true"],
 body:not(:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero)) .site-header {
-  background-color: rgba(22, 29, 39, 0.88);
+  background-color: var(--tokyo-header-scrolled-bg);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--tokyo-header-scrolled-shadow);
 }
 
 /* No photo hero (404, an empty hub): nothing to overlay, so stop pulling the
@@ -2180,7 +2262,7 @@ body:not(:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero)) .site-header {
 }
 
 .tokyo-nav-link-inactive {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--tokyo-header-link-inactive);
 }
 
 .tokyo-nav-link-inactive:hover,
@@ -2225,7 +2307,7 @@ body:not(:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero)) .site-header {
   align-items: center;
   justify-content: center;
   padding: 0 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--tokyo-header-action-border);
   border-radius: 2px;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -2235,22 +2317,107 @@ body:not(:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero)) .site-header {
   color: var(--tokyo-ink);
   transition:
     background-color 150ms ease,
-    border-color 150ms ease;
+    border-color 150ms ease,
+    color 150ms ease;
 }
 
 .tokyo-header-action:hover {
   border-color: var(--tokyo-ink);
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--tokyo-header-action-hover-bg);
 }
 
 .tokyo-header-action-cta {
   border-color: var(--tokyo-accent);
   background-color: var(--tokyo-accent);
+  color: #ffffff;
 }
 
 .tokyo-header-action-cta:hover {
   border-color: var(--tokyo-accent-hover);
   background-color: var(--tokyo-accent-hover);
+  color: #ffffff;
+}
+
+.tokyo-theme-toggle {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tokyo-header-action-border);
+  border-radius: 2px;
+  background-color: transparent;
+  color: var(--tokyo-ink);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.tokyo-theme-toggle:hover {
+  border-color: var(--tokyo-ink);
+  background-color: var(--tokyo-header-action-hover-bg);
+}
+
+/* Match [LET'S TALK] height (28px), sharp 2px radius, and rust active style. */
+.tokyo-lang-switcher {
+  height: 1.75rem;
+  border: 1px solid var(--tokyo-header-action-border);
+  border-radius: 2px;
+  background-color: transparent;
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+.tokyo-lang-btn {
+  border: 0;
+  border-radius: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tokyo-lang-switcher button[aria-checked="true"] {
+  background-color: var(--tokyo-accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.tokyo-lang-switcher button[aria-checked="true"]:hover {
+  background-color: var(--tokyo-accent-hover);
+  color: #ffffff;
+}
+
+.tokyo-lang-switcher button[aria-checked="false"] {
+  background-color: transparent;
+  color: var(--tokyo-ink);
+  font-weight: 700;
+}
+
+.tokyo-lang-switcher button[aria-checked="false"]:hover {
+  background-color: var(--tokyo-header-action-hover-bg);
+}
+
+/* Header-overlay language switcher keeps crisp contrast over hero photos in light mode. */
+body:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero) .site-header:not([data-scrolled="true"]) .tokyo-lang-switcher {
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(16, 22, 30, 0.28);
+}
+
+body:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero) .site-header:not([data-scrolled="true"]) .tokyo-lang-switcher button[aria-checked="true"] {
+  background-color: var(--tokyo-accent);
+  color: #ffffff;
+}
+
+body:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero) .site-header:not([data-scrolled="true"]) .tokyo-lang-switcher button[aria-checked="false"] {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+body:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero) .site-header:not([data-scrolled="true"]) .tokyo-lang-switcher button[aria-checked="false"]:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 @media (min-width: 1024px) {
@@ -2266,21 +2433,16 @@ body:not(:has(.tokyo-hero, .tokyo-page-hero, .tokyo-detail-hero)) .site-header {
 }
 
 /* ---- Site scope --------------------------------------------------------- */
-/* SiteChrome's wrapper carries data-theme="dark"; these come later in the
-   cascade than primer.css, so the navy wins over the stock dark canvases. It
-   also takes over the body's column layout (footer pinned to the bottom). */
-/* Overscroll / rubber-band areas and the scrollbar track: navy, whatever
-   theme the shared root script applied to <html> (the admin still uses it). */
+/* SiteChrome inherits theme (.dark / data-theme) directly from <html> so    */
+/* light and dark modes stay synchronized across public pages and /admin.    */
 html:has(.site-night) {
   background-color: var(--tokyo-night);
-  color-scheme: dark;
 }
 
 .site-night {
   display: flex;
   min-height: 100svh;
   flex-direction: column;
-  color-scheme: dark;
   --bg-canvas: var(--tokyo-night);
   --bg-canvas-subtle: var(--tokyo-night-alt);
   --bg-canvas-inset: var(--tokyo-night-deep);
@@ -2297,14 +2459,14 @@ html:has(.site-night) {
 
 .band-night {
   background-color: var(--tokyo-night);
-  background-image: var(--seigaiha-glow-canvas), var(--seigaiha-tile-night);
+  background-image: var(--tokyo-band-night-bg);
   background-repeat: no-repeat, repeat;
   background-size: 100% 100%, 120px 60px;
 }
 
 .band-night-alt {
   background-color: var(--tokyo-night-alt);
-  background-image: var(--seigaiha-glow-soft), var(--seigaiha-tile-night-alt);
+  background-image: var(--tokyo-band-night-alt-bg);
   background-repeat: no-repeat, repeat;
   background-size: 100% 100%, 120px 60px;
 }
@@ -2463,29 +2625,29 @@ html[lang="km"] .tokyo-trust-label {
   }
 }
 
-/* Flatter cards on navy: hairline border, a rust top edge, no offset shadow. */
+/* Flatter cards: hairline border, a rust top edge, no offset shadow. */
 .site-night :is(.service-card-teal, .service-card-sky, .service-card-gold) {
   border: 1px solid var(--tokyo-line-faint);
   border-top: 2px solid var(--tokyo-accent);
   border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--tokyo-card-bg);
   box-shadow: none;
 }
 
 .site-night :is(.service-card-teal, .service-card-sky, .service-card-gold):hover {
   border-color: var(--tokyo-line);
   border-top-color: var(--tokyo-accent-bright);
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--tokyo-card-shadow);
 }
 
-/* ---- Testimonials on navy ------------------------------------------------ */
+/* ---- Testimonials -------------------------------------------------------- */
 /* Same family as the service cards above. Scoped to .site-night so the admin */
 /* preview of TestimonialCard keeps the sketchbook look.                      */
 .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold) {
   border: 1px solid var(--tokyo-line-faint);
   border-top: 2px solid var(--tokyo-accent);
   border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--tokyo-card-bg);
   box-shadow: none;
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
@@ -2493,7 +2655,7 @@ html[lang="km"] .tokyo-trust-label {
 .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sky, .testimonial-sketch-gold):hover {
   border-color: var(--tokyo-line);
   border-top-color: var(--tokyo-accent-bright);
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--tokyo-card-shadow);
   transform: none;
 }
 
@@ -2552,7 +2714,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   min-height: 100svh;
   flex-direction: column;
   overflow: hidden;
-  background-color: var(--tokyo-night-deep);
+  background-color: var(--tokyo-hero-bg);
   color: var(--tokyo-ink);
 }
 
@@ -2599,7 +2761,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
       rgba(16, 22, 30, 0) 22%,
       rgba(16, 22, 30, 0) 48%,
       rgba(16, 22, 30, 0.35) 75%,
-      rgba(27, 35, 46, 0.78) 100%);
+      var(--tokyo-hero-scrim-bottom) 100%);
 }
 
 .tokyo-hero-content {
@@ -2890,7 +3052,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 2px;
-  background-color: var(--tokyo-night-deep);
+  background-color: var(--tokyo-hero-bg);
   color: var(--tokyo-ink);
 }
 
@@ -2999,7 +3161,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   display: flex;
   min-height: clamp(40rem, 100svh, 56rem);
   overflow: hidden;
-  background-color: var(--tokyo-night-deep);
+  background-color: var(--tokyo-hero-bg);
   color: var(--tokyo-ink);
 }
 
@@ -3019,7 +3181,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   z-index: -1;
   background:
     linear-gradient(180deg,
-      var(--tokyo-night-alt) 0%,
+      var(--tokyo-cta-scrim-top) 0%,
       rgba(22, 29, 39, 0.55) 24%,
       rgba(16, 22, 30, 0.25) 52%,
       rgba(16, 22, 30, 0.78) 100%),
@@ -3071,7 +3233,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   height: 3.25rem;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--tokyo-hero-ring-border);
   border-radius: 999px;
   transition:
     background-color 200ms ease,
@@ -3274,7 +3436,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   border: 1px solid var(--tokyo-line-faint);
   border-top: 2px solid var(--tokyo-accent);
   border-radius: 4px;
-  background-color: rgba(22, 29, 39, 0.55);
+  background-color: var(--tokyo-panel-bg);
 }
 
 .tokyo-roadmap-toolbar {
@@ -3285,7 +3447,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   gap: 0.75rem;
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--tokyo-line-faint);
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: var(--tokyo-roadmap-tint);
 }
 
 @media (min-width: 640px) {
@@ -3351,7 +3513,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
 .tokyo-roadmap-toggle-btn[aria-pressed="true"] {
   border-color: var(--tokyo-accent);
   background-color: var(--tokyo-accent);
-  color: var(--tokyo-ink);
+  color: #ffffff;
 }
 
 .tokyo-roadmap-drawer {
@@ -3360,7 +3522,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   gap: 1.25rem;
   padding: 1.25rem 1rem;
   border-top: 1px solid var(--tokyo-line-faint);
-  background-color: rgba(22, 29, 39, 0.55);
+  background-color: var(--tokyo-panel-bg);
 }
 
 @media (min-width: 640px) {
@@ -3393,7 +3555,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   padding: 0 0.875rem;
   border: 1px solid var(--tokyo-line-faint);
   border-radius: 2px;
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: var(--tokyo-roadmap-tint);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--tokyo-ink-muted);
@@ -3412,7 +3574,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
 .tokyo-roadmap-tab[aria-selected="true"] {
   border-color: var(--tokyo-line);
   border-top: 2px solid var(--tokyo-accent);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--tokyo-roadmap-tab-active-bg);
   font-weight: 600;
   color: var(--tokyo-ink);
 }
@@ -3447,7 +3609,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   border: 1px solid var(--tokyo-line-faint);
   border-top: 2px solid var(--tokyo-accent);
   border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--tokyo-card-bg);
   transition:
     border-color 200ms ease,
     box-shadow 200ms ease;
@@ -3462,7 +3624,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
 .tokyo-roadmap-card:hover {
   border-color: var(--tokyo-line);
   border-top-color: var(--tokyo-accent-bright);
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--tokyo-card-shadow);
 }
 
 .tokyo-roadmap-card-head {
@@ -3502,7 +3664,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   padding: 0 0.65rem;
   border: 1px solid var(--tokyo-accent);
   border-radius: 999px;
-  background-color: rgba(184, 72, 31, 0.12);
+  background-color: var(--tokyo-badge-active-bg);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -3549,7 +3711,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   border: 1px solid var(--tokyo-line-faint);
   border-left: 2px solid var(--tokyo-accent);
   border-radius: 2px;
-  background-color: rgba(16, 22, 30, 0.45);
+  background-color: var(--tokyo-panel-inset);
 }
 
 .tokyo-roadmap-insight-label {
@@ -3606,7 +3768,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
   padding: 0 0.65rem;
   border: 1px solid var(--tokyo-line);
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: var(--tokyo-roadmap-tint);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.07em;
@@ -3616,7 +3778,7 @@ html[lang="km"] .site-night :is(.testimonial-sketch-teal, .testimonial-sketch-sk
 
 .tokyo-roadmap-timeline {
   padding: 1.5rem 1rem;
-  background-color: rgba(22, 29, 39, 0.55);
+  background-color: var(--tokyo-panel-bg);
 }
 
 @media (min-width: 640px) {
@@ -3729,7 +3891,8 @@ html[lang="km"] h1.tokyo-hero-title {
   .tokyo-roadmap-toggle-btn,
   .tokyo-roadmap-tab,
   .tokyo-roadmap-card,
-  .tokyo-roadmap-timeline-node {
+  .tokyo-roadmap-timeline-node,
+  .tokyo-theme-toggle {
     transition: none;
   }
 
@@ -3757,7 +3920,7 @@ html[lang="km"] h1.tokyo-hero-title {
   margin: 0;
   overflow: hidden;
   border-radius: 2px;
-  background-color: var(--tokyo-night-deep);
+  background-color: var(--tokyo-hero-bg);
   color: var(--tokyo-ink);
 }
 
@@ -4020,7 +4183,7 @@ html[lang="km"] .tokyo-about-closing-text {
   flex-direction: column;
   overflow: hidden;
   padding-top: 4rem;
-  background-color: var(--tokyo-night-deep);
+  background-color: var(--tokyo-hero-bg);
   color: var(--tokyo-ink);
 }
 
@@ -4310,7 +4473,7 @@ html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
   border: 1px solid var(--tokyo-line-faint);
   border-top: 2px solid var(--tokyo-accent);
   border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--tokyo-card-bg);
   background-image: none;
   box-shadow: none;
   transform: none;
@@ -4331,7 +4494,7 @@ html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
   .article-sketch-gold):hover {
   border-color: var(--tokyo-line);
   border-top-color: var(--tokyo-accent-bright);
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--tokyo-card-shadow);
   transform: none;
 }
 
@@ -4371,8 +4534,46 @@ html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
   color: var(--tokyo-ink-soft);
 }
 
+.site-night :is(.service-icon-teal, .service-icon-sky, .service-icon-gold) {
+  border: 1px solid var(--tokyo-line);
+  border-radius: 4px;
+  background-color: var(--tokyo-panel-inset);
+  box-shadow: none;
+  color: var(--tokyo-accent-bright);
+}
+
+.site-night .tutorial-card-icon {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  background-color: var(--tokyo-panel-inset);
+  box-shadow: none;
+  color: var(--tokyo-accent-bright);
+}
+
+.site-night .tutorial-card-icon svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+}
+
+.site-night .tutorial-card-num {
+  font-family: var(--tokyo-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--tokyo-accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
 .site-night .tutorial-sketch-live {
   border-color: var(--tokyo-accent);
+  background-color: var(--tokyo-badge-active-bg);
   color: var(--tokyo-accent-bright);
 }
 
@@ -4389,7 +4590,7 @@ html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
   background-color: var(--tokyo-accent);
   box-shadow: none;
   transform: none;
-  color: var(--tokyo-ink);
+  color: var(--tokyo-hero-ink);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -4487,7 +4688,7 @@ html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
   border: 1px solid var(--tokyo-accent);
   border-radius: 2px;
   background-color: var(--tokyo-accent);
-  color: var(--tokyo-ink);
+  color: var(--tokyo-hero-ink);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -4515,7 +4716,7 @@ html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
   border: 1px solid var(--tokyo-line-faint);
   border-top: 2px solid var(--tokyo-accent);
   border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--tokyo-card-bg);
   text-align: center;
 }
 
@@ -4553,7 +4754,7 @@ html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
   border: 0;
   border-left: 2px solid var(--tokyo-accent);
   border-radius: 0;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--tokyo-card-bg);
   box-shadow: none;
   color: var(--tokyo-ink-soft);
 }
@@ -4567,7 +4768,7 @@ html[lang="km"] .tokyo-page-hero-stat dd:has(.lang-km) {
 
 .site-night .article-sketch-code-header {
   border-bottom: 1px solid var(--tokyo-line-faint);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--tokyo-code-header-bg);
   color: var(--tokyo-ink-muted);
 }
 
@@ -4738,4 +4939,1534 @@ html[lang="km"] .site-night :is(h1.tokyo-page-hero-title, h1.tokyo-detail-hero-t
 html[lang="km"] .site-night .tokyo-notfound-title {
   font-family: var(--font-kantumruy), var(--tokyo-display), sans-serif;
   text-transform: none;
+}
+
+/* ========================================================================== */
+/* TOKYO TUTORIAL READER & BOOK CONTENT (dual-mode light paper + dark navy)   */
+/* ========================================================================== */
+:root,
+[data-theme="light"] {
+  --book-accent-soft: rgba(184, 72, 31, 0.08);
+  --book-success: #237032;
+  --book-success-bg: #ebfbee;
+  --book-success-border: #8ce99a;
+  --book-warn-bg: #fff4e6;
+  --book-warn-border: #f3c9a5;
+  --book-warn-ink: #b23a08;
+  --book-tip-bg: #fff9db;
+  --book-tip-border: #f0dc8c;
+  --book-tip-ink: #7d5800;
+  --book-case-bg: #edf5fd;
+  --book-case-border: #b9d6f2;
+  --book-case-ink: #1864ab;
+  --book-note-bg: #f4f6f9;
+  --book-note-border: #cfd4da;
+  --book-ds-bg: #f5f1ff;
+  --book-ds-border: #d0bfff;
+  --book-ds-ink: #5f3dc4;
+  --book-code-bg: #f3f5f8;
+  --book-table-zebra: rgba(22, 29, 39, 0.03);
+  --book-link: #1864ab;
+  --book-matrix-ink: #161d27;
+  --book-matrix-g: #d3f9d8;
+  --book-matrix-y: #fff3bf;
+  --book-matrix-o: #ffd8a8;
+  --book-matrix-r: #ffc9c9;
+  --book-matrix-b: #d0ebff;
+  --book-matrix-p: #e5dbff;
+  --book-matrix-w: #ffffff;
+  --book-paper-bg: #ffffff;
+  --book-paper-border: #ced4da;
+}
+
+.dark,
+[data-theme="dark"] {
+  --book-accent-soft: rgba(226, 112, 63, 0.14);
+  --book-success: #69db7c;
+  --book-success-bg: rgba(47, 158, 68, 0.14);
+  --book-success-border: rgba(105, 219, 124, 0.42);
+  --book-warn-bg: rgba(217, 72, 15, 0.14);
+  --book-warn-border: rgba(240, 132, 86, 0.45);
+  --book-warn-ink: #ff9c6e;
+  --book-tip-bg: rgba(224, 168, 0, 0.14);
+  --book-tip-border: rgba(250, 200, 70, 0.42);
+  --book-tip-ink: #ffd43b;
+  --book-case-bg: rgba(25, 113, 194, 0.16);
+  --book-case-border: rgba(116, 192, 252, 0.42);
+  --book-case-ink: #74c0fc;
+  --book-note-bg: rgba(255, 255, 255, 0.04);
+  --book-note-border: rgba(255, 255, 255, 0.18);
+  --book-ds-bg: rgba(103, 65, 217, 0.16);
+  --book-ds-border: rgba(177, 151, 252, 0.42);
+  --book-ds-ink: #c2b0ff;
+  --book-code-bg: rgba(16, 22, 30, 0.72);
+  --book-table-zebra: rgba(255, 255, 255, 0.03);
+  --book-link: #74c0fc;
+  --book-matrix-ink: #161d27;
+  --book-matrix-g: #c2f0c8;
+  --book-matrix-y: #faecae;
+  --book-matrix-o: #f5cfa0;
+  --book-matrix-r: #f5bcbc;
+  --book-matrix-b: #bedff7;
+  --book-matrix-p: #d7cbf7;
+  --book-matrix-w: #edf0f5;
+  --book-paper-bg: #fafbfc;
+  --book-paper-border: rgba(255, 255, 255, 0.22);
+}
+
+/* Layout Grid */
+.tokyo-reader-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .tokyo-reader-grid {
+    grid-template-columns: 20.5rem minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+}
+
+/* Sidebar Curriculum Rail */
+.tokyo-reader-sidebar {
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: var(--tokyo-panel-bg);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .tokyo-reader-sidebar {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100svh - 6.75rem);
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.tokyo-reader-sidebar-head {
+  padding: 1.15rem 1.2rem;
+  border-bottom: 1px solid var(--tokyo-line-faint);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tokyo-reader-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-reader-eyebrow::before {
+  content: "";
+  width: 1.25rem;
+  height: 1px;
+  background-color: var(--tokyo-accent);
+}
+
+.tokyo-reader-sidebar-title {
+  font-family: var(--tokyo-display), var(--font-kantumruy), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-reader-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.tokyo-reader-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-reader-progress-pct {
+  font-family: var(--tokyo-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--tokyo-accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.tokyo-reader-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--tokyo-line-faint);
+  overflow: hidden;
+}
+
+.tokyo-reader-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--tokyo-accent);
+  transition: width 300ms ease;
+}
+
+.tokyo-reader-reset-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--tokyo-ink-muted);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.tokyo-reader-reset-btn:hover {
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-reader-rail {
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.tokyo-reader-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tokyo-reader-rail-item {
+  display: grid;
+  grid-template-columns: 1.85rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.65rem;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+  color: var(--tokyo-ink-soft);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.tokyo-reader-rail-item:hover {
+  background-color: var(--tokyo-roadmap-tint);
+  color: var(--tokyo-ink);
+}
+
+.tokyo-reader-rail-item[data-active="true"] {
+  border-left-color: var(--tokyo-accent);
+  background-color: var(--book-accent-soft);
+  color: var(--tokyo-ink);
+}
+
+.tokyo-reader-rail-num {
+  display: inline-flex;
+  width: 1.7rem;
+  height: 1.7rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  font-family: var(--tokyo-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tokyo-ink-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.tokyo-reader-rail-item[data-active="true"] .tokyo-reader-rail-num {
+  border-color: var(--tokyo-accent);
+  background-color: var(--tokyo-accent);
+  color: var(--tokyo-hero-ink);
+}
+
+.tokyo-reader-rail-item[data-done="true"] .tokyo-reader-rail-num {
+  border-color: var(--book-success-border);
+  background-color: var(--book-success-bg);
+  color: var(--book-success);
+}
+
+.tokyo-reader-rail-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.tokyo-reader-rail-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tokyo-reader-rail-sub {
+  font-family: var(--font-kantumruy), sans-serif;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  color: var(--tokyo-ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tokyo-reader-rail-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--tokyo-accent-bright);
+  flex-shrink: 0;
+}
+
+.tokyo-reader-rail-meta {
+  font-size: 0.6875rem;
+  color: var(--tokyo-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main Reader Column */
+.tokyo-reader-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tokyo-reader-chapter-head {
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: var(--tokyo-panel-bg);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.tokyo-reader-chapter-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tokyo-reader-chapter-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tokyo-reader-pill-accent {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--tokyo-accent);
+  border-radius: 999px;
+  background-color: var(--tokyo-badge-active-bg);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-reader-pill-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-reader-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.85rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 999px;
+  background-color: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tokyo-ink-soft);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.tokyo-reader-status-btn:hover {
+  border-color: var(--tokyo-accent);
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-reader-status-btn[data-done="true"] {
+  border-color: var(--book-success-border);
+  background-color: var(--book-success-bg);
+  color: var(--book-success);
+}
+
+.tokyo-reader-kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-reader-chapter-title {
+  font-family: var(--tokyo-display), var(--font-kantumruy), sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-reader-outline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--tokyo-line-faint);
+}
+
+.tokyo-reader-outline-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-reader-outline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tokyo-reader-outline-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 2px;
+  background-color: var(--tokyo-panel-inset);
+  font-family: var(--font-kantumruy), sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--tokyo-ink-soft);
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.tokyo-reader-outline-link:hover {
+  border-color: var(--tokyo-accent);
+  color: var(--tokyo-accent-bright);
+}
+
+/* Content Surface */
+.tokyo-reader-surface {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 4px;
+  background-color: var(--tokyo-card-bg);
+  backdrop-filter: blur(8px);
+}
+
+/* Footer Progression Actions */
+.tokyo-reader-footer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tokyo-reader-finished-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--book-success-border);
+  border-radius: 4px;
+  background-color: var(--book-success-bg);
+  color: var(--book-success);
+}
+
+.tokyo-reader-finished-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.tokyo-reader-finished-copy p {
+  margin: 0.2rem 0 0;
+  color: var(--tokyo-ink-soft);
+  font-size: 0.8125rem;
+}
+
+.tokyo-reader-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: var(--tokyo-panel-bg);
+}
+
+.tokyo-reader-footer-slot,
+.tokyo-reader-footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.tokyo-reader-btn-primary,
+.tokyo-reader-btn-secondary,
+.tokyo-reader-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 160ms ease;
+  text-decoration: none;
+}
+
+.tokyo-reader-btn-primary {
+  border: 1px solid var(--tokyo-accent);
+  background-color: var(--tokyo-accent);
+  color: var(--tokyo-hero-ink);
+}
+
+.tokyo-reader-btn-primary:hover {
+  border-color: var(--tokyo-accent-hover);
+  background-color: var(--tokyo-accent-hover);
+}
+
+.tokyo-reader-btn-secondary {
+  border: 1px solid var(--tokyo-line);
+  background-color: transparent;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-reader-btn-secondary:hover {
+  border-color: var(--tokyo-accent);
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-reader-btn-ghost {
+  border: 1px solid var(--tokyo-line-faint);
+  background-color: var(--tokyo-panel-inset);
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-reader-btn-ghost[data-done="true"] {
+  border-color: var(--book-success-border);
+  background-color: var(--book-success-bg);
+  color: var(--book-success);
+}
+
+/* ========================================================================== */
+/* SCOPED BOOK HTML CONTENT (.tokyo-book-body)                                */
+/* ========================================================================== */
+.tokyo-book-body {
+  font-family: var(--font-kantumruy), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Khmer", sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.88;
+  color: var(--tokyo-ink-soft);
+  overflow-wrap: break-word;
+}
+
+.tokyo-book-body > *:first-child {
+  margin-top: 0;
+}
+
+.tokyo-book-body p {
+  margin: 0 0 0.95em;
+}
+
+.tokyo-book-body strong {
+  color: var(--tokyo-ink);
+  font-weight: 700;
+}
+
+.tokyo-book-body em {
+  font-style: normal;
+  color: var(--tokyo-accent-bright);
+  font-weight: 600;
+}
+
+.tokyo-book-body a.u,
+.tokyo-book-body a {
+  color: var(--book-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+  word-break: break-word;
+  transition: text-decoration-color 150ms ease;
+}
+
+.tokyo-book-body a:hover {
+  text-decoration-color: currentColor;
+}
+
+.tokyo-book-body code {
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 0.85em;
+  background-color: var(--book-code-bg);
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-book-body pre.code {
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  background-color: var(--book-code-bg);
+  border: 1px solid var(--tokyo-line-faint);
+  border-left: 3px solid var(--tokyo-accent);
+  border-radius: 3px;
+  padding: 0.95rem 1.1rem;
+  margin: 1rem 0 1.35rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-book-body pre.code code {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.tokyo-book-body .opener {
+  display: flex;
+  gap: 1.15rem;
+  align-items: stretch;
+  margin: 0 0 1.35rem;
+  padding: 0 0 1.15rem;
+  border-bottom: 1.5px solid var(--tokyo-accent);
+}
+
+.tokyo-book-body .opener .no {
+  flex: 0 0 4.5rem;
+  border: 1px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: var(--book-accent-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.tokyo-book-body .opener .no small {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-book-body .opener .no b {
+  font-size: 2.15rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-book-body .opener .tt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.tokyo-book-body .opener .tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-book-body .opener h1,
+.tokyo-book-body > h1 {
+  font-family: var(--font-kantumruy), sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  line-height: 1.48;
+  font-weight: 700;
+  margin: 0;
+  color: var(--tokyo-ink);
+  text-transform: none;
+}
+
+.tokyo-book-body > h1 {
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px solid var(--tokyo-accent);
+}
+
+.tokyo-book-body .opener .en {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--tokyo-accent-bright);
+  line-height: 1.4;
+}
+
+.tokyo-book-body p.lead {
+  font-size: 1rem;
+  line-height: 1.88;
+  color: var(--tokyo-ink);
+  border-left: 3px solid var(--tokyo-accent);
+  padding: 0.2rem 0 0.2rem 1rem;
+  margin: 0 0 1.4rem;
+}
+
+.tokyo-book-body h2 {
+  font-family: var(--font-kantumruy), sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--tokyo-ink);
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--tokyo-accent);
+  scroll-margin-top: 6rem;
+  text-transform: none;
+}
+
+.tokyo-book-body h2 .num {
+  color: var(--tokyo-accent-bright);
+  margin-right: 0.45rem;
+}
+
+.tokyo-book-body h3 {
+  font-family: var(--font-kantumruy), sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  font-weight: 700;
+  color: var(--tokyo-accent-bright);
+  margin: 1.4rem 0 0.45rem;
+}
+
+.tokyo-book-body h4 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--tokyo-ink);
+  margin: 1.1rem 0 0.35rem;
+}
+
+/* Lists */
+.tokyo-book-body ul,
+.tokyo-book-body ol {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.tokyo-book-body ul {
+  list-style: none;
+}
+
+.tokyo-book-body ul > li {
+  position: relative;
+  margin: 0.28rem 0;
+}
+
+.tokyo-book-body ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 0.72em;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+  background-color: var(--tokyo-accent-bright);
+}
+
+.tokyo-book-body ul ul > li::before {
+  background-color: transparent;
+  border: 1px solid var(--tokyo-accent-bright);
+}
+
+.tokyo-book-body ol {
+  list-style: decimal;
+}
+
+/* Callouts */
+.tokyo-book-body blockquote {
+  position: relative;
+  margin: 1.15rem 0;
+  padding: 0.85rem 1.05rem 0.85rem 2.9rem;
+  border: 1px solid var(--book-note-border);
+  border-left: 3px solid var(--tokyo-line);
+  border-radius: 4px;
+  background-color: var(--book-note-bg);
+  color: var(--tokyo-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.82;
+}
+
+.tokyo-book-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.tokyo-book-body blockquote .ic {
+  position: absolute;
+  left: 0.85rem;
+  top: 0.82rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.tokyo-book-body blockquote.co-warn {
+  border-color: var(--book-warn-border);
+  border-left-color: var(--book-warn-ink);
+  background-color: var(--book-warn-bg);
+}
+
+.tokyo-book-body blockquote.co-warn strong:first-of-type {
+  color: var(--book-warn-ink);
+}
+
+.tokyo-book-body blockquote.co-tip {
+  border-color: var(--book-tip-border);
+  border-left-color: var(--book-tip-ink);
+  background-color: var(--book-tip-bg);
+}
+
+.tokyo-book-body blockquote.co-tip strong:first-of-type {
+  color: var(--book-tip-ink);
+}
+
+.tokyo-book-body blockquote.co-case {
+  border-color: var(--book-case-border);
+  border-left-color: var(--book-case-ink);
+  background-color: var(--book-case-bg);
+}
+
+.tokyo-book-body blockquote.co-case strong:first-of-type {
+  color: var(--book-case-ink);
+}
+
+.tokyo-book-body blockquote.co-ok {
+  border-color: var(--book-success-border);
+  border-left-color: var(--book-success);
+  background-color: var(--book-success-bg);
+}
+
+.tokyo-book-body blockquote.co-ok strong:first-of-type {
+  color: var(--book-success);
+}
+
+.tokyo-book-body blockquote.co-ds {
+  border-color: var(--book-ds-border);
+  border-left-color: var(--book-ds-ink);
+  background-color: var(--book-ds-bg);
+}
+
+.tokyo-book-body blockquote.co-ds strong:first-of-type {
+  color: var(--book-ds-ink);
+}
+
+.tokyo-book-body blockquote.co-math {
+  border-color: var(--book-ds-border);
+  border-left-color: var(--book-ds-ink);
+  background-color: var(--book-ds-bg);
+}
+
+.tokyo-book-body blockquote.co-math strong:first-of-type {
+  color: var(--book-ds-ink);
+}
+
+/* KaTeX math blocks & ASCII flow diagrams */
+.tokyo-book-body .eq {
+  margin: 0.9rem 0 1.15rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 4px;
+  background-color: var(--tokyo-panel-inset);
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-book-body blockquote.co-math .eq {
+  border-color: transparent;
+  background-color: transparent;
+  padding: 0.3rem 0.2rem;
+  margin: 0.45rem 0 0.55rem;
+}
+
+.tokyo-book-body .katex {
+  font-size: 1.04em;
+  color: inherit;
+}
+
+.tokyo-book-body .katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tokyo-book-body .eq .katex {
+  font-size: 1.1em;
+}
+
+.tokyo-book-body figure.sk.ascii::before {
+  content: "Flow Diagram";
+}
+
+.tokyo-book-body figure.sk.ascii pre {
+  margin: 0.95rem 0 0;
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, var(--font-kantumruy), monospace;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  white-space: pre;
+  overflow-x: auto;
+  color: #1f2430;
+}
+
+.tokyo-book-body figure.sk .sk-t .katex {
+  color: #1f2430;
+}
+
+/* Terminal mockup blocks (CMD, PowerShell, Bash, Zsh) */
+.tokyo-book-body figure.term {
+  margin: 1.15rem 0 1.4rem;
+  border: 1px solid var(--tokyo-line);
+  border-top: 3px solid var(--tokyo-ink-muted);
+  border-radius: 4px;
+  background-color: var(--book-code-bg);
+  overflow: hidden;
+}
+
+.tokyo-book-body figure.term .th {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.85rem;
+  background-color: var(--tokyo-panel-inset);
+  border-bottom: 1px solid var(--tokyo-line-faint);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-book-body figure.term .th .dots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.tokyo-book-body figure.term .th .dots i {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background-color: #fa5252;
+}
+
+.tokyo-book-body figure.term .th .dots i:nth-child(2) {
+  background-color: #fcc419;
+}
+
+.tokyo-book-body figure.term .th .dots i:nth-child(3) {
+  background-color: #51cf66;
+}
+
+.tokyo-book-body figure.term pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, var(--font-kantumruy), monospace;
+  font-size: 0.8rem;
+  line-height: 1.56;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-book-body figure.term .pr {
+  color: var(--tokyo-accent-bright);
+  font-weight: 700;
+}
+
+.tokyo-book-body figure.term .cm {
+  color: var(--tokyo-ink);
+  font-weight: 700;
+}
+
+.tokyo-book-body figure.term .out {
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-book-body figure.term .cmt {
+  color: var(--book-link);
+  font-style: italic;
+}
+
+.tokyo-book-body figure.term p.cap {
+  margin: 0;
+  padding: 0.5rem 0.85rem 0.75rem;
+  border-top: 1px solid var(--tokyo-line-faint);
+  text-align: left;
+}
+
+.tokyo-book-body figure.term.t-cmd {
+  border-top-color: #6c757d;
+}
+
+.tokyo-book-body figure.term.t-ps {
+  border-top-color: #1971c2;
+}
+
+.tokyo-book-body figure.term.t-bash {
+  border-top-color: #2f9e44;
+}
+
+.tokyo-book-body figure.term.t-zsh {
+  border-top-color: #6741d9;
+}
+
+/* Tables */
+.tokyo-book-body .tbl {
+  margin: 0.65rem 0 1.4rem;
+  overflow-x: auto;
+  border: 1px solid var(--tokyo-line-faint);
+  border-radius: 4px;
+}
+
+.tokyo-book-body table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.tokyo-book-body th {
+  background-color: var(--tokyo-panel-inset);
+  color: var(--tokyo-accent-bright);
+  font-weight: 700;
+  text-align: left;
+  vertical-align: bottom;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1.5px solid var(--tokyo-accent);
+}
+
+.tokyo-book-body td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--tokyo-line-faint);
+  vertical-align: top;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-book-body tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tokyo-book-body tbody tr:nth-child(even) td {
+  background-color: var(--book-table-zebra);
+}
+
+.tokyo-book-body td:first-child {
+  font-weight: 600;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-book-body table.plain td:first-child {
+  font-weight: 400;
+  color: var(--tokyo-ink-soft);
+}
+
+.tokyo-book-body td.c-g,
+.tokyo-book-body td.c-y,
+.tokyo-book-body td.c-o,
+.tokyo-book-body td.c-r,
+.tokyo-book-body td.c-b,
+.tokyo-book-body td.c-p,
+.tokyo-book-body td.c-w {
+  color: var(--book-matrix-ink);
+}
+
+.tokyo-book-body td:is(.c-g, .c-y, .c-o, .c-r, .c-b, .c-p, .c-w) :is(strong, b) {
+  color: var(--book-matrix-ink);
+}
+
+.tokyo-book-body td:is(.c-g, .c-y, .c-o, .c-r, .c-b, .c-p, .c-w) em {
+  color: #8f2e0a;
+}
+
+.tokyo-book-body td:is(.c-g, .c-y, .c-o, .c-r, .c-b, .c-p, .c-w) code {
+  color: var(--book-matrix-ink);
+  background-color: rgba(255, 255, 255, 0.6);
+  border-color: rgba(22, 29, 39, 0.16);
+}
+
+.tokyo-book-body tbody tr:nth-child(n) td.c-g { background-color: var(--book-matrix-g); }
+.tokyo-book-body tbody tr:nth-child(n) td.c-y { background-color: var(--book-matrix-y); }
+.tokyo-book-body tbody tr:nth-child(n) td.c-o { background-color: var(--book-matrix-o); }
+.tokyo-book-body tbody tr:nth-child(n) td.c-r { background-color: var(--book-matrix-r); }
+.tokyo-book-body tbody tr:nth-child(n) td.c-b { background-color: var(--book-matrix-b); }
+.tokyo-book-body tbody tr:nth-child(n) td.c-p { background-color: var(--book-matrix-p); }
+.tokyo-book-body tbody tr:nth-child(n) td.c-w { background-color: var(--book-matrix-w); }
+
+.tokyo-book-body table.matrix td,
+.tokyo-book-body table.matrix th {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tokyo-book-body table.matrix td:first-child,
+.tokyo-book-body table.matrix th:first-child {
+  text-align: left;
+}
+
+/* Captions, Skitch SVGs, Mermaid flows (keep light paper surface for SVG legibility!) */
+.tokyo-book-body p.cap {
+  font-size: 0.8125rem;
+  color: var(--tokyo-ink-muted);
+  line-height: 1.6;
+  margin: 0.5rem 0 1.25rem;
+  text-align: center;
+}
+
+.tokyo-book-body p.cap strong {
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-book-body p.cap.cap-t {
+  text-align: left;
+  margin: 1.25rem 0 0.25rem;
+}
+
+.tokyo-book-body figure.sk {
+  position: relative;
+  margin: 1.4rem 0 0.35rem;
+  padding: 1.15rem 1rem 0.9rem;
+  border: 1px solid var(--book-paper-border);
+  border-radius: 6px;
+  background-color: var(--book-paper-bg);
+  color: #1f2430;
+  overflow-x: auto;
+}
+
+.tokyo-book-body figure.sk p.cap {
+  color: #495057;
+  margin: 0.75rem 0 0.1rem;
+}
+
+.tokyo-book-body figure.sk p.cap strong {
+  color: #9c3712;
+}
+
+.tokyo-book-body figure.sk p.cap .small {
+  color: #5b6472;
+}
+
+.tokyo-book-body figure.sk a {
+  color: #1864ab;
+}
+
+.tokyo-book-body figure.sk::before {
+  content: "Skitch Whiteboard";
+  position: absolute;
+  top: 0.45rem;
+  left: 0.85rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5b6472;
+}
+
+.tokyo-book-body figure.mm::before {
+  content: "Mermaid Flow";
+}
+
+.tokyo-book-body figure.sk svg.sk-svg {
+  display: block;
+  width: 100%;
+  min-width: 22rem;
+  height: auto;
+  margin-top: 0.6rem;
+}
+
+.tokyo-book-body .sk-t {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-kantumruy), "Segoe UI", sans-serif;
+  color: #1f2430;
+  overflow: visible;
+}
+
+.tokyo-book-body .sk-t b {
+  font-weight: 700;
+}
+
+.tokyo-book-body .sk-t small {
+  font-size: 0.84em;
+  font-weight: 400;
+}
+
+.tokyo-book-body .sk-t.sk-halo > div {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.tokyo-book-body figure.mm pre.mermaid {
+  margin: 0.9rem 0 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  text-align: left;
+  color: #1f2430;
+  display: flex;
+  justify-content: center;
+}
+
+.tokyo-book-body figure.mm svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* External CIA Triad fallback diagram */
+.tokyo-book-body .book-external-figure {
+  margin: 1.35rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: var(--tokyo-panel-inset);
+}
+
+.tokyo-book-body .book-cia-diagram {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 639px) {
+  .tokyo-book-body .book-cia-diagram {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tokyo-book-body .book-cia-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--tokyo-line);
+  border-radius: 4px;
+  background-color: var(--tokyo-card-bg);
+  text-align: center;
+}
+
+.tokyo-book-body .book-cia-node strong {
+  font-family: var(--tokyo-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-book-body .book-cia-node span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--tokyo-ink);
+}
+
+.tokyo-book-body .book-cia-node small {
+  font-size: 0.75rem;
+  color: var(--tokyo-ink-muted);
+}
+
+/* Reference boxes */
+.tokyo-book-body .ref {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  border: 1px dashed var(--tokyo-line);
+  border-radius: 4px;
+  padding: 0.65rem 0.85rem;
+  margin: 0.9rem 0 1.2rem;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  background-color: var(--tokyo-panel-inset);
+}
+
+.tokyo-book-body .ref b {
+  color: var(--tokyo-accent-bright);
+}
+
+/* External reference diagram cards (replaces missing local image files cleanly) */
+.tokyo-book-body .book-ext-ref-card {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-left: 3px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: var(--tokyo-panel-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.tokyo-book-body .book-ext-ref-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.tokyo-book-body .book-ext-ref-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 1.35rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--tokyo-accent);
+  border-radius: 999px;
+  background-color: var(--tokyo-badge-active-bg);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tokyo-accent-bright);
+}
+
+.tokyo-book-body .book-ext-ref-host {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--tokyo-ink-muted);
+}
+
+.tokyo-book-body .book-ext-ref-link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--book-link);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease;
+}
+
+.tokyo-book-body .book-ext-ref-link:hover {
+  border-bottom-color: currentColor;
+}
+
+.tokyo-book-body .book-ext-ref-card p.cap {
+  margin: 0;
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--tokyo-ink-soft);
+}
+
+/* Cards */
+.tokyo-book-body ol.cards,
+.tokyo-book-body ul.cards {
+  list-style: none;
+  padding: 0;
+  margin: 0.95rem 0 1.35rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  counter-reset: card;
+}
+
+.tokyo-book-body ol.cards.c3,
+.tokyo-book-body ul.cards.c3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tokyo-book-body ol.cards.c1,
+.tokyo-book-body ul.cards.c1 {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 767px) {
+  .tokyo-book-body ol.cards,
+  .tokyo-book-body ul.cards,
+  .tokyo-book-body ol.cards.c3,
+  .tokyo-book-body ul.cards.c3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tokyo-book-body .cards > li {
+  counter-increment: card;
+  position: relative;
+  margin: 0;
+  padding: 0.75rem 0.85rem 0.75rem 2.75rem;
+  border: 1px solid var(--tokyo-line-faint);
+  border-top: 2px solid var(--tokyo-accent);
+  border-radius: 4px;
+  background-color: var(--tokyo-panel-inset);
+  font-size: 0.88rem;
+  line-height: 1.72;
+}
+
+.tokyo-book-body .cards > li::before {
+  content: counter(card, khmer);
+  position: absolute;
+  left: 0.65rem;
+  top: 0.7rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--tokyo-accent);
+  background-color: var(--tokyo-card-bg);
+  color: var(--tokyo-accent-bright);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.tokyo-book-body .cards > li > strong:first-child,
+.tokyo-book-body .cards > li > p:first-child > strong:first-child {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--tokyo-ink);
+}
+
+/* Interactive Checklists */
+.tokyo-book-body ul.checks {
+  padding-left: 0;
+  margin: 0.75rem 0 1.35rem;
+}
+
+.tokyo-book-body ul.checks > li {
+  position: relative;
+  padding: 0.55rem 0.65rem 0.55rem 2.35rem;
+  border-bottom: 1px solid var(--tokyo-line-faint);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.tokyo-book-body ul.checks > li:hover {
+  background-color: var(--tokyo-roadmap-tint);
+}
+
+.tokyo-book-body ul.checks > li:focus-visible {
+  outline: 2px solid var(--tokyo-accent-bright);
+  outline-offset: -2px;
+}
+
+.tokyo-book-body ul.checks > li::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.82rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 3px;
+  border: 1.5px solid var(--book-success);
+  background-color: transparent;
+}
+
+.tokyo-book-body ul.checks > li.done::before {
+  background-color: var(--book-success-bg);
+}
+
+.tokyo-book-body ul.checks > li.done::after {
+  content: "✓";
+  position: absolute;
+  left: 0.74rem;
+  top: 0.56rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--book-success);
+}
+
+.tokyo-book-body .small {
+  font-size: 0.8125rem;
+  color: var(--tokyo-ink-muted);
+}
+
+@media (max-width: 639px) {
+  .tokyo-book-body .opener {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tokyo-book-body .opener .no {
+    flex-direction: row;
+    gap: 0.5rem;
+    align-self: flex-start;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .tokyo-book-body .opener .no b {
+    font-size: 1.35rem;
+  }
+
+  .tokyo-reader-footer-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tokyo-reader-footer-right {
+    justify-content: space-between;
+  }
 }

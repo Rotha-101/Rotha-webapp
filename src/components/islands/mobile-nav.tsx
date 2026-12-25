@@ -5,6 +5,7 @@ import { useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 import { LanguageSwitcher } from "@/components/islands/language-switcher";
+import { ThemeToggle } from "@/components/islands/theme-toggle";
 import { Icon } from "@/components/primitives/icon";
 import { Link } from "@/components/primitives/link";
 import { VisuallyHidden } from "@/components/primitives/visually-hidden";
@@ -172,7 +173,10 @@ export function MobileNav({
                 <span className="lang-en">Language</span>
                 <span className="lang-km font-khmer">ភាសា</span>
               </span>
-              <LanguageSwitcher />
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher />
+                <ThemeToggle variant="admin" />
+              </div>
             </div>
             <a
               href={cv.href}

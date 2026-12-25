@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { fontKhmer } from "./fonts";
 import { Trans } from "@/components/primitives/trans";
 import { TRANSLATIONS } from "@/content/translations";
+import { useTheme } from "@/lib/theme";
 
 export default function GlobalError({
   error,
@@ -16,6 +17,7 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { resolvedTheme } = useTheme();
   const km = TRANSLATIONS.km.errorPage;
 
   return (
@@ -24,7 +26,13 @@ export default function GlobalError({
     // variables — none are inherited here.
     <html
       lang="en"
-      className={`${fontKhmer.variable} h-full antialiased`}
+      data-theme={resolvedTheme}
+      className={cn(
+        fontKhmer.variable,
+        "h-full antialiased",
+        resolvedTheme === "dark" && "dark",
+      )}
+      suppressHydrationWarning
     >
       <body
         className={cn(

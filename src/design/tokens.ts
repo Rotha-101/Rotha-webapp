@@ -134,11 +134,11 @@ export const overrides = {
   // segments pass WCAG 2.5.8 via its spacing exception (each ~30px wide, so a
   // 24px circle on one never reaches the other).
   "lang-switcher-group":
-    "inline-flex h-6 items-center p-0 rounded-md border border-btn-border bg-canvas-subtle",
+    "tokyo-lang-switcher inline-flex items-center p-0 overflow-hidden",
   "lang-switcher-active":
-    "inline-flex h-full items-center justify-center rounded-sm px-2 text-caption font-semibold bg-canvas text-fg shadow-xs transition-colors",
+    "tokyo-lang-btn inline-flex h-full items-center justify-center px-2.5 font-semibold transition-colors",
   "lang-switcher-inactive":
-    "inline-flex h-full items-center justify-center rounded-sm px-2 text-caption font-medium text-fg-muted hover:text-fg transition-colors",
+    "tokyo-lang-btn inline-flex h-full items-center justify-center px-2.5 font-medium transition-colors",
   "footer-link-hover":
     "transition-colors hover:text-accent hover:underline underline-offset-2",
   "wordmark-hover": "transition-opacity hover:opacity-80",
@@ -418,10 +418,11 @@ export const overrides = {
     "rounded-md border border-dashed border-line-strong bg-canvas-subtle p-10 text-center flex flex-col items-center gap-3",
   "sketch-section-eyebrow": "sketch-section-eyebrow",
   "sketch-section-heading": "sketch-section-heading",
-  // ---- Tokyo editorial home (reference "Visit Tokyo" layout). Each key is
+  // ---- Tokyo editorial (dual-mode light paper + dark navy). Each key is
   // a same-named class in globals.css's "TOKYO EDITORIAL" block.
-  "site-night": "dark site-night",
-  "site-header": "dark site-header",
+  "site-night": "site-night",
+  "site-header": "site-header",
+  "tokyo-theme-toggle": "tokyo-theme-toggle",
   "site-header-inner": "site-header-inner",
   "header-sentinel": "header-sentinel",
   "tokyo-brand": "tokyo-brand",

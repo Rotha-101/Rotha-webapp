@@ -111,6 +111,37 @@ const PHOTO = {
     width: 1200,
     height: 675,
   },
+  // Dedicated unique tutorial card previews (not reused by other hubs)
+  tutorialDataSecurity: {
+    src: "https://images.pexels.com/photos/5380664/pexels-photo-5380664.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Cybersecurity monitoring workstation displaying encryption and network defense tools",
+    width: 1200,
+    height: 675,
+  },
+  tutorialDataWarehouse: {
+    src: "https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Enterprise data warehouse server racks illuminated inside a structured data center",
+    width: 1200,
+    height: 675,
+  },
+  tutorialMachineLearning: {
+    src: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Artificial intelligence and machine learning computational visual concept",
+    width: 1200,
+    height: 675,
+  },
+  tutorialDataEngineering: {
+    src: "https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Data engineering workspace with dual screens running pipeline code and scripts",
+    width: 1200,
+    height: 675,
+  },
+  tutorialComputerFoundation: {
+    src: "https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Close-up of a computer motherboard circuit board and hardware components",
+    width: 1200,
+    height: 675,
+  },
 } as const satisfies Record<string, PlaceholderSpec>;
 
 export const JAPAN_TAB_BACKDROPS: Record<JapanTabKey, PlaceholderSpec> = {
@@ -194,6 +225,16 @@ export const PLACEHOLDER_IMAGES: Record<
   tutorials: {
     fallback: PHOTO.pythonCode,
     byKey: {
+      "data-security-master-doc": PHOTO.tutorialDataSecurity,
+      "data-security": PHOTO.tutorialDataSecurity,
+      "data-warehouse-master-doc": PHOTO.tutorialDataWarehouse,
+      "data-warehouse": PHOTO.tutorialDataWarehouse,
+      "machine-learning-models-master-doc": PHOTO.tutorialMachineLearning,
+      "machine-learning": PHOTO.tutorialMachineLearning,
+      "master-data-engineer": PHOTO.tutorialDataEngineering,
+      "data-engineering": PHOTO.tutorialDataEngineering,
+      "foundation-of-computer": PHOTO.tutorialComputerFoundation,
+      "computer-science": PHOTO.tutorialComputerFoundation,
       "python-data-science": PHOTO.pythonCode,
       "time-series-forecasting": PHOTO.financialMetrics,
       "scada-bess-analytics": PHOTO.solarEngineers,

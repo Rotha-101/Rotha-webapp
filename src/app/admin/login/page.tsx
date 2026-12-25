@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/admin/action-form";
 import { TextField } from "@/components/admin/fields";
 import { SubmitButton } from "@/components/admin/submit-button";
+import { ThemeToggle } from "@/components/islands/theme-toggle";
 import { Text } from "@/components/primitives/text";
 import { SITE } from "@/content/site";
 import * as tokens from "@/design/tokens";
@@ -27,7 +28,10 @@ export default async function LoginPage({
     <main id="main" className="flex flex-1 items-center justify-center px-4 py-16">
       <div className={cn(tokens.overrides["admin-panel"], "flex w-full max-w-sm flex-col gap-6 p-8")}>
         <div className="flex flex-col gap-2">
-          <p className={tokens.overrides["wordmark"]}>{SITE.wordmark}</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className={tokens.overrides["wordmark"]}>{SITE.wordmark}</p>
+            <ThemeToggle variant="admin" />
+          </div>
           <Text as="h1" variant="display-sm">
             Sign in to the CMS
           </Text>

@@ -23,9 +23,12 @@ const KM = TRANSLATIONS.km.hubs;
 type TokyoPageHeroProps = {
   /** Short caps label above the title, e.g. "Articles". */
   readonly eyebrow: string;
+  readonly eyebrowKm?: string;
   /** The page's only h1. */
   readonly title: string;
+  readonly titleKm?: string;
   readonly summary: string;
+  readonly summaryKm?: string;
   readonly stats?: readonly HeroStat[];
   readonly backdrop: { readonly src: string; readonly alt: string };
   /** Optional teaser for the hub's top item, bottom right. */
@@ -39,8 +42,11 @@ type TokyoPageHeroProps = {
 // "has a photo hero" list), so the content pads by the header's 4rem.
 export function TokyoPageHero({
   eyebrow,
+  eyebrowKm,
   title,
+  titleKm,
   summary,
+  summaryKm,
   stats = [],
   backdrop,
   featured,
@@ -67,14 +73,18 @@ export function TokyoPageHero({
       />
 
       <Container className={tokens.overrides["tokyo-page-hero-content"]}>
-        <p className={tokens.overrides["tokyo-hero-eyebrow"]}>{eyebrow}</p>
+        <p className={tokens.overrides["tokyo-hero-eyebrow"]}>
+          <Trans en={eyebrow} km={eyebrowKm || eyebrow} />
+        </p>
         <h1
           id="page-hero-title"
           className={tokens.overrides["tokyo-page-hero-title"]}
         >
-          {title}
+          <Trans en={title} km={titleKm || title} />
         </h1>
-        <p className={tokens.overrides["tokyo-page-hero-summary"]}>{summary}</p>
+        <p className={tokens.overrides["tokyo-page-hero-summary"]}>
+          <Trans en={summary} km={summaryKm || summary} />
+        </p>
 
         <div className={tokens.overrides["tokyo-page-hero-foot"]}>
           {stats.length > 0 ? (

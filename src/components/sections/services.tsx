@@ -1,13 +1,25 @@
+import {
+  CodeIcon,
+  CpuIcon,
+  DatabaseIcon,
+  GraphIcon,
+  ShieldIcon,
+  StackIcon,
+  ZapIcon,
+  type Icon as PrimerIcon,
+} from "@primer/octicons-react";
+
 import { BandHeader, headingId } from "@/components/primitives/band-header";
 import { Card } from "@/components/primitives/card";
 import { Container } from "@/components/primitives/container";
-import { CAPABILITY_ICONS, Icon } from "@/components/primitives/icon";
+import { Icon } from "@/components/primitives/icon";
 import { Section } from "@/components/primitives/section";
 import { Text } from "@/components/primitives/text";
 import { Trans } from "@/components/primitives/trans";
 import { CAPABILITIES } from "@/content/capabilities";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
+import { listCapabilities } from "@/lib/cms/admin-queries";
 import { cn } from "@/lib/cn";
 
 const SERVICE_VARIANTS = [
@@ -25,8 +37,29 @@ const SERVICE_VARIANTS = [
   },
 ] as const;
 
-export function Services() {
+const SERVICE_ICONS: Record<string, PrimerIcon> = {
+  activity: ZapIcon,
+  "trending-up": GraphIcon,
+  layers: StackIcon,
+  database: DatabaseIcon,
+  shield: ShieldIcon,
+  cpu: CpuIcon,
+  code: CodeIcon,
+};
+
+export async function Services() {
   const km = TRANSLATIONS.km.capabilities;
+  const dbRows = (await listCapabilities()).filter((row) => row.isVisible);
+  const items = dbRows.length
+    ? dbRows
+    : CAPABILITIES.items.map((item) => ({
+        id: item.id,
+        title: item.title,
+        titleKm: km.items[item.id]?.title ?? item.title,
+        body: item.body,
+        bodyKm: km.items[item.id]?.body ?? item.body,
+        icon: item.icon,
+      }));
 
   return (
     <Section id="services" surface="night-alt" labelledBy={headingId("services")}>
@@ -49,9 +82,9 @@ export function Services() {
           role="list"
           className={cn(tokens.layout["feature-grid-3"], "mt-10 sm:mt-12")}
         >
-          {CAPABILITIES.items.map((item, idx) => {
-            const itemKm = km.items[item.id];
+          {items.map((item, idx) => {
             const palette = SERVICE_VARIANTS[idx % SERVICE_VARIANTS.length];
+            const Glyph = SERVICE_ICONS[item.icon] ?? StackIcon;
             return (
               <Card
                 key={item.id}
@@ -62,16 +95,14 @@ export function Services() {
                   palette.card,
                 )}
               >
-                {/* Look up by item.icon, never item.id — id names the
-                    capability, icon names the glyph. */}
                 <div className={palette.icon}>
-                  <Icon icon={CAPABILITY_ICONS[item.icon]} size="md" />
+                  <Icon icon={Glyph} size="md" />
                 </div>
                 <Text as="h3" variant="title-md">
-                  <Trans en={item.title} km={itemKm?.title ?? item.title} />
+                  <Trans en={item.title} km={item.titleKm || item.title} />
                 </Text>
                 <Text variant="body-md" tone="muted" className="text-pretty">
-                  <Trans en={item.body} km={itemKm?.body ?? item.body} />
+                  <Trans en={item.body} km={item.bodyKm || item.body} />
                 </Text>
               </Card>
             );

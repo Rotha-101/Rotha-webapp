@@ -2,6 +2,7 @@ import { LinkExternalIcon, SignOutIcon, ThreeBarsIcon } from "@primer/octicons-r
 import NextLink from "next/link";
 
 import { AdminNav } from "@/components/admin/sidebar";
+import { ThemeToggle } from "@/components/islands/theme-toggle";
 import { Button } from "@/components/primitives/button";
 import { Icon } from "@/components/primitives/icon";
 import { SITE } from "@/content/site";
@@ -54,6 +55,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
               Signed in as <strong>{user.name}</strong> · {user.role === "admin" ? "Administrator" : "Editor"}
             </p>
             <div className="flex items-center gap-2">
+              <ThemeToggle variant="admin" />
               <Button variant="text-link" asChild className="hidden px-2 py-3 sm:inline-flex">
                 <a href="/" target="_blank" rel="noopener noreferrer">
                   View site

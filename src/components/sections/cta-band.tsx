@@ -16,6 +16,7 @@ import { Trans } from "@/components/primitives/trans";
 import { HOME_CTA_BACKDROP } from "@/content/placeholders";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
@@ -28,8 +29,11 @@ const ROW_ICONS = { email: MailIcon, phone: DeviceMobileIcon } as const;
 // cards bottom-right. mailto:/tel: render as raw <a>, never Link, which would
 // falsely announce "(opens in a new tab)" for a mail or dialer handoff.
 export async function CtaBand() {
-  const { cta, site } = await getSiteData();
+  const siteData = await getSiteData();
+  const { cta, site } = siteData;
+  const appearance = resolveAppearance(siteData.appearance);
   const km = TRANSLATIONS.km.cta;
+  const backdropSrc = appearance.pageBackdrops.cta || HOME_CTA_BACKDROP.src;
 
   return (
     <section
@@ -37,13 +41,13 @@ export async function CtaBand() {
       aria-labelledby={headingId("contact")}
       className={tokens.overrides["tokyo-cta"]}
     >
-      {/* Decorative: the heading carries the meaning. Optimized via next/image
-          so each screen receives a resized WebP from the local asset. */}
+      {/* Decorative: the heading carries the meaning. */}
       <Image
-        src={HOME_CTA_BACKDROP.src}
+        src={backdropSrc}
         alt=""
         fill
         sizes="100vw"
+        unoptimized={backdropSrc.startsWith("http")}
         className={tokens.overrides["tokyo-cta-bg"]}
       />
       <div aria-hidden="true" className={tokens.overrides["tokyo-cta-scrim"]} />

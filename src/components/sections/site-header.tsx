@@ -3,12 +3,15 @@ import Image from "next/image";
 import { HeaderNav } from "@/components/islands/header-nav";
 import { LanguageSwitcher } from "@/components/islands/language-switcher";
 import { MobileNav } from "@/components/islands/mobile-nav";
+import { ThemeToggle } from "@/components/islands/theme-toggle";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
 import { Trans } from "@/components/primitives/trans";
 import { NAV } from "@/content/nav";
 import { TRANSLATIONS } from "@/content/translations";
+import type { Href } from "@/content/types";
 import * as tokens from "@/design/tokens";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
@@ -24,14 +27,15 @@ const NAV_LINKS_KM: Record<string, string> = {
   "/#hero": "ទំព័រដើម",
   "/articles": "អត្ថបទ",
   "/tutorials": "មេរៀន",
-  "/courses": "វគ្គសិក្សា",
   "/news": "ព័ត៌មាន",
   "/resources": "ឯកសារ",
   "/research": "ការស្រាវជ្រាវ",
 };
 
 export async function SiteHeader() {
-  const { hero } = await getSiteData();
+  const siteData = await getSiteData();
+  const { hero } = siteData;
+  const appearance = resolveAppearance(siteData.appearance);
 
   const bilingualLinks = NAV.links.map((link) => ({
     href: link.href,
@@ -39,13 +43,23 @@ export async function SiteHeader() {
   }));
 
   const bilingualCv = {
-    href: NAV.cv.href,
-    label: <Trans en={NAV.cv.label} km={TRANSLATIONS.km.nav.cv} />,
+    href: (appearance.cvHref || NAV.cv.href) as Href,
+    label: (
+      <Trans
+        en={appearance.cvLabel || NAV.cv.label}
+        km={TRANSLATIONS.km.nav.cv}
+      />
+    ),
   };
 
   const bilingualCta = {
-    href: NAV.cta.href,
-    label: <Trans en={NAV.cta.label} km={TRANSLATIONS.km.nav.cta} />,
+    href: (appearance.ctaHref || NAV.cta.href) as Href,
+    label: (
+      <Trans
+        en={appearance.ctaLabel || NAV.cta.label}
+        km={TRANSLATIONS.km.nav.cta}
+      />
+    ),
   };
 
   const avatarMark = (
@@ -65,11 +79,10 @@ export async function SiteHeader() {
   };
 
   return (
-    // Transparent over every page's photo hero, solid navy once scrolled
+    // Transparent over every page's photo hero, frosted surface once scrolled
     // (HeaderScrollState sets data-scrolled; globals.css also makes it solid
-    // on pages without a photo hero). Always dark-scoped: its text sits on a
-    // photo or on navy, never on the light canvas.
-    <header id="site-header" data-theme="dark" className={tokens.overrides["site-header"]}>
+    // on pages without a photo hero). Inherits light/dark theme from <html>.
+    <header id="site-header" className={tokens.overrides["site-header"]}>
       <Container className="h-full">
         <div className={tokens.overrides["site-header-inner"]}>
           <Link
@@ -88,12 +101,13 @@ export async function SiteHeader() {
 
           <div className={tokens.overrides["tokyo-header-actions"]}>
             <LanguageSwitcher />
+            <ThemeToggle variant="tokyo" />
 
             {/* Raw <a download>, not Link: the CV must download, not navigate,
                 and Link has no download prop. Both actions stay >= 24px tall
                 (WCAG 2.5.8 AA). */}
             <a
-              href={NAV.cv.href}
+              href={bilingualCv.href}
               download
               className={cn(
                 tokens.overrides["tokyo-header-action"],
@@ -104,7 +118,7 @@ export async function SiteHeader() {
               {bilingualCv.label}
             </a>
             <a
-              href={NAV.cta.href}
+              href={bilingualCta.href}
               className={cn(
                 tokens.overrides["tokyo-header-action"],
                 tokens.overrides["tokyo-header-action-cta"],

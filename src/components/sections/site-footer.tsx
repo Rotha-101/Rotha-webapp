@@ -70,12 +70,12 @@ export async function SiteFooter() {
             </p>
             <Text
               variant="body-sm"
-              tone="on-dark-soft"
+              tone="muted"
               className="max-w-xs text-pretty"
             >
               <Trans en={footer.brand.tagline} km={km.tagline} />
             </Text>
-            <Text variant="body-sm" tone="on-dark-soft">
+            <Text variant="body-sm" tone="muted">
               <Trans en={footer.brand.location} km={km.location} />
             </Text>
             <p className={tokens.overrides["tokyo-footer-availability"]}>
@@ -87,7 +87,7 @@ export async function SiteFooter() {
                     : tokens.overrides["availability-dot-muted"]
                 }
               />
-              <Text as="span" variant="body-sm" tone="on-dark-soft">
+              <Text as="span" variant="body-sm" tone="muted">
                 <Trans
                   en={availability.label}
                   km={TRANSLATIONS.km.hero.availability}
@@ -153,7 +153,7 @@ export async function SiteFooter() {
                   ))}
                 </ul>
                 {socials.length > 0 ? (
-                  <SocialList items={socials} tone="dark" className="-ml-3" />
+                  <SocialList items={socials} className="-ml-3" />
                 ) : null}
               </div>
             );
@@ -161,7 +161,7 @@ export async function SiteFooter() {
         </div>
 
         <div className={cn(tokens.overrides["footer-divider"], "mt-12 pt-8")}>
-          <Text variant="body-sm" tone="on-dark-soft" className="text-pretty">
+          <Text variant="body-sm" tone="muted" className="text-pretty">
             <span className="lang-en">
               {footer.copyright.symbol} {getNow().getUTCFullYear()}{" "}
               {footer.copyright.owner} {footer.copyright.separator}{" "}
