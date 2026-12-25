@@ -19,6 +19,8 @@ import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listLearningResources } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -51,7 +53,16 @@ export default async function LearningResourcesPage({
   const activeType = resolved.category || "";
   const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
 
-  const allResources = await listLearningResources();
+  const [allResources, siteData] = await Promise.all([
+    listLearningResources(),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
+  const header = appearance.hubHeaders.resources;
+  const backdrop = {
+    src: appearance.pageBackdrops.resources,
+    alt: JAPAN_TAB_BACKDROPS.resources.alt,
+  };
   let resources = allResources;
   if (activeType) {
     resources = resources.filter((r) => r.category === activeType);
@@ -92,9 +103,12 @@ export default async function LearningResourcesPage({
   return (
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoPageHero
-        eyebrow="Resources"
-        title="Developer & Data Scientist Resources"
-        summary="A vetted index of high-utility cheatsheets, global energy and macro datasets, quantitative textbooks, and modeling toolkits."
+        eyebrow={header.eyebrow}
+        eyebrowKm={header.eyebrowKm}
+        title={header.title}
+        titleKm={header.titleKm}
+        summary={header.summary}
+        summaryKm={header.summaryKm}
         stats={[
           { label: "verifiedResources", value: allResources.length },
           {
@@ -102,7 +116,7 @@ export default async function LearningResourcesPage({
             value: allResources.filter((r) => r.isFree).length,
           },
         ]}
-        backdrop={JAPAN_TAB_BACKDROPS.resources}
+        backdrop={backdrop}
       />
 
       <section id="directory" className="scroll-mt-16">

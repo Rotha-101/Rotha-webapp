@@ -14,7 +14,9 @@ import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listTechNews } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { formatEditorialDate } from "@/lib/cms/format";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -32,7 +34,16 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
   const activeCategory = resolved.category || "";
   const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
 
-  const allNews = await listTechNews();
+  const [allNews, siteData] = await Promise.all([
+    listTechNews({ status: "published" }),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
+  const header = appearance.hubHeaders.news;
+  const backdrop = {
+    src: appearance.pageBackdrops.news,
+    alt: JAPAN_TAB_BACKDROPS.news.alt,
+  };
   let news = allNews;
   if (activeCategory) {
     news = news.filter((n) =>
@@ -80,14 +91,17 @@ export default async function TechNewsPage({ searchParams }: PageProps) {
   return (
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoPageHero
-        eyebrow="News"
-        title="Technology News & Energy Innovations"
-        summary="Curated summaries and engineering takeaways covering grid-forming energy storage, machine learning reliability, and analytical databases."
+        eyebrow={header.eyebrow}
+        eyebrowKm={header.eyebrowKm}
+        title={header.title}
+        titleKm={header.titleKm}
+        summary={header.summary}
+        summaryKm={header.summaryKm}
         stats={[
           { label: "curatedBriefings", value: allNews.length },
           { label: "focusAreas", value: 3 },
         ]}
-        backdrop={JAPAN_TAB_BACKDROPS.news}
+        backdrop={backdrop}
         featured={featured}
       />
 

@@ -47,12 +47,17 @@ export default async function AdminArticlesPage({ searchParams }: PageProps) {
         title="Knowledge Hub Articles"
         description="Technical articles, research whitepapers, and engineering guides with code blocks and reading metrics."
         actions={
-          <Button variant="primary" asChild>
-            <NextLink href="/admin/articles/new">
-              <Icon icon={PlusIcon} />
-              New article
-            </NextLink>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" asChild>
+              <NextLink href="/admin/articles/categories">Categories</NextLink>
+            </Button>
+            <Button variant="primary" asChild>
+              <NextLink href="/admin/articles/new">
+                <Icon icon={PlusIcon} />
+                New article
+              </NextLink>
+            </Button>
+          </div>
         }
       />
 
@@ -87,7 +92,7 @@ export default async function AdminArticlesPage({ searchParams }: PageProps) {
           {articles.map((a) => (
             <ListRow
               key={a.id}
-              href={`/articles/${a.slug}`}
+              href={`/admin/articles/${a.id}`}
               title={a.title}
               meta={
                 <span className="flex flex-wrap items-center gap-2">
@@ -115,11 +120,16 @@ export default async function AdminArticlesPage({ searchParams }: PageProps) {
                 </div>
               }
               actions={
-                <Button variant="secondary" asChild>
-                  <NextLink href={`/articles/${a.slug}`} target="_blank">
-                    Read article
-                  </NextLink>
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/admin/articles/${a.id}`}>Edit</NextLink>
+                  </Button>
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/articles/${a.slug}`} target="_blank" rel="noopener noreferrer">
+                      View
+                    </NextLink>
+                  </Button>
+                </div>
               }
             />
           ))}

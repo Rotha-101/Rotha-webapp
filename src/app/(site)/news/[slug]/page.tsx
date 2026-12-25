@@ -15,7 +15,9 @@ import { Text } from "@/components/primitives/text";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getTechNewsBySlug, listTechNews } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { formatEditorialDate } from "@/lib/cms/format";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 interface PageProps {
@@ -25,7 +27,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const item = await getTechNewsBySlug(slug);
-  if (!item) return { title: "News Brief Not Found" };
+  if (!item || item.status !== "published") return { title: "News Brief Not Found" };
 
   return {
     title: `${item.title} | Tech Insights — Chea Rotha`,
@@ -36,11 +38,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function NewsDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const item = await getTechNewsBySlug(slug);
-  if (!item) notFound();
+  if (!item || item.status !== "published") notFound();
 
-  const allNews = await listTechNews();
+  const [allNews, siteData] = await Promise.all([
+    listTechNews({ status: "published" }),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
   const related = allNews.filter((n) => n.id !== item.id).slice(0, 2);
-  const backdrop = JAPAN_TAB_BACKDROPS.news;
+  const backdrop = {
+    src: appearance.pageBackdrops.news,
+    alt: JAPAN_TAB_BACKDROPS.news.alt,
+  };
   const media = resolveMediaAsset(null, "news", [
     item.category.replace(/\s+/g, "-"),
     item.slug,

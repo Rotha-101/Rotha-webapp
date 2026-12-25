@@ -14,7 +14,9 @@ import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listResearchPapers } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { formatEditorialDate } from "@/lib/cms/format";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -32,7 +34,16 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
   const activeCategory = resolved.category || "";
   const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
 
-  const allPapers = await listResearchPapers({ status: "published" });
+  const [allPapers, siteData] = await Promise.all([
+    listResearchPapers({ status: "published" }),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
+  const header = appearance.hubHeaders.research;
+  const backdrop = {
+    src: appearance.pageBackdrops.research,
+    alt: JAPAN_TAB_BACKDROPS.research.alt,
+  };
 
   let papers = allPapers;
   if (activeCategory) {
@@ -92,14 +103,17 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
   return (
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoPageHero
-        eyebrow="Research"
-        title="Research Publications & Engineering Studies"
-        summary="Empirical investigations into high-frequency LFP battery degradation dynamics, hybrid macroeconomic forecasting, and geospatial machine learning."
+        eyebrow={header.eyebrow}
+        eyebrowKm={header.eyebrowKm}
+        title={header.title}
+        titleKm={header.titleKm}
+        summary={header.summary}
+        summaryKm={header.summaryKm}
         stats={[
           { label: "publishedStudies", value: allPapers.length },
           { label: "openPreprints", value: allPapers.length },
         ]}
-        backdrop={JAPAN_TAB_BACKDROPS.research}
+        backdrop={backdrop}
         featured={featured}
       />
 

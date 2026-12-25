@@ -57,7 +57,7 @@ async function loadSiteData(): Promise<SiteData> {
 // build against the test database, or a deploy whose mapper changed shape,
 // can never serve another one's cached snapshot.
 const CACHE_KEY = [
-  "cms-site-data-v7",
+  "cms-site-data-v8",
   createHash("sha256").update(process.env.DATABASE_URL ?? "").digest("hex").slice(0, 12),
   process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "local",
 ];

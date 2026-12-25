@@ -130,7 +130,7 @@ export default async function AdminResearchPage({ searchParams }: PageProps) {
               actions={
                 <div className="flex items-center gap-2">
                   <Button variant="secondary" asChild>
-                    <NextLink href={`/research/${p.slug}`} target="_blank">
+                    <NextLink href={`/research/${p.slug}`} target="_blank" rel="noopener noreferrer">
                       View paper
                     </NextLink>
                   </Button>

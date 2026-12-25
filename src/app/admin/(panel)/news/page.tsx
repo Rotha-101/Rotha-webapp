@@ -85,7 +85,7 @@ export default async function AdminNewsPage({ searchParams }: PageProps) {
           {news.map((n) => (
             <ListRow
               key={n.id}
-              href={`/news/${n.slug}`}
+              href={`/admin/news/${n.id}`}
               title={n.title}
               meta={
                 <span className="flex flex-wrap items-center gap-2">
@@ -101,16 +101,27 @@ export default async function AdminNewsPage({ searchParams }: PageProps) {
                 </span>
               }
               badges={
-                <span className={tokens.overrides["badge-success"]}>
+                <span
+                  className={
+                    n.status === "published"
+                      ? tokens.overrides["badge-success"]
+                      : tokens.overrides["badge-warning"]
+                  }
+                >
                   {n.status}
                 </span>
               }
               actions={
-                <Button variant="secondary" asChild>
-                  <NextLink href={`/news/${n.slug}`} target="_blank">
-                    Read news
-                  </NextLink>
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/admin/news/${n.id}`}>Edit</NextLink>
+                  </Button>
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/news/${n.slug}`} target="_blank" rel="noopener noreferrer">
+                      View
+                    </NextLink>
+                  </Button>
+                </div>
               }
             />
           ))}

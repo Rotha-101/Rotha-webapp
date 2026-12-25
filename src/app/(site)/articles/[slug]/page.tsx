@@ -9,7 +9,9 @@ import { Container } from "@/components/primitives/container";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getArticleBySlug, listArticles } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { formatEditorialDate } from "@/lib/cms/format";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 interface PageProps {
@@ -21,7 +23,7 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
-  if (!article) return { title: "Article Not Found" };
+  if (!article || article.status !== "published") return { title: "Article Not Found" };
 
   return {
     title: `${article.title} | Chea Rotha`,
@@ -42,15 +44,22 @@ export async function generateMetadata({
 export default async function ArticleDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
-  if (!article) notFound();
+  if (!article || article.status !== "published") notFound();
 
-  const allArticles = await listArticles({ status: "published", limit: 4 });
+  const [allArticles, siteData] = await Promise.all([
+    listArticles({ status: "published", limit: 4 }),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
   const ordered = [...allArticles].sort(
     (a, b) =>
       Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
   );
   const related = ordered.filter((a) => a.id !== article.id).slice(0, 2);
-  const backdrop = JAPAN_TAB_BACKDROPS.articles;
+  const backdrop = {
+    src: appearance.pageBackdrops.articles,
+    alt: JAPAN_TAB_BACKDROPS.articles.alt,
+  };
   const media = resolveMediaAsset(article.coverUrl, "articles", [
     article.slug,
     article.categorySlug,

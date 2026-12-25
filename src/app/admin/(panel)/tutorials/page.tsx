@@ -84,7 +84,7 @@ export default async function AdminTutorialsPage({ searchParams }: PageProps) {
           {tutorials.map((t) => (
             <ListRow
               key={t.id}
-              href={`/tutorials/${t.slug}`}
+              href={`/admin/tutorials/${t.id}`}
               title={t.title}
               meta={
                 <span className="flex flex-wrap items-center gap-2">
@@ -96,16 +96,27 @@ export default async function AdminTutorialsPage({ searchParams }: PageProps) {
                 </span>
               }
               badges={
-                <span className={tokens.overrides["badge-success"]}>
+                <span
+                  className={
+                    t.status === "published"
+                      ? tokens.overrides["badge-success"]
+                      : tokens.overrides["badge-warning"]
+                  }
+                >
                   {t.status}
                 </span>
               }
               actions={
-                <Button variant="secondary" asChild>
-                  <NextLink href={`/tutorials/${t.slug}`} target="_blank">
-                    Open tutorial
-                  </NextLink>
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/admin/tutorials/${t.id}`}>Edit</NextLink>
+                  </Button>
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/tutorials/${t.slug}`} target="_blank" rel="noopener noreferrer">
+                      View
+                    </NextLink>
+                  </Button>
+                </div>
               }
             />
           ))}

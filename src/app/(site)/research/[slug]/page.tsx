@@ -15,7 +15,9 @@ import { Text } from "@/components/primitives/text";
 import { JAPAN_TAB_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getResearchPaperBySlug, listResearchPapers } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { formatEditorialDate } from "@/lib/cms/format";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 interface PageProps {
@@ -25,7 +27,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const paper = await getResearchPaperBySlug(slug);
-  if (!paper) return { title: "Research Paper Not Found" };
+  if (!paper || paper.status !== "published") return { title: "Research Paper Not Found" };
 
   return {
     title: `${paper.title} | Research Publications — Chea Rotha`,
@@ -45,11 +47,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ResearchDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const paper = await getResearchPaperBySlug(slug);
-  if (!paper) notFound();
+  if (!paper || paper.status !== "published") notFound();
 
-  const allPapers = await listResearchPapers({ status: "published", limit: 4 });
+  const [allPapers, siteData] = await Promise.all([
+    listResearchPapers({ status: "published", limit: 4 }),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
   const related = allPapers.filter((p) => p.id !== paper.id).slice(0, 2);
-  const backdrop = JAPAN_TAB_BACKDROPS.research;
+  const backdrop = {
+    src: appearance.pageBackdrops.research,
+    alt: JAPAN_TAB_BACKDROPS.research.alt,
+  };
   const publishedDate = formatEditorialDate(paper.publishedAt);
 
   return (

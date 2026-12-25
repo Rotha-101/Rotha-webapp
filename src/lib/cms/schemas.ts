@@ -75,6 +75,35 @@ export const hrefSchema = required("Link", 500)
   .refine(isHref, { error: `Not a valid link. ${HREF_HINT}` })
   .transform((value) => value as Href);
 
+function isHttpOrHttpsUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return (
+      (url.protocol === "https:" || url.protocol === "http:") &&
+      (url.hostname.includes(".") || url.hostname === "localhost")
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** Strict http(s) URL schema blocking javascript:, data:, vbscript:, file:. */
+export const httpUrlSchema = (label: string) =>
+  required(label, 500).refine(isHttpOrHttpsUrl, {
+    error: `${label} must be a valid http:// or https:// URL.`,
+  });
+
+const safeSiteOrHttpsHref = (label: string, max = 300) =>
+  required(label, max).refine(
+    (v) =>
+      (v.startsWith("/") && !v.startsWith("//") && !/[\s\\]/.test(v)) ||
+      isHttpsUrl(v) ||
+      MAILTO_RE.test(v) ||
+      TEL_RE.test(v) ||
+      (v.startsWith("#") && /^#[a-z0-9-]+$/i.test(v)),
+    { error: `${label} must be a /path, #section, https:// URL, mailto:, or tel:.` },
+  );
+
 export const httpsUrlSchema = (label: string) =>
   required(label, 500)
     .refine(isHttpsUrl, { error: `${label} must be an https:// URL.` })
@@ -186,6 +215,12 @@ export const roleSchema = z
         .min(1, { error: "Add at least one bullet." })
         .max(12, { error: "12 bullets at most." }),
     ),
+    organizationSubtitle: optional("Organization subtitle", 120),
+    stageTag: optional("Roadmap stage label", 120),
+    learned: optional("What I learned (roadmap)", 400),
+    achieved: optional("Key achieved outcome (roadmap)", 400),
+    tags: list(z.array(z.string().trim().min(1))).optional().default([]),
+    isActiveRole: checkbox,
   })
   .refine((r) => r.endMonth === "present" || r.endMonth >= r.startMonth, {
     error: "End month cannot be before the start month.",
@@ -413,6 +448,70 @@ export const ctaSchema = z.object({
 
 export const trustBarSchema = z.object({ intro: required("Intro", 120) });
 
+const safeBackdrop = required("Backdrop path or URL", 400).refine(
+  (v) => v.startsWith("/") || /^https:\/\/\S+$/i.test(v),
+  { error: "Use a site path starting with / or an https:// URL." },
+);
+
+const hubHeaderSchema = z.object({
+  eyebrow: required("Eyebrow (EN)", 60),
+  eyebrowKm: optional("Eyebrow (KM)", 100),
+  title: required("Title (EN)", 140),
+  titleKm: optional("Title (KM)", 220),
+  summary: required("Summary (EN)", 400),
+  summaryKm: optional("Summary (KM)", 600),
+});
+
+export const appearanceSchema = z.object({
+  heroFirstNameEn: required("First name (EN)", 40),
+  heroLastNameEn: required("Last name (EN)", 40),
+  heroFirstNameKm: required("First name (KM)", 60),
+  heroLastNameKm: required("Last name (KM)", 60),
+  cvLabel: required("CV button label", 40),
+  cvHref: safeSiteOrHttpsHref("CV link or path", 200),
+  ctaLabel: required("CTA button label", 40),
+  ctaHref: safeSiteOrHttpsHref("CTA link", 200),
+  sectionVisibility: z.object({
+    work: checkbox,
+    services: checkbox,
+    about: checkbox,
+    stack: checkbox,
+    experience: checkbox,
+    testimonials: checkbox,
+    contact: checkbox,
+  }),
+  heroSlides: list(
+    z
+      .array(
+        z.object({
+          src: safeBackdrop,
+          alt: required("Slide alt text", 240),
+        }),
+      )
+      .min(1, { error: "Keep at least one hero slide." })
+      .max(8, { error: "Maximum 8 slides." }),
+  ),
+  pageBackdrops: z.object({
+    cta: safeBackdrop,
+    articles: safeBackdrop,
+    tutorials: safeBackdrop,
+    news: safeBackdrop,
+    resources: safeBackdrop,
+    projects: safeBackdrop,
+    research: safeBackdrop,
+  }),
+  hubHeaders: z
+    .object({
+      articles: hubHeaderSchema,
+      tutorials: hubHeaderSchema,
+      news: hubHeaderSchema,
+      resources: hubHeaderSchema,
+      projects: hubHeaderSchema,
+      research: hubHeaderSchema,
+    })
+    .optional(),
+});
+
 // -------------------------------------------------------------------- users
 
 export const PASSWORD_MIN = 12;
@@ -503,38 +602,78 @@ export const techNewsSchema = z.object({
   coverMediaId: z.string().uuid().optional().nullable().transform((v) => (v ? v : null)),
   category: required("Category", 60),
   sourceName: optional("Source name", 100),
-  sourceUrl: z.string().url().optional().or(z.literal("")).nullable().transform((v) => (v ? v : null)),
+  sourceUrl: z
+    .string()
+    .trim()
+    .optional()
+    .or(z.literal(""))
+    .nullable()
+    .transform((v) => (v ? v : null))
+    .refine((v) => v === null || isHttpOrHttpsUrl(v), {
+      error: "Source URL must be a valid http:// or https:// URL.",
+    }),
   isCuratedSummary: checkbox,
   featured: checkbox,
   status: z.enum(["draft", "published", "archived"]).default("published"),
 });
 
 export const tutorialSchema = z.object({
-  title: required("Title", 120),
-  slug: required("Slug", 140),
-  description: required("Description", 400),
-  category: required("Category", 60),
+  title: required("Title", 160),
+  slug: required("Slug", 160),
+  description: required("Description", 500),
+  category: required("Group / Category", 80),
   icon: required("Icon", 40).default("code"),
+  coverMediaId: z.string().uuid().optional().nullable().transform((v) => (v ? v : null)),
+  coverUrl: z
+    .string()
+    .trim()
+    .optional()
+    .nullable()
+    .transform((v) => (v ? v : null))
+    .refine((v) => v === null || /^https:\/\/\S+$/i.test(v), {
+      error: "Cover URL must start with https:// or leave blank.",
+    }),
   difficulty: z.enum(["beginner", "intermediate", "advanced"]).default("beginner"),
   status: z.enum(["draft", "published", "archived"]).default("published"),
+  sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
 });
 
 export const tutorialChapterSchema = z.object({
   tutorialId: z.string().uuid(),
-  title: required("Chapter title", 120),
-  description: optional("Description", 300),
+  code: optional("Code (e.g. 01)", 16),
+  title: required("Chapter title", 160),
+  titleKm: optional("Khmer title", 220),
+  kicker: optional("Kicker / tag", 160),
+  description: optional("Description", 400),
+  sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
 });
 
 export const tutorialLessonSchema = z.object({
   chapterId: z.string().uuid(),
-  title: required("Lesson title", 140),
+  title: required("Lesson / chapter title", 200),
+  titleKm: optional("Khmer title", 260),
   slug: required("Slug", 160),
   content: z.string().min(1, { error: "Content is required." }),
+  contentFormat: z.enum(["markdown", "html"]).default("markdown"),
+  readingMinutes: z.coerce.number().int().min(1).max(300).default(10),
   codeSnippet: z.string().optional().default(""),
   language: required("Language", 30).default("python"),
   expectedOutput: z.string().optional().default(""),
   isInteractive: checkbox,
   status: z.enum(["draft", "published", "archived"]).default("published"),
+  sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
+});
+
+export const capabilitySchema = z.object({
+  slug: required("Slug", 80),
+  title: required("Title (EN)", 120),
+  titleKm: optional("Title (KM)", 160),
+  body: required("Description (EN)", 450),
+  bodyKm: optional("Description (KM)", 600),
+  icon: z.enum(["activity", "trending-up", "layers", "database", "shield", "cpu", "code"]).default("layers"),
+  href: safeSiteOrHttpsHref("Link", 160).default("#services"),
+  isVisible: checkbox,
+  sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
 });
 
 export const courseSchema = z.object({
@@ -564,7 +703,16 @@ export const courseLessonSchema = z.object({
   title: required("Lesson title", 140),
   slug: required("Slug", 160),
   content: z.string().min(1, { error: "Content is required." }),
-  videoUrl: z.string().url().optional().or(z.literal("")).nullable().transform((v) => (v ? v : null)),
+  videoUrl: z
+    .string()
+    .trim()
+    .optional()
+    .or(z.literal(""))
+    .nullable()
+    .transform((v) => (v ? v : null))
+    .refine((v) => v === null || isHttpOrHttpsUrl(v), {
+      error: "Video URL must be a valid http:// or https:// URL.",
+    }),
   durationMinutes: z.coerce.number().int().min(1).max(240).default(10),
   codeSnippet: z.string().optional().default(""),
   language: required("Language", 30).default("python"),
@@ -576,7 +724,7 @@ export const learningResourceSchema = z.object({
   title: required("Title", 140),
   description: required("Description", 400),
   category: z.enum(["book", "cheatsheet", "dataset", "tool", "documentation"]).default("cheatsheet"),
-  url: z.string().url({ error: "Enter a valid URL." }),
+  url: httpUrlSchema("Resource URL"),
   mediaId: z.string().uuid().optional().nullable().transform((v) => (v ? v : null)),
   isFree: checkbox,
 });
@@ -605,7 +753,19 @@ export const researchPaperSchema = z.object({
   doi: optional("DOI", 100),
   abstract: z.string().min(10, { error: "Abstract must be at least 10 characters." }),
   content: z.string().min(10, { error: "Research content is required." }),
-  pdfUrl: z.string().optional().nullable().transform((v) => (v ? v : null)),
+  pdfUrl: z
+    .string()
+    .trim()
+    .optional()
+    .nullable()
+    .transform((v) => (v ? v : null))
+    .refine(
+      (v) =>
+        v === null ||
+        (v.startsWith("/") && !v.startsWith("//") && !/[\s\\]/.test(v)) ||
+        isHttpOrHttpsUrl(v),
+      { error: "PDF URL must be a /path or a valid http(s):// URL." },
+    ),
   coverMediaId: z.string().uuid().optional().nullable().transform((v) => (v ? v : null)),
   citationBibtex: z.string().optional().nullable().transform((v) => (v ? v : null)),
   keywords: list(z.array(z.string().trim().min(1))),

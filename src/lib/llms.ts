@@ -4,10 +4,22 @@ import type { SiteData } from "@/lib/cms/mappers";
 import { formatRichText } from "@/lib/cms/rich-text";
 import { formatRange } from "@/lib/duration";
 
+export interface LlmsKnowledgeExtras {
+  readonly capabilities?: readonly { readonly title: string; readonly body: string }[];
+  readonly articles?: readonly { readonly title: string; readonly slug: string; readonly summary: string }[];
+  readonly tutorials?: readonly { readonly title: string; readonly slug: string; readonly description: string; readonly category: string }[];
+  readonly news?: readonly { readonly title: string; readonly slug: string; readonly summary: string }[];
+  readonly research?: readonly { readonly title: string; readonly slug: string; readonly abstract: string }[];
+}
+
 // Everything here derives from the same CMS snapshot the page renders (plus the
-// code-owned capabilities), so an admin edit updates /llms.txt on the same
-// revalidation with no second place to keep in sync.
-export function buildLlmsTxt(data: SiteData, now: Date): string {
+// live knowledge platform tables), so an admin edit updates /llms.txt on the
+// same revalidation with no second place to keep in sync.
+export function buildLlmsTxt(
+  data: SiteData,
+  now: Date,
+  extras?: LlmsKnowledgeExtras,
+): string {
   const { site, work, experience, tech, about, testimonials, faq } = data;
   const absolute = (path: string): string => new URL(path, site.url).toString();
   const flattenRich = (paragraph: RichParagraph): string => formatRichText(paragraph);
@@ -27,7 +39,10 @@ export function buildLlmsTxt(data: SiteData, now: Date): string {
     "",
   ];
 
-  for (const item of CAPABILITIES.items) {
+  const serviceItems = extras?.capabilities?.length
+    ? extras.capabilities
+    : CAPABILITIES.items;
+  for (const item of serviceItems) {
     lines.push(`- **${item.title}** — ${item.body}`);
   }
 
@@ -71,6 +86,34 @@ export function buildLlmsTxt(data: SiteData, now: Date): string {
   lines.push("", "## FAQ");
   for (const item of faq.items) {
     lines.push("", `### ${item.question}`, "", item.answer);
+  }
+
+  if (extras?.articles?.length) {
+    lines.push("", "## Articles", "");
+    for (const art of extras.articles) {
+      lines.push(`- [${art.title}](${absolute(`/articles/${art.slug}`)}): ${art.summary}`);
+    }
+  }
+
+  if (extras?.tutorials?.length) {
+    lines.push("", "## Interactive Tutorials", "");
+    for (const tut of extras.tutorials) {
+      lines.push(`- [${tut.title}](${absolute(`/tutorials/${tut.slug}`)}) (${tut.category}): ${tut.description}`);
+    }
+  }
+
+  if (extras?.research?.length) {
+    lines.push("", "## Research Papers", "");
+    for (const paper of extras.research) {
+      lines.push(`- [${paper.title}](${absolute(`/research/${paper.slug}`)}): ${paper.abstract}`);
+    }
+  }
+
+  if (extras?.news?.length) {
+    lines.push("", "## Tech News & Briefings", "");
+    for (const item of extras.news) {
+      lines.push(`- [${item.title}](${absolute(`/news/${item.slug}`)}): ${item.summary}`);
+    }
   }
 
   lines.push(

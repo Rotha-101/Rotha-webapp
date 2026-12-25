@@ -49,13 +49,30 @@ export async function getMedia(id: string): Promise<MediaDto | null> {
 /** Every place a media item is used, with a link to the editor for it. */
 export async function getMediaUsages(mediaId: string): Promise<MediaUsage[]> {
   const db = getDb();
-  const [settings, projects, roles, testimonials, techItems, trustMarks] = await Promise.all([
+  const [
+    settings,
+    projects,
+    roles,
+    testimonials,
+    techItems,
+    trustMarks,
+    articleCovers,
+    tutorialCovers,
+    newsCovers,
+    resourceMedia,
+    researchCovers,
+  ] = await Promise.all([
     db.select().from(t.siteSettings),
     db.select({ id: t.projects.id, name: t.projects.name }).from(t.projects).where(eq(t.projects.screenshotMediaId, mediaId)),
     db.select({ id: t.experienceRoles.id, name: t.experienceRoles.company }).from(t.experienceRoles).where(eq(t.experienceRoles.logoMediaId, mediaId)),
     db.select({ id: t.testimonials.id, name: t.testimonials.name }).from(t.testimonials).where(eq(t.testimonials.avatarMediaId, mediaId)),
     db.select({ id: t.techItems.id, name: t.techItems.name }).from(t.techItems).where(eq(t.techItems.logoMediaId, mediaId)),
     db.select({ id: t.trustMarks.id, name: t.trustMarks.name }).from(t.trustMarks).where(eq(t.trustMarks.logoMediaId, mediaId)),
+    db.select({ id: t.articles.id, name: t.articles.title }).from(t.articles).where(eq(t.articles.coverMediaId, mediaId)),
+    db.select({ id: t.tutorials.id, name: t.tutorials.title }).from(t.tutorials).where(eq(t.tutorials.coverMediaId, mediaId)),
+    db.select({ id: t.techNews.id, name: t.techNews.title }).from(t.techNews).where(eq(t.techNews.coverMediaId, mediaId)),
+    db.select({ id: t.learningResources.id, name: t.learningResources.title }).from(t.learningResources).where(eq(t.learningResources.mediaId, mediaId)),
+    db.select({ id: t.researchPapers.id, name: t.researchPapers.title }).from(t.researchPapers).where(eq(t.researchPapers.coverMediaId, mediaId)),
   ]);
   const usages: MediaUsage[] = [];
   for (const s of settings) {
@@ -67,6 +84,11 @@ export async function getMediaUsages(mediaId: string): Promise<MediaUsage[]> {
   for (const x of testimonials) usages.push({ label: `Testimonial: ${x.name}`, href: `/admin/testimonials/${x.id}` });
   for (const x of techItems) usages.push({ label: `Tech stack: ${x.name}`, href: `/admin/tech/items/${x.id}` });
   for (const x of trustMarks) usages.push({ label: `Client logo: ${x.name}`, href: `/admin/trust/${x.id}` });
+  for (const x of articleCovers) usages.push({ label: `Article: ${x.name}`, href: `/admin/articles/${x.id}` });
+  for (const x of tutorialCovers) usages.push({ label: `Tutorial: ${x.name}`, href: `/admin/tutorials/${x.id}` });
+  for (const x of newsCovers) usages.push({ label: `News: ${x.name}`, href: `/admin/news/${x.id}` });
+  for (const x of resourceMedia) usages.push({ label: `Resource: ${x.name}`, href: `/admin/resources/${x.id}` });
+  for (const x of researchCovers) usages.push({ label: `Research: ${x.name}`, href: `/admin/research/${x.id}` });
   return usages;
 }
 
@@ -75,7 +97,12 @@ const UNUSED_MEDIA = sql`NOT EXISTS (SELECT 1 FROM ${t.siteSettings} s WHERE s.h
   AND NOT EXISTS (SELECT 1 FROM ${t.experienceRoles} r WHERE r.logo_media_id = ${t.media.id})
   AND NOT EXISTS (SELECT 1 FROM ${t.testimonials} x WHERE x.avatar_media_id = ${t.media.id})
   AND NOT EXISTS (SELECT 1 FROM ${t.techItems} i WHERE i.logo_media_id = ${t.media.id})
-  AND NOT EXISTS (SELECT 1 FROM ${t.trustMarks} m WHERE m.logo_media_id = ${t.media.id})`;
+  AND NOT EXISTS (SELECT 1 FROM ${t.trustMarks} m WHERE m.logo_media_id = ${t.media.id})
+  AND NOT EXISTS (SELECT 1 FROM ${t.articles} a WHERE a.cover_media_id = ${t.media.id})
+  AND NOT EXISTS (SELECT 1 FROM ${t.tutorials} tu WHERE tu.cover_media_id = ${t.media.id})
+  AND NOT EXISTS (SELECT 1 FROM ${t.techNews} n WHERE n.cover_media_id = ${t.media.id})
+  AND NOT EXISTS (SELECT 1 FROM ${t.learningResources} lr WHERE lr.media_id = ${t.media.id})
+  AND NOT EXISTS (SELECT 1 FROM ${t.researchPapers} rp WHERE rp.cover_media_id = ${t.media.id})`;
 
 export async function unusedMediaIds(): Promise<Set<string>> {
   const rows = await getDb().select({ id: t.media.id }).from(t.media).where(UNUSED_MEDIA);
@@ -125,7 +152,6 @@ export async function getDashboard() {
     articlesCount,
     newsCount,
     tutorialsCount,
-    coursesCount,
     resourcesCount,
     researchCount,
   ] = await Promise.all([
@@ -147,7 +173,6 @@ export async function getDashboard() {
     one(db.select({ n: count() }).from(t.articles)),
     one(db.select({ n: count() }).from(t.techNews)),
     one(db.select({ n: count() }).from(t.tutorials)),
-    one(db.select({ n: count() }).from(t.courses)),
     one(db.select({ n: count() }).from(t.learningResources)),
     one(db.select({ n: count() }).from(t.researchPapers)),
   ]);
@@ -177,7 +202,6 @@ export async function getDashboard() {
       UNION ALL SELECT 'Article', 'Article Published', '/articles', title, '/admin/articles/' || id, updated_at, updated_by, NULL AS fallback_author, 'SUCCESS' FROM ${t.articles}
       UNION ALL SELECT 'News', 'Tech News Published', '/news', title, '/admin/news/' || id, updated_at, updated_by, NULL AS fallback_author, 'SUCCESS' FROM ${t.techNews}
       UNION ALL SELECT 'Tutorial', 'Tutorial Saved', '/tutorials', title, '/admin/tutorials/' || id, updated_at, updated_by, NULL AS fallback_author, 'SUCCESS' FROM ${t.tutorials}
-      UNION ALL SELECT 'Course', 'Course Saved', '/courses', title, '/admin/courses/' || id, updated_at, updated_by, NULL AS fallback_author, 'SUCCESS' FROM ${t.courses}
       UNION ALL SELECT 'Research', 'Research Published', '/research', title, '/admin/research/' || id, updated_at, updated_by, NULL AS fallback_author, 'SUCCESS' FROM ${t.researchPapers}
       UNION ALL (SELECT 'Audit' AS kind, action AS action, '/' || module AS record, change_summary AS label, '/admin/audit' AS href, created_at AS updated_at, user_id AS updated_by, user_name AS fallback_author, status AS result FROM ${t.auditLogs} ORDER BY created_at DESC LIMIT 10)
       UNION ALL (SELECT 'Auth' AS kind, 'Login' AS action, 'session' AS record, email_lower AS label, '/admin/account' AS href, created_at AS updated_at, NULL AS updated_by, email_lower AS fallback_author, CASE WHEN success THEN 'SUCCESS' ELSE 'FAILED' END AS result FROM ${t.loginAttempts} ORDER BY created_at DESC LIMIT 3)
@@ -188,7 +212,6 @@ export async function getDashboard() {
     { label: "Research publications", count: researchCount, href: "/admin/research" },
     { label: "Articles", count: articlesCount, href: "/admin/articles" },
     { label: "Interactive tutorials", count: tutorialsCount, href: "/admin/tutorials" },
-    { label: "Short courses", count: coursesCount, href: "/admin/courses" },
     { label: "Technology news", count: newsCount, href: "/admin/news" },
     { label: "Learning resources", count: resourcesCount, href: "/admin/resources" },
     { label: "Projects", count: projects, href: "/admin/projects" },
@@ -459,8 +482,12 @@ export async function listArticleCategories() {
   return getDb().select().from(t.articleCategories).orderBy(asc(t.articleCategories.sortOrder));
 }
 
-export async function listTechNews() {
-  return getDb().select().from(t.techNews).orderBy(desc(t.techNews.publishedAt));
+export async function listTechNews(params?: { status?: string }) {
+  const rows = await getDb()
+    .select()
+    .from(t.techNews)
+    .orderBy(desc(t.techNews.publishedAt));
+  return params?.status ? rows.filter((r) => r.status === params.status) : rows;
 }
 
 export async function getTechNewsBySlug(slug: string) {
@@ -468,36 +495,141 @@ export async function getTechNewsBySlug(slug: string) {
   return news || null;
 }
 
-export async function listTutorials() {
-  return getDb().select().from(t.tutorials).orderBy(asc(t.tutorials.sortOrder));
+export async function getTechNewsById(id: string) {
+  if (!isUuid(id)) return null;
+  const [news] = await getDb().select().from(t.techNews).where(eq(t.techNews.id, id));
+  return news || null;
 }
 
-export async function getTutorialWithCurriculum(slug: string) {
+export async function getArticleById(id: string) {
+  if (!isUuid(id)) return null;
+  const [row] = await getDb().select().from(t.articles).where(eq(t.articles.id, id));
+  return row || null;
+}
+
+export async function getArticleCategoryById(id: string) {
+  if (!isUuid(id)) return null;
+  const [row] = await getDb().select().from(t.articleCategories).where(eq(t.articleCategories.id, id));
+  return row || null;
+}
+
+export async function listTutorials(params?: { status?: string }) {
+  const rows = await getDb()
+    .select({
+      tutorial: t.tutorials,
+      mediaUrl: t.media.url,
+    })
+    .from(t.tutorials)
+    .leftJoin(t.media, eq(t.tutorials.coverMediaId, t.media.id))
+    .orderBy(asc(t.tutorials.sortOrder), asc(t.tutorials.createdAt));
+
+  const mapped = rows.map((r) => ({
+    ...r.tutorial,
+    resolvedCoverUrl: r.mediaUrl || r.tutorial.coverUrl || null,
+  }));
+  return params?.status ? mapped.filter((r) => r.status === params.status) : mapped;
+}
+
+export async function getTutorialById(id: string) {
+  if (!isUuid(id)) return null;
+  const [row] = await getDb().select().from(t.tutorials).where(eq(t.tutorials.id, id));
+  return row || null;
+}
+
+export async function getTutorialChapterById(id: string) {
+  if (!isUuid(id)) return null;
+  const [row] = await getDb().select().from(t.tutorialChapters).where(eq(t.tutorialChapters.id, id));
+  return row || null;
+}
+
+export async function getTutorialLessonById(id: string) {
+  if (!isUuid(id)) return null;
+  const [row] = await getDb().select().from(t.tutorialLessons).where(eq(t.tutorialLessons.id, id));
+  return row || null;
+}
+
+export async function getTutorialWithCurriculum(slug: string, options?: { publishedOnly?: boolean }) {
   const db = getDb();
   const [tut] = await db.select().from(t.tutorials).where(eq(t.tutorials.slug, slug));
   if (!tut) return null;
+  if (options?.publishedOnly && tut.status !== "published") return null;
 
   const chapters = await db
     .select()
     .from(t.tutorialChapters)
     .where(eq(t.tutorialChapters.tutorialId, tut.id))
-    .orderBy(asc(t.tutorialChapters.sortOrder));
+    .orderBy(asc(t.tutorialChapters.sortOrder), asc(t.tutorialChapters.createdAt));
 
+  // Metadata-only projection so heavy 5MB book HTML is never loaded for the sidebar!
   const lessons = chapters.length
     ? await db
-        .select()
+        .select({
+          id: t.tutorialLessons.id,
+          chapterId: t.tutorialLessons.chapterId,
+          title: t.tutorialLessons.title,
+          titleKm: t.tutorialLessons.titleKm,
+          slug: t.tutorialLessons.slug,
+          contentFormat: t.tutorialLessons.contentFormat,
+          readingMinutes: t.tutorialLessons.readingMinutes,
+          svgCount: t.tutorialLessons.svgCount,
+          mermaidCount: t.tutorialLessons.mermaidCount,
+          outline: t.tutorialLessons.outline,
+          language: t.tutorialLessons.language,
+          isInteractive: t.tutorialLessons.isInteractive,
+          sortOrder: t.tutorialLessons.sortOrder,
+          status: t.tutorialLessons.status,
+          updatedAt: t.tutorialLessons.updatedAt,
+        })
         .from(t.tutorialLessons)
         .where(sql`${t.tutorialLessons.chapterId} IN ${chapters.map((c) => c.id)}`)
-        .orderBy(asc(t.tutorialLessons.sortOrder))
+        .orderBy(asc(t.tutorialLessons.sortOrder), asc(t.tutorialLessons.createdAt))
     : [];
 
   return {
     tutorial: tut,
     chapters: chapters.map((c) => ({
       ...c,
-      lessons: lessons.filter((l) => l.chapterId === c.id),
+      lessons: lessons
+        .filter((l) => l.chapterId === c.id)
+        .filter((l) => !options?.publishedOnly || l.status === "published"),
     })),
   };
+}
+
+export async function getTutorialLessonContent(lessonId: string) {
+  if (!isUuid(lessonId)) return null;
+  const [row] = await getDb()
+    .select({
+      id: t.tutorialLessons.id,
+      content: t.tutorialLessons.content,
+      contentFormat: t.tutorialLessons.contentFormat,
+      codeSnippet: t.tutorialLessons.codeSnippet,
+      language: t.tutorialLessons.language,
+      expectedOutput: t.tutorialLessons.expectedOutput,
+      quiz: t.tutorialLessons.quiz,
+    })
+    .from(t.tutorialLessons)
+    .where(eq(t.tutorialLessons.id, lessonId));
+  return row || null;
+}
+
+export async function getLearningResourceById(id: string) {
+  if (!isUuid(id)) return null;
+  const [row] = await getDb().select().from(t.learningResources).where(eq(t.learningResources.id, id));
+  return row || null;
+}
+
+export async function listCapabilities() {
+  return getDb()
+    .select()
+    .from(t.capabilities)
+    .orderBy(asc(t.capabilities.sortOrder), asc(t.capabilities.createdAt));
+}
+
+export async function getCapabilityById(id: string) {
+  if (!isUuid(id)) return null;
+  const [row] = await getDb().select().from(t.capabilities).where(eq(t.capabilities.id, id));
+  return row || null;
 }
 
 export async function listCourses() {

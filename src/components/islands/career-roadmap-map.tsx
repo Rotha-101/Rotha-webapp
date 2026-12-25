@@ -5,7 +5,7 @@ import { useState } from "react";
 type SketchStageId = "origin" | "research" | "active";
 type ViewMode = "sketch" | "timeline";
 
-type CareerStation = {
+export type CareerStation = {
   readonly id: SketchStageId;
   readonly number: string;
   readonly stageTag: string;
@@ -138,14 +138,19 @@ function StationDetailsBody({ station }: { station: CareerStation }) {
   );
 }
 
-export function CareerRoadmapMap() {
+export function CareerRoadmapMap({
+  stations,
+}: {
+  stations?: readonly CareerStation[];
+}) {
+  const list = stations && stations.length > 0 ? stations : STATIONS;
   const [viewMode, setViewMode] = useState<ViewMode>("sketch");
   const [selectedId, setSelectedId] = useState<SketchStageId>("active");
   const [hoveredId, setHoveredId] = useState<SketchStageId | null>(null);
 
   const focusedId = hoveredId ?? selectedId;
   const focusedStation =
-    STATIONS.find((s) => s.id === focusedId) ?? STATIONS[STATIONS.length - 1];
+    list.find((s) => s.id === focusedId) ?? list[list.length - 1];
 
   return (
     <div className="tokyo-roadmap-shell">
@@ -1308,7 +1313,7 @@ export function CareerRoadmapMap() {
                 aria-label="Career journey stations"
                 className="tokyo-roadmap-tabs"
               >
-                {STATIONS.map((station) => {
+                {list.map((station) => {
                   const isCurrent = focusedStation.id === station.id;
                   return (
                     <button
@@ -1368,7 +1373,7 @@ export function CareerRoadmapMap() {
               aria-hidden="true"
               className="tokyo-roadmap-timeline-rail"
             />
-            {STATIONS.map((station) => {
+            {list.map((station) => {
               const isSelected = selectedId === station.id;
               return (
                 <li key={station.id} className="relative">

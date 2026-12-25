@@ -108,3 +108,61 @@ export type EditableSection = (typeof EDITABLE_SECTIONS)[number];
 export type SectionHeadersSettings = Readonly<
   Record<EditableSection, SectionHeaderSettings>
 >;
+
+export interface SectionVisibilitySettings {
+  readonly work: boolean;
+  readonly services: boolean;
+  readonly about: boolean;
+  readonly stack: boolean;
+  readonly experience: boolean;
+  readonly testimonials: boolean;
+  readonly contact: boolean;
+}
+
+export interface HeroSlideSetting {
+  readonly src: string;
+  readonly alt: string;
+}
+
+export interface PageBackdropsSettings {
+  readonly cta: string;
+  readonly articles: string;
+  readonly tutorials: string;
+  readonly news: string;
+  readonly resources: string;
+  readonly projects: string;
+  readonly research: string;
+}
+
+export interface HubHeaderSetting {
+  readonly eyebrow: string;
+  readonly eyebrowKm?: string;
+  readonly title: string;
+  readonly titleKm?: string;
+  readonly summary: string;
+  readonly summaryKm?: string;
+}
+
+export interface HubHeadersSettings {
+  readonly articles: HubHeaderSetting;
+  readonly tutorials: HubHeaderSetting;
+  readonly news: HubHeaderSetting;
+  readonly resources: HubHeaderSetting;
+  readonly projects: HubHeaderSetting;
+  readonly research: HubHeaderSetting;
+}
+
+export interface SiteAppearanceSettings {
+  readonly heroFirstNameEn: string;
+  readonly heroLastNameEn: string;
+  readonly heroFirstNameKm: string;
+  readonly heroLastNameKm: string;
+  readonly cvLabel: string;
+  readonly cvHref: string;
+  readonly ctaLabel: string;
+  readonly ctaHref: string;
+  readonly sectionVisibility: SectionVisibilitySettings;
+  readonly heroSlides: readonly HeroSlideSetting[];
+  readonly pageBackdrops: PageBackdropsSettings;
+  readonly hubHeaders?: HubHeadersSettings;
+}

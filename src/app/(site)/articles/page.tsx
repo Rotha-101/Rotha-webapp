@@ -8,6 +8,8 @@ import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listArticleCategories, listArticles } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -26,10 +28,17 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
   const activeCategory = resolved.category || "";
   const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
 
-  const [categories, allArticles] = await Promise.all([
+  const [categories, allArticles, siteData] = await Promise.all([
     listArticleCategories(),
     listArticles({ status: "published" }),
+    getSiteData(),
   ]);
+  const appearance = resolveAppearance(siteData.appearance);
+  const header = appearance.hubHeaders.articles;
+  const backdrop = {
+    src: appearance.pageBackdrops.articles,
+    alt: JAPAN_TAB_BACKDROPS.articles.alt,
+  };
 
   let articles = allArticles;
   if (activeCategory) {
@@ -66,14 +75,17 @@ export default async function ArticlesHubPage({ searchParams }: PageProps) {
   return (
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoPageHero
-        eyebrow="Articles"
-        title="Knowledge Hub & Field Notes"
-        summary="Browse and filter field notes across utility battery telemetry, econometric forecasting, machine learning, and data architecture."
+        eyebrow={header.eyebrow}
+        eyebrowKm={header.eyebrowKm}
+        title={header.title}
+        titleKm={header.titleKm}
+        summary={header.summary}
+        summaryKm={header.summaryKm}
         stats={[
           { label: "publishedArticles", value: allArticles.length },
           { label: "topicsCovered", value: categories.length },
         ]}
-        backdrop={JAPAN_TAB_BACKDROPS.articles}
+        backdrop={backdrop}
         featured={featured}
       />
 

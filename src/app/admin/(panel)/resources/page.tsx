@@ -84,7 +84,7 @@ export default async function AdminResourcesPage({ searchParams }: PageProps) {
           {resources.map((r) => (
             <ListRow
               key={r.id}
-              href={r.url}
+              href={`/admin/resources/${r.id}`}
               title={r.title}
               meta={
                 <span className="flex flex-wrap items-center gap-2">
@@ -99,11 +99,16 @@ export default async function AdminResourcesPage({ searchParams }: PageProps) {
                 </span>
               }
               actions={
-                <Button variant="secondary" asChild>
-                  <a href={r.url} target="_blank" rel="noopener noreferrer">
-                    Visit resource
-                  </a>
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/admin/resources/${r.id}`}>Edit</NextLink>
+                  </Button>
+                  <Button variant="secondary" asChild>
+                    <a href={r.url} target="_blank" rel="noopener noreferrer">
+                      Visit
+                    </a>
+                  </Button>
+                </div>
               }
             />
           ))}
