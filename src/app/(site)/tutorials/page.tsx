@@ -1,4 +1,13 @@
-import { ArrowRightIcon, CodeIcon, GraphIcon } from "@primer/octicons-react";
+import {
+  ArrowRightIcon,
+  CodeIcon,
+  CpuIcon,
+  DatabaseIcon,
+  GraphIcon,
+  ServerIcon,
+  ShieldIcon,
+  WorkflowIcon,
+} from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
@@ -12,27 +21,30 @@ import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
 import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listTutorials } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
-const TUTORIAL_SKETCH_VARIANTS = [
-  {
-    card: tokens.overrides["tutorial-notebook-teal"],
-    icon: tokens.overrides["service-icon-teal"],
-  },
-  {
-    card: tokens.overrides["tutorial-notebook-sky"],
-    icon: tokens.overrides["service-icon-sky"],
-  },
-  {
-    card: tokens.overrides["tutorial-notebook-coral"],
-    icon: tokens.overrides["service-icon-gold"],
-  },
+const TUTORIAL_CARD_VARIANTS = [
+  tokens.overrides["tutorial-notebook-teal"],
+  tokens.overrides["tutorial-notebook-sky"],
+  tokens.overrides["tutorial-notebook-coral"],
 ] as const;
+
+function toGroupSlug(category: string): string {
+  return category
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+const PREFERRED_GROUP_ORDER = ["data-science", "computer-science"];
 
 export const metadata: Metadata = {
   title: "Interactive Programming Tutorials | Chea Rotha",
   description:
-    "Learn Python, Time-Series Modeling, Machine Learning, and SCADA BESS Analytics step-by-step with runnable code snippets, expected outputs, and quizzes.",
+    "Structured bilingual handbooks organized by discipline — Data Science (Security, Warehousing, ML Models, Data Engineering) and Computer Science (Hardware, Software, Networking, CLI).",
 };
 
 interface PageProps {
@@ -41,58 +53,79 @@ interface PageProps {
 
 export default async function TutorialsHubPage({ searchParams }: PageProps) {
   const resolved = searchParams ? await searchParams : {};
-  const activeLevel = resolved.category || "";
+  const activeGroup = resolved.category ? toGroupSlug(resolved.category) : "";
   const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
 
-  const allTutorials = await listTutorials();
+  const [allTutorials, siteData] = await Promise.all([
+    listTutorials({ status: "published" }),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
+  const header = appearance.hubHeaders.tutorials;
+  const backdrop = {
+    src: appearance.pageBackdrops.tutorials,
+    alt: JAPAN_TAB_BACKDROPS.tutorials.alt,
+  };
   let tutorials = allTutorials;
-  if (activeLevel) {
-    tutorials = tutorials.filter((tut) => tut.difficulty === activeLevel);
+  if (activeGroup) {
+    tutorials = tutorials.filter(
+      (tut) => toGroupSlug(tut.category) === activeGroup,
+    );
   }
   if (search) {
     tutorials = tutorials.filter(
       (tut) =>
         tut.title.toLowerCase().includes(search) ||
         tut.description.toLowerCase().includes(search) ||
-        tut.category.toLowerCase().includes(search),
+        tut.category.toLowerCase().includes(search) ||
+        tut.difficulty.toLowerCase().includes(search),
     );
   }
+
+  // Build group filter tabs from real tutorial categories
+  const groupCounts = new Map<string, { label: string; slug: string; count: number }>();
+  for (const tut of allTutorials) {
+    const slug = toGroupSlug(tut.category);
+    const existing = groupCounts.get(slug);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      groupCounts.set(slug, { label: tut.category, slug, count: 1 });
+    }
+  }
+  const orderedGroups = [...groupCounts.values()].sort((a, b) => {
+    const ai = PREFERRED_GROUP_ORDER.indexOf(a.slug);
+    const bi = PREFERRED_GROUP_ORDER.indexOf(b.slug);
+    if (ai !== -1 && bi !== -1) return ai - bi;
+    if (ai !== -1) return -1;
+    if (bi !== -1) return 1;
+    return a.label.localeCompare(b.label);
+  });
+
+  const filterTabs = [
+    { label: "All Groups", slug: "", count: allTutorials.length },
+    ...orderedGroups,
+  ];
 
   const top = allTutorials[0];
   const featured = top
     ? { title: top.title, href: `/tutorials/${top.slug}` as const }
     : undefined;
 
-  const filterTabs = [
-    { label: "All Levels", slug: "", count: allTutorials.length },
-    {
-      label: "Beginner",
-      slug: "beginner",
-      count: allTutorials.filter((t) => t.difficulty === "beginner").length,
-    },
-    {
-      label: "Intermediate",
-      slug: "intermediate",
-      count: allTutorials.filter((t) => t.difficulty === "intermediate").length,
-    },
-    {
-      label: "Advanced",
-      slug: "advanced",
-      count: allTutorials.filter((t) => t.difficulty === "advanced").length,
-    },
-  ];
-
   return (
     <div className={tokens.overrides["band-canvas"]}>
       <TokyoPageHero
-        eyebrow="Tutorials"
-        title="Practical Interactive Tracks"
-        summary="Self-paced technical chapters built for applied data scientists—complete with annotated Python snippets, expected console outputs, and knowledge checks."
+        eyebrow={header.eyebrow}
+        eyebrowKm={header.eyebrowKm}
+        title={header.title}
+        titleKm={header.titleKm}
+        summary={header.summary}
+        summaryKm={header.summaryKm}
         stats={[
           { label: "learningTracks", value: allTutorials.length },
           { label: "format", value: "formatValue" },
         ]}
-        backdrop={JAPAN_TAB_BACKDROPS.tutorials}
+        backdrop={backdrop}
         featured={featured}
       />
 
@@ -101,7 +134,7 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
           <HubFilterBar
             variant="tokyo"
             baseHref="/tutorials#directory"
-            activeCategory={activeLevel}
+            activeCategory={activeGroup}
             categories={filterTabs}
             searchQuery={resolved.search ?? ""}
             searchPlaceholder="Search tutorials..."
@@ -111,9 +144,9 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
             <EmptyStatePanel
               variant="tokyo"
               title="No tutorials match your filter"
-              description="Reset the difficulty filter or try searching for Python, Time Series, or BESS."
+              description="Reset the group filter or try searching for Security, Warehouse, Machine Learning, Data Engineering, or Computer."
               resetHref="/tutorials#directory"
-              resetLabel="View all tracks"
+              resetLabel="View all groups"
             />
           ) : (
             <div
@@ -124,17 +157,17 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
               )}
             >
               {tutorials.map((tut, idx) => {
-                const media = resolveMediaAsset(null, "tutorials", [
+                const media = resolveMediaAsset(tut.resolvedCoverUrl, "tutorials", [
                   tut.slug,
                   tut.category,
                 ]);
-                const palette =
-                  TUTORIAL_SKETCH_VARIANTS[
-                    idx % TUTORIAL_SKETCH_VARIANTS.length
+                const cardClass =
+                  TUTORIAL_CARD_VARIANTS[
+                    idx % TUTORIAL_CARD_VARIANTS.length
                   ];
 
                 return (
-                  <article key={tut.id} className={palette.card}>
+                  <article key={tut.id} className={cardClass}>
                     <NextLink
                       href={`/tutorials/${tut.slug}`}
                       className={cn(
@@ -151,7 +184,7 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                         <EditorialMediaFrame
                           src={media.src}
                           alt={media.alt}
-                          sizes="(min-width: 1024px) 33vw, 100vw"
+                          sizes="(min-width: 1024px) 50vw, 100vw"
                           unoptimized={media.isPlaceholder}
                         />
                       </div>
@@ -160,20 +193,26 @@ export default async function TutorialsHubPage({ searchParams }: PageProps) {
                     <div className={tokens.overrides["project-card-body"]}>
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={
-                                tokens.overrides["tutorial-notebook-track"]
-                              }
-                            >
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="tutorial-card-num">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <span className={palette.icon}>
+                            <span className="tutorial-card-icon" aria-hidden="true">
                               <Icon
                                 icon={
-                                  tut.icon === "LineChart"
-                                    ? GraphIcon
-                                    : CodeIcon
+                                  tut.icon === "Shield"
+                                    ? ShieldIcon
+                                    : tut.icon === "Database"
+                                      ? DatabaseIcon
+                                      : tut.icon === "Cpu"
+                                        ? CpuIcon
+                                        : tut.icon === "Workflow"
+                                          ? WorkflowIcon
+                                          : tut.icon === "Server"
+                                            ? ServerIcon
+                                            : tut.icon === "LineChart"
+                                              ? GraphIcon
+                                              : CodeIcon
                                 }
                               />
                             </span>
