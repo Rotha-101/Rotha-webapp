@@ -9,9 +9,11 @@ import { getApiUser } from "@/lib/api/auth";
 import {
   ApiError,
   ForbiddenError,
+  RateLimitError,
   UnauthorizedError,
   ValidationError,
 } from "@/lib/api/errors";
+import { checkRateLimit, isSameOriginHost } from "@/lib/api/rate-limit";
 import { apiError, apiSuccess } from "@/lib/api/response";
 import type { SessionUser } from "@/lib/auth/dal";
 import { can, type Permission } from "@/lib/auth/permissions";
@@ -53,6 +55,45 @@ export function defineApiHandler<
     const authLevel = opts.auth ?? (opts.permission ? "required" : "none");
 
     try {
+      const method = request.method.toUpperCase();
+      const isMutation = ["POST", "PUT", "PATCH", "DELETE"].includes(method);
+      const clientIp =
+        request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        request.headers.get("x-real-ip")?.trim() ||
+        "local";
+
+      // 0. Per-IP burst rate limiting (defense-in-depth against flooding)
+      const isAuthLogin = request.nextUrl.pathname.endsWith("/auth/login");
+      const rateLimit = isAuthLogin
+        ? checkRateLimit(`auth:${clientIp}`, 15, 60_000)
+        : isMutation
+          ? checkRateLimit(`mut:${clientIp}`, 60, 60_000)
+          : checkRateLimit(`get:${clientIp}`, 180, 60_000);
+      if (!rateLimit.allowed) {
+        throw new RateLimitError(
+          "Too many requests. Please wait before trying again.",
+          rateLimit.retryAfterSeconds,
+        );
+      }
+
+      // 0b. CSRF same-origin check for cookie-authenticated mutations
+      const hasTokenHeader =
+        Boolean(request.headers.get("authorization")?.startsWith("Bearer ")) ||
+        Boolean(request.headers.get("x-api-key"));
+      if (isMutation && !hasTokenHeader) {
+        const host =
+          request.headers.get("x-forwarded-host") || request.headers.get("host");
+        if (
+          !isSameOriginHost(
+            request.headers.get("origin"),
+            request.headers.get("referer"),
+            host,
+          )
+        ) {
+          throw new ForbiddenError("Cross-origin request blocked.");
+        }
+      }
+
       // 1. Authenticate user if required or optional
       let user: SessionUser | null = null;
       if (authLevel !== "none") {
@@ -79,8 +120,7 @@ export function defineApiHandler<
 
       // 4. Parse & validate body if schema provided
       let body: unknown = undefined;
-      const method = request.method.toUpperCase();
-      if (opts.bodySchema && ["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+      if (opts.bodySchema && isMutation) {
         let rawBody: unknown;
         const contentType = request.headers.get("content-type") ?? "";
 
@@ -148,6 +188,16 @@ export function defineApiHandler<
 }
 
 function handleApiError(error: unknown): Response {
+  if (error instanceof RateLimitError) {
+    const res = apiError(error.message, {
+      status: error.status,
+      code: error.code,
+      details: error.details,
+    });
+    res.headers.set("Retry-After", String(error.retryAfterSeconds));
+    return res;
+  }
+
   if (error instanceof ApiError) {
     return apiError(error.message, {
       status: error.status,

@@ -7,6 +7,7 @@ import NextLink from "next/link";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 import type { Href } from "@/content/types";
+import { TAB_NAV_START_EVENT } from "@/lib/tab-navigation";
 
 export interface HeaderNavLink {
   readonly href: Href;
@@ -94,6 +95,19 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
       }
     };
   }, [pathname]);
+
+  useEffect(() => {
+    const onTabNavStart = (event: Event) => {
+      const custom = event as CustomEvent<{ href?: string }>;
+      if (custom.detail?.href) {
+        setPendingHref(custom.detail.href);
+      }
+    };
+    window.addEventListener(TAB_NAV_START_EVENT, onTabNavStart);
+    return () => {
+      window.removeEventListener(TAB_NAV_START_EVENT, onTabNavStart);
+    };
+  }, []);
 
   const checkIsActive = (href: string) => {
     if (pendingHref !== null) {
@@ -215,14 +229,15 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
           "relative flex items-center gap-1",
         )}
       >
-        {/* Hardware-accelerated sliding active pill */}
+        {/* 2px rust underline that slides to the active tab, sitting on the
+            header hairline (Tokyo reference). */}
         {pillStyle && (
           <span
             aria-hidden="true"
-            className={tokens.overrides["category-tab-pill"]}
+            className={tokens.overrides["tokyo-nav-indicator"]}
             style={{
-              left: `${pillStyle.left}px`,
-              width: `${pillStyle.width}px`,
+              left: `${pillStyle.left + 8}px`,
+              width: `${Math.max(pillStyle.width - 16, 16)}px`,
               opacity: pillStyle.opacity,
             }}
           />
@@ -244,11 +259,10 @@ export function HeaderNav({ links, landmarkLabel }: HeaderNavProps) {
                 href={link.href}
                 prefetch={true}
                 className={cn(
-                  tokens.components["category-tab"],
-                  "inline-flex items-center cursor-pointer select-none",
+                  tokens.overrides["tokyo-nav-link"],
                   active
-                    ? tokens.overrides["category-tab-active"]
-                    : tokens.overrides["category-tab-inactive"],
+                    ? tokens.overrides["tokyo-nav-link-active"]
+                    : tokens.overrides["tokyo-nav-link-inactive"],
                   tokens.overrides["focus-ring-inline"],
                 )}
                 aria-current={active ? "page" : undefined}

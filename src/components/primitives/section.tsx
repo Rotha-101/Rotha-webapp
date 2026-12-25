@@ -4,7 +4,7 @@ import type { SectionId } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
-export type SectionSurface = "canvas" | "soft" | "dark";
+export type SectionSurface = "canvas" | "soft" | "dark" | "night" | "night-alt";
 
 export type SectionProps = {
   id: SectionId;
@@ -21,6 +21,10 @@ const SURFACE = {
   canvas: tokens.overrides["band-canvas"],
   soft: tokens.overrides["band-soft"],
   dark: tokens.overrides["band-dark"],
+  // Tokyo navy (inside .site-night): the reference's two navy shades,
+  // alternated so neighbouring bands stay distinguishable.
+  night: tokens.overrides["band-night"],
+  "night-alt": tokens.overrides["band-night-alt"],
 } as const satisfies Record<SectionSurface, string>;
 
 export function Section({

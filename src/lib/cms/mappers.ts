@@ -17,6 +17,8 @@ import type {
   TrustBarContent,
   WorkContent,
 } from "@/content/types";
+import { resolveAppearance } from "@/lib/cms/appearance";
+import type { SiteAppearanceSettings } from "@/lib/cms/settings-types";
 import type { IsoMonth, IsoMonthOrPresent } from "@/lib/duration";
 import type {
   ExperienceRoleRow,
@@ -59,6 +61,7 @@ export interface SiteData {
   readonly faq: FaqContent;
   readonly cta: CtaContent;
   readonly footer: FooterContent;
+  readonly appearance: SiteAppearanceSettings;
   /** ISO string — unstable_cache round-trips through JSON, so never a Date. */
   readonly lastModified: string;
 }
@@ -268,6 +271,7 @@ export function buildSiteData(rows: ContentRows): SiteData {
       ],
     },
     footer,
+    appearance: resolveAppearance(settings.appearance),
     lastModified: new Date(Math.max(...timestamps)).toISOString(),
   };
 }

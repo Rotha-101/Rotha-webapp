@@ -1,17 +1,23 @@
-import { ArrowLeft, Download, FileText } from "lucide-react";
+import { DownloadIcon, FileIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import NextLink from "next/link";
+import { notFound } from "next/navigation";
 
-import { CodeBlock } from "@/components/primitives/code-block";
-import { Container } from "@/components/primitives/container";
+import { TokyoDetailHero } from "@/components/data-display/tokyo-detail-hero";
+import { RichMarkdown } from "@/components/data-display/rich-markdown";
+import { CopyButton } from "@/components/islands/copy-button";
+import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
+import { Card } from "@/components/primitives/card";
+import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { CopyButton } from "@/components/islands/copy-button";
+import { JAPAN_TAB_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { getResearchPaperBySlug, listResearchPapers } from "@/lib/cms/admin-queries";
-import { formatAuditTimestamp } from "@/lib/cms/format";
+import { resolveAppearance } from "@/lib/cms/appearance";
+import { formatEditorialDate } from "@/lib/cms/format";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 interface PageProps {
@@ -21,7 +27,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const paper = await getResearchPaperBySlug(slug);
-  if (!paper) return { title: "Research Paper Not Found" };
+  if (!paper || paper.status !== "published") return { title: "Research Paper Not Found" };
 
   return {
     title: `${paper.title} | Research Publications — Chea Rotha`,
@@ -31,7 +37,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: paper.abstract,
       type: "article",
       authors: paper.authors,
-      publishedTime: paper.publishedAt ? new Date(paper.publishedAt).toISOString() : undefined,
+      publishedTime: paper.publishedAt
+        ? new Date(paper.publishedAt).toISOString()
+        : undefined,
     },
   };
 }
@@ -39,182 +47,72 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ResearchDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const paper = await getResearchPaperBySlug(slug);
-  if (!paper) notFound();
+  if (!paper || paper.status !== "published") notFound();
 
-  const allPapers = await listResearchPapers({ status: "published", limit: 3 });
+  const [allPapers, siteData] = await Promise.all([
+    listResearchPapers({ status: "published", limit: 4 }),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
   const related = allPapers.filter((p) => p.id !== paper.id).slice(0, 2);
-
-  // Parse markdown code blocks, equations, and paragraphs
-  const renderContent = (content: string) => {
-    const parts = content.split(/(```[a-z]*\n[\s\S]*?\n```)/g);
-    return parts.map((part, index) => {
-      const codeMatch = part.match(/```([a-z]*)\n([\s\S]*?)\n```/);
-      if (codeMatch) {
-        const lang = codeMatch[1] || "python";
-        const code = codeMatch[2];
-        return <CodeBlock key={index} code={code} language={lang} />;
-      }
-
-      // Render regular markdown text and headings
-      const lines = part.split("\n\n");
-      return (
-        <div key={index} className="flex flex-col gap-5">
-          {lines.map((line, lIdx) => {
-            const trimmed = line.trim();
-            if (!trimmed) return null;
-
-            if (trimmed.startsWith("# ")) {
-              return (
-                <Text key={lIdx} as="h1" variant="display-sm" className="mt-8 mb-2">
-                  {trimmed.replace("# ", "")}
-                </Text>
-              );
-            }
-            if (trimmed.startsWith("## ")) {
-              return (
-                <div key={lIdx} className={cn("mt-6 mb-2 pb-2", tokens.overrides["hairline-bottom"])}>
-                  <Text as="h2" variant="title-lg">
-                    {trimmed.replace("## ", "")}
-                  </Text>
-                </div>
-              );
-            }
-            if (trimmed.startsWith("### ")) {
-              return (
-                <Text key={lIdx} as="h3" variant="title-md" className="mt-4 mb-1">
-                  {trimmed.replace("### ", "")}
-                </Text>
-              );
-            }
-
-            // Math equation block: $$ ... $$
-            if (trimmed.startsWith("$$") && trimmed.endsWith("$$")) {
-              const formula = trimmed.slice(2, -2).trim();
-              return (
-                <div
-                  key={lIdx}
-                  className={cn(tokens.overrides["output-box"], "my-4 text-center font-mono text-sm sm:text-base py-4 overflow-x-auto")}
-                >
-                  {formula}
-                </div>
-              );
-            }
-
-            // Table rendering (simple markdown table)
-            if (trimmed.includes("|") && trimmed.includes("\n")) {
-              const tableRows = trimmed.split("\n").filter((r) => !r.includes("---"));
-              return (
-                <div key={lIdx} className="overflow-x-auto my-4">
-                  <table className="w-full text-left text-sm border-collapse">
-                    <tbody>
-                      {tableRows.map((r, rIdx) => {
-                        const cells = r.split("|").filter((c) => c.trim().length > 0);
-                        const isHeader = rIdx === 0;
-                        return (
-                          <tr key={rIdx} className={cn(tokens.overrides["hairline-bottom"], isHeader && tokens.overrides["count-strong"])}>
-                            {cells.map((cell, cIdx) => (
-                              <td key={cIdx} className="py-2.5 px-3">
-                                {cell.trim()}
-                              </td>
-                            ))}
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              );
-            }
-
-            return (
-              <p
-                key={lIdx}
-                className={cn(tokens.typography["body-md"], "leading-relaxed text-neutral-800 dark:text-neutral-200")}
-              >
-                {trimmed}
-              </p>
-            );
-          })}
-        </div>
-      );
-    });
+  const backdrop = {
+    src: appearance.pageBackdrops.research,
+    alt: JAPAN_TAB_BACKDROPS.research.alt,
   };
+  const publishedDate = formatEditorialDate(paper.publishedAt);
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-12 sm:py-16 max-w-5xl 2xl:max-w-6xl flex flex-col gap-10">
-        {/* Navigation Breadcrumb */}
-        <NextLink
-          href="/research"
-          className={cn(
-            "inline-flex items-center gap-2 self-start",
-            tokens.overrides["card-meta"],
-            tokens.overrides["link-hover"],
-          )}
-        >
-          <Icon icon={ArrowLeft} />
-          Back to Research Publications
-        </NextLink>
+      <TokyoDetailHero
+        backHref="/research"
+        back="research"
+        eyebrow={`${paper.category} · ${paper.readingTimeMinutes} min study`}
+        title={paper.title}
+        summary={
+          paper.subtitle ||
+          `${paper.authors.join(", ")} · ${paper.affiliations.join(" · ")}`
+        }
+        metaLine={`Published ${publishedDate}${paper.doi ? ` · DOI ${paper.doi}` : ""}`}
+        backdropSrc={paper.coverUrl || backdrop.src}
+        backdropAlt={backdrop.alt}
+      />
 
-        {/* Paper Publication Header */}
-        <header className={cn("flex flex-col gap-6 pb-8", tokens.overrides["hairline-bottom"])}>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className={tokens.overrides["badge-code"]}>
-              {paper.category}
-            </span>
-            <span className={tokens.overrides["card-meta"]}>
-              Published {formatAuditTimestamp(paper.publishedAt)}
-            </span>
-            <span className={tokens.overrides["card-meta"]}>·</span>
-            <span className={tokens.overrides["card-meta"]}>
-              {paper.readingTimeMinutes} min study
-            </span>
-            {paper.doi ? (
-              <span className={tokens.overrides["badge-code"]}>
-                DOI: {paper.doi}
-              </span>
-            ) : null}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Text as="h1" variant="display-sm">
-              {paper.title}
-            </Text>
-            {paper.subtitle ? (
-              <p className={cn(tokens.typography["title-md"], tokens.overrides["text-muted"])}>
-                {paper.subtitle}
+      <Container className="py-10 sm:py-14 max-w-5xl flex flex-col gap-10">
+        {/* Metadata, PDF & Citation Actions */}
+        <Card surface="muted" className="p-6 flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className={tokens.overrides["card-meta"]}>Authors:</span>
+              {paper.authors.map((author) => (
+                <span key={author} className={tokens.overrides["count-strong"]}>
+                  {author}
+                </span>
+              ))}
+            </div>
+            <p className={tokens.overrides["card-meta"]}>
+              Affiliations: {paper.affiliations.join(" · ")}
+            </p>
+            {paper.publicationVenue ? (
+              <p className={tokens.overrides["card-meta"]}>
+                Venue: {paper.publicationVenue}
               </p>
             ) : null}
           </div>
 
-          {/* Authors & Institutional Affiliations */}
-          <div className="flex flex-col gap-2 pt-2">
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className={tokens.overrides["card-meta"]}>Authors:</span>
-              {paper.authors.map((author, aIdx) => (
-                <span key={author} className={tokens.overrides["count-strong"]}>
-                  {author}{aIdx < paper.authors.length - 1 ? "," : ""}
-                </span>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
-              <span className={tokens.overrides["card-meta"]}>Affiliations:</span>
-              <span>{paper.affiliations.join(" · ")}</span>
-            </div>
-            {paper.publicationVenue ? (
-              <div className="flex items-center gap-2 text-xs text-neutral-500">
-                <span className={tokens.overrides["card-meta"]}>Venue:</span>
-                <span>{paper.publicationVenue}</span>
-              </div>
-            ) : null}
-          </div>
-
-          {/* Action Row: Download PDF & Citation Copy */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div
+            className={cn(
+              "flex flex-wrap items-center gap-3 pt-4",
+              tokens.overrides["hairline-top"],
+            )}
+          >
             {paper.pdfUrl ? (
-              <Button variant="primary" asChild>
-                <a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer">
-                  <Icon icon={Download} />
+              <Button variant="primary" size="small" asChild>
+                <a
+                  href={paper.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon icon={DownloadIcon} />
                   Download Full PDF
                 </a>
               </Button>
@@ -224,25 +122,27 @@ export default async function ResearchDetailPage({ params }: PageProps) {
               <CopyButton
                 value={paper.citationBibtex}
                 label="Copy BibTeX Citation"
-                copiedLabel="Citation Copied ✓"
+                copiedLabel="Citation Copied"
               />
             ) : null}
           </div>
-        </header>
+        </Card>
 
-        {/* Abstract Box (Academic Paper Standard) */}
-        <section aria-label="Abstract" className={cn(tokens.overrides["admin-panel"], "p-6 sm:p-8 flex flex-col gap-3 border-2")}>
+        {/* Abstract & Keywords */}
+        <Card surface="outlined" className="p-6 sm:p-8 flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <Icon icon={FileText} />
-            <h2 className={cn(tokens.typography["title-md"], tokens.overrides["count-strong"])}>
-              ABSTRACT
-            </h2>
+            <Icon icon={FileIcon} />
+            <Text as="h2" variant="title-md">
+              Abstract
+            </Text>
           </div>
-          <p className={cn(tokens.typography["body-md"], "leading-relaxed text-neutral-800 dark:text-neutral-200")}>
-            {paper.abstract}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+          <p className={tokens.overrides["article-body"]}>{paper.abstract}</p>
+          <div
+            className={cn(
+              "flex flex-wrap items-center gap-2 pt-4",
+              tokens.overrides["hairline-top"],
+            )}
+          >
             <span className={tokens.overrides["card-meta"]}>Keywords:</span>
             {paper.keywords.map((kw) => (
               <span key={kw} className={tokens.overrides["tag-pill"]}>
@@ -250,72 +150,97 @@ export default async function ResearchDetailPage({ params }: PageProps) {
               </span>
             ))}
           </div>
-        </section>
+        </Card>
 
-        {/* Paper Body */}
-        <article className="flex flex-col gap-6 py-2">
-          {renderContent(paper.content)}
+        {/* Paper Content */}
+        <article className="py-2">
+          <RichMarkdown content={paper.content} />
         </article>
 
-        {/* Citation Box */}
+        {/* Citation Block */}
         {paper.citationBibtex ? (
-          <section aria-label="Citation" className={cn(tokens.overrides["admin-panel"], "p-6 flex flex-col gap-3")}>
-            <div className="flex items-center justify-between">
-              <span className={tokens.overrides["card-meta"]}>CITE THIS PAPER (BIBTEX)</span>
+          <Card surface="muted" className="p-6 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-4">
+              <span className={tokens.overrides["card-meta"]}>
+                CITE THIS STUDY (BIBTEX)
+              </span>
               <CopyButton
                 value={paper.citationBibtex}
                 label="Copy"
-                copiedLabel="Copied ✓"
+                copiedLabel="Copied"
               />
             </div>
-            <pre className={cn(tokens.overrides["code-pre"], "rounded-lg")}>
+            {/* tabIndex: the BibTeX scrolls sideways, so keyboard users need to
+                reach it (axe scrollable-region-focusable). */}
+            <pre
+              tabIndex={0}
+              aria-label="BibTeX citation"
+              className={tokens.overrides["code-pre"]}
+            >
               <code>{paper.citationBibtex}</code>
             </pre>
-          </section>
+          </Card>
         ) : null}
 
-        {/* Lead Researcher Bio */}
-        <div className={cn(tokens.overrides["admin-panel"], "p-6 sm:p-8 flex items-start gap-4")}>
-          <div className="size-12 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
-            CR
-          </div>
+        {/* Lead Investigator Card */}
+        <Card surface="outlined" className="p-6 flex items-start gap-4">
+          <div className={tokens.overrides["article-author-chip"]}>CR</div>
           <div className="flex flex-col gap-1">
-            <h3 className={cn(tokens.typography["title-md"], tokens.overrides["count-strong"])}>
-              Chea Rotha
-            </h3>
-            <p className={tokens.overrides["card-meta"]}>
-              Lead Investigator · B.Eng. Applied Mathematics and Statistics, Institute of Technology of Cambodia (ITC)
-            </p>
-            <p className={cn(tokens.typography["body-sm"], tokens.overrides["text-muted"], "pt-2 leading-relaxed")}>
-              Specialized in battery energy storage telemetry analytics, non-linear degradation physics, and hybrid macroeconomic econometric forecasting in Phnom Penh, Cambodia.
-            </p>
-          </div>
-        </div>
-
-        {/* Related Papers */}
-        {related.length ? (
-          <div className={cn("flex flex-col gap-6 pt-8", tokens.overrides["hairline-top"])}>
             <Text as="h3" variant="title-md">
-              Related Research Studies
+              Chea Rotha
             </Text>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <p className={tokens.overrides["card-meta"]}>
+              Lead Investigator · B.Eng. Applied Mathematics & Statistics,
+              Institute of Technology of Cambodia (ITC)
+            </p>
+            <Text variant="body-sm" tone="muted" className="pt-1">
+              Focused on utility-scale battery energy storage telemetry analytics,
+              LFP degradation modeling, and hybrid macroeconomic forecasting.
+            </Text>
+          </div>
+        </Card>
+
+        {/* Related Studies */}
+        {related.length > 0 ? (
+          <section
+            aria-label="Related Research Studies"
+            className={cn(
+              "flex flex-col gap-5 pt-8",
+              tokens.overrides["hairline-top"],
+            )}
+          >
+            <h2 className={tokens.overrides["sketch-section-eyebrow"]}>
+              Related Research Studies
+            </h2>
+            <div className={tokens.layout["feature-grid-2"]}>
               {related.map((rel) => (
-                <NextLink
+                <Card
                   key={rel.id}
-                  href={`/research/${rel.slug}`}
-                  className={cn(tokens.overrides["admin-panel"], tokens.overrides["button-secondary-hover"], "p-6 flex flex-col gap-3")}
+                  surface="outlined"
+                  className="p-6 flex flex-col gap-3"
                 >
-                  <span className={tokens.overrides["badge-code"]}>{rel.category}</span>
-                  <h4 className={cn(tokens.typography["body-md"], tokens.overrides["count-strong"])}>
-                    {rel.title}
-                  </h4>
-                  <p className={cn(tokens.typography["body-sm"], tokens.overrides["text-muted"], "line-clamp-2")}>
+                  <div>
+                    <Badge>{rel.category}</Badge>
+                  </div>
+                  <NextLink
+                    href={`/research/${rel.slug}`}
+                    className={tokens.overrides["link-hover"]}
+                  >
+                    <Text as="h3" variant="title-md">
+                      {rel.title}
+                    </Text>
+                  </NextLink>
+                  <Text
+                    variant="body-sm"
+                    tone="muted"
+                    className="line-clamp-2"
+                  >
                     {rel.abstract}
-                  </p>
-                </NextLink>
+                  </Text>
+                </Card>
               ))}
             </div>
-          </div>
+          </section>
         ) : null}
       </Container>
     </div>

@@ -49,3 +49,10 @@ next-env.d.ts
 /e2e/.auth/
 /temp_pdf_images/
 /.wrangler/
+
+# local design-system reference export
+Rotha Primer.zip
+/design-system/
+
+# local tutorial HTML extraction backups (live content is in PostgreSQL)
+/src/content/tutorials/

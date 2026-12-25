@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AlertIcon } from "@primer/octicons-react";
 
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
@@ -57,8 +58,11 @@ export function Field({
         </p>
       ) : null}
       {error ? (
-        <p id={ids.error} className={tokens.overrides["field-error"]}>
-          {error}
+        <p id={ids.error} className={cn("flex items-center gap-1", tokens.overrides["field-error"])}>
+          <span aria-hidden="true" className="inline-flex shrink-0">
+            <AlertIcon size={14} />
+          </span>
+          <span>{error}</span>
         </p>
       ) : null}
     </div>

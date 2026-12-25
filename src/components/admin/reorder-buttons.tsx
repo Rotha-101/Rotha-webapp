@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon } from "@primer/octicons-react";
 import { useState, useTransition } from "react";
 
 import { useToast } from "@/components/admin/toaster";
@@ -47,10 +47,10 @@ export function ReorderButtons({
   return (
     <span className="inline-flex items-center gap-1">
       <Button variant="icon" aria-label={`Move ${label} up`} disabled={isFirst || pending} onClick={() => move("up")}>
-        <Icon icon={ArrowUp} />
+        <Icon icon={ArrowUpIcon} />
       </Button>
       <Button variant="icon" aria-label={`Move ${label} down`} disabled={isLast || pending} onClick={() => move("down")}>
-        <Icon icon={ArrowDown} />
+        <Icon icon={ArrowDownIcon} />
       </Button>
       <span role="status" aria-live="polite" className="sr-only">
         {announcement}

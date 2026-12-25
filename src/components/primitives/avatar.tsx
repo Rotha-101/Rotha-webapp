@@ -33,7 +33,7 @@ export function Avatar({
         alt=""
         sizes={sizes}
         loading={loading}
-        className={cn("size-9 rounded-full object-cover", className)}
+        className={cn("size-8 rounded-full object-cover", className)}
       />
     );
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ThreeBarsIcon, XIcon } from "@primer/octicons-react";
 import { useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
@@ -54,7 +54,7 @@ export function MobileNav({
           className,
         )}
       >
-        <Icon icon={Menu} size="md" />
+        <Icon icon={ThreeBarsIcon} size="md" />
       </button>
 
       {/* showModal() supplies the focus trap, Escape, top-layer paint, inert
@@ -79,7 +79,7 @@ export function MobileNav({
           "starting:open:translate-x-full starting:open:opacity-0",
           "backdrop:opacity-0 backdrop:transition-opacity backdrop:duration-200",
           "open:backdrop:opacity-100 starting:open:backdrop:opacity-0",
-          tokens.overrides["band-canvas"],
+          "bg-canvas text-fg border-l border-line shadow-xl",
           tokens.overrides["sheet-backdrop"],
         )}
       >
@@ -100,9 +100,10 @@ export function MobileNav({
             <Link
               href={wordmark.href}
               variant="unstyled"
+              aria-label="Chea Rotha — Home"
               onClick={close}
               className={cn(
-                tokens.overrides["wordmark-pill"],
+                tokens.overrides["wordmark-avatar"],
                 tokens.overrides["focus-ring"],
               )}
             >
@@ -119,7 +120,7 @@ export function MobileNav({
                   tokens.overrides["focus-ring"],
                 )}
               >
-                <Icon icon={X} size="md" />
+                <Icon icon={XIcon} size="md" />
               </button>
             </form>
           </div>
@@ -168,18 +169,14 @@ export function MobileNav({
             )}
           >
             <div className="flex items-center justify-between py-1">
-              <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+              <span className="text-caption font-medium text-fg-muted">
                 <span className="lang-en">Language</span>
                 <span className="lang-km font-khmer">ភាសា</span>
               </span>
-              <LanguageSwitcher />
-            </div>
-            <div className="flex items-center justify-between py-1">
-              <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                <span className="lang-en">Theme</span>
-                <span className="lang-km font-khmer">ផ្ទៃពណ៌</span>
-              </span>
-              <ThemeToggle />
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher />
+                <ThemeToggle variant="admin" />
+              </div>
             </div>
             <a
               href={cv.href}

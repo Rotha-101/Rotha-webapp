@@ -13,7 +13,7 @@ export const HERO = {
   subhead:
     "Data Scientist and ML Engineer with an engineering degree in Applied Mathematics and Statistics from the Institute of Technology of Cambodia. Specialized in BESS time-series analysis, hybrid forecasting, and scalable machine learning models. Based in Phnom Penh.",
   primary: { label: "Get in touch", href: "#contact" },
-  secondary: { label: "See my work", href: "#work" },
+  secondary: { label: "See my work", href: "/projects" },
   location: "Toul Kork, Phnom Penh, Cambodia · ICT (UTC+7)",
   // Empty alt on purpose: the photo sits right beside the name in the <h1>,
   // and describing it would make a screen reader say the name twice.

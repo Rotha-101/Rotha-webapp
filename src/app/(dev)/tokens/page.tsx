@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -130,7 +130,7 @@ export default function TokensPage() {
               )}
               data-token="button-icon-touch"
             >
-              <ArrowRight className="size-5" />
+              <ArrowRightIcon className="size-5" />
             </button>
             <span className={overrides["skip-link"]} data-token="skip-link">
               skip-link

@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 // Path data: simple-icons, CC0-1.0. Trademark remains X Corp's; used nominatively.
-// Named BrandX because lucide-react exports X/XIcon for the close glyph.
+// Named BrandX so it does not collide with Octicons XIcon for the close glyph.
 export function BrandX(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

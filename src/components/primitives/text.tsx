@@ -50,15 +50,12 @@ type TextBase = {
   dateTime?: string;
 };
 
-// Two arms so the type system can ban one combination: caption text renders at
-// 12px, where the muted grey fails the contrast minimum, so the caption arm
-// simply does not offer tone="muted".
-export type TextProps =
-  | (TextBase & { variant?: Exclude<TextVariant, "caption">; tone?: TextTone })
-  | (TextBase & {
-      variant: "caption";
-      tone?: Exclude<TextTone, "muted">;
-    });
+// fg-muted passes 4.5:1 on every canvas in both light and dark themes, so all
+// variant + tone combinations meet contrast requirements.
+export type TextProps = TextBase & {
+  variant?: TextVariant;
+  tone?: TextTone;
+};
 
 const DEFAULT_ELEMENT = {
   "display-xl": "h1",

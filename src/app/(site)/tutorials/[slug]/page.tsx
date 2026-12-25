@@ -1,26 +1,38 @@
-import { ArrowLeft, ArrowRight, CheckCircle, ChevronRight } from "lucide-react";
+import { BookIcon, ClockIcon, WorkflowIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import NextLink from "next/link";
 
+import { RichMarkdown } from "@/components/data-display/rich-markdown";
+import { TokyoDetailHero } from "@/components/data-display/tokyo-detail-hero";
+import { BookContentEnhancer } from "@/components/islands/book-content-enhancer";
+import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
+import {
+  TutorialChapterActions,
+  TutorialChapterSidebar,
+  TutorialChapterStatusBadge,
+  type ProgressChapterItem,
+} from "@/components/islands/tutorial-chapter-progress";
 import { CodeBlock } from "@/components/primitives/code-block";
 import { Container } from "@/components/primitives/container";
-import { Button } from "@/components/primitives/button";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
-import { QuizIsland, type QuizQuestion } from "@/components/islands/quiz-island";
+import { JAPAN_TAB_BACKDROPS } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
-import { getTutorialWithCurriculum } from "@/lib/cms/admin-queries";
-import { cn } from "@/lib/cn";
+import {
+  getTutorialLessonContent,
+  getTutorialWithCurriculum,
+} from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
+import { getSiteData } from "@/lib/cms/public";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-  searchParams?: Promise<{ lesson?: string }>;
+  searchParams?: Promise<{ lesson?: string; chapter?: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const data = await getTutorialWithCurriculum(slug);
+  const data = await getTutorialWithCurriculum(slug, { publishedOnly: true });
   if (!data) return { title: "Tutorial Not Found" };
 
   return {
@@ -29,170 +41,243 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function TutorialReaderPage({ params, searchParams }: PageProps) {
+export default async function TutorialReaderPage({
+  params,
+  searchParams,
+}: PageProps) {
   const { slug } = await params;
   const resolvedParams = searchParams ? await searchParams : {};
-  const activeLessonSlug = resolvedParams.lesson || "";
+  const requestedSlug = resolvedParams.chapter || resolvedParams.lesson || "";
 
-  const data = await getTutorialWithCurriculum(slug);
+  const [data, siteData] = await Promise.all([
+    getTutorialWithCurriculum(slug, { publishedOnly: true }),
+    getSiteData(),
+  ]);
   if (!data) notFound();
 
   const { tutorial, chapters } = data;
+  const appearance = resolveAppearance(siteData.appearance);
+  const backdrop = {
+    src: appearance.pageBackdrops.tutorials,
+    alt: JAPAN_TAB_BACKDROPS.tutorials.alt,
+  };
 
-  // Flatten lessons for navigation
-  const allLessons = chapters.flatMap((c) => c.lessons);
-  const activeLesson =
-    allLessons.find((l) => l.slug === activeLessonSlug) || allLessons[0];
+  // Flatten chapters + lessons into an ordered reading sequence (100% from PostgreSQL)
+  const orderedEntries = chapters.flatMap((ch, chIdx) =>
+    ch.lessons.map((lesson) => ({
+      chapter: ch,
+      chapterIndex: chIdx,
+      lesson,
+      code: ch.code || String(chIdx + 1).padStart(2, "0"),
+    })),
+  );
 
-  const currentIndex = allLessons.findIndex((l) => l.id === activeLesson?.id);
-  const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : null;
-  const nextLesson =
-    currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null;
+  const isHtmlBook = orderedEntries.some((e) => e.lesson.contentFormat === "html");
+  const activeIndex =
+    orderedEntries.length > 0
+      ? Math.max(
+          0,
+          orderedEntries.findIndex((e) => e.lesson.slug === requestedSlug),
+        )
+      : 0;
+  const activeEntry = orderedEntries[activeIndex] ?? null;
+  const activeBody = activeEntry
+    ? await getTutorialLessonContent(activeEntry.lesson.id)
+    : null;
+
+  const prevEntry = activeIndex > 0 ? orderedEntries[activeIndex - 1] : null;
+  const nextEntry =
+    activeIndex < orderedEntries.length - 1
+      ? orderedEntries[activeIndex + 1]
+      : null;
+
+  const queryKey = isHtmlBook ? "chapter" : "lesson";
+  const sidebarItems: ProgressChapterItem[] = orderedEntries.map((entry, idx) => ({
+    slug: entry.lesson.slug,
+    code: isHtmlBook ? entry.code : String(idx + 1).padStart(2, "0"),
+    title: entry.lesson.title,
+    subtitle: isHtmlBook ? entry.lesson.titleKm ?? undefined : entry.chapter.title,
+    meta: isHtmlBook ? `${entry.lesson.readingMinutes}m` : undefined,
+    href: `/tutorials/${tutorial.slug}?${queryKey}=${entry.lesson.slug}`,
+  }));
+
+  const totalMinutes = orderedEntries.reduce(
+    (sum, item) => sum + (item.lesson.readingMinutes || 10),
+    0,
+  );
+  const coreChapterCount = orderedEntries.filter(
+    (e) => e.code !== "00" && e.code !== "11",
+  ).length;
+
+  const activeChapterLabel = activeEntry
+    ? isHtmlBook
+      ? activeEntry.code === "00"
+        ? "INTRODUCTION"
+        : activeEntry.code === "11"
+          ? "REFERENCES"
+          : `CHAPTER ${activeEntry.code} OF ${String(coreChapterCount || orderedEntries.length).padStart(2, "0")}`
+      : `LESSON ${String(activeIndex + 1).padStart(2, "0")} OF ${String(orderedEntries.length).padStart(2, "0")}`
+    : "";
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-8 flex flex-col gap-8">
-        {/* Top Breadcrumb & Title */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-4">
-          <NextLink
-            href="/tutorials"
-            className={cn(
-              "inline-flex items-center gap-2",
-              tokens.overrides["card-meta"],
-              tokens.overrides["link-hover"],
-            )}
-          >
-            <Icon icon={ArrowLeft} />
-            Back to Tutorials
-          </NextLink>
+      <TokyoDetailHero
+        backHref="/tutorials"
+        back="tutorials"
+        eyebrow={`${tutorial.category} · ${tutorial.difficulty.toUpperCase()}`}
+        title={tutorial.title}
+        summary={tutorial.description}
+        metaLine={
+          isHtmlBook
+            ? `${orderedEntries.length} Chapters · ~${totalMinutes} min · Bilingual Khmer & English`
+            : `${chapters.length} Chapters · ${orderedEntries.length} Interactive Lessons`
+        }
+        backdropSrc={backdrop.src}
+        backdropAlt={backdrop.alt}
+      />
 
-          <div className="flex items-center gap-2">
-            <span className={tokens.overrides["badge-code"]}>{tutorial.category}</span>
-            <span className="capitalize text-xs text-neutral-500">
-              Level: {tutorial.difficulty}
-            </span>
-          </div>
-        </div>
+      <Container className="py-10 sm:py-14">
+        <div className="tokyo-reader-grid">
+          <TutorialChapterSidebar
+            tutorialSlug={tutorial.slug}
+            tutorialTitle={tutorial.title}
+            activeSlug={activeEntry?.lesson.slug ?? ""}
+            items={sidebarItems}
+          />
 
-        {/* W3Schools Split View: Sidebar + Lesson Pane */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Chapters & Lessons Sidebar (4 cols) */}
-          <aside className="lg:col-span-4 sticky top-24 flex flex-col gap-4 rounded-xl border border-neutral-200 dark:border-neutral-800 p-5 bg-neutral-50/50 dark:bg-neutral-900/30">
-            <div className="flex flex-col gap-1 pb-3 border-b border-neutral-200 dark:border-neutral-800">
-              <span className={tokens.overrides["badge-code"]}>TUTORIAL CURRICULUM</span>
-              <h2 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
-                {tutorial.title}
-              </h2>
-            </div>
-
-            <nav aria-label="Lessons navigation" className="flex flex-col gap-5 max-h-96 overflow-y-auto pr-1">
-              {chapters.map((ch) => (
-                <div key={ch.id} className="flex flex-col gap-2">
-                  <span className={cn(tokens.overrides["card-meta"], tokens.overrides["count-strong"])}>
-                    {ch.title}
-                  </span>
-                  <ul role="list" className="flex flex-col gap-1 pl-2 border-l-2 border-neutral-200 dark:border-neutral-800">
-                    {ch.lessons.map((lesson) => {
-                      const isActive = lesson.id === activeLesson?.id;
-                      return (
-                        <li key={lesson.id}>
-                          <NextLink
-                            href={`/tutorials/${tutorial.slug}?lesson=${lesson.slug}`}
-                            className={cn(
-                              "flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors",
-                              isActive
-                                ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                                : tokens.overrides["button-secondary-hover"],
-                            )}
-                          >
-                            <span className="truncate">{lesson.title}</span>
-                            {isActive ? <Icon icon={ChevronRight} size="sm" /> : null}
-                          </NextLink>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-          </aside>
-
-          {/* Right Column: Active Lesson Workspace (8 cols) */}
-          <main className="lg:col-span-8 flex flex-col gap-6">
-            {activeLesson ? (
-              <div className="flex flex-col gap-6">
-                {/* Lesson Header */}
-                <div className="flex flex-col gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-4">
-                  <div className="flex items-center gap-2">
-                    <span className={tokens.overrides["badge-code"]}>
-                      LESSON {currentIndex + 1} OF {allLessons.length}
-                    </span>
-                    <span className={tokens.overrides["badge-success"]}>Interactive</span>
-                  </div>
-                  <Text as="h1" variant="display-sm">
-                    {activeLesson.title}
-                  </Text>
-                </div>
-
-                {/* Lesson Content Explanation */}
-                <div className="flex flex-col gap-4 text-neutral-800 dark:text-neutral-200 leading-relaxed text-base sm:text-lg">
-                  <p className="whitespace-pre-wrap">{activeLesson.content}</p>
-                </div>
-
-                {/* Live Code Snippet & Output */}
-                {activeLesson.codeSnippet ? (
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between">
-                      <span className={cn(tokens.typography["title-sm"], tokens.overrides["text-ink"])}>
-                        Example Code ({activeLesson.language}):
+          <article className="tokyo-reader-main">
+            {activeEntry && activeBody ? (
+              <>
+                <header className="tokyo-reader-chapter-head">
+                  <div className="tokyo-reader-chapter-meta-row">
+                    <div className="tokyo-reader-chapter-badges">
+                      <span className="tokyo-reader-pill-accent">
+                        {activeChapterLabel}
                       </span>
+                      <span className="tokyo-reader-pill-meta">
+                        <Icon icon={ClockIcon} size="sm" />
+                        {activeEntry.lesson.readingMinutes} min read
+                      </span>
+                      {activeEntry.lesson.svgCount > 0 ? (
+                        <span className="tokyo-reader-pill-meta">
+                          <Icon icon={BookIcon} size="sm" />
+                          {activeEntry.lesson.svgCount} diagrams
+                        </span>
+                      ) : null}
+                      {activeEntry.lesson.mermaidCount > 0 ? (
+                        <span className="tokyo-reader-pill-meta">
+                          <Icon icon={WorkflowIcon} size="sm" />
+                          {activeEntry.lesson.mermaidCount} flow
+                          {activeEntry.lesson.mermaidCount > 1 ? "s" : ""}
+                        </span>
+                      ) : null}
                     </div>
-                    <CodeBlock
-                      code={activeLesson.codeSnippet}
-                      language={activeLesson.language}
-                      title={`${activeLesson.title} Example`}
-                      expectedOutput={activeLesson.expectedOutput}
+                    <TutorialChapterStatusBadge
+                      tutorialSlug={tutorial.slug}
+                      chapterSlug={activeEntry.lesson.slug}
                     />
                   </div>
-                ) : null}
 
-                {/* Interactive Quiz / Knowledge Check */}
-                {activeLesson.quiz && Array.isArray(activeLesson.quiz) && activeLesson.quiz.length ? (
-                  <QuizIsland questions={activeLesson.quiz as QuizQuestion[]} />
-                ) : null}
+                  {activeEntry.chapter.kicker ? (
+                    <p className="tokyo-reader-kicker">
+                      {activeEntry.chapter.kicker}
+                    </p>
+                  ) : null}
 
-                {/* Bottom Pagination Controls: Previous & Next Lesson */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-neutral-200 dark:border-neutral-800 mt-6">
-                  {prevLesson ? (
-                    <Button variant="secondary" asChild>
-                      <NextLink href={`/tutorials/${tutorial.slug}?lesson=${prevLesson.slug}`}>
-                        <Icon icon={ArrowLeft} />
-                        Previous: {prevLesson.title}
-                      </NextLink>
-                    </Button>
-                  ) : <div />}
+                  <h2 className="tokyo-reader-chapter-title">
+                    {activeEntry.lesson.title}
+                  </h2>
 
-                  {nextLesson ? (
-                    <Button variant="primary" asChild>
-                      <NextLink href={`/tutorials/${tutorial.slug}?lesson=${nextLesson.slug}`}>
-                        Next: {nextLesson.title}
-                        <Icon icon={ArrowRight} />
-                      </NextLink>
-                    </Button>
+                  {activeEntry.lesson.outline &&
+                  activeEntry.lesson.outline.length > 0 ? (
+                    <nav
+                      aria-label="In this chapter"
+                      className="tokyo-reader-outline"
+                    >
+                      <span className="tokyo-reader-outline-label">
+                        On this page
+                      </span>
+                      <div className="tokyo-reader-outline-links">
+                        {activeEntry.lesson.outline.map((sec) => (
+                          <a
+                            key={sec.id}
+                            href={`#${sec.id}`}
+                            className="tokyo-reader-outline-link"
+                          >
+                            {sec.title}
+                          </a>
+                        ))}
+                      </div>
+                    </nav>
+                  ) : null}
+                </header>
+
+                <div className="tokyo-reader-surface flex flex-col gap-6">
+                  {activeBody.contentFormat === "html" ? (
+                    <BookContentEnhancer
+                      tutorialSlug={tutorial.slug}
+                      chapterSlug={activeEntry.lesson.slug}
+                      html={activeBody.content}
+                    />
                   ) : (
-                    <Button variant="primary" asChild>
-                      <NextLink href="/tutorials">
-                        <Icon icon={CheckCircle} />
-                        Complete Tutorial!
-                      </NextLink>
-                    </Button>
+                    <RichMarkdown content={activeBody.content} variant="sketch" />
                   )}
+
+                  {activeBody.codeSnippet ? (
+                    <div className="flex flex-col gap-2">
+                      <Text as="span" variant="title-sm">
+                        Example Code ({activeBody.language})
+                      </Text>
+                      <CodeBlock
+                        code={activeBody.codeSnippet}
+                        language={activeBody.language}
+                        title={`${activeEntry.lesson.title} Example`}
+                        expectedOutput={activeBody.expectedOutput}
+                        variant="sketch"
+                      />
+                    </div>
+                  ) : null}
+
+                  {activeBody.quiz &&
+                  Array.isArray(activeBody.quiz) &&
+                  activeBody.quiz.length ? (
+                    <QuizIsland questions={activeBody.quiz as QuizQuestion[]} />
+                  ) : null}
                 </div>
-              </div>
+
+                <TutorialChapterActions
+                  tutorialSlug={tutorial.slug}
+                  currentSlug={activeEntry.lesson.slug}
+                  totalCount={orderedEntries.length}
+                  prev={
+                    prevEntry
+                      ? {
+                          href: `/tutorials/${tutorial.slug}?${queryKey}=${prevEntry.lesson.slug}`,
+                          label: isHtmlBook
+                            ? `${prevEntry.code} ${prevEntry.lesson.title}`
+                            : prevEntry.lesson.title,
+                        }
+                      : null
+                  }
+                  next={
+                    nextEntry
+                      ? {
+                          href: `/tutorials/${tutorial.slug}?${queryKey}=${nextEntry.lesson.slug}`,
+                          label: isHtmlBook
+                            ? `${nextEntry.code} ${nextEntry.lesson.title}`
+                            : nextEntry.lesson.title,
+                          shortCode: nextEntry.code,
+                        }
+                      : null
+                  }
+                />
+              </>
             ) : (
-              <p className={tokens.overrides["card-meta"]}>No lessons found in this tutorial.</p>
+              <p className={tokens.overrides["card-meta"]}>
+                No published chapters found in this tutorial yet.
+              </p>
             )}
-          </main>
+          </article>
         </div>
       </Container>
     </div>

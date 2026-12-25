@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { SITE } from "@/content/site";
 import { getSiteData } from "@/lib/cms/public";
 
-import { fontDisplay, fontKhmer, fontMono, fontSans } from "./fonts";
+import { fontKhmer, fontTokyoDisplay } from "./fonts";
 import "./globals.css";
 
 // The shared document for both trees: the public site (app/(site)) and the
@@ -87,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} ${fontKhmer.variable} h-full antialiased`}
+      className={`${fontKhmer.variable} ${fontTokyoDisplay.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -97,7 +97,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-white dark:bg-black font-sans text-neutral-600 dark:text-neutral-400">
+      <body className="flex min-h-full flex-col bg-canvas font-sans text-fg">
         {children}
       </body>
     </html>

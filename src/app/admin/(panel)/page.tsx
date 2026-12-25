@@ -1,7 +1,7 @@
 import {
-  ExternalLink,
-  Plus,
-} from "lucide-react";
+  LinkExternalIcon,
+  PlusIcon,
+} from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
@@ -55,9 +55,9 @@ export default async function DashboardPage() {
             })}
           </span>
           <Button variant="secondary" asChild>
-            <NextLink href="/" target="_blank">
+            <NextLink href="/" target="_blank" rel="noopener noreferrer">
               Live site
-              <Icon icon={ExternalLink} />
+              <Icon icon={LinkExternalIcon} />
             </NextLink>
           </Button>
         </div>
@@ -159,37 +159,37 @@ export default async function DashboardPage() {
       {/* Row 2: Action Buttons Bar */}
       <section aria-label="Quick actions" className="flex flex-wrap items-center gap-2">
         <NextLink href="/admin/projects/new" className={tokens.overrides["quick-action-pill"]}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           New project
         </NextLink>
         <NextLink href="/admin/media" className={tokens.overrides["quick-action-pill"]}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           Upload media
         </NextLink>
         <NextLink href="/admin/experience/new" className={tokens.overrides["quick-action-pill"]}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           New role
         </NextLink>
         {can(user.role, "users:manage") ? (
           <NextLink href="/admin/users/new" className={tokens.overrides["quick-action-pill"]}>
-            <Icon icon={Plus} />
+            <Icon icon={PlusIcon} />
             New account
           </NextLink>
         ) : null}
         <NextLink href="/admin/tech/items/new" className={tokens.overrides["quick-action-pill"]}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           New tech item
         </NextLink>
         <NextLink href="/admin/testimonials/new" className={tokens.overrides["quick-action-pill"]}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           New testimonial
         </NextLink>
         <NextLink href="/admin/faq/new" className={tokens.overrides["quick-action-pill"]}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           New FAQ
         </NextLink>
         <NextLink href="/admin/trust/new" className={tokens.overrides["quick-action-pill"]}>
-          <Icon icon={Plus} />
+          <Icon icon={PlusIcon} />
           New client logo
         </NextLink>
       </section>
@@ -317,7 +317,7 @@ export default async function DashboardPage() {
           <Button variant="text-link" asChild>
             <NextLink href="/admin/audit">
               Full audit trail
-              <Icon icon={ExternalLink} />
+              <Icon icon={LinkExternalIcon} />
             </NextLink>
           </Button>
         </div>

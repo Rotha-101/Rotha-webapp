@@ -5,6 +5,7 @@ import { TextAreaField, TextField } from "@/components/admin/fields";
 import { StringListEditor } from "@/components/admin/list-editors";
 import { AccessDenied, PageHeader, Panel } from "@/components/admin/page-header";
 import { SubmitButton } from "@/components/admin/submit-button";
+import { Button } from "@/components/primitives/button";
 import { requirePagePermission } from "@/lib/auth/dal";
 import { getSettings } from "@/lib/cms/admin-queries";
 
@@ -42,6 +43,20 @@ export default async function SeoSettingsPage() {
           <SubmitButton>Save SEO settings</SubmitButton>
         </div>
       </ActionForm>
+
+      <Panel
+        title="Full CMS Backup Export"
+        id="backup"
+        description="Download all content tables (settings, services, projects, experience, articles, tutorials, news, resources, research, and media metadata) as JSON. Passwords, sessions, and login logs are never included."
+      >
+        <div>
+          <Button variant="secondary" asChild>
+            <a href="/api/v1/backup" download>
+              Export backup (JSON)
+            </a>
+          </Button>
+        </div>
+      </Panel>
     </>
   );
 }

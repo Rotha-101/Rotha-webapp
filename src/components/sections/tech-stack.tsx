@@ -20,9 +20,10 @@ export async function TechStack() {
   const leadSpansFullRow = tech.groups.length % 2 === 1;
 
   return (
-    <Section id="stack" surface="canvas" labelledBy={headingId("stack")}>
+    <Section id="stack" surface="night-alt" labelledBy={headingId("stack")}>
       <Container>
         <BandHeader
+          variant="tokyo"
           id="stack"
           eyebrow={<Trans en={tech.header.eyebrow} km={km.eyebrow} />}
           heading={<Trans en={tech.header.heading} km={km.heading} />}
@@ -35,7 +36,7 @@ export async function TechStack() {
 
         <ul
           role="list"
-          className={cn(tokens.layout["feature-grid-2"], "mt-16")}
+          className={cn(tokens.layout["feature-grid-2"], "mt-10 sm:mt-12")}
         >
           {tech.groups.map((group, index) => {
             const t = group.title.toLowerCase();
@@ -70,11 +71,36 @@ export async function TechStack() {
                   </Text>
                 </div>
 
-                <ul role="list" className="flex flex-wrap gap-x-6 gap-y-4">
-                  {group.items.map((item) => (
-                    <TechItem key={item.name} item={item} />
-                  ))}
-                </ul>
+                <div className={tokens.overrides["tech-marquee-viewport"]}>
+                  <div
+                    className={
+                      index % 2 === 1
+                        ? tokens.overrides["tech-marquee-track-reverse"]
+                        : tokens.overrides["tech-marquee-track"]
+                    }
+                  >
+                    <ul
+                      role="list"
+                      className={tokens.overrides["tech-marquee-group"]}
+                    >
+                      {group.items.map((item) => (
+                        <TechItem key={item.name} item={item} />
+                      ))}
+                    </ul>
+                    <ul
+                      role="list"
+                      aria-hidden="true"
+                      className={cn(
+                        tokens.overrides["tech-marquee-group"],
+                        tokens.overrides["tech-marquee-clone"],
+                      )}
+                    >
+                      {group.items.map((item) => (
+                        <TechItem key={`${item.name}-clone`} item={item} />
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </Card>
             );
           })}

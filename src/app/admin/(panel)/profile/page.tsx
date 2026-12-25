@@ -1,4 +1,4 @@
-import { TriangleAlert } from "lucide-react";
+import { AlertIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 
 import { ActionForm } from "@/components/admin/action-form";
@@ -95,7 +95,7 @@ export default async function ProfilePage() {
             />
             <TextField name="availability.label" label="Status text" defaultValue={profile.availability.label} max={60} required />
             <p className="flex gap-2">
-              <Icon icon={TriangleAlert} />
+              <Icon icon={AlertIcon} />
               <span>
                 The same message is also written by hand in the hero terminal&apos;s status line, the FAQ answer
                 &ldquo;Are you free, and how do we start?&rdquo;, the About closing line and the SEO descriptions.

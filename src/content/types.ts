@@ -59,7 +59,7 @@ export interface BandHeaderContent {
   readonly subhead?: string;
 }
 
-export type BrandIconName = "github" | "x";
+export type BrandIconName = "github" | "linkedin" | "threads" | "x";
 
 export interface SocialLink {
   readonly label: string;

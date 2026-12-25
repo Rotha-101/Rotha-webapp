@@ -1,36 +1,40 @@
 import {
-  BatteryCharging,
-  Brain,
-  Database,
-  PenTool,
-  Sun,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
+  CpuIcon,
+  DatabaseIcon,
+  GraphIcon,
+  PencilIcon,
+  SunIcon,
+  ZapIcon,
+  type Icon as PrimerIcon,
+} from "@primer/octicons-react";
 
 import type { CapabilityIconName } from "@/content/types";
 
 export type IconProps = {
-  icon: LucideIcon;
-  // sm is the inline/button size, md the card-header size. No className prop
-  // on purpose: if callers could pass classes the page would grow a third
-  // icon size. Colour still follows the text — the stroke is currentColor.
+  icon: PrimerIcon;
+  // sm is the 16px inline/button size, md the 24px card-header size. No className
+  // prop on purpose: if callers could pass classes the page would grow another
+  // icon size. Colour still follows the text via currentColor.
   size?: "sm" | "md";
 };
 
-const SIZE = { sm: "size-4", md: "size-5" } as const;
+const SIZE = { sm: "size-4", md: "size-6" } as const;
 
 export function Icon({ icon: Glyph, size = "sm" }: IconProps) {
-  return <Glyph aria-hidden="true" strokeWidth={1.5} className={SIZE[size]} />;
+  return (
+    <span aria-hidden="true" className="inline-flex shrink-0 items-center justify-center">
+      <Glyph className={SIZE[size]} />
+    </span>
+  );
 }
 
 // Content files store icon names as plain strings and never import component
 // code. This map is the one place a stored string becomes a component.
 export const CAPABILITY_ICONS = {
-  battery: BatteryCharging,
-  brain: Brain,
-  chart: TrendingUp,
-  database: Database,
-  sun: Sun,
-  "pen-tool": PenTool,
-} as const satisfies Record<CapabilityIconName, LucideIcon>;
+  battery: ZapIcon,
+  brain: CpuIcon,
+  chart: GraphIcon,
+  database: DatabaseIcon,
+  sun: SunIcon,
+  "pen-tool": PencilIcon,
+} as const satisfies Record<CapabilityIconName, PrimerIcon>;

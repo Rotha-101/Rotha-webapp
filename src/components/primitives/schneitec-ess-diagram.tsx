@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Activity, ChevronRight, Zap } from "lucide-react";
+import { ChevronRightIcon, PulseIcon, ZapIcon } from "@primer/octicons-react";
 
 import { cn } from "@/lib/cn";
 
@@ -128,12 +128,12 @@ export function SchneiTecEssDiagram() {
   const [activeOffice, setActiveOffice] = useState<string | null>(null);
 
   return (
-    <div className="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/90 shadow-sm overflow-hidden p-5 sm:p-7 transition-all">
+    <div className="w-full rounded-md border border-line bg-canvas text-fg overflow-hidden p-5 sm:p-7 transition-colors">
       {/* Top Briefing Header Bar */}
-      <div className="flex flex-col gap-3 pb-6 border-b border-neutral-100 dark:border-neutral-800/80 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 pb-6 border-b border-line-muted sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <Zap className="h-5 w-5" />
+            <ZapIcon className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -245,10 +245,10 @@ export function SchneiTecEssDiagram() {
       </div>
 
       {/* Bottom Synergy Loop Banner */}
-      <div className="mt-6 rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 p-4 transition-colors">
+      <div className="mt-6 rounded-md border border-line bg-canvas-subtle p-4 transition-colors">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 text-xs">
           <span className="font-bold shrink-0 text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-            <Activity className="h-4 w-4" />
+            <PulseIcon className="h-4 w-4" />
             Digital Synergy Loop:
           </span>
           <div className="flex flex-wrap items-center gap-1.5 text-neutral-600 dark:text-neutral-300 font-medium">
@@ -260,7 +260,7 @@ export function SchneiTecEssDiagram() {
             >
               OPS logs grid telemetry
             </span>
-            <ChevronRight className="h-3 w-3 text-neutral-400" />
+            <ChevronRightIcon className="h-3 w-3 text-neutral-400" />
             <span
               className={cn(
                 "rounded px-1.5 py-0.5 transition-colors",
@@ -269,7 +269,7 @@ export function SchneiTecEssDiagram() {
             >
               CMO clears technical incidents
             </span>
-            <ChevronRight className="h-3 w-3 text-neutral-400" />
+            <ChevronRightIcon className="h-3 w-3 text-neutral-400" />
             <span
               className={cn(
                 "rounded px-1.5 py-0.5 transition-colors",
@@ -278,7 +278,7 @@ export function SchneiTecEssDiagram() {
             >
               GAO supplies parts & logistics
             </span>
-            <ChevronRight className="h-3 w-3 text-neutral-400" />
+            <ChevronRightIcon className="h-3 w-3 text-neutral-400" />
             <span
               className={cn(
                 "rounded px-1.5 py-0.5 transition-colors",

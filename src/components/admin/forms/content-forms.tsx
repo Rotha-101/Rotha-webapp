@@ -1,5 +1,5 @@
 import { ActionForm } from "@/components/admin/action-form";
-import { SelectField, TextAreaField, TextField } from "@/components/admin/fields";
+import { CheckboxField, SelectField, TextAreaField, TextField } from "@/components/admin/fields";
 import { StringListEditor } from "@/components/admin/list-editors";
 import { MediaPicker } from "@/components/admin/media-picker";
 import { Panel } from "@/components/admin/page-header";
@@ -66,6 +66,16 @@ export function RoleForm({ action, role, media }: { action: FormAction; role?: E
           min={1}
           required
         />
+      </Panel>
+      <Panel title="Career Roadmap Card Details" id="role-roadmap" description="Displayed in the interactive Career Roadmap diagram on the homepage.">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <TextField name="organizationSubtitle" label="Organization Subtitle" defaultValue={role?.organizationSubtitle ?? ""} max={120} hint="e.g. Energy Storage Engineering · Phnom Penh" />
+          <TextField name="stageTag" label="Stage Tag" defaultValue={role?.stageTag ?? ""} max={120} hint="e.g. 03 • CURRENT & ACHIEVED • SchneiTec" />
+        </div>
+        <TextAreaField name="learned" label="What I Learned" defaultValue={role?.learned ?? ""} rows={3} max={400} />
+        <TextAreaField name="achieved" label="Key Achieved Outcome" defaultValue={role?.achieved ?? ""} rows={3} max={400} />
+        <StringListEditor name="tags" label="Skill Tags" itemLabel="Tag" defaultItems={role?.tags ?? []} addLabel="Add tag" />
+        <CheckboxField name="isActiveRole" label="Mark as Active Role (green pulse badge)" defaultChecked={role?.isActiveRole ?? false} />
       </Panel>
       <div>
         <SubmitButton>{role ? "Save role" : "Create role"}</SubmitButton>

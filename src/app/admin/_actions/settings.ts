@@ -6,6 +6,7 @@ import { defineAction } from "@/lib/cms/define-action";
 import {
   aboutHeaderSchema,
   aboutSchema,
+  appearanceSchema,
   ctaSchema,
   heroSchema,
   profileSchema,
@@ -86,5 +87,14 @@ export const updateTrustBar = defineAction({
   async run({ user, data }) {
     await settingsService.updateTrustBar(data, user.id);
     return "Trust bar saved. The site is updated.";
+  },
+});
+
+export const updateAppearance = defineAction({
+  permission: "content:write",
+  schema: appearanceSchema,
+  async run({ user, data }) {
+    await settingsService.updateAppearance(data, user.id);
+    return "Appearance, hero, backdrops & visibility saved. The site is updated.";
   },
 });

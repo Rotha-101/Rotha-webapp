@@ -1,206 +1,113 @@
-import Image from "next/image";
-import { MapPin } from "lucide-react";
-
-import { BrandGitHub } from "@/components/icons/brand/github";
-import { BrandX } from "@/components/icons/brand/x";
+import { HeroSlideshow } from "@/components/islands/hero-slideshow";
 import { headingId } from "@/components/primitives/band-header";
-import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
-import { Icon } from "@/components/primitives/icon";
-import { Link } from "@/components/primitives/link";
-import { Section } from "@/components/primitives/section";
-import { SocialList } from "@/components/primitives/social-list";
-import { Text } from "@/components/primitives/text";
 import { Trans } from "@/components/primitives/trans";
 import { TrustBar } from "@/components/sections/trust-bar";
+import { CAPABILITIES } from "@/content/capabilities";
 import { TRANSLATIONS } from "@/content/translations";
 import * as tokens from "@/design/tokens";
+import { listCapabilities } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
-const GLYPHS = {
-  github: BrandGitHub,
-  x: BrandX,
-} as const;
-
 export async function Hero() {
-  const { hero, site } = await getSiteData();
-  const socials = site.social.map((social) => ({
-    label: social.label,
-    href: social.href,
-    Glyph: GLYPHS[social.icon],
+  const [siteData, dbCaps] = await Promise.all([
+    getSiteData(),
+    listCapabilities(),
+  ]);
+  const { hero } = siteData;
+  const appearance = resolveAppearance(siteData.appearance);
+  const kmCapabilities = TRANSLATIONS.km.capabilities.items;
+  const visibleCaps = dbCaps.filter((c) => c.isVisible).slice(0, 3);
+  const teasers = visibleCaps.length
+    ? visibleCaps.map((c) => ({
+        id: c.id,
+        title: c.title,
+        titleKm: c.titleKm || c.title,
+        href: c.href || "#services",
+      }))
+    : CAPABILITIES.items.map((item) => ({
+        id: item.id,
+        title: item.title,
+        titleKm: kmCapabilities[item.id]?.title ?? item.title,
+        href: "#services",
+      }));
+
+  const slides = appearance.heroSlides.map((s) => ({
+    src: s.src,
+    alt: s.alt,
+    width: 1920,
+    height: 1080,
   }));
 
   return (
-    <Section id="hero" surface="canvas" labelledBy={headingId("hero")}>
-      <Container>
-        <div className={tokens.layout["hero-grid"]}>
-          {/* Column 1: Organic Morphing Photo Blob */}
-          <div
-            className={cn(
-              tokens.layout["hero-col-mockup"],
-              "order-2 lg:order-1 flex justify-center lg:justify-start items-center",
-            )}
-          >
-            <div className={tokens.overrides["hero-blob-wrap"]}>
-              <div
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-glow"]}
-              />
-              <div
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-1"]}
-              />
-              <div
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-2"]}
-              />
-              <div className={tokens.overrides["hero-blob-3"]}>
-                <Image
-                  src={hero.portrait.src}
-                  alt={hero.portrait.alt || "Chea Rotha"}
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 288px, 384px"
-                  className={tokens.overrides["hero-blob-image"]}
-                />
-              </div>
-              <span
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-dot"]}
-              />
-              <span
-                aria-hidden="true"
-                className={tokens.overrides["hero-blob-dot-float"]}
-              />
-            </div>
-          </div>
+    <section
+      id="hero"
+      aria-labelledby={headingId("hero")}
+      className={tokens.overrides["tokyo-hero"]}
+    >
+      <HeroSlideshow slides={slides} />
 
-          {/* Column 2: Editorial Typography & Content */}
-          <div
-            className={cn(
-              tokens.layout["hero-col-content"],
-              "order-1 lg:order-2 flex flex-col items-start",
-            )}
-          >
-            <div className={tokens.overrides["hero-eyebrow"]}>
-              <span
-                aria-hidden="true"
-                className={tokens.overrides["hero-eyebrow-line"]}
-              />
-              <Trans
-                en="CORE_IDENTIFIER"
-                km={TRANSLATIONS.km.hero.eyebrow}
-              />
-            </div>
+      <Container className={tokens.overrides["tokyo-hero-content"]}>
+        <div className={tokens.overrides["tokyo-hero-main"]}>
+          <p className={tokens.overrides["tokyo-hero-eyebrow"]}>
+            <Trans en={hero.eyebrow} km={TRANSLATIONS.km.hero.eyebrow} />
+          </p>
 
-            <h1
-              id={headingId("hero")}
-              className={tokens.overrides["hero-headline"]}
-            >
-              <span className={tokens.overrides["hero-name-solid"]}>
-                CHEA
-              </span>
-              <span className={tokens.overrides["hero-name-outline"]}>
-                ROTHA
-              </span>
-            </h1>
+          <h1 id={headingId("hero")} className={tokens.overrides["tokyo-hero-title"]}>
+            <Trans
+              en={
+                <>
+                  <span className={tokens.overrides["tokyo-hero-title-line"]}>
+                    {appearance.heroFirstNameEn}
+                  </span>{" "}
+                  <span className={tokens.overrides["tokyo-hero-title-line"]}>
+                    {appearance.heroLastNameEn}
+                  </span>
+                </>
+              }
+              km={
+                <>
+                  <span className={tokens.overrides["tokyo-hero-title-line"]}>
+                    {appearance.heroFirstNameKm}
+                  </span>{" "}
+                  <span className={tokens.overrides["tokyo-hero-title-line"]}>
+                    {appearance.heroLastNameKm}
+                  </span>
+                </>
+              }
+            />
+          </h1>
+        </div>
 
-            <div className={tokens.overrides["hero-title-badge"]}>
-              <span
-                aria-hidden="true"
-                className={tokens.overrides["hero-title-dot"]}
-              />
-              <h2>
-                <Trans
-                  en="Data Scientist & Machine Learning Engineer"
-                  km={TRANSLATIONS.km.hero.terminal.statusValue}
-                />
-              </h2>
-            </div>
-
-            <Text
-              variant="body-md"
-              className={cn(
-                tokens.overrides["hero-subhead"],
-                "mt-4 max-w-2xl text-pretty",
-              )}
-            >
-              <Trans
-                en={hero.subhead}
-                km={TRANSLATIONS.km.hero.subhead}
-              />
-            </Text>
-
-            <div className="flex flex-wrap items-center gap-4 mt-8">
-              <Button variant="primary" asChild>
-                <Link href={hero.secondary.href} variant="unstyled">
-                  <Trans
-                    en="Initialize Projects"
-                    km={TRANSLATIONS.km.hero.secondary}
-                  />
-                </Link>
-              </Button>
-              <Button variant="secondary" asChild>
-                <Link href={hero.primary.href} variant="unstyled">
-                  <Trans
-                    en="Establish Uplink"
-                    km={TRANSLATIONS.km.hero.primary}
-                  />
-                </Link>
-              </Button>
-            </div>
-
-            <div className="flex flex-col gap-2 mt-6">
-              <p className="flex items-center gap-2">
-                <Icon icon={MapPin} />
-                <Text as="span" variant="body-sm">
-                  <Trans
-                    en={hero.location}
-                    km={TRANSLATIONS.km.hero.location}
-                  />
-                </Text>
-              </p>
-              <p className="flex items-center gap-2 ml-1">
-                <span className="relative flex size-2 shrink-0">
-                  {site.availability.available ? (
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        tokens.overrides["availability-dot"],
-                        "absolute inset-0 opacity-75 motion-safe:animate-ping",
-                      )}
-                    />
-                  ) : null}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      site.availability.available
-                        ? tokens.overrides["availability-dot"]
-                        : tokens.overrides["availability-dot-muted"],
-                      "relative",
-                    )}
-                  />
-                </span>
-                <Text as="span" variant="body-sm">
-                  <Trans
-                    en={site.availability.label}
-                    km={TRANSLATIONS.km.hero.availability}
-                  />
-                </Text>
-              </p>
-            </div>
-
-            {socials.length > 0 ? (
-              <div className="mt-4">
-                <SocialList items={socials} />
-              </div>
-            ) : null}
+        <div className={tokens.overrides["tokyo-teasers-wrap"]}>
+          <ul role="list" className={tokens.overrides["tokyo-teasers"]}>
+            {teasers.map((item) => (
+              <li key={item.id} className={tokens.overrides["tokyo-teaser"]}>
+                <p className={tokens.overrides["tokyo-teaser-body"]}>
+                  <Trans en={item.title} km={item.titleKm} />
+                </p>
+                <a
+                  href={item.href}
+                  className={cn(
+                    tokens.overrides["tokyo-more-link"],
+                    tokens.overrides["focus-ring-inline"],
+                  )}
+                >
+                  <Trans en="Learn more" km="ស្វែងយល់បន្ថែម" />
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div aria-hidden="true" className={tokens.overrides["tokyo-rule"]}>
+            <span className={tokens.overrides["tokyo-rule-accent"]} />
           </div>
         </div>
       </Container>
 
       <TrustBar />
-    </Section>
+    </section>
   );
 }

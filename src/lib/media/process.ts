@@ -194,3 +194,35 @@ export async function processImage(input: Buffer): Promise<ProcessedImage> {
 export function mediaKey(ext: string, now = new Date()): string {
   return `media/${now.getUTCFullYear()}/${randomUUID()}.${ext}`;
 }
+
+export const MAX_PDF_BYTES = 4 * 1024 * 1024;
+
+/** Detects a genuine PDF header (`%PDF-`) from magic bytes. */
+export function sniffPdf(buf: Buffer): boolean {
+  return (
+    buf.length >= 5 &&
+    buf[0] === 0x25 && // %
+    buf[1] === 0x50 && // P
+    buf[2] === 0x44 && // D
+    buf[3] === 0x46 && // F
+    buf[4] === 0x2d // -
+  );
+}
+
+/** Validates an uploaded PDF document (CV / whitepaper). */
+export function validatePdf(input: Buffer): Buffer {
+  if (input.length === 0) throw new MediaValidationError("The file is empty.");
+  if (input.length > MAX_PDF_BYTES) {
+    throw new MediaValidationError("PDF documents are limited to 4 MB.");
+  }
+  if (!sniffPdf(input)) {
+    throw new MediaValidationError(
+      "Unsupported file. Upload a valid PDF document.",
+    );
+  }
+  return input;
+}
+
+export function documentKey(ext: string, now = new Date()): string {
+  return `documents/${now.getUTCFullYear()}/${randomUUID()}.${ext}`;
+}

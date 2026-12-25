@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 
 import { defineAction } from "@/lib/cms/define-action";
 import { researchPaperSchema } from "@/lib/cms/schemas";
+import { byIdAndVersion, updateVersioned } from "@/lib/cms/sortable";
 import { idOnlySchema, withVersion } from "@/lib/cms/versioning";
 import { getDb } from "@/lib/db";
 import { researchPapers } from "@/lib/db/schema";
@@ -40,20 +41,27 @@ export const updateResearchPaper = defineAction({
   permission: "content:write",
   schema: withVersion(researchPaperSchema),
   async run({ user, data }) {
-    const id = data.id;
-    const fields = { ...data };
-    delete (fields as Record<string, unknown>).id;
-    delete (fields as Record<string, unknown>).updatedAt;
+    const { id, updatedAt, ...fields } = data;
     const db = getDb();
 
-    await db
-      .update(researchPapers)
-      .set({
-        ...fields,
-        updatedAt: new Date(),
-        updatedBy: user.id,
-      })
-      .where(eq(researchPapers.id, id));
+    await updateVersioned(() =>
+      db
+        .update(researchPapers)
+        .set({
+          ...fields,
+          updatedAt: new Date(),
+          updatedBy: user.id,
+        })
+        .where(
+          byIdAndVersion(
+            researchPapers.id,
+            researchPapers.updatedAt,
+            id,
+            updatedAt,
+          ),
+        )
+        .returning(),
+    );
 
     await logAuditEvent({
       user,

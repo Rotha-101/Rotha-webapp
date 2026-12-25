@@ -22,6 +22,7 @@ import type {
   ProfileSettings,
   SectionHeadersSettings,
   SeoSettings,
+  SiteAppearanceSettings,
   TrustBarSettings,
 } from "@/lib/cms/settings-types";
 
@@ -143,6 +144,7 @@ export const siteSettings = pgTable(
     sectionHeaders: jsonb("section_headers")
       .$type<SectionHeadersSettings>()
       .notNull(),
+    appearance: jsonb("appearance").$type<SiteAppearanceSettings>(),
     heroPortraitMediaId: mediaRef("hero_portrait_media_id").notNull(),
     aboutPhotoMediaId: mediaRef("about_photo_media_id").notNull(),
     createdAt: createdAt(),
@@ -193,6 +195,12 @@ export const experienceRoles = pgTable(
     startMonth: text("start_month").notNull(),
     endMonth: text("end_month").notNull(),
     bullets: text("bullets").array().notNull(),
+    organizationSubtitle: text("organization_subtitle"),
+    stageTag: text("stage_tag"),
+    learned: text("learned"),
+    achieved: text("achieved"),
+    tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
+    isActiveRole: boolean("is_active_role").notNull().default(false),
     sortOrder: sortOrder(),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
@@ -379,7 +387,7 @@ export const techNews = pgTable(
   ],
 );
 
-// 4. Interactive Tutorials (W3Schools inspired)
+// 4. Interactive Tutorials (W3Schools / Handbook style)
 export const tutorials = pgTable(
   "tutorials",
   {
@@ -389,6 +397,8 @@ export const tutorials = pgTable(
     description: text("description").notNull(),
     category: text("category").notNull(),
     icon: text("icon").notNull().default("code"),
+    coverMediaId: mediaRef("cover_media_id"),
+    coverUrl: text("cover_url"),
     difficulty: difficultyLevel("difficulty").notNull().default("beginner"),
     status: contentStatus("status").notNull().default("published"),
     sortOrder: sortOrder(),
@@ -406,7 +416,10 @@ export const tutorialChapters = pgTable(
     tutorialId: uuid("tutorial_id")
       .notNull()
       .references(() => tutorials.id, { onDelete: "cascade" }),
+    code: text("code"),
     title: text("title").notNull(),
+    titleKm: text("title_km"),
+    kicker: text("kicker"),
     description: text("description"),
     sortOrder: sortOrder(),
     createdAt: createdAt(),
@@ -424,8 +437,17 @@ export const tutorialLessons = pgTable(
       .notNull()
       .references(() => tutorialChapters.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
+    titleKm: text("title_km"),
     slug: text("slug").notNull(),
     content: text("content").notNull(),
+    contentFormat: text("content_format").notNull().default("markdown"),
+    readingMinutes: integer("reading_minutes").notNull().default(10),
+    svgCount: integer("svg_count").notNull().default(0),
+    mermaidCount: integer("mermaid_count").notNull().default(0),
+    outline: jsonb("outline")
+      .$type<{ id: string; title: string }[]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
     codeSnippet: text("code_snippet"),
     language: text("language").notNull().default("python"),
     expectedOutput: text("expected_output"),
@@ -447,6 +469,23 @@ export const tutorialLessons = pgTable(
     uniqueIndex("tutorial_lessons_chapter_slug_idx").on(t.chapterId, t.slug),
   ],
 );
+
+// 10. Services / Capabilities (feeds #services and Hero teasers)
+export const capabilities = pgTable("capabilities", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  titleKm: text("title_km"),
+  body: text("body").notNull(),
+  bodyKm: text("body_km"),
+  icon: text("icon").notNull().default("layers"),
+  href: text("href").notNull().default("#services"),
+  isVisible: boolean("is_visible").notNull().default(true),
+  sortOrder: sortOrder(),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+  updatedBy: updatedBy(),
+});
 
 // 5. Short Courses / Mini LMS
 export const courses = pgTable(
@@ -665,4 +704,5 @@ export type LearningResourceRow = typeof learningResources.$inferSelect;
 export type NewsletterSubscriberRow = typeof newsletterSubscribers.$inferSelect;
 export type CommentRow = typeof comments.$inferSelect;
 export type ResearchPaperRow = typeof researchPapers.$inferSelect;
+export type CapabilityRow = typeof capabilities.$inferSelect;
 export type Role = (typeof userRole.enumValues)[number];

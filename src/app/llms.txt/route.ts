@@ -1,3 +1,10 @@
+import {
+  listArticles,
+  listCapabilities,
+  listResearchPapers,
+  listTechNews,
+  listTutorials,
+} from "@/lib/cms/admin-queries";
 import { getSiteData } from "@/lib/cms/public";
 import { buildLlmsTxt } from "@/lib/llms";
 import { getNow } from "@/lib/now";
@@ -11,8 +18,19 @@ export const revalidate = 86400;
 // next.config.ts sends X-Content-Type-Options: nosniff on every path, so the
 // Content-Type must be explicit or browsers download instead of display.
 export async function GET(): Promise<Response> {
-  const data = await getSiteData();
-  return new Response(buildLlmsTxt(data, getNow()), {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  });
+  const [data, allCaps, articles, tutorials, news, research] = await Promise.all([
+    getSiteData(),
+    listCapabilities(),
+    listArticles({ status: "published" }),
+    listTutorials({ status: "published" }),
+    listTechNews({ status: "published" }),
+    listResearchPapers({ status: "published" }),
+  ]);
+  const capabilities = allCaps.filter((c) => c.isVisible);
+  return new Response(
+    buildLlmsTxt(data, getNow(), { capabilities, articles, tutorials, news, research }),
+    {
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    },
+  );
 }

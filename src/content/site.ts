@@ -55,6 +55,16 @@ export const SITE = {
   availability: { available: true, label: "Open to Data Science & ML roles" },
   social: [
     { label: "GitHub", href: "https://github.com/Rotha-101", icon: "github" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/chea-rotha-44268b2a5/",
+      icon: "linkedin",
+    },
+    {
+      label: "Threads",
+      href: "https://www.threads.com/@___ishida_ito___",
+      icon: "threads",
+    },
     { label: "X", href: "https://x.com/Rotha_TTT", icon: "x" },
   ],
   skipLinkLabel: "Skip to main content",

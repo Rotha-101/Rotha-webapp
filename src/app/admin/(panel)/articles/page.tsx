@@ -1,4 +1,4 @@
-import { Plus, Search } from "lucide-react";
+import { PlusIcon, SearchIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -47,12 +47,17 @@ export default async function AdminArticlesPage({ searchParams }: PageProps) {
         title="Knowledge Hub Articles"
         description="Technical articles, research whitepapers, and engineering guides with code blocks and reading metrics."
         actions={
-          <Button variant="primary" asChild>
-            <NextLink href="/admin/articles/new">
-              <Icon icon={Plus} />
-              New article
-            </NextLink>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" asChild>
+              <NextLink href="/admin/articles/categories">Categories</NextLink>
+            </Button>
+            <Button variant="primary" asChild>
+              <NextLink href="/admin/articles/new">
+                <Icon icon={PlusIcon} />
+                New article
+              </NextLink>
+            </Button>
+          </div>
         }
       />
 
@@ -61,7 +66,7 @@ export default async function AdminArticlesPage({ searchParams }: PageProps) {
         <form method="GET" className="flex flex-wrap items-center gap-4">
           <div className="relative flex-1 min-w-64">
             <span className={cn("pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3", tokens.overrides["card-meta"])}>
-              <Icon icon={Search} />
+              <Icon icon={SearchIcon} />
             </span>
             <input
               type="search"
@@ -87,7 +92,7 @@ export default async function AdminArticlesPage({ searchParams }: PageProps) {
           {articles.map((a) => (
             <ListRow
               key={a.id}
-              href={`/articles/${a.slug}`}
+              href={`/admin/articles/${a.id}`}
               title={a.title}
               meta={
                 <span className="flex flex-wrap items-center gap-2">
@@ -115,11 +120,16 @@ export default async function AdminArticlesPage({ searchParams }: PageProps) {
                 </div>
               }
               actions={
-                <Button variant="secondary" asChild>
-                  <NextLink href={`/articles/${a.slug}`} target="_blank">
-                    Read article
-                  </NextLink>
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/admin/articles/${a.id}`}>Edit</NextLink>
+                  </Button>
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/articles/${a.slug}`} target="_blank" rel="noopener noreferrer">
+                      View
+                    </NextLink>
+                  </Button>
+                </div>
               }
             />
           ))}

@@ -1,4 +1,4 @@
-import { Plus, Search } from "lucide-react";
+import { PlusIcon, SearchIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -48,7 +48,7 @@ export default async function AdminNewsPage({ searchParams }: PageProps) {
         actions={
           <Button variant="primary" asChild>
             <NextLink href="/admin/news/new">
-              <Icon icon={Plus} />
+              <Icon icon={PlusIcon} />
               New news item
             </NextLink>
           </Button>
@@ -59,7 +59,7 @@ export default async function AdminNewsPage({ searchParams }: PageProps) {
         <form method="GET" className="flex flex-wrap items-center gap-4">
           <div className="relative flex-1 min-w-64">
             <span className={cn("pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3", tokens.overrides["card-meta"])}>
-              <Icon icon={Search} />
+              <Icon icon={SearchIcon} />
             </span>
             <input
               type="search"
@@ -85,7 +85,7 @@ export default async function AdminNewsPage({ searchParams }: PageProps) {
           {news.map((n) => (
             <ListRow
               key={n.id}
-              href={`/news/${n.slug}`}
+              href={`/admin/news/${n.id}`}
               title={n.title}
               meta={
                 <span className="flex flex-wrap items-center gap-2">
@@ -101,16 +101,27 @@ export default async function AdminNewsPage({ searchParams }: PageProps) {
                 </span>
               }
               badges={
-                <span className={tokens.overrides["badge-success"]}>
+                <span
+                  className={
+                    n.status === "published"
+                      ? tokens.overrides["badge-success"]
+                      : tokens.overrides["badge-warning"]
+                  }
+                >
                   {n.status}
                 </span>
               }
               actions={
-                <Button variant="secondary" asChild>
-                  <NextLink href={`/news/${n.slug}`} target="_blank">
-                    Read news
-                  </NextLink>
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/admin/news/${n.id}`}>Edit</NextLink>
+                  </Button>
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/news/${n.slug}`} target="_blank" rel="noopener noreferrer">
+                      View
+                    </NextLink>
+                  </Button>
+                </div>
               }
             />
           ))}

@@ -1,203 +1,127 @@
 ---
-version: "1.0"
-name: chearotha.dev
+version: "2.0"
+name: Rotha Primer (chearotha.dev)
 target: Tailwind CSS v4
-description: The as-built design system of chearotha.dev — a single-page portfolio on a white canvas with near-black actions, Bricolage Grotesque display type, an emerald-only accent, and exactly two dark surfaces (hero terminal, footer). Every value is a stock Tailwind v4 class; the executable copy is src/design/tokens.ts, and the typography/components key sets below are machine-checked against it by scripts/check-tokens.mjs.
+description: The Rotha Primer design system for chearotha.dev — crisp 1px bordered boxes, layered neutral canvases (light + dark parity via CSS custom properties in src/design/primer.css), a system-font stack (+ Kantumruy Pro for Khmer), one green primary action per view, blue links and focus outlines, and a 4px grid with a 6px standard radius. The executable copy is src/design/tokens.ts, and the typography/components key sets below are machine-checked against it by scripts/check-tokens.mjs.
 
 colors:
-  primary: neutral-900
-  primary-hover: neutral-800
-  primary-press: neutral-700
-  ink: neutral-900
-  body: gray-700
-  muted: gray-500
-  hairline: gray-200
-  hairline-strong: gray-300
-  canvas: white
-  surface-soft: gray-50
-  surface-card: neutral-100
-  surface-dark: neutral-950
-  surface-dark-elevated: neutral-900
-  disabled-surface: gray-200
-  disabled-text: gray-500
-  on-primary: white
-  on-dark: white
-  on-dark-soft: zinc-400
-  on-dark-hover: zinc-100
-  accent: emerald-500
-  accent-on-dark: emerald-400
-  dot-muted: gray-400
-  avatar-orange: orange-400
-  avatar-pink: pink-500
-  avatar-violet: violet-600
-  avatar-emerald: emerald-400
-  danger: red-700
-  danger-hover: red-800
+  canvas: bg-canvas
+  canvas-subtle: bg-canvas-subtle
+  canvas-inset: bg-canvas-inset
+  overlay: bg-overlay
+  ink: fg-default
+  muted: fg-muted
+  subtle: fg-subtle
+  on-emphasis: fg-on-emphasis
+  hairline: border-default
+  hairline-muted: border-muted
+  hairline-strong: border-emphasis
+  accent: accent-fg
+  accent-emphasis: accent-emphasis
+  primary: btn-primary-bg
+  success: success-fg
+  attention: attention-fg
+  danger: danger-fg
+  done: done-fg
 
 typography:
-  display-xl: "font-sans text-5xl lg:text-6xl font-bold leading-none tracking-tight"
-  display-lg: "font-sans text-4xl lg:text-5xl font-bold leading-none tracking-tight"
-  display-md: "font-sans text-3xl lg:text-4xl font-semibold leading-tight tracking-tight"
-  display-sm: "font-sans text-2xl lg:text-3xl font-semibold leading-tight tracking-tight"
-  title-lg: "text-xl lg:text-2xl font-semibold leading-snug tracking-tight"
-  title-md: "text-lg font-semibold leading-snug tracking-tight"
-  title-sm: "text-base font-medium leading-snug"
-  body-md: "text-base font-normal leading-relaxed"
-  body-sm: "text-sm font-normal leading-normal"
-  caption: "text-xs font-medium leading-snug"
-  code: "font-mono text-sm font-normal leading-normal"
-  button: "text-sm font-medium leading-none"
-  nav-link: "text-sm font-medium leading-none"
+  display-xl: "font-sans text-title-lg sm:text-display font-semibold"
+  display-lg: "font-sans text-title-lg sm:text-display font-semibold"
+  display-md: "font-sans text-title-lg font-semibold"
+  display-sm: "font-sans text-title-md font-semibold"
+  title-lg: "text-title-md font-semibold"
+  title-md: "text-title-card font-semibold"
+  title-sm: "text-title-sm font-semibold"
+  body-md: "text-body"
+  body-sm: "text-body"
+  caption: "text-caption font-medium"
+  code: "font-mono text-xs leading-5"
+  button: "text-body font-medium"
+  nav-link: "text-body font-medium"
 
 rounded:
-  focus-inline: rounded-sm
-  inline: rounded-md
-  control: rounded-md
-  card: rounded-xl
-  frame: rounded-xl
-  pill: rounded-full
-  avatar: rounded-full
+  sm: radius-sm (3px)
+  md: radius-md (6px default)
+  lg: radius-lg (12px dialogs/media)
+  pill: radius-full
 
 spacing:
-  band: 24
+  band: 16
   band-compact: 12
-  cta-card: 12
-  card-lg: 8
-  card-sm: 6
+  card: 4
   gutter: 6
   footer-gap: 10
 
 components:
-  button-primary: "bg-coral-500 text-white hover:bg-coral-600 text-sm font-semibold leading-none px-5 py-2.5 rounded-full transition-colors cursor-pointer shadow-xs"
-  button-secondary: "bg-zinc-100 dark:bg-white/5 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 hover:border-coral-500 hover:text-coral-500 text-sm font-medium leading-none px-5 py-2.5 rounded-full transition-all cursor-pointer"
-  button-icon-circular: "bg-zinc-100 dark:bg-white/5 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 hover:border-coral-500 hover:text-coral-500 size-9 rounded-full transition-colors flex items-center justify-center"
-  button-text-link: "bg-transparent text-zinc-900 hover:text-coral-500 dark:text-zinc-100 dark:hover:text-coral-400 text-sm font-medium leading-none transition-colors"
-  text-link: "bg-transparent text-zinc-900 hover:text-coral-500 dark:text-zinc-100 dark:hover:text-coral-400 text-sm font-normal leading-normal transition-colors"
-  top-nav: "bg-white/80 dark:bg-obsidian-900/80 backdrop-blur-2xl text-zinc-900 dark:text-white border-b border-zinc-200/50 dark:border-white/10 text-sm font-medium leading-snug h-16"
-  nav-pill-group: "bg-zinc-100/80 dark:bg-white/5 text-zinc-900 dark:text-white text-xs font-mono font-bold uppercase tracking-wider p-1 border border-zinc-200/80 dark:border-white/10 rounded-full"
-  feature-card: "bg-zinc-100/60 dark:bg-white/[0.03] text-zinc-900 dark:text-white border border-zinc-200/60 dark:border-white/10 rounded-2xl p-6 transition-all hover:border-coral-500/50"
-  feature-icon-card: "bg-zinc-100/80 dark:bg-white/[0.04] text-zinc-900 dark:text-white border border-zinc-200/80 dark:border-white/10 rounded-2xl p-6 transition-all hover:border-coral-500/50"
-  category-tab: "bg-transparent text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white text-xs font-mono font-bold uppercase tracking-wider px-4 py-2 rounded-full transition-colors"
-  avatar-circle: "bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/10 size-9 rounded-full font-medium flex items-center justify-center"
-  badge-pill: "bg-coral-500/10 text-coral-500 border border-coral-500/30 rounded-full px-3 py-1 text-xs font-mono font-bold uppercase tracking-widest"
-  footer: "bg-zinc-100 dark:bg-obsidian-950 text-zinc-600 dark:text-zinc-400 border-t border-zinc-200 dark:border-white/10 text-sm font-normal leading-normal py-16"
+  button-primary: "h-8 px-3 rounded-md border border-btn-primary-border bg-btn-primary text-fg-on-emphasis text-sm font-medium shadow-xs hover:bg-btn-primary-hover active:bg-btn-primary-active transition-colors cursor-pointer"
+  button-secondary: "h-8 px-3 rounded-md border border-btn-border bg-btn text-fg text-sm font-medium shadow-xs hover:bg-btn-hover active:bg-btn-active transition-colors cursor-pointer"
+  button-icon-circular: "size-8 rounded-md border border-btn-border bg-btn text-fg-muted hover:bg-btn-hover hover:text-fg flex items-center justify-center transition-colors cursor-pointer"
+  button-text-link: "bg-transparent text-accent hover:underline underline-offset-2 text-sm font-medium transition-colors cursor-pointer"
+  text-link: "bg-transparent text-accent hover:underline underline-offset-2 text-sm font-normal transition-colors"
+  top-nav: "bg-header text-fg border-b border-line text-sm h-16"
+  nav-pill-group: "flex gap-1"
+  feature-card: "bg-canvas text-fg border border-line rounded-lg p-5 transition-all duration-200 hover:border-line-strong"
+  feature-icon-card: "bg-canvas text-fg border border-line rounded-lg p-5 hover:border-line-strong hover:shadow-sm transition-all duration-200"
+  category-tab: "h-8 px-2 rounded-md text-sm text-fg hover:bg-hover transition-colors"
+  avatar-circle: "bg-canvas-subtle text-fg border border-line size-8 rounded-full font-semibold text-sm flex items-center justify-center"
+  badge-pill: "inline-flex items-center h-6 px-2.5 rounded-full border border-line bg-canvas-subtle text-caption font-medium text-fg-muted"
+  footer: "bg-canvas-subtle text-fg-muted border-t border-line text-sm py-10"
 ---
 
 ## Overview
 
-chearotha.dev is one page: nine in-page bands composed in fixed order in `src/app/(site)/page.tsx`, a sticky white header above them, and a dark footer that closes the scroll. The system is near-monochrome — near-black actions and ink on a white canvas, grey support text, light-grey cards — with **emerald as the only accent** (availability signals and the terminal's status lines). Display type is **Bricolage Grotesque** at `font-bold`; everything else is **Geist**; the hero terminal and browser-frame chrome are **Geist Mono**.
-
-The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. Exactly **two dark surfaces** exist — the footer and the hero terminal card — plus the transient mobile-menu backdrop. Both dark surfaces are deliberate, scarce signals; adding a third needs a reason as strong as theirs.
-
-This file is the spec; the executable copy is `src/design/tokens.ts`. The `typography:` and `components:` maps in the front matter are mirrored key-for-key against that file by `scripts/check-tokens.mjs`, which fails `npm run verify` on any added, missing or renamed key. The rationale comments inside `tokens.ts` (contrast measurements, calibration notes) are part of this spec, not decoration.
+chearotha.dev is built on **Rotha Primer**: white or dark neutral surfaces separated by 1px `border-default` hairlines, a system-font stack (plus `Kantumruy Pro` for Khmer), **one green primary CTA per view**, blue for links and focus outlines, and a 4px grid with a 6px default radius. Light and dark themes share semantic CSS custom properties in `src/design/primer.css`, mapped into Tailwind v4 `@theme inline` tokens in `src/app/globals.css`.
 
 ## Colour
 
-Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `border-`. The system deliberately mixes two grey families: text uses the cool-tinted `gray-*` scale (`gray-700` body, `gray-500` muted) while surfaces use the pure `neutral-*` scale (`neutral-100` cards, `neutral-900` actions, `neutral-950` dark surfaces). The faint blue cast of body text against pure-grey surfaces is part of the look — don't collapse the families.
+Tokens are semantic and themed (`:root` light first, `.dark` / `[data-theme="dark"]` second). Components reference semantic Tailwind utilities (`bg-canvas`, `text-fg-muted`, `border-line`, `bg-btn-primary`, etc.) rather than literal colours or `dark:` twins.
 
 ### Roles
 
-- **Action ladder** — `neutral-900` rest, `neutral-800` hover, `neutral-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
-- **Ink / body / muted** — `neutral-900` headlines, `gray-700` running text, `gray-500` secondary text (usage rules below).
-- **Surfaces** — `white` canvas, `gray-50` soft bands and the nav pill group, `neutral-100` grey cards, `neutral-950` the two dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
-- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border and the browser-frame dots; `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
-- **Accent** — `emerald-500` on light (availability dot), `emerald-400` on dark (terminal status/glyphs). Nothing else is allowed to carry accent colour; the action layer stays monochrome.
-- **Avatar tones** — `orange-400`, `pink-500`, `violet-600`, `emerald-400` initial-chip fills, the only place pastels appear.
-- **Danger (admin only)** — `red-700` for error text, invalid-field borders and the destructive confirm button, `red-800` its hover. Measured on `white`: `red-700` text **6.5:1**, and `white` on `red-700` **6.5:1** — AA at any size. The public page never renders red. Errors are never colour alone: they come with text, `aria-invalid` and `aria-describedby`.
+- **Canvas** — `bg-canvas`, `bg-canvas-subtle` (headers, table heads, alternating bands), `bg-canvas-inset` (code, terminal, admin canvas), `bg-overlay` (dialogs, menus, toasts).
+- **Text** — `fg-default`, `fg-muted`, `fg-subtle` (placeholders and disabled labels only), `fg-on-emphasis`.
+- **Lines** — `border-default` (1px everywhere), `border-muted` (inner Box dividers), `border-emphasis` (hover borders and checkbox rims).
+- **Accent** — `accent-fg` and `accent-emphasis` (links, focus ring `focus-outline`, current-page underline, checked controls, info Flash).
+- **Status** — `success-*`, `attention-*`, `danger-*`, `done-*` (`-fg`, `-emphasis`, `-muted`, `-subtle`). Never colour alone: errors pair text with Octicons, `aria-invalid`, and `aria-describedby`.
+- **Buttons** — `btn-primary-*` (green CTA, one per view), `btn-*` (default controls), `btn-danger-*` (destructive actions).
 
-### Measured contrast rules (hard rules, not guidance)
+### Measured contrast rules (Rotha Primer)
 
-`gray-500` is the tightest tone in the system and carries three bans, all from measurement:
+Every token pair meets WCAG 2.1 AA (4.5:1+ normal text, 3:1+ UI borders/rings) against `bg-canvas` unless noted; the legacy `gray-500` bans are obsolete because `fg-muted` passes on every surface in both themes:
 
-1. **White surfaces only.** `gray-500` measures 4.83:1 on `white` (passes WCAG AA's 4.5:1 with almost no margin) but **4.43:1 on `neutral-100` — fail**. On grey cards, meta text takes `gray-700` (9.45:1 there) instead. `card-meta` is therefore a white-surface key.
-2. **Never below `text-sm`.** At 12px, 4.84:1 is the difference between readable and strained — `caption-muted` and `trust-caption` use `gray-700` (10.3:1 on white). The `Text` primitive makes `caption` + `tone="muted"` a compile error.
-3. **Never on dark surfaces.** On `neutral-950`, `gray-500` measures **4.1:1 — fail**. Muted tones inside the terminal or footer come from `zinc-400`.
-
-On `neutral-950`, measured: `zinc-400` **7.5:1** (AA and AAA at any size), `white` **19.8:1**, `emerald-400` **11.4:1**, `emerald-500` only 8.0:1 — which is why the accent steps from 500 (light surfaces) to 400 (dark) for margin at `text-sm`.
-
-Avatar tone foregrounds are chosen by measurement, not taste. Dark ink beats white on three of four: `orange-400` 7.54:1 (white 2.38), `pink-500` 5.00:1 (white 3.58), `emerald-400` 9.25:1 (white 1.94). On `violet-500` neither ink (4.07) nor white (4.40) reaches AA, so the fill itself is `violet-600`, where white measures **5.89:1** — the one place the palette moved a step for legibility.
+- **Light:** `fg-default` **15.8:1** · `fg-muted` **6.1:1** (**5.7:1** on `bg-canvas-subtle`) · `accent-fg` **5.2:1** · `danger-fg` **5.2:1** · `fg-on-emphasis` on `btn-primary-bg` **4.5:1** · non-text `border-emphasis` **3.5:1** · `focus-outline` **5.2:1**.
+- **Dark:** `fg-default` **17.4:1** · `fg-muted` **6.5:1** (**5.9:1** on `bg-canvas-subtle`) · `accent-fg` **6.1:1** · `danger-fg` **5.7:1** · `fg-on-emphasis` on `btn-primary-bg` **4.6:1** · non-text `border-emphasis` **3.6:1** · `focus-outline` **4.1:1**.
+- **Status pairs:** every status `-fg` (`success-fg`, `attention-fg`, `danger-fg`, `done-fg`) on its own `-subtle` fill passes 4.5:1+ in both themes.
 
 ## Typography
 
-### Faces
-
-| Role | Face | Loader | Notes |
-|---|---|---|---|
-| `font-display` | **Bricolage Grotesque** | `next/font/google`, variable `--font-bricolage`, axis `opsz` 12–96 | Optical sizing lets one file render correctly at 60px and 30px with no per-size hacks |
-| `font-sans` | **Geist** | `next/font/google`, variable `--font-geist` | Body default on `<body>` |
-| `font-mono` | **Geist Mono** | `next/font/google`, variable `--font-geist-mono`, `preload: false` | Terminal + browser-frame URL; not preloaded to keep mobile to two font fetches |
-
-Loaders live in `src/app/fonts.ts`; `globals.css` maps them with `@theme inline`. The `inline` keyword is required — plain `@theme` emits a var-to-var indirection that resolves to nothing once the font classes move off `<html>`. Geist and Geist Mono share a cap height of 0.710em and x-height of 0.530em exactly, so inline `<code>` sits on the same optical line as body text with no size compensation.
-
-### Display weight is `font-bold` — never `font-semibold`, never heavier
-
-Bricolage's cap height is 0.660em — at identical `font-size` its capitals render ~7–9% smaller than the humanist sans faces this layout was scaled around, so weight 600 reads measurably lighter than intended. 700 restores the presence; 800 tips into bombast; **`font-black` is banned outright** — Bricolage's `wght` axis stops at 800, so 900 produces synthetic (fake) bolding. One weight across all four display sizes. When in doubt about emphasis: bigger before bolder.
-
-### Tracking is size-conditional
-
-| Size | Tracking |
-|---|---|
-| `display-xl` / `display-lg` / `display-md` (60/48/36px) | `tracking-tight` |
-| `display-sm` (30px) | `tracking-normal` |
-
-At 30px the `opsz` axis has already widened the fitting and opened the counters; layering −0.025em on top undoes that compensation. At 36px and above the axis tightens the drawing, so negative tracking reinforces it. `tracking-tighter` is banned at every size.
+- **Sans:** `-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"`.
+- **Mono:** `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`.
+- **Khmer:** `"Kantumruy Pro"` (`next/font/google`, `preload: false`), applied under `html[lang="km"]`.
+- **Weights & case:** `600` (`font-semibold`) is the heaviest weight; sentence case is used across headings, labels, and badges.
 
 ### The ladder
 
-The 13 `typography` tokens in the front matter are the complete type system. Sizes: 60 · 48 · 36 · 30 · 24 · 18 · 16 · 14 · 12. Tailwind's `text-*` classes carry their own default line-height, so every token writes `leading-*` after `text-*` — keep that order when editing values. The boundary is strict: display headlines are always `font-display`; body, buttons, nav and captions are always `font-sans`; never blur it.
-
-Components consume `typographyResponsive`, not `typography` — same 13 keys (a hard gate in `check-tokens.mjs`), but the four display sizes carry their mobile-to-desktop steps inside the class string, so **no call site ever writes a breakpoint prefix for type size**:
-
-| Token | Responsive string |
-|---|---|
-| `display-xl` | `font-display text-3xl md:text-5xl lg:text-6xl font-bold leading-none tracking-tight` |
-| `display-lg` | `font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-none tracking-tight` |
-| `display-md` | `font-display text-2xl md:text-4xl font-bold leading-tight tracking-tight` |
-| `display-sm` | `font-display text-2xl md:text-3xl font-bold leading-tight tracking-normal` |
+The 13 `typography` tokens in the front matter are the complete type system, driven by named `@theme` font sizes in `globals.css` (`display` 40/48, `title-lg` 32/40, `title-md` 20/28, `title-sm` 16/24, `body` 14/20, `caption` 12/16).
 
 ## Layout & band rhythm
 
-- **Container:** `max-w-7xl` (1280px) with `px-4 sm:px-6 lg:px-8`, via the `container` override. 7xl was chosen over 6xl so the hero terminal and project cards render larger; inner text caps (`max-w-xl`–`max-w-4xl`) keep line lengths readable.
-- **Base unit:** Tailwind's 4px. Steps in use: 1 · 1.5 · 2 · 3 · 4 · 6 · 8 · 10 · 12 · 16 · 24.
-- **Band padding:** `py-24` (`band-padding`); `py-12` (`band-padding-compact`) where a band needs to sit tighter.
-
-### Band order and surfaces
-
-| # | Band | id | Surface |
-|---|---|---|---|
-| — | Header | — | white, sticky, `h-16` |
-| 1 | Hero (+ trust bar) | `hero` | canvas |
-| 2 | Services | `services` | soft |
-| 3 | Work | `work` | canvas |
-| 4 | About | `about` | soft |
-| 5 | Stack | `stack` | canvas |
-| 6 | Experience | `experience` | soft |
-| 7 | Testimonials | `testimonials` | canvas |
-| 8 | FAQ | `faq` | soft |
-| 9 | Contact | `contact` | canvas |
-| — | Footer | — | dark (`neutral-950`) |
-
-**Rule: never two consecutive bands with the same surface colour.** The strict canvas/soft alternation is the page's pacing, and the dark footer is its full stop. This is why the trust bar renders *inside* the hero band (separated by a `hairline-top`) rather than as its own band — a second consecutive canvas band would break the rhythm.
+- **Container:** `max-w-7xl` (1280px) with `px-4 sm:px-6`.
+- **4px grid:** `space-4` · `space-8` · `space-12` · `space-16` · `space-20` · `space-24` · `space-32` · `space-40` · `space-48` · `space-64`.
+- **Band padding:** `py-12 sm:py-16` (`band-padding`); `py-8 sm:py-12` (`band-padding-compact`). Alternating `bg-canvas` and `bg-canvas-subtle` bands keep consecutive bands visually distinct.
 
 ### The six layout tokens
 
-Only the responsive collapses this spec names are tokenised, in the `layout` export: `hero-grid` (12-col, 7/5 split via `hero-col-content` / `hero-col-mockup`), `feature-grid-3` (1 → 2 → 3 columns), `feature-grid-2` (1 → 2), `footer-grid` (1 → 2 → 4). Every other grid, flex and gap utility is hand-written in section files on purpose — layout beyond these six is **outside the token contract**, and a future change to the band grid system will require section edits.
+Only the responsive collapses this spec names are tokenised in `layout`: `hero-grid`, `hero-col-content`, `hero-col-mockup`, `feature-grid-3`, `feature-grid-2`, and `footer-grid`.
 
 ## Radius & elevation
 
-| Role | Class | Use |
-|---|---|---|
-| Focus inline | `rounded-sm` | Default radius on `focus-ring-inline` so inline-link outlines aren't hard rectangles |
-| Inline | `rounded-md` | Browser-frame URL pill |
-| Control | `rounded-lg` | Buttons, browser frame, FAQ summary outline (`control-radius`) |
-| Card | `rounded-xl` | All cards |
-| Frame | `rounded-2xl` | Terminal frame, about-photo frame |
-| Pill / avatar | `rounded-full` | Nav pill group, badges, avatars, dots, icon buttons |
+- **`radius-sm` (3px):** checkboxes, inline code, inline focus outlines.
+- **`radius-md` (6px default):** buttons, inputs, Boxes, Flash, menus, browser/table frames (`rounded-md`).
+- **`radius-lg` (12px):** Dialogs and large media frames (`rounded-lg`).
+- **`radius-full`:** status Labels, CounterLabels, avatars.
 
-Elevation is nearly flat: hairline borders on white cards, no shadow on grey cards, and a single `shadow-md` on the terminal frame. Never go above `shadow-md`; no neumorphism, no glassmorphism. Two structural rules:
-
-- **A card is either grey with no border, or white with a `gray-200` border — never a grey surface with a border on top.**
-- **Dark surfaces are borderless.** On near-black, contrast does the elevation work and a border reads as a seam; separation inside them comes from `white/10` hairlines.
+Flat by default: cards at rest carry a 1px `border-default` border and no shadow. Hover lift on public project cards uses at most `shadow-sm`; floating menus/toasts use `shadow-md`; dialogs use `shadow-lg`; full-screen sheets use `shadow-overlay`. In dark mode floating shadows pair with a 1px `border-default` ring.
 
 ## Components
 

@@ -6,6 +6,7 @@ import type { z } from "zod";
 import { assertMedia } from "@/lib/cms/media-service";
 import type {
   aboutSchema,
+  appearanceSchema,
   ctaSchema,
   heroSchema,
   profileSchema,
@@ -79,6 +80,18 @@ export class SettingsService {
     const [row] = await getDb()
       .update(siteSettings)
       .set({ trustBar: data, ...stamp(userId) })
+      .where(ROW)
+      .returning();
+    return row;
+  }
+
+  async updateAppearance(
+    data: z.infer<typeof appearanceSchema>,
+    userId: string,
+  ): Promise<SiteSettingsRow> {
+    const [row] = await getDb()
+      .update(siteSettings)
+      .set({ appearance: data, ...stamp(userId) })
       .where(ROW)
       .returning();
     return row;

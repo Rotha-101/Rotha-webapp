@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDownIcon } from "@primer/octicons-react";
 
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
@@ -46,8 +46,9 @@ export function FaqItem({ item, groupName }: FaqItemProps) {
           text cursor. control-radius rounds the focus outline to match. */}
       <summary
         className={cn(
-          "flex cursor-pointer list-none items-center justify-between gap-4 px-1 py-5",
+          "flex cursor-pointer list-none items-center justify-between gap-4 px-2 py-4",
           tokens.overrides["control-radius"],
+          tokens.overrides["admin-nav-link-hover"],
           tokens.overrides["focus-ring"],
         )}
       >
@@ -59,7 +60,7 @@ export function FaqItem({ item, groupName }: FaqItemProps) {
         </Text>
         {/* Wrapper span carries the rotation because Icon exposes no className. */}
         <span className="inline-flex shrink-0 transition-transform duration-200 group-open:rotate-180">
-          <Icon icon={ChevronDown} />
+          <Icon icon={ChevronDownIcon} />
         </span>
       </summary>
       {/* Padding, never margin: the answer sits inside the clipped, animated

@@ -1,4 +1,4 @@
-import { Plus, Search } from "lucide-react";
+import { PlusIcon, SearchIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -47,7 +47,7 @@ export default async function AdminResourcesPage({ searchParams }: PageProps) {
         actions={
           <Button variant="primary" asChild>
             <NextLink href="/admin/resources/new">
-              <Icon icon={Plus} />
+              <Icon icon={PlusIcon} />
               New resource
             </NextLink>
           </Button>
@@ -58,7 +58,7 @@ export default async function AdminResourcesPage({ searchParams }: PageProps) {
         <form method="GET" className="flex flex-wrap items-center gap-4">
           <div className="relative flex-1 min-w-64">
             <span className={cn("pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3", tokens.overrides["card-meta"])}>
-              <Icon icon={Search} />
+              <Icon icon={SearchIcon} />
             </span>
             <input
               type="search"
@@ -84,7 +84,7 @@ export default async function AdminResourcesPage({ searchParams }: PageProps) {
           {resources.map((r) => (
             <ListRow
               key={r.id}
-              href={r.url}
+              href={`/admin/resources/${r.id}`}
               title={r.title}
               meta={
                 <span className="flex flex-wrap items-center gap-2">
@@ -99,11 +99,16 @@ export default async function AdminResourcesPage({ searchParams }: PageProps) {
                 </span>
               }
               actions={
-                <Button variant="secondary" asChild>
-                  <a href={r.url} target="_blank" rel="noopener noreferrer">
-                    Visit resource
-                  </a>
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="secondary" asChild>
+                    <NextLink href={`/admin/resources/${r.id}`}>Edit</NextLink>
+                  </Button>
+                  <Button variant="secondary" asChild>
+                    <a href={r.url} target="_blank" rel="noopener noreferrer">
+                      Visit
+                    </a>
+                  </Button>
+                </div>
               }
             />
           ))}

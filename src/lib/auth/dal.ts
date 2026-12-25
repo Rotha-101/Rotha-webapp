@@ -7,6 +7,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
+import { isValidSessionTokenFormat } from "@/lib/api/rate-limit";
 import { can, type Permission, type Role } from "@/lib/auth/permissions";
 import { getDb } from "@/lib/db";
 import { loginAttempts, sessions, users } from "@/lib/db/schema";
@@ -47,7 +48,7 @@ const cookieOptions = (expires: Date) => ({
 
 /** Resolves an active user session by its raw bearer token or cookie value. */
 export async function getUserByToken(token: string): Promise<SessionUser | null> {
-  if (!token) return null;
+  if (!token || !isValidSessionTokenFormat(token)) return null;
 
   const [row] = await getDb()
     .select({
@@ -100,7 +101,11 @@ export async function requestMeta() {
   return {
     // First hop of x-forwarded-for is the client on Vercel; fall back for
     // local development where there is no proxy in front.
-    ip: h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "local",
+    ip: (
+      h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      h.get("x-real-ip")?.trim() ||
+      "local"
+    ).slice(0, 64),
     userAgent: h.get("user-agent")?.slice(0, 300) ?? null,
   };
 }

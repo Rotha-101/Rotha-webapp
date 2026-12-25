@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, HelpCircle, XCircle } from "lucide-react";
+import { CheckCircleIcon, QuestionIcon, XCircleIcon } from "@primer/octicons-react";
 import { useState } from "react";
 
 import { Button } from "@/components/primitives/button";
@@ -47,7 +47,7 @@ export function QuizIsland({ questions }: { questions: QuizQuestion[] }) {
   return (
     <div className="my-8 flex flex-col gap-6">
       <div className="flex items-center gap-2">
-        <Icon icon={HelpCircle} />
+        <Icon icon={QuestionIcon} />
         <h3 className={cn(tokens.typography["title-md"], tokens.overrides["text-ink"])}>
           Knowledge Check & Self-Assessment
         </h3>
@@ -84,18 +84,18 @@ export function QuizIsland({ questions }: { questions: QuizQuestion[] }) {
                       type="button"
                       onClick={() => handleSelect(qIdx, optIdx)}
                       className={cn(
-                        "flex items-center justify-between rounded-lg border border-neutral-200 dark:border-neutral-800 p-3.5 text-left text-sm transition-all",
+                        "flex items-center justify-between rounded-md border border-line p-3.5 text-left text-sm transition-colors",
                         optStyle,
                       )}
                     >
                       <span>{opt}</span>
                       {isAnswered && optIdx === q.answerIndex ? (
-                        <span className="text-emerald-500">
-                          <Icon icon={CheckCircle2} />
+                        <span className="text-success">
+                          <Icon icon={CheckCircleIcon} />
                         </span>
                       ) : isAnswered && optIdx === selected && !isCorrect ? (
-                        <span className="text-red-500">
-                          <Icon icon={XCircle} />
+                        <span className="text-danger">
+                          <Icon icon={XCircleIcon} />
                         </span>
                       ) : null}
                     </button>
@@ -122,10 +122,10 @@ export function QuizIsland({ questions }: { questions: QuizQuestion[] }) {
               {isAnswered ? (
                 <div
                   className={cn(
-                    "mt-3 rounded-lg p-4 text-xs sm:text-sm leading-relaxed",
+                    "mt-3 rounded-md p-4 text-caption sm:text-sm leading-relaxed border",
                     isCorrect
-                      ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800"
-                      : "bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200 border border-amber-200 dark:border-amber-800",
+                      ? "bg-success-subtle text-fg border-success-muted"
+                      : "bg-attention-subtle text-fg border-attention-muted",
                   )}
                 >
                   <p className="font-semibold">{isCorrect ? "Correct!" : "Not quite."}</p>

@@ -1,4 +1,4 @@
-import { Pencil, Plus } from "lucide-react";
+import { PencilIcon, PlusIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -39,7 +39,7 @@ export default async function TechPage() {
         actions={
           <Button variant="primary" asChild>
             <NextLink href="/admin/tech/groups/new">
-              <Icon icon={Plus} />
+              <Icon icon={PlusIcon} />
               New group
             </NextLink>
           </Button>
@@ -69,7 +69,7 @@ export default async function TechPage() {
                 />
                 <Button variant="secondary" asChild>
                   <NextLink href={`/admin/tech/groups/${group.id}`} aria-label={`Edit group ${group.title}`}>
-                    <Icon icon={Pencil} />
+                    <Icon icon={PencilIcon} />
                     Edit
                   </NextLink>
                 </Button>
@@ -129,7 +129,7 @@ export default async function TechPage() {
             <div>
               <Button variant="secondary" asChild>
                 <NextLink href={`/admin/tech/items/new?group=${group.id}`}>
-                  <Icon icon={Plus} />
+                  <Icon icon={PlusIcon} />
                   Add to {group.title}
                 </NextLink>
               </Button>

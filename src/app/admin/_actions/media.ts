@@ -4,12 +4,28 @@ import { eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { unusedMediaIds } from "@/lib/cms/admin-queries";
+import { resolveAppearance } from "@/lib/cms/appearance";
 import { ActionError, defineAction } from "@/lib/cms/define-action";
 import { deleteStoredObject, storeFile } from "@/lib/cms/media-service";
 import { mediaAltSchema } from "@/lib/cms/schemas";
 import { getDb } from "@/lib/db";
-import { media, projects, siteSettings, testimonials } from "@/lib/db/schema";
-import { isRaster } from "@/lib/media/process";
+import {
+  articles,
+  media,
+  projects,
+  researchPapers,
+  siteSettings,
+  techNews,
+  testimonials,
+  tutorials,
+} from "@/lib/db/schema";
+import {
+  documentKey,
+  isRaster,
+  MediaValidationError,
+  validatePdf,
+} from "@/lib/media/process";
+import { getStorage } from "@/lib/media/storage";
 import { mediaService } from "@/lib/services/media.service";
 
 const idSchema = z.object({ id: z.uuid({ error: "Missing image id." }) });
@@ -52,12 +68,24 @@ export const updateMediaAlt = defineAction({
 /** Slots that render with a blur placeholder or as a photo: never SVG. */
 async function usedAsPhoto(id: string): Promise<boolean> {
   const db = getDb();
-  const [s, p, t] = await Promise.all([
+  const [s, p, t, art, tut, news, rp] = await Promise.all([
     db.select({ hero: siteSettings.heroPortraitMediaId, about: siteSettings.aboutPhotoMediaId }).from(siteSettings),
     db.select({ id: projects.id }).from(projects).where(eq(projects.screenshotMediaId, id)),
     db.select({ id: testimonials.id }).from(testimonials).where(eq(testimonials.avatarMediaId, id)),
+    db.select({ id: articles.id }).from(articles).where(eq(articles.coverMediaId, id)),
+    db.select({ id: tutorials.id }).from(tutorials).where(eq(tutorials.coverMediaId, id)),
+    db.select({ id: techNews.id }).from(techNews).where(eq(techNews.coverMediaId, id)),
+    db.select({ id: researchPapers.id }).from(researchPapers).where(eq(researchPapers.coverMediaId, id)),
   ]);
-  return s.some((x) => x.hero === id || x.about === id) || p.length > 0 || t.length > 0;
+  return (
+    s.some((x) => x.hero === id || x.about === id) ||
+    p.length > 0 ||
+    t.length > 0 ||
+    art.length > 0 ||
+    tut.length > 0 ||
+    news.length > 0 ||
+    rp.length > 0
+  );
 }
 
 export const replaceMedia = defineAction({
@@ -106,5 +134,50 @@ export const deleteUnusedMedia = defineAction({
     await db.delete(media).where(inArray(media.id, [...ids]));
     await Promise.all(rows.map(deleteStoredObject));
     return `Deleted ${rows.length} unused image${rows.length === 1 ? "" : "s"}.`;
+  },
+});
+
+export const uploadCvPdf = defineAction({
+  permission: "settings:write",
+  async run({ user, formData }) {
+    const file = formData.get("file");
+    if (!(file instanceof File) || file.size === 0) {
+      throw new ActionError("Choose a PDF file to upload.", {
+        fieldErrors: { file: "Select a PDF document." },
+      });
+    }
+    const buffer = Buffer.from(await file.arrayBuffer());
+    let validated: Buffer;
+    try {
+      validated = validatePdf(buffer);
+    } catch (error) {
+      const msg =
+        error instanceof MediaValidationError
+          ? error.message
+          : "Invalid PDF document.";
+      throw new ActionError(msg, { fieldErrors: { file: msg } });
+    }
+
+    const storage = getStorage();
+    const key = documentKey("pdf");
+    const uploaded = await storage.put(key, validated, "application/pdf");
+
+    const db = getDb();
+    const [settings] = await db
+      .select()
+      .from(siteSettings)
+      .where(eq(siteSettings.id, 1));
+    const current = resolveAppearance(settings?.appearance);
+
+    await db
+      .update(siteSettings)
+      .set({
+        appearance: { ...current, cvHref: uploaded.url },
+        updatedAt: new Date(),
+        updatedBy: user.id,
+      })
+      .where(eq(siteSettings.id, 1));
+
+    return { redirectTo: "/admin/appearance?status=saved" };
   },
 });

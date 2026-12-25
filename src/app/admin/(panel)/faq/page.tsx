@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { PlusIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -36,7 +36,7 @@ export default async function FaqPage() {
         actions={
           <Button variant="primary" asChild>
             <NextLink href="/admin/faq/new">
-              <Icon icon={Plus} />
+              <Icon icon={PlusIcon} />
               New question
             </NextLink>
           </Button>

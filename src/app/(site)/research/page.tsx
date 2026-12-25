@@ -1,14 +1,22 @@
-import { ArrowRight, Download, Search } from "lucide-react";
+import { ArrowRightIcon, DownloadIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 
+import { EditorialMediaFrame } from "@/components/data-display/editorial-media-frame";
+import { EmptyStatePanel } from "@/components/data-display/empty-state-panel";
+import { HubFilterBar } from "@/components/data-display/hub-filter-bar";
+import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
 import { Text } from "@/components/primitives/text";
+import { TokyoPageHero } from "@/components/sections/tokyo-page-hero";
+import { JAPAN_TAB_BACKDROPS, resolveMediaAsset } from "@/content/placeholders";
 import * as tokens from "@/design/tokens";
 import { listResearchPapers } from "@/lib/cms/admin-queries";
-import { formatAuditTimestamp } from "@/lib/cms/format";
+import { resolveAppearance } from "@/lib/cms/appearance";
+import { formatEditorialDate } from "@/lib/cms/format";
+import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -26,11 +34,22 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
   const activeCategory = resolved.category || "";
   const search = resolved.search ? resolved.search.trim().toLowerCase() : "";
 
-  const allPapers = await listResearchPapers({ status: "published" });
+  const [allPapers, siteData] = await Promise.all([
+    listResearchPapers({ status: "published" }),
+    getSiteData(),
+  ]);
+  const appearance = resolveAppearance(siteData.appearance);
+  const header = appearance.hubHeaders.research;
+  const backdrop = {
+    src: appearance.pageBackdrops.research,
+    alt: JAPAN_TAB_BACKDROPS.research.alt,
+  };
 
   let papers = allPapers;
   if (activeCategory) {
-    papers = papers.filter((p) => p.category.toLowerCase().includes(activeCategory.toLowerCase()));
+    papers = papers.filter((p) =>
+      p.category.toLowerCase().includes(activeCategory.toLowerCase()),
+    );
   }
   if (search) {
     papers = papers.filter(
@@ -42,191 +61,217 @@ export default async function ResearchHubPage({ searchParams }: PageProps) {
     );
   }
 
-  const featured = papers.find((p) => p.featured) || papers[0];
-  const rest = papers.filter((p) => p.id !== featured?.id);
+  const ordered = [...papers].sort(
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
+  );
+  const showcaseOrdered = [...allPapers].sort(
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder,
+  );
+
+  const top = showcaseOrdered[0];
+  const featured = top
+    ? { title: top.title, href: `/research/${top.slug}` as const }
+    : undefined;
 
   const CATEGORIES = [
-    { label: "All Publications", slug: "" },
-    { label: "Energy Storage & BESS", slug: "storage" },
-    { label: "Time Series & Econometrics", slug: "econometrics" },
-    { label: "Applied Machine Learning", slug: "machine learning" },
+    { label: "All Publications", slug: "", count: allPapers.length },
+    {
+      label: "Energy Storage & BESS",
+      slug: "storage",
+      count: allPapers.filter((p) =>
+        p.category.toLowerCase().includes("storage"),
+      ).length,
+    },
+    {
+      label: "Time Series & Econometrics",
+      slug: "econometrics",
+      count: allPapers.filter((p) =>
+        p.category.toLowerCase().includes("econometrics"),
+      ).length,
+    },
+    {
+      label: "Applied ML",
+      slug: "machine learning",
+      count: allPapers.filter((p) =>
+        p.category.toLowerCase().includes("machine learning"),
+      ).length,
+    },
   ];
 
   return (
     <div className={tokens.overrides["band-canvas"]}>
-      <Container className="py-12 sm:py-16 flex flex-col gap-12">
-        {/* Hub Header */}
-        <div className="flex flex-col gap-4 max-w-4xl">
-          <div className="flex items-center gap-2">
-            <span className={tokens.overrides["badge-code"]}>SCIENTIFIC RESEARCH</span>
-            <span className={tokens.overrides["card-meta"]}>Peer-Reviewed & Technical Studies</span>
-          </div>
-          <Text as="h1" variant="display-sm">
-            Research Publications & Engineering Studies
-          </Text>
-          <Text variant="body-md" className={tokens.overrides["text-muted"]}>
-            Original investigations into high-frequency battery energy storage telemetry, dynamic degradation physics, econometric forecasting architectures, and geospatial machine learning.
-          </Text>
-        </div>
+      <TokyoPageHero
+        eyebrow={header.eyebrow}
+        eyebrowKm={header.eyebrowKm}
+        title={header.title}
+        titleKm={header.titleKm}
+        summary={header.summary}
+        summaryKm={header.summaryKm}
+        stats={[
+          { label: "publishedStudies", value: allPapers.length },
+          { label: "openPreprints", value: allPapers.length },
+        ]}
+        backdrop={backdrop}
+        featured={featured}
+      />
 
-        {/* Categories Bar & Search Filter */}
-        <div className={cn("flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4", tokens.overrides["hairline-bottom"])}>
-          <div className="flex flex-wrap items-center gap-2">
-            {CATEGORIES.map((cat) => (
-              <NextLink
-                key={cat.slug}
-                href={cat.slug ? `/research?category=${cat.slug}` : "/research"}
-                className={cn(
-                  tokens.overrides["tag-pill"],
-                  activeCategory === cat.slug ? tokens.overrides["thumb-selected"] : tokens.overrides["button-secondary-hover"],
-                )}
-              >
-                {cat.label}
-              </NextLink>
-            ))}
-          </div>
+      <section id="directory" className="scroll-mt-16">
+        <Container className="flex flex-col gap-10 py-12 sm:py-16">
+          <HubFilterBar
+            variant="tokyo"
+            baseHref="/research#directory"
+            activeCategory={activeCategory}
+            categories={CATEGORIES}
+            searchQuery={resolved.search ?? ""}
+            searchPlaceholder="Search papers, DOI, keywords..."
+          />
 
-          {/* Quick Search */}
-          <form method="GET" className="flex items-center gap-2 max-w-xs w-full">
-            <div className="relative flex-1">
-              <span className={cn("pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5", tokens.overrides["card-meta"])}>
-                <Icon icon={Search} />
-              </span>
-              <input
-                type="search"
-                name="search"
-                defaultValue={search}
-                placeholder="Search research..."
-                className={cn(tokens.overrides["input"], "pl-8 text-xs h-8")}
-              />
-            </div>
-            <Button variant="secondary" type="submit">
-              Filter
-            </Button>
-          </form>
-        </div>
-
-        {/* Featured Research Paper */}
-        {featured ? (
-          <article className={cn(tokens.overrides["admin-panel"], "flex flex-col gap-6 p-8 border-2")}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className={tokens.overrides["badge-success"]}>FEATURED INVESTIGATION</span>
-                <span className={tokens.overrides["badge-code"]}>{featured.category}</span>
-              </div>
-              <span className={tokens.overrides["card-meta"]}>
-                Published {formatAuditTimestamp(featured.publishedAt)} · {featured.readingTimeMinutes} min study
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <NextLink href={`/research/${featured.slug}`}>
-                <h2 className={cn(tokens.typography["title-lg"], tokens.overrides["link-hover"])}>
-                  {featured.title}
-                </h2>
-              </NextLink>
-              {featured.subtitle ? (
-                <p className={cn(tokens.typography["body-md"], tokens.overrides["count-strong"], "text-neutral-700 dark:text-neutral-300")}>
-                  {featured.subtitle}
-                </p>
-              ) : null}
-              <p className={cn(tokens.typography["body-md"], tokens.overrides["text-muted"], "pt-2 leading-relaxed")}>
-                {featured.abstract}
-              </p>
-            </div>
-
-            {/* Author Affiliations & DOI */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
-              <div className="flex flex-col gap-1 text-xs text-neutral-500">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={tokens.overrides["count-strong"]}>Authors: {featured.authors.join(", ")}</span>
-                  <span>·</span>
-                  <span>{featured.publicationVenue || "ITC Technical Report Series"}</span>
-                </div>
-                <div>Affiliations: {featured.affiliations.join(" · ")}</div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                {featured.pdfUrl ? (
-                  <Button variant="secondary" asChild>
-                    <a href={featured.pdfUrl} target="_blank" rel="noopener noreferrer">
-                      <Icon icon={Download} />
-                      PDF Paper
-                    </a>
-                  </Button>
-                ) : null}
-
-                <Button variant="primary" asChild>
-                  <NextLink href={`/research/${featured.slug}`}>
-                    Read Study
-                    <Icon icon={ArrowRight} />
-                  </NextLink>
-                </Button>
-              </div>
-            </div>
-          </article>
-        ) : null}
-
-        {/* Grid of Remaining Research Papers */}
-        {rest.length ? (
-          <div className="flex flex-col gap-8">
-            <h2 className={cn(tokens.typography["title-lg"], tokens.overrides["text-ink"])}>
-              Additional Research Publications
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {rest.map((paper) => (
-                <article
-                  key={paper.id}
-                  className={cn(tokens.overrides["admin-panel"], "flex flex-col justify-between gap-6 p-7 border hover:border-neutral-900 dark:hover:border-white transition-all")}
-                >
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between text-xs text-neutral-500">
-                      <span className={tokens.overrides["badge-code"]}>{paper.category}</span>
-                      <span>{paper.readingTimeMinutes} min read</span>
-                    </div>
-
-                    <NextLink href={`/research/${paper.slug}`}>
-                      <h3 className={cn(tokens.typography["title-md"], tokens.overrides["link-hover"])}>
-                        {paper.title}
-                      </h3>
+          {ordered.length === 0 ? (
+            <EmptyStatePanel
+              variant="tokyo"
+              title="No research studies match your filter"
+              description="Clear the topic filter or search for BESS, SARIMAX, or Geospatial."
+              resetHref="/research#directory"
+              resetLabel="View all publications"
+            />
+          ) : (
+            <div className={tokens.layout["feature-grid-2"]}>
+              {ordered.map((paper) => {
+                const media = resolveMediaAsset(paper.coverUrl, "research", [
+                  paper.slug,
+                  paper.category,
+                ]);
+                return (
+                  <article
+                    key={paper.id}
+                    className={cn(
+                      tokens.overrides["project-card-shell"],
+                      "flex h-full flex-col",
+                    )}
+                  >
+                    <NextLink
+                      href={`/research/${paper.slug}`}
+                      className="block"
+                    >
+                      <EditorialMediaFrame
+                        src={media.src}
+                        alt={media.alt}
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                        unoptimized={media.isPlaceholder}
+                      />
                     </NextLink>
 
-                    {paper.subtitle ? (
-                      <p className={cn(tokens.typography["body-sm"], tokens.overrides["count-strong"], "text-neutral-700 dark:text-neutral-300")}>
-                        {paper.subtitle}
-                      </p>
-                    ) : null}
+                    <div className={tokens.overrides["project-card-body"]}>
+                      <div className="flex flex-col gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {paper.featured ? (
+                              <span
+                                className={
+                                  tokens.overrides["project-featured-badge"]
+                                }
+                              >
+                                <span
+                                  className={
+                                    tokens.overrides["availability-dot"]
+                                  }
+                                />
+                                Featured Study
+                              </span>
+                            ) : null}
+                            <Badge>{paper.category}</Badge>
+                          </div>
+                          <span className={tokens.overrides["card-meta"]}>
+                            {paper.readingTimeMinutes} min study
+                          </span>
+                        </div>
 
-                    <p className={cn(tokens.typography["body-sm"], tokens.overrides["text-muted"], "line-clamp-4 leading-relaxed")}>
-                      {paper.abstract}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
-                    <div className="flex flex-wrap gap-1.5">
-                      {paper.keywords.slice(0, 4).map((kw) => (
-                        <span key={kw} className={tokens.overrides["badge-code"]}>
-                          #{kw}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs text-neutral-500">
-                      <span>By {paper.authors[0]}</span>
-                      <Button variant="text-link" asChild>
-                        <NextLink href={`/research/${paper.slug}`}>
-                          Read Paper
-                          <Icon icon={ArrowRight} />
+                        <NextLink
+                          href={`/research/${paper.slug}`}
+                          className={tokens.overrides["link-hover"]}
+                        >
+                          <Text as="h2" variant="title-md">
+                            {paper.title}
+                          </Text>
                         </NextLink>
-                      </Button>
+
+                        {paper.subtitle ? (
+                          <Text
+                            variant="body-sm"
+                            tone="muted"
+                            className="text-pretty"
+                          >
+                            {paper.subtitle}
+                          </Text>
+                        ) : null}
+
+                        <Text
+                          variant="body-sm"
+                          tone="muted"
+                          className="line-clamp-3 text-pretty"
+                        >
+                          {paper.abstract}
+                        </Text>
+                      </div>
+
+                      <div className="mt-auto flex flex-col gap-4">
+                        {paper.keywords.length > 0 ? (
+                          <ul role="list" className="flex flex-wrap gap-1.5">
+                            {paper.keywords.slice(0, 4).map((kw) => (
+                              <li key={kw}>
+                                <span
+                                  className={tokens.overrides["badge-code"]}
+                                >
+                                  #{kw}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+
+                        <div
+                          className={cn(
+                            "flex flex-wrap items-center justify-between gap-3 pt-4",
+                            tokens.overrides["hairline-top"],
+                          )}
+                        >
+                          <span className={tokens.overrides["card-meta"]}>
+                            {paper.authors[0]} ·{" "}
+                            {formatEditorialDate(paper.publishedAt)}
+                          </span>
+
+                          <div className="flex items-center gap-2">
+                            {paper.pdfUrl ? (
+                              <Button variant="secondary" size="small" asChild>
+                                <a
+                                  href={paper.pdfUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <Icon icon={DownloadIcon} />
+                                  PDF
+                                </a>
+                              </Button>
+                            ) : null}
+                            <Button variant="primary" size="small" asChild>
+                              <NextLink href={`/research/${paper.slug}`}>
+                                Read paper
+                                <Icon icon={ArrowRightIcon} />
+                              </NextLink>
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
-          </div>
-        ) : null}
-      </Container>
+          )}
+        </Container>
+      </section>
     </div>
   );
 }

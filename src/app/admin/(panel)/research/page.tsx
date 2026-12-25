@@ -1,4 +1,4 @@
-import { FileText, Plus, Search } from "lucide-react";
+import { FileIcon, PlusIcon, SearchIcon } from "@primer/octicons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Suspense } from "react";
@@ -50,7 +50,7 @@ export default async function AdminResearchPage({ searchParams }: PageProps) {
         actions={
           <Button variant="primary" asChild>
             <NextLink href="/admin/research/new">
-              <Icon icon={Plus} />
+              <Icon icon={PlusIcon} />
               New publication
             </NextLink>
           </Button>
@@ -62,7 +62,7 @@ export default async function AdminResearchPage({ searchParams }: PageProps) {
         <form method="GET" className="flex flex-wrap items-center gap-4">
           <div className="relative flex-1 min-w-64">
             <span className={cn("pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3", tokens.overrides["card-meta"])}>
-              <Icon icon={Search} />
+              <Icon icon={SearchIcon} />
             </span>
             <input
               type="search"
@@ -121,7 +121,7 @@ export default async function AdminResearchPage({ searchParams }: PageProps) {
                   {p.featured ? <Badge>Featured</Badge> : null}
                   {p.pdfUrl ? (
                     <span className={tokens.overrides["badge-code"]}>
-                      <Icon icon={FileText} />
+                      <Icon icon={FileIcon} />
                       PDF Available
                     </span>
                   ) : null}
@@ -130,7 +130,7 @@ export default async function AdminResearchPage({ searchParams }: PageProps) {
               actions={
                 <div className="flex items-center gap-2">
                   <Button variant="secondary" asChild>
-                    <NextLink href={`/research/${p.slug}`} target="_blank">
+                    <NextLink href={`/research/${p.slug}`} target="_blank" rel="noopener noreferrer">
                       View paper
                     </NextLink>
                   </Button>

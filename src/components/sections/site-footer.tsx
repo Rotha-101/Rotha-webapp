@@ -1,5 +1,4 @@
-import { BrandGitHub } from "@/components/icons/brand/github";
-import { BrandX } from "@/components/icons/brand/x";
+import { BRAND_GLYPHS } from "@/components/icons/brand";
 import { Container } from "@/components/primitives/container";
 import { Link } from "@/components/primitives/link";
 import { SocialList } from "@/components/primitives/social-list";
@@ -8,13 +7,6 @@ import * as tokens from "@/design/tokens";
 import { getSiteData } from "@/lib/cms/public";
 import { cn } from "@/lib/cn";
 import { getNow } from "@/lib/now";
-
-// Keyed by the profile's icon name, not the link label: renaming "GitHub" in
-// the admin must not silently drop its glyph.
-const BRAND_GLYPHS = {
-  github: BrandGitHub,
-  x: BrandX,
-} as const;
 
 const ROW_CLASS = cn(
   tokens.overrides["footer-link"],
@@ -68,25 +60,25 @@ export async function SiteFooter() {
   return (
     <footer
       aria-label={footer.landmarkLabel}
-      className={tokens.components["footer"]}
+      className={cn(tokens.components["footer"], tokens.overrides["tokyo-footer"])}
     >
-      <Container>
+      <Container className={tokens.overrides["tokyo-footer-content"]}>
         <div className={tokens.layout["footer-grid"]}>
           <div className="flex flex-col items-start gap-4">
-            <p className={tokens.overrides["wordmark-dark"]}>
+            <p className={tokens.overrides["tokyo-footer-wordmark"]}>
               {footer.brand.wordmark}
             </p>
             <Text
               variant="body-sm"
-              tone="on-dark-soft"
+              tone="muted"
               className="max-w-xs text-pretty"
             >
               <Trans en={footer.brand.tagline} km={km.tagline} />
             </Text>
-            <Text variant="body-sm" tone="on-dark-soft">
+            <Text variant="body-sm" tone="muted">
               <Trans en={footer.brand.location} km={km.location} />
             </Text>
-            <p className={tokens.overrides["availability-pill-dark"]}>
+            <p className={tokens.overrides["tokyo-footer-availability"]}>
               <span
                 aria-hidden="true"
                 className={
@@ -95,7 +87,7 @@ export async function SiteFooter() {
                     : tokens.overrides["availability-dot-muted"]
                 }
               />
-              <Text as="span" variant="body-sm" tone="on-dark-soft">
+              <Text as="span" variant="body-sm" tone="muted">
                 <Trans
                   en={availability.label}
                   km={TRANSLATIONS.km.hero.availability}
@@ -123,7 +115,7 @@ export async function SiteFooter() {
 
             return (
               <div key={column.id} className="flex flex-col items-start gap-4">
-                <h2 className={tokens.overrides["footer-heading"]}>
+                <h2 className={tokens.overrides["tokyo-footer-heading"]}>
                   <Trans
                     en={column.heading}
                     km={FOOTER_HEADINGS_KM[column.id] ?? column.heading}
@@ -161,7 +153,7 @@ export async function SiteFooter() {
                   ))}
                 </ul>
                 {socials.length > 0 ? (
-                  <SocialList items={socials} tone="dark" className="-ml-3" />
+                  <SocialList items={socials} className="-ml-3" />
                 ) : null}
               </div>
             );
@@ -169,7 +161,7 @@ export async function SiteFooter() {
         </div>
 
         <div className={cn(tokens.overrides["footer-divider"], "mt-12 pt-8")}>
-          <Text variant="body-sm" tone="on-dark-soft" className="text-pretty">
+          <Text variant="body-sm" tone="muted" className="text-pretty">
             <span className="lang-en">
               {footer.copyright.symbol} {getNow().getUTCFullYear()}{" "}
               {footer.copyright.owner} {footer.copyright.separator}{" "}

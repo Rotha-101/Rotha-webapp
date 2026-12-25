@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleAlert, CircleCheck, X } from "lucide-react";
+import { CheckCircleIcon, StopIcon, XIcon } from "@primer/octicons-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Icon } from "@/components/primitives/icon";
@@ -72,7 +72,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: number)
           toast.tone === "error" ? tokens.overrides["toast-icon-error"] : tokens.overrides["toast-icon-success"],
         )}
       >
-        <Icon icon={toast.tone === "error" ? CircleAlert : CircleCheck} />
+        <Icon icon={toast.tone === "error" ? StopIcon : CheckCircleIcon} />
       </span>
       <p className="flex-1">{toast.message}</p>
       <button
@@ -81,7 +81,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: number)
         onClick={() => onDismiss(toast.id)}
         className={cn(tokens.overrides["button-icon-touch"], tokens.overrides["focus-ring"], "-m-3")}
       >
-        <Icon icon={X} />
+        <Icon icon={XIcon} />
       </button>
     </div>
   );

@@ -16,8 +16,8 @@ export type CardProps = {
   children: ReactNode;
 };
 
-// A card is either grey (bg-neutral-100) with no border and no shadow, or
-// white with a gray-200 border. Never a grey surface with a border on top.
+// Primer Boxes sit on bg-canvas with a 1px border-default hairline and no
+// resting shadow; `outlined` adds a subtle shadow-sm lift on hover.
 const SURFACE = {
   muted: tokens.components["feature-card"],
   outlined: tokens.components["feature-icon-card"],

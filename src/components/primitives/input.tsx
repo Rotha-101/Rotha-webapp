@@ -22,15 +22,18 @@ const CONTROL = cn(
   tokens.overrides["focus-ring"],
 );
 
-export type InputProps = Omit<ComponentProps<"input">, "className"> & ControlState;
+export type InputProps = Omit<ComponentProps<"input">, "className"> &
+  ControlState & {
+    monospace?: boolean;
+  };
 
-export function Input({ invalid, describedBy, className, ...rest }: InputProps) {
+export function Input({ invalid, describedBy, monospace, className, ...rest }: InputProps) {
   return (
     <input
       {...rest}
       aria-invalid={invalid || undefined}
       aria-describedby={describedBy || undefined}
-      className={cn(CONTROL, className)}
+      className={cn(CONTROL, monospace && tokens.overrides["input-mono"], className)}
     />
   );
 }

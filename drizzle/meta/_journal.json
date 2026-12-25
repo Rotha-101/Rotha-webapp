@@ -29,6 +29,20 @@
       "when": 1793689691190,
       "tag": "0003_odd_siren",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797911996497,
+      "tag": "0004_nice_big_bertha",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797914158371,
+      "tag": "0005_ancient_peter_quill",
+      "breakpoints": true
     }
   ]
 }
