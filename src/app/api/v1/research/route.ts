@@ -1,4 +1,5 @@
 import { defineApiHandler } from "@/lib/api/handler";
+import { can } from "@/lib/auth/permissions";
 import { listResearchPapers } from "@/lib/cms/admin-queries";
 import { researchPaperSchema } from "@/lib/cms/schemas";
 import { getDb } from "@/lib/db";
@@ -7,10 +8,13 @@ import { researchPapers } from "@/lib/db/schema";
 export const dynamic = "force-dynamic";
 
 export const GET = defineApiHandler({
-  auth: "none",
-  async handler({ searchParams }) {
+  auth: "optional",
+  async handler({ user, searchParams }) {
     const category = searchParams.get("category") || undefined;
-    const status = searchParams.get("status") || "published";
+    const requestedStatus = searchParams.get("status") || "published";
+    // Only authenticated editors/admins may inspect draft or archived papers.
+    const mayViewNonPublished = Boolean(user && can(user.role, "content:write"));
+    const status = mayViewNonPublished ? requestedStatus : "published";
     return listResearchPapers({ category, status });
   },
 });
@@ -31,4 +35,3 @@ export const POST = defineApiHandler({
     return paper;
   },
 });
-

@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3000",
+    "dev": "next dev --port 3000 -H 127.0.0.1",
     "build": "next build",
-    "start": "next start --port 3000",
+    "start": "next start --port 3000 -H 127.0.0.1",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "verify": "tsc --noEmit && eslint . && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-tokens.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-anchors.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-duration.mjs && npm run test:unit && next build",

@@ -1,7 +1,8 @@
 import { eq } from "drizzle-orm";
 
-import { UnauthorizedError } from "@/lib/api/errors";
+import { RateLimitError, UnauthorizedError } from "@/lib/api/errors";
 import { defineApiHandler } from "@/lib/api/handler";
+import { logAuditEvent } from "@/lib/audit/logger";
 import {
   isLoginLocked,
   recordLoginAttempt,
@@ -22,11 +23,19 @@ export const POST = defineApiHandler({
   auth: "none",
   bodySchema: loginSchema,
   async handler({ body }) {
-    const { email, password } = body;
+    const email = body.email.trim().toLowerCase();
+    const { password } = body;
     const { ip } = await requestMeta();
 
     if (await isLoginLocked(email, ip)) {
-      throw new UnauthorizedError(LOCKED);
+      await logAuditEvent({
+        userName: email,
+        action: "LOGIN",
+        module: "auth",
+        changeSummary: `Locked-out API sign-in attempt for ${email}`,
+        status: "FAILED",
+      });
+      throw new RateLimitError(LOCKED, 900);
     }
 
     const [user] = await getDb().select().from(users).where(eq(users.email, email));
@@ -37,6 +46,13 @@ export const POST = defineApiHandler({
 
     if (!user || !valid || !user.isActive) {
       await recordLoginAttempt(email, ip, false);
+      await logAuditEvent({
+        userName: email,
+        action: "LOGIN",
+        module: "auth",
+        changeSummary: `Failed API sign-in attempt for ${email}`,
+        status: "FAILED",
+      });
       throw new UnauthorizedError(BAD_LOGIN);
     }
 
@@ -47,6 +63,15 @@ export const POST = defineApiHandler({
       .where(eq(users.id, user.id));
 
     const token = await startSession(user.id);
+
+    await logAuditEvent({
+      user: { id: user.id, name: user.name },
+      action: "LOGIN",
+      module: "auth",
+      recordId: user.id,
+      changeSummary: `User ${user.name} signed in via API`,
+      status: "SUCCESS",
+    });
 
     return {
       message: "Signed in successfully.",

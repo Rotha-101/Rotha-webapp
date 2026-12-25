@@ -1,10 +1,12 @@
 import { z } from "zod";
 
-import { ValidationError } from "@/lib/api/errors";
+import { ForbiddenError, ValidationError } from "@/lib/api/errors";
 import { defineApiHandler } from "@/lib/api/handler";
+import { can } from "@/lib/auth/permissions";
 import {
   aboutHeaderSchema,
   aboutSchema,
+  appearanceSchema,
   ctaSchema,
   heroSchema,
   profileSchema,
@@ -26,12 +28,15 @@ const settingsPatchSchema = z.object({
     "cta",
     "trustBar",
     "sectionHeader",
+    "appearance",
   ]),
   data: z.unknown(),
 });
 
+// Internal settings row (contains admin UUIDs & media FKs): require auth.
+// Public consumers should call GET /api/v1/site instead.
 export const GET = defineApiHandler({
-  auth: "none",
+  permission: "content:write",
   async handler() {
     return settingsService.getSettings();
   },
@@ -51,9 +56,17 @@ export const PATCH = defineApiHandler({
         return settingsService.updateProfile(parsed.data, user!.id);
       }
       case "seo": {
+        if (!can(user!.role, "settings:write")) {
+          throw new ForbiddenError("Only administrators can update SEO settings.");
+        }
         const parsed = seoSchema.safeParse(data);
         if (!parsed.success) throw new ValidationError("Invalid SEO data.", formatZod(parsed.error));
         return settingsService.updateSeo(parsed.data, user!.id);
+      }
+      case "appearance": {
+        const parsed = appearanceSchema.safeParse(data);
+        if (!parsed.success) throw new ValidationError("Invalid appearance data.", formatZod(parsed.error));
+        return settingsService.updateAppearance(parsed.data, user!.id);
       }
       case "hero": {
         const parsed = heroSchema.safeParse(data);

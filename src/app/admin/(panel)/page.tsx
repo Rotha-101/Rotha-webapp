@@ -55,7 +55,7 @@ export default async function DashboardPage() {
             })}
           </span>
           <Button variant="secondary" asChild>
-            <NextLink href="/" target="_blank">
+            <NextLink href="/" target="_blank" rel="noopener noreferrer">
               Live site
               <Icon icon={LinkExternalIcon} />
             </NextLink>

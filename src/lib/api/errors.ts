@@ -54,3 +54,16 @@ export class ConflictError extends ApiError {
     this.name = "ConflictError";
   }
 }
+
+export class RateLimitError extends ApiError {
+  readonly retryAfterSeconds: number;
+
+  constructor(
+    message = "Too many requests. Please slow down and try again shortly.",
+    retryAfterSeconds = 60,
+  ) {
+    super(message, 429, "TOO_MANY_REQUESTS", { retryAfterSeconds });
+    this.name = "RateLimitError";
+    this.retryAfterSeconds = retryAfterSeconds;
+  }
+}
